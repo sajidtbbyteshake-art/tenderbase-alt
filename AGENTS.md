@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Homepage architecture
+- Keep preserved original homepage sections separate from the redesigned React middle, so revisions cannot accidentally change the requested original sections.
+- Use semantic global CSS tokens and the shared Button for the redesigned middle, so its controls remain consistent and themeable.

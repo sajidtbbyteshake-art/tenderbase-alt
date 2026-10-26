@@ -1,7 +1,5 @@
 import { ArrowRight, Bell, Bookmark, Building2, Check, CircleCheck, FileCheck2, Folder, ListTodo, Search, TrendingUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import discoveryVisual from '@/assets/tender-discovery-visual.jpg';
-import intelligenceVisual from '@/assets/procurement-intelligence-visual.jpg';
 import bidVisual from '@/assets/professional-bid-visual.jpg';
 import logo from '@/assets/tenderbase-correct-logo.png.asset.json';
 
@@ -15,28 +13,51 @@ export function ServiceCards() {
   return <div className="tb-service-overview tb-wrap" aria-label="Tenderbase services">{services.map(item => <article className="tb-service-card" key={item.title}><div className="tb-service-icon"><item.icon size={29} /></div><h3>{item.title}</h3><p>{item.copy}</p><Button variant="ghost" asChild><a href={item.target}>{item.action}<ArrowRight size={16} /></a></Button></article>)}</div>;
 }
 
-const discoveryStates = [
-  { icon: Search, title: 'Your best-fit opportunities', rows: ['Facilities management', 'Grounds maintenance', 'Cleaning services'], status: 'Matched to your search' },
-  { icon: Bell, title: 'Your saved search', rows: ['New opportunity published', 'Matched to your criteria', 'Personalised alert ready'], status: 'Stay one step ahead' },
-  { icon: Folder, title: 'Your opportunity shortlist', rows: ['Facilities framework', 'Documents collected', 'Ready for team review'], status: 'Everything in its place' },
-  { icon: ListTodo, title: 'Your next steps', rows: ['Review requirements', 'Assign bid tasks', 'Track closing date'], status: 'A clearer route to submission' },
-];
-const intelStates = [
-  { icon: Building2, title: 'Buyer intelligence', rows: ['Contracting authorities', 'Procurement history', 'Relevant buyer activity'], status: 'Know your next customer' },
-  { icon: Users, title: 'Supplier & award intelligence', rows: ['Recorded contract awards', 'Supplier profiles', 'Market activity'], status: 'Understand the competition' },
-  { icon: TrendingUp, title: 'Future procurement', rows: ['Prior information notices', 'Framework opportunities', 'Upcoming renewals'], status: 'Prepare before publication' },
+type Match = 'excellent' | 'good' | 'potential';
+const matchLabel: Record<Match, string> = { excellent: 'Excellent match', good: 'Good match', potential: 'Potential match' };
+function MatchBadge({ m }: { m: Match }) { return <span className="tb-match" data-match={m}>{matchLabel[m]}</span>; }
+function Window({ title, icon: Icon, meta, children, mode }: { title: string; icon: typeof Search; meta?: string; children: React.ReactNode; mode: string }) {
+  return <div className="tb-ui" key={mode}><div className="tb-ui-bar"><span className="tb-ui-dots"><i /><i /><i /></span><Icon size={14} /><strong>{title}</strong>{meta && <small>{meta}</small>}</div><div className="tb-ui-body">{children}</div></div>;
+}
+const tenders: { t: string; b: string; v: string; d: string; m: Match }[] = [
+  { t: 'Grounds maintenance services', b: 'Leeds City Council', v: '£1.2m', d: '12 days left', m: 'excellent' },
+  { t: 'Parks & open spaces framework', b: 'Yorkshire Purchasing Org.', v: '£4.5m', d: '21 days left', m: 'good' },
+  { t: 'Estate landscaping works', b: 'NHS Property Services', v: '£380k', d: '30 days left', m: 'potential' },
 ];
 
 export function DiscoveryVisual({ active }: { active: number }) {
-  const state = discoveryStates[active];
-  if (!state) return null;
-  return <div className="tb-art-scene tb-art-discovery" data-mode={active} key={active}><img src={discoveryVisual} width={1536} height={1024} loading="lazy" alt="Tender documents examined by a teal magnifying glass, with orange bookmarks and approval checks" /><div className="tb-art-label"><state.icon size={17} /><span>{state.status}</span></div><div className="tb-art-detail"><div className="tb-art-detail-title"><state.icon size={17} /><strong>{state.title}</strong></div>{state.rows.map((row, i) => <div className="tb-art-row" key={row}><span className="tb-art-row-mark">{active === 3 ? `0${i + 1}` : <Check size={12} />}</span><span>{row}</span>{active === 2 ? <Bookmark size={13} /> : <CircleCheck size={13} />}</div>)}</div></div>;
+  if (active === 0) return <Window mode="0" icon={Search} title="Tender search" meta="128 results">
+    <div className="tb-ui-search"><Search size={13} /><span>grounds maintenance in Yorkshire</span><i className="tb-ui-caret" /></div>
+    <div className="tb-ui-chips"><span>Region: Yorkshire</span><span>Value: £250k+</span><span>CPV 77310000</span></div>
+    {tenders.map((x, i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${i * 90}ms` }} key={x.t}><div><strong>{x.t}</strong><small>{x.b} · {x.v} · {x.d}</small></div><MatchBadge m={x.m} /></div>)}
+  </Window>;
+  if (active === 1) return <Window mode="1" icon={Bell} title="Saved searches" meta="3 active">
+    <div className="tb-ui-alert tb-ui-stagger"><Bell size={14} /><div><strong>2 new tenders match “Grounds maintenance”</strong><small>Published today · Leeds, York</small></div><MatchBadge m="excellent" /></div>
+    {[['Grounds maintenance', 'Daily alerts', true], ['Cleaning services – North', 'Weekly digest', true], ['Facilities management', 'Paused', false]].map(([n, f, on], i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${(i + 1) * 90}ms` }} key={String(n)}><div><strong>{n}</strong><small>{f}</small></div><span className="tb-ui-toggle" data-on={on} /></div>)}
+  </Window>;
+  if (active === 2) return <Window mode="2" icon={Folder} title="Shortlists" meta="4 folders">
+    <div className="tb-ui-folders">{[['Priority bids', 6], ['Councils', 11], ['NHS', 4], ['Frameworks', 3]].map(([n, c], i) => <div className="tb-ui-folder tb-ui-stagger" style={{ animationDelay: `${i * 70}ms` }} key={String(n)}><Folder size={15} /><strong>{n}</strong><small>{c} tenders</small></div>)}</div>
+    {tenders.slice(0, 2).map((x, i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${(i + 4) * 70}ms` }} key={x.t}><Bookmark size={14} className="tb-ui-ico" /><div><strong>{x.t}</strong><small>Priority bids · {x.d}</small></div><MatchBadge m={x.m} /></div>)}
+  </Window>;
+  return <Window mode="3" icon={ListTodo} title="Grounds maintenance – bid plan" meta="Closes 14 Nov">
+    <div className="tb-ui-progress"><span>Bid progress</span><strong>60%</strong><div><i style={{ width: '60%' }} /></div></div>
+    {[['Review tender documents', 'AK', 'Done', true], ['Clarification questions', 'SM', 'Due 3 Nov', true], ['Method statement draft', 'JR', 'Due 8 Nov', false], ['Final submission check', 'AK', 'Due 13 Nov', false]].map(([t, a, d, done], i) => <div className="tb-ui-row tb-ui-task tb-ui-stagger" data-done={done} style={{ animationDelay: `${i * 80}ms` }} key={String(t)}><span className="tb-ui-check">{done ? <Check size={11} /> : null}</span><div><strong>{t}</strong><small>{d}</small></div><span className="tb-ui-avatar">{a}</span></div>)}
+  </Window>;
 }
 
 export function IntelligenceVisual({ active }: { active: number }) {
-  const state = intelStates[active];
-  if (!state) return null;
-  return <div className="tb-art-scene tb-art-intel" data-mode={active} key={active}><img src={intelligenceVisual} width={1536} height={1024} loading="lazy" alt="Public sector buyer connected to supplier buildings beside a teal and orange market chart" /><div className="tb-art-label"><state.icon size={17} /><span>{state.status}</span></div><div className="tb-art-detail"><div className="tb-art-detail-title"><state.icon size={17} /><strong>{state.title}</strong></div>{state.rows.map(row => <div className="tb-art-row" key={row}><Check size={13} /><span>{row}</span><ArrowRight size={13} /></div>)}</div></div>;
+  if (active === 0) return <Window mode="i0" icon={Building2} title="Buyer profile" meta="Leeds City Council">
+    <div className="tb-ui-stats">{[['£86m', 'Annual spend'], ['214', 'Contracts'], ['38', 'Live & upcoming']].map(([v, l]) => <div key={l}><strong>{v}</strong><small>{l}</small></div>)}</div>
+    <div className="tb-ui-chart" aria-hidden="true">{[42, 58, 50, 71, 64, 88].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }} />)}</div>
+    <div className="tb-ui-axis"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    <div className="tb-ui-tags"><span>Facilities</span><span>Grounds</span><span>Cleaning</span><span>Construction</span></div>
+  </Window>;
+  if (active === 1) return <Window mode="i1" icon={Users} title="Contract awards" meta="Grounds maintenance">
+    {[['idverde UK', 'Leeds City Council', '£2.1m', 'Mar 2026'], ['Ground Control', 'Sheffield CC', '£1.4m', 'Jan 2026'], ['Glendale Services', 'York CC', '£860k', 'Nov 2025'], ['idverde UK', 'Bradford MDC', '£1.1m', 'Sep 2025']].map(([s, b, v, d], i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${i * 80}ms` }} key={s + d}><span className="tb-ui-avatar">{s.slice(0, 2).toUpperCase()}</span><div><strong>{s}</strong><small>{b} · {d}</small></div><span className="tb-ui-value">{v}</span></div>)}
+  </Window>;
+  return <Window mode="i2" icon={TrendingUp} title="Future opportunities" meta="Next 12 months">
+    {[['PIN', 'Parks maintenance framework', 'Leeds City Council', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'NHS Property Services', 'Expires Apr 2027'], ['Framework', 'Facilities services DPS', 'YPO', 'Re-opens Jun 2027']].map(([k, t, b, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${i * 90}ms` }} key={t}><span className="tb-ui-kind" data-kind={k}>{k}</span><div><strong>{t}</strong><small>{b}</small></div><span className="tb-ui-date">{d}</span></div>)}
+  </Window>;
 }
 
 export function BidVisual() {

@@ -146,8 +146,8 @@
 
 /* Original section tokens are retained; the revised middle uses the same brand roles. */
 :root {
-  --tb-stage: oklch(96.5% .017 183);
-  --tb-intel: oklch(98% .008 175);
+  --tb-stage: var(--background);
+  --tb-intel: var(--background);
   --tb-orange-soft: oklch(97% .024 68);
   --tb-shadow: 0 18px 48px oklch(23% .034 177 / .09);
   --tb-fine-shadow: 0 4px 16px oklch(23% .034 177 / .05);
@@ -206,7 +206,7 @@
 .tb-slide-dots { display:flex; gap:5px; }
 .tb-slide-dots span { width:5px; height:5px; border-radius:50%; background:var(--border); }
 .tb-slide-dots span[data-active=true] { width:18px; border-radius:3px; background:var(--primary); }
-.tb-search-stage { background:var(--tb-stage); border-radius:8px; padding:23px 23px 19px; min-width:0; }
+.tb-search-stage { background:var(--background); border:1px solid var(--border); border-radius:8px; padding:23px 23px 19px; min-width:0; }
 .tb-search-callout { display:flex; align-items:center; gap:9px; color:var(--primary); font-size:12px; font-weight:550; margin-bottom:18px; }
 .tb-status { margin-left:auto; font-size:9px; font-weight:400; color:var(--muted-foreground); }
 .tb-screen { border:1px solid var(--border); border-radius:6px; overflow:hidden; background:var(--background); box-shadow:var(--tb-shadow); }
@@ -441,3 +441,11 @@
 .tb-discovery-layout { grid-template-columns:1fr 1.05fr; }
 .tb-intel-layout { grid-template-columns:1fr 1fr; }
 @media (max-width:640px) { .tb-ui-folders { grid-template-columns:repeat(2,1fr); } .tb-ui-date { display:none; } .tb-ui-body { padding:10px; } }
+.tb-ui-stages { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+.tb-ui-stages span { font-size:9.5px; text-align:center; padding:6px 2px; border-radius:4px; border:1px solid var(--border); color:var(--muted-foreground); }
+.tb-ui-stages span[data-state="done"] { background:var(--secondary); color:var(--primary); border-color:transparent; }
+.tb-ui-stages span[data-state="current"] { background:var(--primary); color:var(--primary-foreground); border-color:transparent; font-weight:600; }
+.tb-ui-docs { display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px dashed var(--border); border-radius:6px; font-size:11px; color:var(--foreground); }
+.tb-ui-docs svg { color:var(--primary); flex-shrink:0; }
+.tb-ui-docs em { margin-left:auto; font-style:normal; font-size:10px; font-weight:600; color:var(--primary); }
+@media (max-width:640px) { .tb-ui-stages span { font-size:8px; } }

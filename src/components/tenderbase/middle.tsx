@@ -27,6 +27,9 @@ function Eyebrow({ children }: { children: React.ReactNode }) { return <p classN
 function ProductScreen({ image, alt, label, variant = '' }: { image: string; alt: string; label: string; variant?: string }) {
   return <div className={`tb-screen ${variant}`}><div className="tb-screen-bar"><span className="tb-mini-brand">tender<span>base</span></span><span><CircleCheck size={12} />{label}</span><LayoutGrid size={14} /></div><img src={image} alt={alt} loading="lazy" /></div>;
 }
+function SearchPreview() {
+  return <div className="tb-screen tb-search-preview" aria-label="Illustrative tender search preview"><div className="tb-screen-bar"><span className="tb-mini-brand">tender<span>base</span></span><span>Tender search</span><LayoutGrid size={14} /></div><div className="tb-preview-body"><div className="tb-preview-heading"><strong>Find your next opportunity</strong><span>Illustrative preview</span></div><div className="tb-preview-query"><Sparkles size={15} /><span>Facilities management tenders in the UK</span><Search size={15} /></div><div className="tb-preview-filters"><span>United Kingdom</span><span>Facilities management</span><span>Open tenders</span></div><div className="tb-preview-result-head"><strong>Relevant opportunities</strong><span><SlidersHorizontal size={11} /> Best match</span></div>{['Grounds maintenance framework', 'Facilities management services', 'School cleaning and support services'].map((title, i) => <div className="tb-preview-result" key={title}><div><span className="tb-preview-open">Open tender</span><h4>{title}</h4><p><Building2 size={10} /> UK public sector <span>·</span> Services</p></div><div className="tb-preview-match"><CircleCheck size={13} /><span>{i === 0 ? 'Strong match' : 'Relevant match'}</span><Bookmark size={15} /></div></div>)}</div></div>;
+}
 export function Middle() {
   const [active, setActive] = useState(0);
   const [intel, setIntel] = useState(0);

@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, Bookmark, Building2, Check, CircleCheck, FileCheck2, Folder, ListTodo, Search, TrendingUp, Users } from 'lucide-react';
+import { ArrowRight, Bell, Bookmark, Building2, Check, CircleCheck, FileCheck2, FileText, Folder, ListTodo, Search, TrendingUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import bidVisual from '@/assets/professional-bid-visual.jpg';
 import logo from '@/assets/tenderbase-correct-logo.png.asset.json';
@@ -39,9 +39,11 @@ export function DiscoveryVisual({ active }: { active: number }) {
     <div className="tb-ui-folders">{[['Priority bids', 6], ['Councils', 11], ['NHS', 4], ['Frameworks', 3]].map(([n, c], i) => <div className="tb-ui-folder tb-ui-stagger" style={{ animationDelay: `${i * 70}ms` }} key={String(n)}><Folder size={15} /><strong>{n}</strong><small>{c} tenders</small></div>)}</div>
     {tenders.slice(0, 2).map((x, i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${(i + 4) * 70}ms` }} key={x.t}><Bookmark size={14} className="tb-ui-ico" /><div><strong>{x.t}</strong><small>Priority bids · {x.d}</small></div><MatchBadge m={x.m} /></div>)}
   </Window>;
-  return <Window mode="3" icon={ListTodo} title="Grounds maintenance – bid plan" meta="Closes 14 Nov">
-    <div className="tb-ui-progress"><span>Bid progress</span><strong>60%</strong><div><i style={{ width: '60%' }} /></div></div>
-    {[['Review tender documents', 'AK', 'Done', true], ['Clarification questions', 'SM', 'Due 3 Nov', true], ['Method statement draft', 'JR', 'Due 8 Nov', false], ['Final submission check', 'AK', 'Due 13 Nov', false]].map(([t, a, d, done], i) => <div className="tb-ui-row tb-ui-task tb-ui-stagger" data-done={done} style={{ animationDelay: `${i * 80}ms` }} key={String(t)}><span className="tb-ui-check">{done ? <Check size={11} /> : null}</span><div><strong>{t}</strong><small>{d}</small></div><span className="tb-ui-avatar">{a}</span></div>)}
+  const stages = ['To engage', 'Nurturing', 'To qualify', 'Bid created', 'Bid submitted'];
+  return <Window mode="3" icon={ListTodo} title="Tender lifecycle · Grounds maintenance" meta="Closes 14 Nov">
+    <div className="tb-ui-stages">{stages.map((s, i) => <span key={s} data-state={i < 2 ? 'done' : i === 2 ? 'current' : 'next'}>{s}</span>)}</div>
+    <div className="tb-ui-docs tb-ui-stagger"><FileText size={14} /><span>Tender documents requested · 6 files</span><em>Access granted</em></div>
+    {[['Review tender documents', 'AK', 'Done', true], ['Clarification questions', 'SM', 'Due 3 Nov', true], ['Go / no-go decision', 'JR', 'Due 6 Nov', false], ['Assign response sections', 'AK', 'Due 8 Nov', false]].map(([t, a, d, done], i) => <div className="tb-ui-row tb-ui-task tb-ui-stagger" data-done={done} style={{ animationDelay: `${(i + 1) * 80}ms` }} key={String(t)}><span className="tb-ui-check">{done ? <Check size={11} /> : null}</span><div><strong>{t}</strong><small>{d}</small></div><span className="tb-ui-avatar">{a}</span></div>)}
   </Window>;
 }
 

@@ -7,7 +7,7 @@ const discovery = [
   { label: 'Search & match', icon: Search, title: 'The right tenders. Not more tenders.', copy: 'Search in everyday language. Refine by buyer, CPV, region, value and deadline — then prioritise your best matches.', tag: 'AI-assisted tender search', points: ['Advanced filters', 'Tender matching'] },
   { label: 'Alerts & saved searches', icon: Bell, title: 'Your next opportunity comes to you.', copy: 'Save a search once. Get personalised tender alerts as relevant opportunities are published.', tag: 'Saved searches & alerts', points: ['Personalised alerts', 'Saved searches'] },
   { label: 'Shortlist & organise', icon: Folder, title: 'Less scattered. More in control.', copy: 'Keep promising tenders together in shortlists and folders, organised by buyer, sector or priority.', tag: 'Your tender workspace', points: ['Shortlists', 'Project folders'] },
-  { label: 'Tasks & deadlines', icon: ListTodo, title: 'Keep the next step in sight.', copy: 'Coordinate tasks and tender deadlines so your team knows what needs to happen next.', tag: 'Tender planning', points: ['Team tasks', 'Closing dates'] },
+  { label: 'Tasks & deadlines', icon: ListTodo, title: 'Manage every tender, start to submission.', copy: 'Request and access tender documents, track each tender through your lifecycle stages, and create and assign tasks before every deadline.', tag: 'Tender lifecycle', points: ['Tender document access', 'Lifecycle stages', 'Assign tasks'] },
 ];
 const intelligence = [
   { label: 'Buyers', title: 'Know who buys what you sell.', copy: 'Explore buyer activity and contract history. Focus on the contracting authorities that matter to your business.', points: ['Buyer profiles', 'Procurement history'] },

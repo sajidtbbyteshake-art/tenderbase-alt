@@ -6,3 +6,6 @@
 - [x] Replace screenshots with purpose-made dynamic visuals and remove blue styling.
 - [x] Improve the connected-platform chart with the correct logo.
 - [x] Verify the updated page and all slide controls.
+- [ ] Remove access-granted copy and smooth journey connectors.
+- [ ] Add compact sectors above reviews and FAQ below the final CTA, above the footer.
+- [ ] Refine text/chart balance and verify the final page.

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import original from './original-sections.json';
 
-export function Preserved({ section }: { section: keyof typeof original }) {
+export function Preserved({ section, part }: { section: keyof typeof original; part?: 'content' | 'footer' }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
@@ -37,5 +37,8 @@ export function Preserved({ section }: { section: keyof typeof original }) {
     root.addEventListener('click', click);
     return () => root.removeEventListener('click', click);
   }, [section]);
-  return <div ref={ref} className="preserved" dangerouslySetInnerHTML={{ __html: original[section] }} />;
+  const html = original[section];
+  const footerStart = html.indexOf('<footer');
+  const content = footerStart >= 0 && part ? (part === 'footer' ? html.slice(footerStart) : html.slice(0, footerStart)) : html;
+  return <div ref={ref} className="preserved" dangerouslySetInnerHTML={{ __html: content }} />;
 }

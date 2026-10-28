@@ -8,11 +8,7 @@ const discovery = [
   { label: 'Alerts & saved searches', icon: Bell, title: 'Your next opportunity comes to you.', copy: 'Save a search once. Get personalised tender alerts as relevant opportunities are published.', tag: 'Saved searches & alerts', points: ['Personalised alerts', 'Saved searches'] },
   { label: 'Shortlist & organise', icon: Folder, title: 'Less scattered. More in control.', copy: 'Keep promising tenders together in shortlists and folders, organised by buyer, sector or priority.', tag: 'Your tender workspace', points: ['Shortlists', 'Project folders'] },
   { label: 'Tasks & deadlines', icon: ListTodo, title: 'Manage every tender, start to submission.', copy: 'Request and access tender documents, track each tender through your lifecycle stages, and create and assign tasks before every deadline.', tag: 'Tender lifecycle', points: ['Tender document access', 'Lifecycle stages', 'Assign tasks'] },
-];
-const intelligence = [
-  { label: 'Buyers', title: 'Know who buys what you sell.', copy: 'Explore buyer activity and contract history. Focus on the contracting authorities that matter to your business.', points: ['Buyer profiles', 'Procurement history'] },
-  { label: 'Suppliers & awards', title: 'See who won. Understand your market.', copy: 'Research suppliers and recorded contract awards to make better-informed decisions about your next bid.', points: ['Supplier intelligence', 'Contract awards'] },
-  { label: 'Future opportunities', title: 'Look ahead, not just at live tenders.', copy: 'Follow prior information notices (PINs), frameworks and future procurement opportunities. Prepare before a tender goes live.', points: ['PINs & pipelines', 'Frameworks & renewals'] },
+  { label: 'Procurement intelligence', icon: TrendingUp, title: 'See the market. Spot your next move.', copy: 'Research buyers, recorded contract awards and future opportunities — PINs, frameworks and renewals — before a tender goes live.', tag: 'Buyers, awards & pipelines', points: ['Buyer profiles', 'Supplier awards', 'PINs & frameworks'] },
 ];
 const audiences = [
   { label: 'Small businesses', title: 'Start with the right opportunity.', copy: 'Find contracts that fit your business. Add market insight and expert bid support when you need them.', action: 'Explore solutions for SMEs', url: 'https://tenderbase.lovable.app/solutions/small-businesses' },

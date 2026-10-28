@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, FileCheck2, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ServiceCards, DiscoveryVisual, IntelligenceVisual, PlatformMap, BidVisual } from './visuals';
+import { ServiceCards, DiscoveryVisual, PlatformMap, BidVisual } from './visuals';
 
 const discovery = [
   { label: 'Search & match', icon: Search, title: 'The right tenders. Not more tenders.', copy: 'Search in everyday language. Refine by buyer, CPV, region, value and deadline — then prioritise your best matches.', tag: 'AI-assisted tender search', points: ['Advanced filters', 'Tender matching'] },

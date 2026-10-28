@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Preserved } from '@/components/tenderbase/preserved';
 import { Middle } from '@/components/tenderbase/middle';
 import { FAQs, Sectors } from '@/components/tenderbase/supplement';
+import { Header } from '@/components/tenderbase/header';
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -16,5 +17,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <><Preserved section="header" /><main><Preserved section="top" /><Middle /><Sectors /><Preserved section="bottom" part="content" /><FAQs /></main><Preserved section="bottom" part="footer" /></>;
+  return <><Header /><main><Preserved section="top" /><Middle /><Sectors /><Preserved section="bottom" part="content" /><FAQs /></main><Preserved section="bottom" part="footer" /></>;
 }

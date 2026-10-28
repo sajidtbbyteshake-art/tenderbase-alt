@@ -6,6 +6,9 @@
 - [x] Replace screenshots with purpose-made dynamic visuals and remove blue styling.
 - [x] Improve the connected-platform chart with the correct logo.
 - [x] Verify the updated page and all slide controls.
-- [ ] Remove access-granted copy and smooth journey connectors.
-- [ ] Add compact sectors above reviews and FAQ below the final CTA, above the footer.
-- [ ] Refine text/chart balance and verify the final page.
+- [x] Remove access-granted copy and smooth journey connectors.
+- [x] Add compact sectors above reviews and FAQ below the final CTA, above the footer.
+- [x] Refine text/chart balance and verify the final page.
+- [x] Fold procurement intelligence into the discovery slides as a 5th tab; remove the standalone section.
+- [x] Add "Discover. Understand. Win." header above the three service cards.
+- [x] Verify the updated slides and header in the preview.

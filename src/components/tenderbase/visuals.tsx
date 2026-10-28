@@ -39,11 +39,19 @@ export function DiscoveryVisual({ active }: { active: number }) {
     <div className="tb-ui-folders">{[['Priority bids', 6], ['Councils', 11], ['NHS', 4], ['Frameworks', 3]].map(([n, c], i) => <div className="tb-ui-folder tb-ui-stagger" style={{ animationDelay: `${i * 70}ms` }} key={String(n)}><Folder size={15} /><strong>{n}</strong><small>{c} tenders</small></div>)}</div>
     {tenders.slice(0, 2).map((x, i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${(i + 4) * 70}ms` }} key={x.t}><Bookmark size={14} className="tb-ui-ico" /><div><strong>{x.t}</strong><small>Priority bids · {x.d}</small></div><MatchBadge m={x.m} /></div>)}
   </Window>;
-  const stages = ['To engage', 'Nurturing', 'To qualify', 'Bid created', 'Bid submitted'];
-  return <Window mode="3" icon={ListTodo} title="Tender lifecycle · Grounds maintenance" meta="Closes 14 Nov">
-    <div className="tb-ui-stages">{stages.map((s, i) => <span key={s} data-state={i < 2 ? 'done' : i === 2 ? 'current' : 'next'}>{s}</span>)}</div>
-    <div className="tb-ui-docs tb-ui-stagger"><FileText size={14} /><span>Tender documents requested · 6 files</span></div>
-    {[['Review tender documents', 'AK', 'Done', true], ['Clarification questions', 'SM', 'Due 3 Nov', true], ['Go / no-go decision', 'JR', 'Due 6 Nov', false], ['Assign response sections', 'AK', 'Due 8 Nov', false]].map(([t, a, d, done], i) => <div className="tb-ui-row tb-ui-task tb-ui-stagger" data-done={done} style={{ animationDelay: `${(i + 1) * 80}ms` }} key={String(t)}><span className="tb-ui-check">{done ? <Check size={11} /> : null}</span><div><strong>{t}</strong><small>{d}</small></div><span className="tb-ui-avatar">{a}</span></div>)}
+  if (active === 3) {
+    const stages = ['To engage', 'Nurturing', 'To qualify', 'Bid created', 'Bid submitted'];
+    return <Window mode="3" icon={ListTodo} title="Tender lifecycle · Grounds maintenance" meta="Closes 14 Nov">
+      <div className="tb-ui-stages">{stages.map((s, i) => <span key={s} data-state={i < 2 ? 'done' : i === 2 ? 'current' : 'next'}>{s}</span>)}</div>
+      <div className="tb-ui-docs tb-ui-stagger"><FileText size={14} /><span>Tender documents requested · 6 files</span></div>
+      {[['Review tender documents', 'AK', 'Done', true], ['Clarification questions', 'SM', 'Due 3 Nov', true], ['Go / no-go decision', 'JR', 'Due 6 Nov', false], ['Assign response sections', 'AK', 'Due 8 Nov', false]].map(([t, a, d, done], i) => <div className="tb-ui-row tb-ui-task tb-ui-stagger" data-done={done} style={{ animationDelay: `${(i + 1) * 80}ms` }} key={String(t)}><span className="tb-ui-check">{done ? <Check size={11} /> : null}</span><div><strong>{t}</strong><small>{d}</small></div><span className="tb-ui-avatar">{a}</span></div>)}
+    </Window>;
+  }
+  return <Window mode="4" icon={TrendingUp} title="Procurement intelligence" meta="Leeds City Council">
+    <div className="tb-ui-stats">{[['£86m', 'Annual spend'], ['214', 'Contracts'], ['38', 'Live & upcoming']].map(([v, l]) => <div key={l}><strong>{v}</strong><small>{l}</small></div>)}</div>
+    <div className="tb-ui-chart" aria-hidden="true">{[42, 58, 50, 71, 64, 88].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }} />)}</div>
+    <div className="tb-ui-axis"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    {[['PIN', 'Parks maintenance framework', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'Expires Apr 2027']].map(([k, t, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${(i + 1) * 90}ms` }} key={t}><span className="tb-ui-kind" data-kind={k}>{k}</span><div><strong>{t}</strong><small>{d}</small></div></div>)}
   </Window>;
 }
 

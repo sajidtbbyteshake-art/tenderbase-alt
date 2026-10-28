@@ -308,7 +308,11 @@
 @media (prefers-reduced-motion:reduce) { .tb-middle *, .preserved * { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
 /* Purpose-made service illustrations and connected journey. */
-.tb-service-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; padding-top:38px; padding-bottom:12px; }
+.tb-service-head { text-align:center; padding-top:52px; max-width:640px; margin-inline:auto; }
+.tb-service-head .tb-eyebrow { justify-content:center; }
+.tb-service-head h2 { margin:10px 0 12px; font-size:clamp(1.9rem,3.4vw,2.6rem); line-height:1.12; letter-spacing:-0.02em; color:var(--foreground); }
+.tb-service-head p { margin:0; color:var(--muted-foreground); font-size:1.02rem; line-height:1.6; }
+.tb-service-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; padding-top:34px; padding-bottom:12px; }
 .tb-service-card { border:1px solid var(--border); border-radius:8px; padding:28px 25px 24px; display:flex; flex-direction:column; background:var(--background); transition:transform .25s,box-shadow .25s; }
 .tb-service-card:hover { transform:translateY(-4px); box-shadow:var(--tb-shadow); }
 .tb-service-icon { width:54px; height:54px; border-radius:8px; display:grid; place-items:center; background:var(--accent); color:var(--primary); margin-bottom:21px; position:relative; }

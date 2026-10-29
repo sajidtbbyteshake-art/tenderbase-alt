@@ -12,5 +12,6 @@
 - [x] Fold procurement intelligence into the discovery slides as a 5th tab; remove the standalone section.
 - [x] Add "Discover. Understand. Win." header above the three service cards.
 - [x] Verify the updated slides and header in the preview.
-- [ ] Add grouped Platform, Solutions, Sectors and Resources dropdown menus from the supplied references.
-- [ ] Verify menu switching, dismissal, keyboard access and compact-screen layout.
+- [x] Add grouped Platform, Solutions, Sectors and Resources dropdown menus from the supplied references.
+- [x] Verify menu switching, dismissal, keyboard access and compact-screen layout.
+- [x] Fill menus from new references, remove menu footer, add travelling pulses to platform chart.

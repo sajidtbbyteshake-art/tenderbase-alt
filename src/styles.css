@@ -532,3 +532,25 @@
   .tb-ui-row { flex-wrap:wrap; gap:6px; }
   .tb-ui-row>div { flex:1; min-width:140px; }
 }
+/* connected map: travelling pulses */
+.tb-map-wires { position:relative; width:calc(50% + 15px); margin:0 auto; }
+.tb-map-wires .tb-map-lines { width:100%; }
+.tb-map-pulses { position:absolute; inset:0; pointer-events:none; }
+.tb-map-pulses i,.tb-map-line i { position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--warm); box-shadow:0 0 0 4px color-mix(in oklab, var(--warm) 22%, transparent); opacity:0; }
+.tb-map-pulses .is-left { animation:tb-run-left 3.2s ease-in-out infinite; }
+.tb-map-pulses .is-right { animation:tb-run-right 3.2s ease-in-out infinite; }
+.tb-map-pulses .is-late { animation-delay:1.6s; }
+.tb-map-line { height:45px; }
+.tb-map-line i { left:1px; top:0; animation:tb-run-down 3.2s ease-in-out infinite; animation-delay:2.4s; }
+.tb-map-line i + i { animation-delay:4s; }
+.tb-map-node, .tb-map-centre { z-index:1; }
+.tb-map-centre, .tb-map-bid { width:82%; margin-left:auto; margin-right:auto; }
+.tb-map-top { gap:24px; }
+.tb-map-outcomes { gap:18px; }
+.tb-map-outcomes span { font-size:10px; font-weight:500; }
+.tb-connected-layout { align-items:center; }
+.tb-team-panel { align-self:center; }
+@keyframes tb-run-left { 0% { left:0; top:0; opacity:0; } 10% { opacity:1; } 55% { left:0; top:69%; } 90% { left:50%; top:69%; opacity:1; } 100% { left:50%; top:100%; opacity:0; } }
+@keyframes tb-run-right { 0% { left:100%; top:0; opacity:0; } 10% { opacity:1; } 55% { left:100%; top:69%; } 90% { left:50%; top:69%; opacity:1; } 100% { left:50%; top:100%; opacity:0; } }
+@keyframes tb-run-down { 0% { top:0; opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { top:100%; opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .tb-map-pulses i,.tb-map-line i { animation:none; opacity:0; } }

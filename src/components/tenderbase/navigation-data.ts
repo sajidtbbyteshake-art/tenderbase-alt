@@ -1,4 +1,4 @@
-import { Bell, BookOpen, BriefcaseBusiness, Building2, ChartNoAxesCombined, ClipboardCheck, FileCheck2, FileSearch, FolderKanban, GraduationCap, HardHat, Headphones, HeartPulse, MapPin, Monitor, Network, Search, Settings2, ShieldCheck, Target, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { CircleHelp, Cloud, Contact, FilePen, Globe, PenLine, Phone, Scale, Bell, BookOpen, BriefcaseBusiness, Building2, ChartNoAxesCombined, ClipboardCheck, FileCheck2, FileSearch, FolderKanban, GraduationCap, HardHat, HeartPulse, Headphones, MapPin, Monitor, Network, Search, Settings2, ShieldCheck, Target, Users, Workflow, type LucideIcon } from 'lucide-react';
 
 export type MenuItem = { title: string; description: string; icon: LucideIcon; href: string; warm?: boolean };
 type MenuGroup = { label: string; icon: LucideIcon; items: MenuItem[] };
@@ -22,20 +22,22 @@ export const navigationMenus: Menu[] = [
       item('Tender documents', 'Request documents for your next bid.', FileSearch, management),
     ] },
     { label: 'Market intelligence', icon: ChartNoAxesCombined, items: [
-      item('Market intelligence overview', 'Understand your market before you bid.', ChartNoAxesCombined, intelligence),
-      item('Buyer profiles', 'Get to know public sector buyers.', Building2, intelligence),
-      item('Supplier & contract awards', 'Research suppliers and previous awards.', FileCheck2, intelligence),
-      item('PINs & procurement pipelines', 'Follow upcoming tenders and renewals.', Network, intelligence, true),
+      item('Market insights overview', 'Key buyer and competitor insights.', ChartNoAxesCombined, intelligence),
+      item('Buyer intelligence', 'Analyse buyer spending and history.', Building2, intelligence, true),
+      item('Supplier intelligence', 'Track competitor wins and partners.', FileCheck2, intelligence),
+      item('Decision maker details', 'Direct contact info for key buyers.', Contact, intelligence),
     ] },
     { label: 'Professional bid services', icon: ClipboardCheck, items: [
-      item('Bid support overview', 'Expert support for stronger submissions.', ClipboardCheck, bids),
-      item('Bid writing', 'Build a clear, compelling response.', BookOpen, bids),
-      item('Bid reviews', 'Strengthen your submission before delivery.', FileCheck2, bids, true),
+      item('Bid services overview', 'Expert tender strategy and support.', ClipboardCheck, bids),
+      item('End-to-end bid writing', 'Full support from drafting to filing.', PenLine, bids, true),
+      item('Bid editing & polishing', 'Refine bids for maximum win impact.', FilePen, bids),
+      item('Bid / no-bid decision support', 'Evaluate fit and risks before bidding.', Scale, bids),
     ] },
     { label: 'Platform tools', icon: Settings2, items: [
-      item('Shortlists & folders', 'Organise your best opportunities.', FolderKanban, management),
-      item('Team tasks & deadlines', 'Keep your team and tenders on track.', Users, management),
-      item('Connected tools', 'Bring your everyday tools together.', Network, '#teams', true),
+      item('Search tenders', 'Find relevant public sector contracts.', Search, `${base}/search-tenders`),
+      item('Buyer tracker', 'Explore buyer pipelines and spending.', Building2, intelligence, true),
+      item('Supplier tracker', 'Track competitor and supplier wins.', Users, intelligence),
+      item('API integration', 'Stream tender data into your systems.', Cloud, '#teams'),
     ] },
   ] },
   { label: 'Solutions', overview: 'Find the right solution for your team', href: '#teams', groups: [
@@ -48,9 +50,10 @@ export const navigationMenus: Menu[] = [
       item('Get professional bid support', 'Bring in specialists for your submission.', ClipboardCheck, bids, true),
     ] },
     { label: 'By customer type', icon: Users, items: [
-      item('Small businesses', 'Find opportunities that fit your business.', BriefcaseBusiness, 'https://tenderbase.lovable.app/solutions/small-businesses'),
-      item('Bid managers & teams', 'Manage tenders and submissions together.', Users, management),
-      item('Sales & business development', 'Build a pipeline before publication.', ChartNoAxesCombined, intelligence, true),
+      item('All use cases', 'Explore tools for your business needs.', Users, '#teams'),
+      item('Solutions for small businesses', 'Tools to help SMEs win public tenders.', BriefcaseBusiness, 'https://tenderbase.lovable.app/solutions/small-businesses', true),
+      item('Solutions for bid managers', 'Empower teams to discover and win bids.', ClipboardCheck, management),
+      item('Solutions for sales & BD teams', 'Spot target buyers and pipeline deals.', ChartNoAxesCombined, intelligence),
     ] },
   ] },
   { label: 'Sectors', overview: 'Browse all sectors', href: `${base}/search-by-service/`, groups: [
@@ -63,12 +66,11 @@ export const navigationMenus: Menu[] = [
       item('View all sectors', 'Find contracts in your industry.', Search, `${base}/search-by-service/`),
     ] },
     { label: 'Browse by location', icon: MapPin, items: [
-      item('England', 'Public sector opportunities in England.', MapPin, search('England')),
-      item('Scotland', 'Public sector opportunities in Scotland.', MapPin, search('Scotland')),
-      item('Wales', 'Public sector opportunities in Wales.', MapPin, search('Wales')),
-      item('Northern Ireland', 'Public sector opportunities in Northern Ireland.', MapPin, search('Northern Ireland')),
-      item('Ireland', 'Public sector opportunities in Ireland.', MapPin, search('Ireland'), true),
-      item('All locations', 'Explore tenders across the UK & Ireland.', Search, `${base}/sme-tenders#location`),
+      item('United Kingdom tenders', 'Find public contracts across the UK.', Globe, search('United Kingdom')),
+      item('England tenders', 'Find public sector contracts in England.', MapPin, search('England'), true),
+      item('Scotland tenders', 'Explore Scottish public opportunities.', MapPin, search('Scotland')),
+      item('Wales tenders', 'Explore Welsh public sector contracts.', MapPin, search('Wales')),
+      item('Browse all locations', 'View all UK & Ireland opportunities.', Search, `${base}/sme-tenders#location`),
     ] },
   ] },
   { label: 'Resources', overview: 'Explore resources', href: resources, groups: [
@@ -81,9 +83,9 @@ export const navigationMenus: Menu[] = [
       item('Procurement pipelines', 'Prepare for future opportunities.', ChartNoAxesCombined, intelligence, true),
     ] },
     { label: 'Help & company', icon: Headphones, items: [
-      item('Frequently asked questions', 'Answers to common tendering questions.', BookOpen, '#faq-heading'),
-      item('Platform support', 'Get help with your tender workflow.', Headphones, resources),
-      item('Professional bid support', 'Discuss your next submission.', ClipboardCheck, bids, true),
+      item('Frequently asked questions', 'Answers about our tools and services.', CircleHelp, '#faq-heading'),
+      item('About Tenderbase', 'How we help you win public tenders.', Globe, `${base}/about`, true),
+      item('Contact us', 'Reach our team for help or inquiries.', Phone, `${base}/contact`),
     ] },
   ] },
 ];

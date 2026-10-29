@@ -2,4 +2,4 @@ import { CircleHelp, Cloud, Contact, FilePen, Globe, PenLine, Phone, Scale, Bell
 
 export type MenuItem = { title: string; description: string; icon: LucideIcon; href: string; warm?: boolean };
 type MenuGroup = { label: string; icon: LucideIcon; items: MenuItem[] };
-type Menu = { label: string; groups: MenuGroup[];
+type Menu = { label: string; groups: MenuGroup[]; overview: string; href: string };

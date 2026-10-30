@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, FileCheck2, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ServiceCards, DiscoveryVisual, PlatformMap, BidVisual } from './visuals';
 
@@ -24,7 +24,7 @@ export function Middle() {
   const team = audiences[audience];
   if (!current || !team) return null;
   return <div className="tb-middle">
-    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2>Discover. Understand. Win.</h2><p>Three connected strengths, one platform — find the right tenders, understand your market and submit with confidence.</p></div>
+    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2 className="tb-service-steps"><span className="tb-step"><Search size={20} />Tender search</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><TrendingUp size={20} />Buyer research</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><FileCheck2 size={20} />Bid support</span></h2><p>Three connected strengths, one platform — find the right tenders, understand your market and submit with confidence.</p></div>
     <ServiceCards />
     <section className="tb-discovery" id="platform">
       <div className="tb-wrap">

@@ -354,6 +354,15 @@
 .tb-service-head { text-align:center; padding-top:52px; max-width:640px; margin-inline:auto; }
 .tb-service-head .tb-eyebrow { justify-content:center; }
 .tb-service-head h2 { margin:10px 0 12px; font-size:clamp(1.9rem,3.4vw,2.6rem); line-height:1.12; letter-spacing:-0.02em; color:var(--foreground); }
+.tb-service-steps { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
+.tb-step { display:inline-flex; align-items:center; gap:10px; padding:12px 22px; border-radius:999px; background:color-mix(in oklab, var(--primary) 7%, var(--background)); border:1px solid color-mix(in oklab, var(--primary) 22%, transparent); color:var(--foreground); font-size:clamp(1.05rem,2vw,1.35rem); font-weight:650; letter-spacing:-0.01em; white-space:nowrap; }
+.tb-step svg { color:var(--primary); flex-shrink:0; }
+.tb-step-link { position:relative; width:44px; height:2px; flex-shrink:0; background:color-mix(in oklab, var(--primary) 30%, transparent); border-radius:2px; overflow:visible; }
+.tb-step-link i { position:absolute; top:50%; left:0; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:var(--accent); animation:tb-step-pulse 2.6s ease-in-out infinite; }
+.tb-step-link:nth-of-type(4) i { animation-delay:1.3s; }
+@keyframes tb-step-pulse { 0% { left:0; opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { left:calc(100% - 6px); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .tb-step-link i { animation:none; opacity:1; left:calc(50% - 3px); } }
+@media (max-width:640px) { .tb-service-steps { flex-direction:column; gap:6px; } .tb-step-link { width:2px; height:26px; } .tb-step-link i { left:50%; margin-left:-3px; margin-top:0; animation-name:tb-step-pulse-v; } @keyframes tb-step-pulse-v { 0% { top:0; opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { top:calc(100% - 6px); opacity:0; } } }
 .tb-service-head p { margin:0; color:var(--muted-foreground); font-size:1.02rem; line-height:1.6; }
 .tb-service-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; padding-top:34px; padding-bottom:12px; }
 .tb-service-card { border:1px solid var(--border); border-radius:8px; padding:28px 25px 24px; display:flex; flex-direction:column; background:var(--background); transition:transform .25s,box-shadow .25s; }

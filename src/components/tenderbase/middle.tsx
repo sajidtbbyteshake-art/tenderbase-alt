@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, FileCheck2, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Bookmark, Building2, Check, ChevronLeft, ChevronRight, CircleCheck, Folder, ListTodo, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ServiceCards, DiscoveryVisual, PlatformMap, BidVisual } from './visuals';
 

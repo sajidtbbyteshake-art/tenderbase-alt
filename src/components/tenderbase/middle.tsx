@@ -24,7 +24,7 @@ export function Middle() {
   const team = audiences[audience];
   if (!current || !team) return null;
   return <div className="tb-middle">
-    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2 className="tb-service-steps"><span className="tb-step"><Search size={20} />Tender search</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><TrendingUp size={20} />Buyer research</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><FileCheck2 size={20} />Bid support</span></h2><p>Three connected strengths, one platform — find the right tenders, understand your market and submit with confidence.</p></div>
+    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2 className="tb-service-steps"><span className="tb-step"><small>01</small>Tender search</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><small>02</small>Buyer research</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step"><small>03</small>Bid support</span></h2><p>Three connected strengths, one platform — find the right tenders, understand your market and submit with confidence.</p></div>
     <ServiceCards />
     <section className="tb-discovery" id="platform">
       <div className="tb-wrap">

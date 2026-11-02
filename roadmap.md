@@ -15,5 +15,5 @@
 - [x] Add grouped Platform, Solutions, Sectors and Resources dropdown menus from the supplied references.
 - [x] Verify menu switching, dismissal, keyboard access and compact-screen layout.
 - [x] Fill menus from new references, remove menu footer, add travelling pulses to platform chart.
-- [ ] Rework service header to "Tender search. Buyer research. Bid Support. / in one platform" per reference image.
-- [ ] Center-align the three service cards (icon, title, copy, link) per reference image.
+- [x] Rework service header to "Tender search. Buyer research. Bid Support. / in one platform" per reference image.
+- [x] Center-align the three service cards (icon, title, copy, link) per reference image.

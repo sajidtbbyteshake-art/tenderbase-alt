@@ -24,7 +24,7 @@ export function Middle() {
   const team = audiences[audience];
   if (!current || !team) return null;
   return <div className="tb-middle">
-    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2 className="tb-service-steps"><span className="tb-step">Tender search</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step">Buyer research</span><span className="tb-step-link" aria-hidden="true"><i /></span><span className="tb-step">Bid support</span></h2><p>Three connected strengths, one platform — find the right tenders, understand your market and submit with confidence.</p></div>
+    <div className="tb-service-head tb-wrap"><Eyebrow>What Tenderbase does</Eyebrow><h2 className="tb-service-steps">Tender search. Buyer research. Bid support.<br /><span>in one platform</span></h2><p>Tenderbase is tender management software for suppliers. Find government tenders and public sector contracts, research the buyers behind them and get expert help with the bid.</p></div>
     <ServiceCards />
     <section className="tb-discovery" id="platform">
       <div className="tb-wrap">

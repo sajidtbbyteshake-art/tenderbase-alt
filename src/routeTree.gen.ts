@@ -10,33 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsSmallBusinessesRoute =
+  SolutionsSmallBusinessesRouteImport.update({
+    id: '/solutions/small-businesses',
+    path: '/solutions/small-businesses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/solutions/small-businesses'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/solutions/small-businesses'
+  id: '__root__' | '/' | '/solutions/small-businesses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +59,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solutions/small-businesses': {
+      id: '/solutions/small-businesses'
+      path: '/solutions/small-businesses'
+      fullPath: '/solutions/small-businesses'
+      preLoaderRoute: typeof SolutionsSmallBusinessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

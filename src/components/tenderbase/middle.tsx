@@ -11,7 +11,7 @@ const discovery = [
   { label: 'Procurement intelligence', icon: TrendingUp, title: 'See the market. Spot your next move.', copy: 'Research buyers, recorded contract awards and future opportunities — PINs, frameworks and renewals — before a tender goes live.', tag: 'Buyers, awards & pipelines', points: ['Buyer profiles', 'Supplier awards', 'PINs & frameworks'] },
 ];
 const audiences = [
-  { label: 'Small businesses', title: 'Start with the right opportunity.', copy: 'Find contracts that fit your business. Add market insight and expert bid support when you need them.', action: 'Explore solutions for SMEs', url: 'https://tenderbase.lovable.app/solutions/small-businesses' },
+  { label: 'Small businesses', title: 'Start with the right opportunity.', copy: 'Find contracts that fit your business. Add market insight and expert bid support when you need them.', action: 'Explore solutions for SMEs', url: '/solutions/small-businesses' },
   { label: 'Bid managers & teams', title: 'Give every bid a clearer direction.', copy: 'Bring your shortlist, tasks and deadlines together. Research the buyer and get specialist support for important submissions.', action: 'Explore tender management', url: 'https://tenderbase.co.uk/services/tender-management' },
   { label: 'Sales & business development', title: 'Build your pipeline before publication.', copy: 'Identify target buyers, understand previous awards and follow upcoming procurement activity.', action: 'Explore market intelligence', url: 'https://tenderbase.co.uk/services/market-insights' },
 ];

@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
+import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,6 +19,17 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsBidManagersRoute = SolutionsBidManagersRouteImport.update({
+  id: '/solutions/bid-managers',
+  path: '/solutions/bid-managers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsSalesAndBusinessDevelopmentRoute =
+  SolutionsSalesAndBusinessDevelopmentRouteImport.update({
+    id: '/solutions/sales-and-business-development',
+    path: '/solutions/sales-and-business-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SolutionsSmallBusinessesRoute =
   SolutionsSmallBusinessesRouteImport.update({
     id: '/solutions/small-businesses',
@@ -26,27 +39,48 @@ const SolutionsSmallBusinessesRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/solutions/bid-managers': typeof SolutionsBidManagersRoute
+  '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/solutions/bid-managers': typeof SolutionsBidManagersRoute
+  '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/solutions/bid-managers': typeof SolutionsBidManagersRoute
+  '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/solutions/small-businesses'
+  fullPaths:
+    | '/'
+    | '/solutions/bid-managers'
+    | '/solutions/sales-and-business-development'
+    | '/solutions/small-businesses'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/solutions/small-businesses'
-  id: '__root__' | '/' | '/solutions/small-businesses'
+  to:
+    | '/'
+    | '/solutions/bid-managers'
+    | '/solutions/sales-and-business-development'
+    | '/solutions/small-businesses'
+  id:
+    | '__root__'
+    | '/'
+    | '/solutions/bid-managers'
+    | '/solutions/sales-and-business-development'
+    | '/solutions/small-businesses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
+  SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
 }
 
@@ -57,6 +91,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/bid-managers': {
+      id: '/solutions/bid-managers'
+      path: '/solutions/bid-managers'
+      fullPath: '/solutions/bid-managers'
+      preLoaderRoute: typeof SolutionsBidManagersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/sales-and-business-development': {
+      id: '/solutions/sales-and-business-development'
+      path: '/solutions/sales-and-business-development'
+      fullPath: '/solutions/sales-and-business-development'
+      preLoaderRoute: typeof SolutionsSalesAndBusinessDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions/small-businesses': {
@@ -71,6 +119,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SolutionsBidManagersRoute: SolutionsBidManagersRoute,
+  SolutionsSalesAndBusinessDevelopmentRoute:
+    SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
 }
 export const routeTree = rootRouteImport

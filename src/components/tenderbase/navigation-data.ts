@@ -52,8 +52,8 @@ export const navigationMenus: Menu[] = [
     { label: 'By customer type', icon: Users, items: [
       item('All use cases', 'Explore tools for your business needs.', Users, '#teams'),
       item('Solutions for small businesses', 'Tools to help SMEs win public tenders.', BriefcaseBusiness, '/solutions/small-businesses', true),
-      item('Solutions for bid managers', 'Empower teams to discover and win bids.', ClipboardCheck, management),
-      item('Solutions for sales & BD teams', 'Spot target buyers and pipeline deals.', ChartNoAxesCombined, intelligence),
+      item('Solutions for bid managers', 'Empower teams to discover and win bids.', ClipboardCheck, '/solutions/bid-managers'),
+      item('Solutions for sales & BD teams', 'Spot target buyers and pipeline deals.', ChartNoAxesCombined, '/solutions/sales-and-business-development'),
     ] },
   ] },
   { label: 'Sectors', overview: 'Browse all sectors', href: `${base}/search-by-service/`, groups: [

@@ -15,3 +15,4 @@
 - Keep service overview cards and purpose-made visual storytelling in a separate middle-section visuals module, so slide state can update illustrations without touching preserved content.
 - Keep sectors and FAQ in a separate supplement module; slice the preserved bottom at its footer boundary when placing additions, so original lower-section HTML remains unchanged.
 - Keep the interactive header and grouped menu data separate from preserved homepage HTML, so navigation revisions cannot alter the original page sections.
+- Keep Bid Managers and Sales & Business Development copy in document-derived data and render it with a shared solution-page module, so all supplied content survives presentation changes and both pages remain consistent with Small Businesses.

@@ -665,3 +665,57 @@
   .sb-vs-mark { text-align:center; }
   .sb-hero-chip { left:8px; }
 }
+
+/* Document-driven customer solutions share the Small Businesses visual system. */
+.solution-page .tb-section-head>h2 { max-width:600px; }
+.solution-page .tb-section-head { align-items:start; }
+.solution-page .sb-problem-card,.solution-page .sb-step-card,.solution-page .sb-check-card,.solution-page .sb-vs,.solution-page .sb-plan,.solution-page .sb-roles a,.solution-page .sb-bid-ui { border-radius:8px; }
+.solution-capabilities { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px; margin:20px 0 0; padding:0; list-style:none; font-size:11px; color:var(--muted-foreground); }
+.solution-capabilities li { display:flex; align-items:center; gap:6px; }
+.solution-capabilities svg { color:var(--primary); }
+.solution-counter { min-width:50px; text-align:center; font:11px var(--font-mono); color:var(--muted-foreground); }
+.solution-feature-panel { min-height:360px; align-items:center; }
+.solution-page .sb-problem-list .tb-button,.solution-page .sb-compare-list .tb-button { white-space:normal; height:auto; justify-content:flex-start; }
+.solution-page .sb-problem-list .tb-button span { font-family:inherit; font-size:14px; color:inherit; }
+.solution-page .sb-scroll-tabs { flex-wrap:nowrap; padding-bottom:6px; }
+.solution-page .sb-scroll-tabs .tb-button { flex:none; white-space:nowrap; }
+.solution-page .sb-stepper .tb-button { white-space:normal; height:auto; border-radius:0; align-items:flex-start; font-size:13px; justify-content:flex-start; }
+.solution-evidence { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:32px; border-top:1px solid var(--border); padding-top:24px; }
+.solution-evidence h3 { font-size:17px; margin:0 0 8px; }
+.solution-evidence p,.solution-plan-details p { font-size:14px; color:var(--muted-foreground); line-height:1.65; margin:0; }
+.solution-page .sb-plan { height:auto; align-items:flex-start; white-space:normal; }
+.solution-plan-details { min-height:92px; padding:22px 0; border-bottom:1px solid var(--border); }
+.solution-extras { padding-top:26px; }
+.solution-extras .sb-toggle { display:flex; border-radius:8px; background:transparent; padding:0; flex-wrap:wrap; gap:8px; }
+.solution-extras .sb-toggle .tb-button { border:1px solid var(--border); border-radius:6px; white-space:normal; height:auto; font-size:12px; }
+.solution-extras .sb-extra-body { min-height:130px; max-width:900px; margin-bottom:20px; }
+.solution-faq { display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start; }
+.solution-faq details { border-bottom:1px solid var(--border); }
+.solution-faq summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; font-size:14px; font-weight:600; }
+.solution-faq summary::-webkit-details-marker { display:none; }
+.solution-faq summary>span { width:12px; height:12px; flex:none; position:relative; color:var(--primary); }
+.solution-faq summary>span::before,.solution-faq summary>span::after { content:''; position:absolute; background:currentColor; }
+.solution-faq summary>span::before { width:12px; height:1px; top:6px; }
+.solution-faq summary>span::after { width:1px; height:12px; left:6px; }
+.solution-faq details[open] summary>span::after { display:none; }
+.solution-faq p { font-size:13px; line-height:1.7; color:var(--muted-foreground); margin:0 0 22px; }
+.solution-faq a { color:var(--primary); }
+.solution-resource-link { margin-top:20px; }
+.solution-final { border-top:1px solid var(--border); }
+.solution-final .sb-center-head { max-width:760px; }
+.solution-final .tb-eyebrow,.solution-final .sb-ctas { justify-content:center; }
+.solution-page .sb-link { white-space:normal; height:auto; text-align:left; }
+@media(max-width:900px) {
+  .solution-page .tb-section-head { flex-direction:column; gap:18px; }
+  .solution-page .tb-section-head>p { max-width:none; }
+  .solution-evidence { align-items:flex-start; flex-direction:column; }
+  .solution-feature-panel { min-height:0; }
+  .solution-faq { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .solution-page .sb-ctas { flex-direction:column; }
+  .solution-page .sb-ctas .tb-button { white-space:normal; height:auto; text-align:center; }
+  .solution-page .sb-stepper { gap:12px; }
+  .solution-page .sb-problem-card,.solution-page .sb-check-card { padding:22px; }
+  .solution-page .sb-plan { padding:18px; }
+}

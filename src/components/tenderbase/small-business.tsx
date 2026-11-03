@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Bell, Building2, Check, ChevronLeft, ChevronRight, ClipboardCheck, Compass, Gauge, Radar, Search, Sparkles, Target, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DiscoveryVisual } from './visuals';
@@ -132,8 +133,8 @@ export function SmallBusiness() {
     <section className="sb-section"><div className="tb-wrap">
       <div className="sb-center-head"><Eyebrow>Other solutions</Eyebrow><h2>Other roles <span>Tenderbase supports</span></h2></div>
       <div className="sb-roles">
-        <a href="https://tenderbase.co.uk/solutions-for-bid-managers"><div className="sb-icon"><Users size={20} /></div><div><strong>Solutions for Bid Managers</strong><p>Bid tracking, task allocation and bid/no-bid support for teams running tenders.</p></div><ArrowUpRight size={18} /></a>
-        <a href="https://tenderbase.co.uk/solutions-for-sales-and-business-development"><div className="sb-icon"><Compass size={20} /></div><div><strong>Solutions for Sales & Business Development</strong><p>Buyer research, awarded contracts and PIN tracking for sales teams.</p></div><ArrowUpRight size={18} /></a>
+        <Link to="/solutions/bid-managers"><div className="sb-icon"><Users size={20} /></div><div><strong>Solutions for Bid Managers</strong><p>Bid tracking, task allocation and bid/no-bid support for teams running tenders.</p></div><ArrowUpRight size={18} /></Link>
+        <Link to="/solutions/sales-and-business-development"><div className="sb-icon"><Compass size={20} /></div><div><strong>Solutions for Sales & Business Development</strong><p>Buyer research, awarded contracts and PIN tracking for sales teams.</p></div><ArrowUpRight size={18} /></Link>
       </div>
     </div></section>
   </div>;

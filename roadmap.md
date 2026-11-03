@@ -17,3 +17,5 @@
 - [x] Fill menus from new references, remove menu footer, add travelling pulses to platform chart.
 - [x] Rework service header to "Tender search. Buyer research. Bid Support. / in one platform" per reference image.
 - [x] Center-align the three service cards (icon, title, copy, link) per reference image.
+- [ ] Add Bid Managers and Sales & Business Development pages from the supplied documents.
+- [ ] Link both pages under Solutions and check their slides, content and compact layouts.

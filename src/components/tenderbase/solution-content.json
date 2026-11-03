@@ -1,0 +1,641 @@
+{
+  "bidManagers": {
+    "title": "Tender Management Software for UK and Ireland Bid Teams",
+    "description": "Keep UK and Ireland tenders in one place. Save searches, shortlist contracts, track tasks and check deadlines. See Tenderbase at work with a 14-day free trial.",
+    "hero": {
+      "title": "Bid Management Software for UK and Ireland Bid Managers",
+      "copy": "Bid managers need more than a list of tenders. You need to know which ones are worth pursuing, keep the work on schedule and explain your decisions. Tenderbase brings search, qualification, task tracking and buyer research into one workspace. Whether you bid alone or lead a team, it keeps you focused on the bids that fit.",
+      "actions": [
+        {
+          "text": "Start a free 14-day trial",
+          "href": "https://tenderbase.co.uk/signup"
+        },
+        {
+          "text": "Explore tender management",
+          "href": "https://tenderbase.co.uk/services/tender-management"
+        }
+      ],
+      "assurances": [
+        "14-day free trial",
+        "UK and Ireland coverage options",
+        "Plans from £25 a month"
+      ],
+      "capabilities": [
+        "Tender qualification",
+        "Task and deadline tracking",
+        "Buyer research"
+      ]
+    },
+    "problems": {
+      "title": "Managing Multiple Bids With Limited Time",
+      "copy": "A bid manager often runs several submissions at once. Technical colleagues need time to write, commercial staff need to check costs, and directors need to approve the final answer. Without clear priorities, the wrong opportunity can take time from a better one.",
+      "items": [
+        {
+          "title": "Too much time on unsuitable tenders",
+          "copy": "Some contracts match your services but need more staff or capacity than you have. Spotting that early keeps your writing time for the bids that fit."
+        },
+        {
+          "title": "Bid/no-bid decisions without clear criteria",
+          "copy": "Sales wants the contract, delivery doubts the staffing and finance questions the margin. Agreed checks turn that debate into a decision."
+        },
+        {
+          "title": "Deadlines spread across files",
+          "copy": "Clarification dates sit in email, pricing sits in a spreadsheet and technical answers sit in another folder. Every live bid makes that harder to keep current."
+        },
+        {
+          "title": "Little knowledge of the buyer and competition",
+          "copy": "A tender notice shows what the buyer needs now. It rarely shows what they bought before or who won. That history helps you judge the opportunity."
+        }
+      ]
+    },
+    "features": {
+      "title": "Keep Your Bid Pipeline, Tasks and Deadlines Under Control",
+      "copy": "Tenderbase is tender management software for bid teams across the UK and Ireland. It also works as government contracting software, helping you organise public sector opportunities and review how well they suit you. Search and tracking stay in one place, and your usual tools handle the writing and approval.",
+      "items": [
+        {
+          "title": "Build one search profile for every bid",
+          "copy": "Set <a href=\"https://tenderbase.co.uk/services/tender-management/saved-search-tenders-alert\">saved searches and tender alerts</a> around your services, target buyers, contract values and locations. Alerts arrive by email, daily or weekly, so you stop rerunning the same searches. Narrow results with keywords and CPV codes. Most Irish tenders are published on eTenders, which the UK + Ireland plan covers."
+        },
+        {
+          "title": "Qualify opportunities before you commit time",
+          "copy": "Each opportunity is sorted into Excellent Match, Good Match or Potential Match. The category shows how closely a tender fits your business profile, so you can set priorities. It doesn’t confirm eligibility. Check the conditions of participation and the tender documents yourself."
+        },
+        {
+          "title": "Assign bid tasks and monitor deadlines",
+          "copy": "Tender tracking starts with the <a href=\"https://tenderbase.co.uk/services/tender-management/personalised-dashboard-insights\">personalised tender dashboard</a>. It shows your saved tenders, their dates and their recent activity. On Regional Plus and above, you can allocate tasks and review progress. Set internal dates for answers, pricing and approval, well before the buyer’s deadline."
+        },
+        {
+          "title": "Track your tender pipeline, PINs and framework contracts",
+          "copy": "<a href=\"https://tenderbase.co.uk/services/tender-management/track-pin-pipeline\">PIN and pipeline tracking</a> watches prior information notices for you. When a PIN becomes a live tender, Tenderbase emails you. You can also follow framework agreements and dynamic purchasing system (DPS) dates, with renewal reminders months ahead. A PIN signals planned buying, but it doesn’t always lead to a tender."
+        },
+        {
+          "title": "Research the buyer before you prepare your response",
+          "copy": "<a href=\"https://tenderbase.co.uk/services/market-insights/complete-buyer-intel\">Buyer intelligence</a> shows previous tenders, contract values and published awards. See what kind of work a public body has bought and which suppliers won. It won’t predict the outcome of a new tender, so your judgement still counts."
+        },
+        {
+          "title": "Get professional bid support when capacity is tight",
+          "copy": "Our <a href=\"https://tenderbase.co.uk/services/bid-services/bid-editing-polishing\">bid editing and review service</a> checks your response against the buyer’s questions and evaluation criteria. Our bid writers can also draft sections when capacity runs short. Professional bid services are charged separately, and the fee applies whether or not you subscribe."
+        }
+      ],
+      "evidence": {
+        "title": "See your tenders, tasks and deadlines in one view",
+        "copy": "The dashboard brings your saved tenders, their dates and their tasks into one place.",
+        "action": {
+          "text": "View dashboard features",
+          "href": "https://tenderbase.co.uk/services/tender-management/personalised-dashboard-insights"
+        }
+      }
+    },
+    "checks": {
+      "title": "Is This Bid Worth Your Team’s Time? Check Before You Commit.",
+      "copy": "A relevant tender isn’t always a suitable bid. Start with the mandatory requirements, then look at commercial fit and capacity.",
+      "items": [
+        {
+          "title": "First, check the requirements",
+          "items": [
+            "Do you meet the stated conditions of participation?",
+            "Can you provide the required financial and technical evidence, including an ESPD if the buyer asks for one?",
+            "Can you meet the delivery scope and contract dates?",
+            "Do you understand the submission method and the deadline?"
+          ]
+        },
+        {
+          "title": "Then, assess the business case",
+          "items": [
+            "Does the contract fit your target sectors and regions?",
+            "Can you deliver the work at a suitable margin?",
+            "Do you have examples and people free to prepare the response?",
+            "Does the expected value justify the cost and effort of bidding?"
+          ]
+        }
+      ],
+      "note": "This checklist supports discussion. It doesn’t assess eligibility or predict an award. For a second opinion, our bid team runs a professional bid/no-bid review. It’s a paid service, and the fee applies whether or not you subscribe.",
+      "action": {
+        "text": "Request a professional bid/no-bid review",
+        "href": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision"
+      }
+    },
+    "steps": {
+      "title": "Manage Every Bid From First Review to Submission in Four Steps",
+      "items": [
+        {
+          "title": "Set your tender search priorities",
+          "copy": "Choose the sectors, buyers, regions and contract values you want. Set alerts for suitable opportunities, and follow pipeline notices that need early planning."
+        },
+        {
+          "title": "Review and qualify each opportunity",
+          "copy": "Use the match categories to decide what deserves attention first. Read the invitation to tender, or the request for tenders in Ireland. Then hold a bid/no-bid review and record the decision."
+        },
+        {
+          "title": "Assign work and manage deadlines",
+          "copy": "Split the response into tasks, such as technical writing, pricing and compliance documents. Give each task an owner and an internal deadline, and keep clarification dates separate from the submission date."
+        },
+        {
+          "title": "Review and submit",
+          "copy": "Check each answer against the buyer’s questions and scoring method. Confirm the evidence and pricing schedule, approve the final version, and submit by the method the buyer specifies."
+        }
+      ]
+    },
+    "compare": {
+      "title": "Spreadsheets or Bid Management Software? Choose What Fits Your Workload.",
+      "copy": "Spreadsheets handle a few tenders well. A dedicated platform keeps pace as notices and deadlines multiply.",
+      "label": "Spreadsheets and email",
+      "items": [
+        [
+          "Find suitable tenders",
+          "Search Find a Tender, Contracts Finder and eTenders separately",
+          "Saved searches and tailored tender alerts"
+        ],
+        [
+          "Prioritise opportunities",
+          "Build and maintain your own scoring method",
+          "Excellent, Good and Potential Match categories"
+        ],
+        [
+          "Make bid/no-bid decisions",
+          "Record criteria and decisions by hand",
+          "Match categories, with optional professional bid/no-bid review"
+        ],
+        [
+          "Track deadlines",
+          "Update calendars and shared trackers",
+          "Tender dashboard and task tracking"
+        ],
+        [
+          "Allocate bid work",
+          "Assign owners through separate files",
+          "Task allocation on Regional Plus and above"
+        ],
+        [
+          "Plan future opportunities",
+          "Track PINs and framework dates manually",
+          "PIN, pipeline, framework and DPS tracking"
+        ],
+        [
+          "Research buyers",
+          "Search published records separately",
+          "Buyer profiles and past contract awards"
+        ],
+        [
+          "Review final submissions",
+          "Arrange internal or external checks",
+          "Optional professional bid review service"
+        ]
+      ]
+    },
+    "pricing": {
+      "title": "Choose Bid Management Software That Fits How You Work",
+      "copy": "Choose a plan by the regions you bid in and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.",
+      "plans": [
+        {
+          "title": "Local",
+          "price": "£25",
+          "copy": "For one person managing regional tenders. Up to 3 regions. No extra user accounts."
+        },
+        {
+          "title": "Regional Plus",
+          "price": "£33",
+          "copy": "For a bid manager and one colleague. Up to 5 regions. One extra user, with task allocation."
+        },
+        {
+          "title": "UK Wide",
+          "price": "£42",
+          "copy": "For bids across the country. UK-wide coverage. Three extra users, task allocation, and competitor tracking and alerts."
+        },
+        {
+          "title": "UK + Ireland",
+          "price": "£55",
+          "copy": "For bids in both markets. UK and Ireland coverage. Three extra users and a longer onboarding session. Tenderbase sets up the integrations for you."
+        }
+      ],
+      "extras": [
+        {
+          "title": "Connect, Compare & Try Tenderbase",
+          "copy": "Tenderbase fits alongside the tools your team already relies on, including Microsoft Teams, HubSpot, Salesforce, WhatsApp and monday.com. Local, Regional Plus and UK Wide plans include a self-guided setup process, so you can get up and running without waiting on implementation support."
+        },
+        {
+          "title": "What’s included, and what costs extra",
+          "copy": "Core features come as standard across every plan, including full tender details, PDF downloads, saved searches, alerts, match categories, your shortlist and dashboard. Tender document requests are available as an optional add-on from £10 per month for five requests. Professional bid support is quoted separately and can be purchased with or without a subscription."
+        },
+        {
+          "title": "Test the software with your own bid process",
+          "copy": "See how Tenderbase performs with the tenders, searches and workflows that matter to your business. Start a 14-day free trial with no payment details required, track live opportunities and explore the platform using your own bid process. Cancel before your first billing date and you won’t pay a penny."
+        }
+      ],
+      "action": {
+        "text": "Compare plan details",
+        "href": "https://tenderbase.co.uk/pricing"
+      }
+    },
+    "faq": {
+      "title": "Bid Management Software: Questions Before You Sign Up",
+      "items": [
+        {
+          "title": "Is Tenderbase suitable for a bid manager working alone?",
+          "copy": "Yes. You can search, review matches, save opportunities and monitor deadlines without adding other users. If colleagues need access, compare the user limits on the higher plans."
+        },
+        {
+          "title": "Can the platform help us make bid/no-bid decisions?",
+          "copy": "It sorts opportunities by how well they fit your business profile. You still review the requirements, your capacity, margin and risk. A professional bid/no-bid review is available as a paid service, whether or not you subscribe."
+        },
+        {
+          "title": "Does a match category confirm eligibility?",
+          "copy": "No. Excellent, Good and Potential Match help you set priorities. They don’t replace the conditions of participation or the tender documents."
+        },
+        {
+          "title": "Can we assign tasks and track deadlines across a team?",
+          "copy": "Yes, on Regional Plus and above. Give colleagues their own tasks, follow progress and set internal dates for reviews and approval."
+        },
+        {
+          "title": "Can we track PINs and upcoming framework opportunities?",
+          "copy": "Yes. Tenderbase emails you when a PIN becomes a live tender. It also tracks framework and DPS dates and sends renewal reminders. A PIN doesn’t always lead to a tender."
+        },
+        {
+          "title": "Does the software write or submit bids for us?",
+          "copy": "No. The subscription helps you find, assess and manage opportunities. Bid writing and review are separate paid services. You approve your response and submit it through the buyer’s stated method."
+        },
+        {
+          "title": "Can we research past awards and competing suppliers?",
+          "copy": "Yes. Buyer intelligence provides published award records, buyer activity and supplier information where available. These help you understand past purchases, but they can’t predict the result of a future bid."
+        },
+        {
+          "title": "Can we use the platform with our current tools?",
+          "copy": "Yes. Tenderbase connects with Microsoft Teams, HubSpot, Salesforce, WhatsApp and monday.com. Local, Regional Plus and UK Wide include a self set-up guide, and Tenderbase sets up the connections on UK + Ireland."
+        },
+        {
+          "title": "Can a small bid team afford a subscription?",
+          "copy": "Plans start at £25 a month for regional coverage. A plan with one extra user starts at £33 a month. Choose by the regions you bid in and the people who need access."
+        },
+        {
+          "title": "Is there a free trial?",
+          "copy": "Yes. The 14-day trial needs no payment today. Cancel before your first billing date and you pay nothing."
+        },
+        {
+          "title": "How does the Procurement Act 2023 affect UK bids?",
+          "copy": "It has applied since 24 February 2025 to most contracting authorities in England, Wales and Northern Ireland. Suppliers register on the central digital platform. Planned procurement notices now do the job prior information notices used to do, and conditions of participation replace selection questionnaires for most new procurements. Earlier procurements stay under the Public Contracts Regulations 2015. Scotland has its own rules, so check each notice."
+        },
+        {
+          "title": "How do Irish tenders work on Tenderbase?",
+          "copy": "Most Irish tenders are published on eTenders, the national platform, and the UK + Ireland plan covers them. Irish contracts follow the European Union (Award of Public Authority Contracts) Regulations 2016. Buyers often call the tender document a request for tenders, and suppliers often complete an ESPD too."
+        },
+        {
+          "title": "Do free tender portals cover what bid managers need?",
+          "copy": "Find a Tender and Contracts Finder publish notices and offer free saved-search alerts. Tenderbase adds match categories, shortlists, task tracking and buyer research in one place. It works alongside the official notices, so always check the buyer’s notice before you bid."
+        },
+        {
+          "title": "What do the paid services cost?",
+          "copy": "Tender document requests are an add-on from £10 a month for five requests. Bid/no-bid review, bid writing and bid editing are quoted separately, and the fee applies whether or not you subscribe."
+        },
+        {
+          "title": "Where can I find definitions of bid terms?",
+          "copy": "Our tender glossary explains terms such as invitation to tender, request for tenders, PIN, ESPD, DPS and CPV code."
+        }
+      ],
+      "action": null
+    },
+    "roles": {
+      "title": "Other roles Tenderbase supports",
+      "items": [
+        {
+          "title": "Solutions for Small Businesses",
+          "copy": "Searches, alerts and suitability checks for smaller suppliers.",
+          "href": "https://tenderbase.co.uk/solutions-for-small-business"
+        },
+        {
+          "title": "Solutions for Sales & Business Development",
+          "copy": "Buyer research, contract awards and early procurement activity.",
+          "href": "https://tenderbase.co.uk/solutions-for-sales-and-business-development"
+        }
+      ]
+    },
+    "final": {
+      "title": "Give Your Bid Team a Clearer View of Its Work",
+      "copy": "Good bid work starts with reliable tender information and clear priorities. Start a 14-day free trial to see how search, tracking and qualification fit your process. Book a demo, and we’ll show you the tools using your own tender types.",
+      "label": "Get started",
+      "actions": [
+        {
+          "text": "Start a free 14-day trial",
+          "href": "https://tenderbase.co.uk/signup"
+        },
+        {
+          "text": "Book a Tender Management Demo",
+          "href": "https://tenderbase.co.uk/contact"
+        }
+      ]
+    }
+  },
+  "salesDevelopment": {
+    "title": "UK & Ireland Tender Intelligence for Business Development",
+    "description": "Find buyers for your services across the UK and Ireland. Review contract awards, filter by CPV code and follow early notices before passing leads to bid teams.",
+    "hero": {
+      "title": "Public Sector Sales Intelligence for UK Business Development Teams",
+      "copy": "Public sector sales starts with knowing who buys. Tenderbase shows which public bodies buy your services, who has been awarded similar work and what’s coming next. Research government buyers, review supplier awards and follow procurement activity, all in one place.",
+      "actions": [
+        {
+          "text": "Start a free 14-day trial",
+          "href": "https://tenderbase.co.uk/signup"
+        },
+        {
+          "text": "Explore market intelligence",
+          "href": "https://tenderbase.co.uk/services/market-insights"
+        }
+      ],
+      "assurances": [
+        "14-day free trial",
+        "UK and Ireland coverage options",
+        "Plans from £25 a month"
+      ],
+      "capabilities": [
+        "Buyer research",
+        "Contract award history",
+        "Pipeline tracking"
+      ]
+    },
+    "problems": {
+      "title": "A Long Buyer List Doesn’t Show Who Will Buy",
+      "copy": "A business development manager can hold hundreds of public bodies on a prospect list. That list means little unless those organisations buy what you sell. Framework rules can also block a buyer with a suitable budget.",
+      "items": [
+        {
+          "title": "Time lost on buyers who don’t need you",
+          "copy": "A large department can look like an attractive account. Its purchasing history, however, may show little demand for your work. Check that evidence before the time goes in."
+        },
+        {
+          "title": "No view of who else is being awarded work",
+          "copy": "Past awards show which suppliers have been awarded work with your target buyers. Without them, the market stays hidden, and so do the gaps you could fill."
+        },
+        {
+          "title": "Opportunities that surface too late",
+          "copy": "Buyers publish pipeline plans and early notices before a live tender appears. If you only check open competitions, that planning window passes you by."
+        },
+        {
+          "title": "Research that sits apart from sales work",
+          "copy": "Account details live in your CRM. Award records sit in public registers. Alerts land in another inbox. One clear route from research to a bid decision would make that easier."
+        }
+      ]
+    },
+    "features": {
+      "title": "Find the Buyers and Contracts That Shape Your Pipeline",
+      "copy": "Tenderbase is public sector sales intelligence software with tender management built in. It shows who buys, what they’ve been awarded and what’s coming next. What you can see depends on your plan’s coverage.",
+      "items": [
+        {
+          "title": "Research the buyers behind every tender",
+          "copy": "Use <a href=\"https://tenderbase.co.uk/services/market-insights/complete-buyer-intel\">buyer intelligence</a> to review a buyer’s previous tenders, contract values and published awards. Look up councils, NHS bodies, government departments and other contracting authorities. Then compare what they buy with what your business can deliver."
+        },
+        {
+          "title": "See which suppliers have been awarded work",
+          "copy": "<a href=\"https://tenderbase.co.uk/services/market-insights\">Market insights</a> bring together recorded awards, the suppliers that have served each buyer and the published values. An award value isn’t always what the buyer pays, and it doesn’t predict future work."
+        },
+        {
+          "title": "Track competitors on wider plans",
+          "copy": "Competitor tracking and alerts are included on UK Wide and UK + Ireland plans. Follow the suppliers you compete with, and see where they’re being awarded work across the UK or across both markets."
+        },
+        {
+          "title": "Plan ahead with PIN and pipeline tracking",
+          "copy": "<a href=\"https://tenderbase.co.uk/services/tender-management/track-pin-pipeline\">PIN and pipeline tracking</a> watches prior information notices and published pipeline activity. When a PIN becomes a live tender, Tenderbase emails you. Framework and dynamic purchasing system (DPS) dates are tracked as well, with renewal reminders months ahead."
+        },
+        {
+          "title": "Narrow your search with saved searches and alerts",
+          "copy": "Set <a href=\"https://tenderbase.co.uk/services/tender-management/saved-search-tenders-alert\">saved searches and tender alerts</a> around your target buyers, CPV codes, regions and contract values. Alerts arrive by email, daily or weekly."
+        },
+        {
+          "title": "Bring in bid support when you decide to go",
+          "copy": "When a tender goes live, a <a href=\"https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision\">professional bid/no-bid review</a> can help you decide. Bid editing and review are also available. Both are paid services."
+        }
+      ],
+      "evidence": {
+        "title": "Buyer records, awards and upcoming work in one workspace",
+        "copy": "Past awards, buyer records and upcoming notices sit in one view.",
+        "action": {
+          "text": "Explore market intelligence",
+          "href": "https://tenderbase.co.uk/services/market-insights"
+        }
+      }
+    },
+    "checks": {
+      "title": "Is This Buyer Worth Your Sales Team’s Time?",
+      "copy": "A buyer can publish plenty of contracts and still be a poor fit. Start with its purchasing history. Then look at the route to future work.",
+      "items": [
+        {
+          "title": "First, check the fit",
+          "items": [
+            "Has the organisation bought goods or services in your category?",
+            "Do its usual contract values suit your delivery capacity?",
+            "Can your business serve the locations its contracts cover?",
+            "Do published awards show suppliers working in your market?"
+          ]
+        },
+        {
+          "title": "Then, check the route to a contract",
+          "items": [
+            "Does the buyer have a contract end date or a published pipeline notice?",
+            "Does it use framework agreements, open competitions or another route?",
+            "Can your organisation access that framework or competition?",
+            "Has the buyer published a market engagement opportunity or a future plan?"
+          ]
+        }
+      ],
+      "note": "This checklist helps you focus your research. It doesn’t predict whether a buyer will award you work. When a tender goes live, our bid team can review it with you, as a paid service.",
+      "action": {
+        "text": "Request a professional bid/no-bid review",
+        "href": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision"
+      }
+    },
+    "steps": {
+      "title": "From First Buyer Research to a Live Opportunity in Four Steps",
+      "items": [
+        {
+          "title": "Choose your market and target buyers",
+          "copy": "Start with your services, the regions you cover and the public bodies that buy in your category. Search by keyword, buyer name or CPV code. Check contract values before you add an account to your list."
+        },
+        {
+          "title": "Review buyer history and competing suppliers",
+          "copy": "Read each buyer’s previous awards, contract descriptions and published values. Note which suppliers have been awarded similar work, and whether the buyer uses framework agreements. Some frameworks allow call-offs without a new open competition."
+        },
+        {
+          "title": "Monitor early opportunities",
+          "copy": "Follow pipeline notices, PINs and contract end dates through <a href=\"https://tenderbase.co.uk/services/tender-management/track-pin-pipeline\">PIN and pipeline tracking</a>. A possible renewal isn’t a confirmed opportunity until a notice appears."
+        },
+        {
+          "title": "Hand over to your bid team",
+          "copy": "When a tender goes live, record the buyer, the procurement reference, the service category, previous awards, the deadline and the next internal step. Pass that to your bid manager, who can judge eligibility, delivery cost and capacity."
+        }
+      ]
+    },
+    "compare": {
+      "title": "Free Portals or Buyer Intelligence Software? Choose What Fits Your Pipeline.",
+      "copy": "Free portals publish notices and offer saved-search alerts, which makes them a useful start. A paid platform helps when you research many buyers and watch several categories at once.",
+      "label": "Free portals and manual research",
+      "items": [
+        [
+          "Find buyers in your sector",
+          "Search notices and buyer websites one at a time",
+          "Buyer research across the UK and Ireland, within your plan’s coverage"
+        ],
+        [
+          "Check past awards",
+          "Read award notices individually",
+          "Published award records and buyer history"
+        ],
+        [
+          "Track competitors",
+          "Note awarded suppliers by hand",
+          "Competitor tracking on UK Wide and UK + Ireland plans"
+        ],
+        [
+          "Spot upcoming work",
+          "Check pipelines and PIN dates manually",
+          "PIN and pipeline tracking, with framework and DPS reminders"
+        ],
+        [
+          "Follow the buyers you target",
+          "Bookmark portals and check them",
+          "Saved searches and tender alerts"
+        ],
+        [
+          "Move from research to bid",
+          "Rebuild details in a separate file",
+          "Shortlists, tasks and deadlines in one platform"
+        ]
+      ]
+    },
+    "pricing": {
+      "title": "Choose a Plan by the Regions You Sell In",
+      "copy": "Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.",
+      "plans": [
+        {
+          "title": "Local",
+          "price": "£25",
+          "copy": "For one person researching buyers in a limited area. Up to 3 regions. No extra user accounts."
+        },
+        {
+          "title": "Regional Plus",
+          "price": "£33",
+          "copy": "For a business development lead and one colleague. Up to 5 regions. One extra user, with the ability to allocate tenders and tasks."
+        },
+        {
+          "title": "UK Wide",
+          "price": "£42",
+          "copy": "For sales across the country. UK-wide coverage. Three extra users, plus competitor tracking and alerts across the UK."
+        },
+        {
+          "title": "UK + Ireland",
+          "price": "£55",
+          "copy": "For sales in both markets. UK and Ireland coverage. Three extra users, plus competitor tracking across both markets. Tenderbase sets up the integrations for you."
+        }
+      ],
+      "extras": [
+        {
+          "title": "Connect, Explore & Start Winning More Bids",
+          "copy": "Connect Tenderbase to Microsoft Teams, HubSpot, Salesforce, WhatsApp and monday.com. Local, Regional Plus and UK Wide include a self set-up guide."
+        },
+        {
+          "title": "What’s included, and what costs extra",
+          "copy": "Every plan includes full tender details, PDF downloads, saved searches and tender alerts. Tender document requests are a paid add-on, from £10 a month for five requests. Bid services are quoted separately, and the fee applies whether or not you subscribe."
+        },
+        {
+          "title": "Test the platform with your own target buyers",
+          "copy": "Start a 14-day free trial with no payment today. Look up two or three buyers on your list, review their published awards and set an alert for the services you sell. Cancel before your first billing date, and you pay nothing."
+        }
+      ],
+      "action": {
+        "text": "Compare plan details",
+        "href": "https://tenderbase.co.uk/pricing"
+      }
+    },
+    "faq": {
+      "title": "Buyer Intelligence: Questions Before You Choose",
+      "items": [
+        {
+          "title": "How do I find government buyers in the UK?",
+          "copy": "Search public bodies by name, industry term or CPV code, then review their published contracts in Tenderbase. Start with the categories and regions you already serve."
+        },
+        {
+          "title": "How do I sell to the government in the UK?",
+          "copy": "Most public buyers purchase through a tender or a framework. Research who buys your services, track their upcoming work and check the route to market before you bid. Tenderbase supports each step, but the buyer’s own procurement process still applies."
+        },
+        {
+          "title": "How can I find out who has won UK government contracts?",
+          "copy": "Contract award notices publish the awarded supplier and the contract value. Tenderbase brings published award records together with buyer history, so you can see who has been awarded similar work. Records may not show every commercial arrangement."
+        },
+        {
+          "title": "What is a contract award notice?",
+          "copy": "It’s a notice a buyer publishes after awarding a contract. It names the supplier and the published value. That value isn’t always the amount the buyer later pays."
+        },
+        {
+          "title": "What is a framework agreement?",
+          "copy": "A framework sets terms for purchases by eligible buyers. A call-off is a contract awarded under that framework. You may need a place on the framework before you can compete for certain call-offs, so check the agreement first."
+        },
+        {
+          "title": "What is a prior information notice (PIN)?",
+          "copy": "A PIN tells the market that a buyer plans to procure something. It doesn’t always lead to a tender. Under the Procurement Act 2023, planned procurement notices now do much of that job for covered procurements, while older records still use PINs."
+        },
+        {
+          "title": "What is preliminary market engagement?",
+          "copy": "Where a buyer’s procedures allow it, suppliers can take part in early discussions before a tender opens. The Procurement Act 2023 provides for this in covered procurements, and buyers must keep it fair."
+        },
+        {
+          "title": "Does buyer intelligence replace a tender search?",
+          "copy": "No. It adds buyer history, supplier records and early notices to your tender search. Your bid team still assesses live tenders when they open."
+        },
+        {
+          "title": "How does the Procurement Act 2023 affect UK buyers?",
+          "copy": "It has applied since 24 February 2025 to most contracting authorities in England, Wales and Northern Ireland. Suppliers register on the central digital platform. Earlier procurements stay under the Public Contracts Regulations 2015. Scotland has its own rules, so check each notice."
+        },
+        {
+          "title": "How do Irish buyers work on Tenderbase?",
+          "copy": "Most Irish tenders are published on eTenders, and the UK + Ireland plan covers them. Irish contracts follow the European Union (Award of Public Authority Contracts) Regulations 2016. Buyers often call the tender document a request for tenders."
+        },
+        {
+          "title": "Can we connect Tenderbase to HubSpot or Salesforce?",
+          "copy": "Yes. Tenderbase lists integrations with HubSpot and Salesforce, along with Microsoft Teams, WhatsApp and monday.com. Local, Regional Plus and UK Wide include a self set-up guide, and Tenderbase sets up the connections on UK + Ireland. Check which functions your plan supports before you rely on a specific sync."
+        },
+        {
+          "title": "Is there a free trial?",
+          "copy": "Yes. The 14-day trial needs no payment today. Cancel before your first billing date, and you pay nothing."
+        },
+        {
+          "title": "Do free portals cover this?",
+          "copy": "Find a Tender and Contracts Finder publish notices and offer free saved-search alerts. Tenderbase adds buyer history, award records, competitor tracking on wider plans and pipeline tracking in one place. It works alongside the official notices."
+        },
+        {
+          "title": "What do the paid services cost?",
+          "copy": "Tender document requests are an add-on from £10 a month for five requests. Bid/no-bid review, bid writing and bid editing are quoted separately, and the fee applies whether or not you subscribe."
+        }
+      ],
+      "action": {
+        "text": "Browse our tender resources",
+        "href": "https://tenderbase.co.uk/resources/"
+      }
+    },
+    "roles": {
+      "title": "Other roles Tenderbase supports",
+      "items": [
+        {
+          "title": "Solutions for Small Businesses",
+          "copy": "Searches, alerts and suitability checks for smaller suppliers.",
+          "href": "https://tenderbase.co.uk/solutions-for-small-business"
+        },
+        {
+          "title": "Solutions for Bid Managers",
+          "copy": "Bid tracking, task allocation and bid/no-bid support for teams running tenders.",
+          "href": "https://tenderbase.co.uk/solutions-for-bid-managers"
+        }
+      ]
+    },
+    "final": {
+      "title": "Turn Buyer Research Into a Sales Plan You Can Act On",
+      "copy": "Start a 14-day free trial to test buyer research and pipeline tracking with your own targets. There’s no payment today. Prefer a walkthrough? Book a demo, and we’ll use your sectors and regions.",
+      "label": "Get started",
+      "actions": [
+        {
+          "text": "Start a free 14-day trial",
+          "href": "https://tenderbase.co.uk/signup"
+        },
+        {
+          "text": "Book a demo",
+          "href": "https://tenderbase.co.uk/contact"
+        }
+      ]
+    }
+  }
+}

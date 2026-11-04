@@ -3,14 +3,14 @@ import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarClock, Check, Chevro
 import { Button } from '@/components/ui/button';
 import content from './construction-content.json';
 import { ConstructionTenderList, type ListSeed } from './construction-list';
-import { constructionTrades, countBy, tenderExamples } from './construction-list-data';
+import { constructionTrades, countBy } from './construction-list-data';
 import { NoticeTag } from './notice-tag';
 
 const tradeCounts = countBy('trade');
 function HeroBoard({ pick }: { pick: (seed: ListSeed) => void }) {
   const max = Math.max(...tradeCounts.values());
   return <div className="tb-ui construction-board"><div className="tb-ui-bar"><span className="tb-ui-dots"><i /><i /><i /></span><HardHat size={15} /><strong>Construction at a glance</strong><small>UK &amp; Ireland</small></div><div className="tb-ui-body">
-    <div className="construction-board-stats">{[[String(tenderExamples.length), 'Notices'], ['12', 'UK regions'], [String(tenderExamples.filter(r => r.type === 'Framework').length), 'Frameworks']].map(([n, l]) => <div key={l}><strong>{n}</strong><small>{l}</small></div>)}</div>
+    <div className="construction-board-stats">{[['All stages', 'Live, awarded & closed'], ['45', 'Construction CPV division'], ['12', 'UK regions']].map(([n, l]) => <div key={l}><strong>{n}</strong><small>{l}</small></div>)}</div>
     <p className="construction-board-label">By work type</p>
     <div className="construction-bars">{constructionTrades.map((t, i) => { const n = tradeCounts.get(t) ?? 0; return <button type="button" key={t} onClick={() => pick({ trade: t })} style={{ ['--w' as string]: `${(n / max) * 100}%`, ['--d' as string]: `${i * 70}ms` }}><span>{t}</span><i /><b>{n}</b></button>; })}</div>
     <div className="tb-ui-row tb-ui-stagger construction-board-alert"><Bell size={15} className="tb-ui-ico" /><div><strong>New: Social Housing Fire Safety Improvements</strong><small>London Borough of Camden · £2.2m</small></div><span className="tb-match" data-match="excellent">Excellent match</span></div>

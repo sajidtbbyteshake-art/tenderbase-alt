@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Bell, Building2, Check, ChevronLeft, ChevronRight, ClipboardCheck, FileText, HardHat, Search, Target, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import content from './construction-content.json';
+import { ConstructionTenderList } from './construction-list';
 
 const trial = 'https://tenderbase.co.uk/signup';
 const support = 'https://tenderbase.co.uk/services/bid-services';
@@ -41,9 +42,6 @@ function Showcase({ active }: { active: number }) {
     {active === 5 && <><div className="tb-ui-chips"><span>Paid services · quoted separately</span></div>{['Bid/no-bid review', 'Bid writing', 'Bid editing'].map(x => <div className="tb-ui-row tb-ui-stagger" key={x}><ClipboardCheck size={16} className="tb-ui-ico" /><div><strong>{x}</strong></div><Check size={14} /></div>)}</>}
   </div></div>;
 }
-function TenderList({ closing = false }: { closing?: boolean }) {
-  return <div className="construction-table-scroll"><table className="construction-table"><caption>Example construction tenders</caption><thead><tr><th scope="col">Tender Title</th><th scope="col">Buyer</th><th scope="col">Value</th><th scope="col">Deadline</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Details</span></th></tr></thead><tbody>{content.latest.rows.map(row => <tr key={row.title}><th scope="row"><a href={trial}>{row.title}</a></th><td>{row.buyer}</td><td>{row.value}</td><td>{row.deadline}</td><td><span className="construction-status">{row.status}</span></td><td><Button variant="ghost" size="icon" asChild><a href={trial} aria-label={`See details for ${row.title}`}><ArrowUpRight size={15} /></a></Button></td></tr>)}</tbody></table>{closing && <p className="construction-table-note">Example deadlines · earliest first</p>}</div>;
-}
 
 export function Construction() {
   const [list, setList] = useState(0);
@@ -57,7 +55,7 @@ export function Construction() {
     <section className="sb-hero construction-hero"><div className="tb-wrap"><p className="tb-eyebrow"><HardHat size={15} />{content.hero.label}</p><h1>{content.hero.title}</h1><p>{content.hero.copy}</p><div className="sb-ctas"><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href="#construction-early">Set alerts for construction tenders<Bell size={15} /></a></Button></div><ul className="sb-ticks">{content.hero.assurances.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul><div className="construction-capabilities">{content.hero.capabilities.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
     <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><Title label="The list" title={content.latest.title} copy={content.latest.copy} /><Tabs labels={['Tenders', 'Awarded', 'Buyers', 'CPVs', 'Closing soon']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
-      {(list === 0 || list === 4) && <TenderList closing={list === 4} />}
+      {(list === 0 || list === 4) && <ConstructionTenderList key={list} closing={list === 4} />}
       {list === 1 && <div className="construction-awards"><ClipboardCheck size={28} /><h3>Awarded construction tenders</h3><p>Start a free trial to open the full details, then check the buyer's earlier awards with buyer intelligence.</p><Button asChild><a href={trial}>Start a free trial to see full details<ArrowRight size={16} /></a></Button></div>}
       {list === 2 && <div className="construction-buyers">{content.latest.rows.map(row => <article key={row.buyer}><Building2 size={21} /><h3>{row.buyer}</h3><p>{row.title}</p><Button variant="ghost" asChild><a href={trial}>Research the buyer<ArrowUpRight size={14} /></a></Button></article>)}</div>}
       {list === 3 && <div className="construction-cpvs">{[['45000000', 'Construction work', 'Building and civil engineering works'], ['71000000', 'Architecture and engineering', 'Professional services']].map(([code, title, copy]) => <article key={code}><HardHat size={22} /><div><span className="construction-code">{code}</span><h3>{title}</h3><p>{copy}</p></div></article>)}<p>Every plan includes a CPV guide.</p></div>}

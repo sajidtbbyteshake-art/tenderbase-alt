@@ -732,7 +732,7 @@
 .construction-page .tb-section-head h2 { max-width:650px; }
 .construction-page .sb-section { border-bottom:1px solid var(--border); }
 .construction-list-panel { min-height:310px; padding-top:20px; }
-.construction-table-scroll { overflow-x:auto; }
+.construction-table-scroll { position:relative; overflow-x:auto; max-width:100%; }
 .construction-table { border-collapse:collapse; width:100%; text-align:left; font-size:12px; min-width:780px; }
 .construction-table caption { text-align:left; font-size:11px; color:var(--muted-foreground); padding:0 0 12px; }
 .construction-table thead { background:var(--muted); color:var(--muted-foreground); }

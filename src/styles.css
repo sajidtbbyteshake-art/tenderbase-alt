@@ -774,7 +774,9 @@
 .ct-search { display:flex; align-items:center; gap:10px; flex:1; min-width:0; border:1px solid var(--border); border-radius:6px; padding:0 14px; min-height:42px; color:var(--primary); }
 .ct-search:focus-within { border-color:var(--primary); outline:2px solid var(--accent); }
 .ct-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--foreground); font-size:13px; padding:10px 0; }
-.ct-filter-toggle { display:none; }
+.ct-filter-toggle { display:none; background:var(--background); }
+.construction-latest .tb-tabs { flex-wrap:nowrap; overflow-x:auto; }
+.construction-latest .tb-tabs>.tb-button { flex:none; white-space:nowrap; }
 .ct-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; align-items:start; }
 .ct-filters { padding:8px 22px 0 0; border-right:1px solid var(--border); }
 .ct-filter-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; gap:8px; }

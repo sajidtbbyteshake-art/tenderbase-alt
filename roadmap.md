@@ -21,5 +21,5 @@
 - [x] Link both pages under Solutions and check their slides, content and compact layouts.
 - [x] Add the supplied Construction tenders content as a consistent page under Sectors.
 - [x] Connect Construction links and verify page controls and smaller-screen layouts.
-- [ ] Refocus Construction on an improved tender list with UK location filters, more sample notices and pagination.
-- [ ] Verify filtering, pagination and compact layouts.
+- [x] Refocus Construction on an improved tender list with UK location filters, more sample notices and pagination.
+- [x] Verify filtering, pagination and compact layouts.

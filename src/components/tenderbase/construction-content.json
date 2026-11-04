@@ -1,0 +1,170 @@
+{
+  "hero": {
+    "label": "Construction Tenders",
+    "title": "Construction and Infrastructure Tenders in the UK and Ireland",
+    "copy": "Browse live, awarded and closed construction tenders from UK and Irish public buyers. Set an alert for your trade and region, then check the buyer before you decide to bid.",
+    "assurances": [
+      "14-day free trial",
+      "No payment today",
+      "Plans from £25 a month plus VAT"
+    ],
+    "capabilities": [
+      "Live · Awarded · Closed",
+      "UK & Irish public buyers",
+      "Plans from £25/month + VAT"
+    ]
+  },
+  "latest": {
+    "title": "Latest Construction and Infrastructure Tenders",
+    "copy": "Tenders here come from UK and Irish councils, NHS bodies, central government and other public buyers. Start a free trial to open the full details, then check the buyer's earlier awards with buyer intelligence.",
+    "rows": [
+      {
+        "title": "Primary School Extension & Refurbishment",
+        "buyer": "Leeds City Council",
+        "value": "£1.2m",
+        "deadline": "14 Nov 2026",
+        "status": "Open"
+      },
+      {
+        "title": "Highways Resurfacing & Drainage Works",
+        "buyer": "Bristol City Council",
+        "value": "£2.4m",
+        "deadline": "21 Nov 2026",
+        "status": "Open"
+      },
+      {
+        "title": "Hospital Ward M&E Upgrade",
+        "buyer": "Cardiff and Vale University Health Board",
+        "value": "£890k",
+        "deadline": "28 Nov 2026",
+        "status": "Open"
+      },
+      {
+        "title": "Social Housing Retrofit Framework – Lot 2",
+        "buyer": "Dublin City Council",
+        "value": "€3.1m",
+        "deadline": "02 Dec 2026",
+        "status": "Open"
+      }
+    ]
+  },
+  "early": {
+    "title": "Spot Construction Work Before It's Tendered",
+    "copy": "Buyers often signal construction work before a tender opens. A pipeline notice can show a planned project, and frameworks and DPS list arrangements a buyer may call work off from.",
+    "items": [
+      {
+        "title": "PIN and pipeline alerts",
+        "copy": "Tenderbase sends PIN and pipeline alerts on every plan. A pipeline notice isn't a confirmed opportunity until a tender appears."
+      },
+      {
+        "title": "DPS and framework pipeline tenders",
+        "copy": "Every plan includes access to DPS and framework pipeline tenders. You can see which arrangements buyers use before you plan your bids."
+      },
+      {
+        "title": "Follow your buyers",
+        "copy": "Follow the councils and public bodies you want to work with. You'll get an alert when they publish a new tender."
+      }
+    ]
+  },
+  "checks": {
+    "title": "Is This Construction Tender Worth Bidding On?",
+    "copy": "A good match points you to useful work. It can't tell you whether you should spend time on the bid. Two quick checks will help you decide.",
+    "items": [
+      {
+        "title": "First, check the notice",
+        "items": [
+          "Is the work within your trade and the lots on offer?",
+          "Do the location and programme dates suit your crews and plant?",
+          "Do the conditions of participation, insurance and accreditation requirements match what you hold?",
+          "Can you meet the closing date and the submission method?"
+        ]
+      },
+      {
+        "title": "Then, check the contract",
+        "items": [
+          "Does the value suit your turnover and cash flow?",
+          "Are the payment terms and contract conditions workable?",
+          "Do you have relevant projects to show?",
+          "Does the buyer's history show similar contracts?"
+        ]
+      }
+    ],
+    "note": "This checklist helps you focus on the right tenders. It doesn't predict whether you'll win the contract. If you want a second opinion, our bid team can review the tender with you, as a paid service."
+  },
+  "features": {
+    "title": "Find the Right Construction Tenders Without Checking Every Portal",
+    "example": "A groundworks contractor in the North West saves a search for groundworks and drainage, adds a minimum contract value, and receives new matches by email.",
+    "items": [
+      {
+        "title": "Search in your own words.",
+        "copy": "Type a trade, place, buyer or date phrase such as \"closing next month\", and the filters are set for you. Use advanced tender search to find work under different titles."
+      },
+      {
+        "title": "See the strongest matches first.",
+        "copy": "Tender matching labels results as Excellent Match, Good Match or Potential Match. A match shows relevance, not eligibility, so check the requirements yourself."
+      },
+      {
+        "title": "Save searches and set value limits.",
+        "copy": "Create as many saved searches and alerts as you need. Exclude contracts that are too small or too large for your business."
+      },
+      {
+        "title": "Research the buyer.",
+        "copy": "Buyer intelligence shows typical contract sizes, preferred suppliers, publishing patterns and the CPV codes a buyer uses."
+      },
+      {
+        "title": "Track competitors.",
+        "copy": "Use supplier intelligence to see who is winning construction work in your market. Competitor tracking covers your regions on regional plans, and the whole UK or UK and Ireland on wider plans."
+      },
+      {
+        "title": "Bring in bid support.",
+        "copy": "Bid/no-bid review, bid writing and bid editing are paid services, quoted separately. You can use every tool above without them."
+      }
+    ]
+  },
+  "final": {
+    "title": "Ready to find your next construction contract?",
+    "copy": "14-day free trial · No payment today · Plans from £25 a month plus VAT"
+  },
+  "faq": {
+    "title": "Construction Tenders: Questions Before You Sign Up",
+    "copy": "Talk to our team about coverage, plans and bid support.",
+    "items": [
+      {
+        "title": "Where can I find construction tenders in the UK?",
+        "copy": "Public buyers advertise on portals such as Find a Tender and Contracts Finder, and Scotland, Wales and Northern Ireland have their own. Tenderbase brings relevant notices into one search within your plan's coverage."
+      },
+      {
+        "title": "How do I find construction tenders near me?",
+        "copy": "Choose your city, county or region, and add your trade. Your searches cover your plan's regions, and the Local plan includes up to three."
+      },
+      {
+        "title": "Does Tenderbase include private-sector construction work?",
+        "copy": "No. Tenderbase covers public sector tenders in the UK and Ireland."
+      },
+      {
+        "title": "What CPV codes cover construction?",
+        "copy": "Division 45, with 45000000 as the main construction work code, covers building and civil engineering works. Professional services such as architecture and engineering often sit under 71000000. Every plan includes a CPV guide."
+      },
+      {
+        "title": "What do I need to bid for public sector construction work?",
+        "copy": "It varies by buyer, so read the notice. Buyers commonly ask for insurance, health and safety evidence, financial information and accreditations such as CHAS or another SSIP scheme, or Constructionline. Under the Procurement Act 2023, conditions of participation replace selection questionnaires for most new procurements, while older ones may still use a PQQ or SQ. You can download full tender details and PDFs on the platform."
+      },
+      {
+        "title": "Can small construction companies win public sector tenders?",
+        "copy": "They can, where they meet the buyer's conditions. Some contracts are split into lots, which may suit a smaller firm. Start with local or lower-value work and check the requirements first."
+      },
+      {
+        "title": "How do I find construction work before it's tendered?",
+        "copy": "Follow PIN and pipeline notices. Tenderbase sends PIN and pipeline alerts, and you can follow buyers to hear when they publish a new tender."
+      },
+      {
+        "title": "Does Tenderbase cover Irish construction tenders?",
+        "copy": "Yes, on the UK + Ireland plan. Most Irish tenders are published on eTenders, and procedures differ from the UK, so follow the notice."
+      },
+      {
+        "title": "Are free tender portals enough?",
+        "copy": "Find a Tender and Contracts Finder publish notices and offer free saved-search alerts. Tenderbase adds matching, buyer research and competitor tracking on top of them."
+      }
+    ]
+  }
+}

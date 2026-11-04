@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocationsIndexRouteImport } from './routes/locations.index'
+import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
@@ -18,6 +20,16 @@ import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsIndexRoute = LocationsIndexRouteImport.update({
+  id: '/locations/',
+  path: '/locations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsSlugRoute = LocationsSlugRouteImport.update({
+  id: '/locations/$slug',
+  path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
@@ -45,56 +57,70 @@ const SolutionsSmallBusinessesRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/locations/': typeof LocationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/locations': typeof LocationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/locations/': typeof LocationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/locations/$slug'
     | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/locations/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/locations/$slug'
     | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/locations'
   id:
     | '__root__'
     | '/'
+    | '/locations/$slug'
     | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/locations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
+  LocationsIndexRoute: typeof LocationsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +130,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/': {
+      id: '/locations/'
+      path: '/locations'
+      fullPath: '/locations/'
+      preLoaderRoute: typeof LocationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/$slug': {
+      id: '/locations/$slug'
+      path: '/locations/$slug'
+      fullPath: '/locations/$slug'
+      preLoaderRoute: typeof LocationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sectors/construction': {
@@ -139,11 +179,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocationsSlugRoute: LocationsSlugRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
   SolutionsBidManagersRoute: SolutionsBidManagersRoute,
   SolutionsSalesAndBusinessDevelopmentRoute:
     SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
+  LocationsIndexRoute: LocationsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

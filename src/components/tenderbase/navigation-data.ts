@@ -66,11 +66,11 @@ export const navigationMenus: Menu[] = [
       item('View all sectors', 'Find contracts in your industry.', Search, `${base}/search-by-service/`),
     ] },
     { label: 'Browse by location', icon: MapPin, items: [
-      item('United Kingdom tenders', 'Find public contracts across the UK.', Globe, search('United Kingdom')),
-      item('England tenders', 'Find public sector contracts in England.', MapPin, search('England'), true),
-      item('Scotland tenders', 'Explore Scottish public opportunities.', MapPin, search('Scotland')),
-      item('Wales tenders', 'Explore Welsh public sector contracts.', MapPin, search('Wales')),
-      item('Browse all locations', 'View all UK & Ireland opportunities.', Search, `${base}/sme-tenders#location`),
+      item('United Kingdom tenders', 'Find public contracts across the UK.', Globe, '/locations/united-kingdom'),
+      item('England tenders', 'Find public sector contracts in England.', MapPin, '/locations/england', true),
+      item('Scotland tenders', 'Explore Scottish public opportunities.', MapPin, '/locations/scotland'),
+      item('Wales tenders', 'Explore Welsh public sector contracts.', MapPin, '/locations/wales'),
+      item('Browse all locations', 'View all UK & Ireland opportunities.', Search, '/locations'),
     ] },
   ] },
   { label: 'Resources', overview: 'Explore resources', href: resources, groups: [

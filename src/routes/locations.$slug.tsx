@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 import { Header } from '@/components/tenderbase/header';
 import { Preserved } from '@/components/tenderbase/preserved';
 import { LocationDetail } from '@/components/tenderbase/location-page';
+import { draftContent } from '@/components/tenderbase/location-content';
 import { getLocation, siteUrl, trailOf } from '@/components/tenderbase/location-data';
 
 export const Route = createFileRoute('/locations/$slug')({
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/locations/$slug')({
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       links: [{ rel: 'canonical', href: url }],
-      scripts: [{ type: 'application/ld+json', children: JSON.stringify({
+      scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: draftContent(loaderData.place).faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }, { type: 'application/ld+json', children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
       }) }],

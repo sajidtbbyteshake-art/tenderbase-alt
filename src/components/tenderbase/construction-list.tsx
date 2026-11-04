@@ -24,7 +24,6 @@ export function ConstructionTenderList({ closing = false, seed = {} }: { closing
   const currentPage = Math.min(page, pages);
   const start = (currentPage - 1) * pageSize;
   const filtered = query || nation !== 'All' || region !== 'All' || type !== 'All' || trade !== 'All';
-  const regions = ukRegions.filter(r => nation === 'All' || nation === 'UK' || (nation === 'England' ? !['Scotland', 'Wales', 'Northern Ireland'].includes(r) : r === nation));
   function reset() { setQuery(''); setNation('All'); setRegion('All'); setType('All'); setTrade('All'); setPage(1); }
   function pickRegion(r: string) { setNation('All'); setRegion(region === r ? 'All' : r); setPage(1); }
   return <div className="ct-browser">

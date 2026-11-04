@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, BriefcaseBusiness, Calculator, ChevronDown, CircuitBoard, HardHat, HeartPulse, Monitor } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -17,7 +18,7 @@ export function Sectors() {
       <Button variant="ghost" asChild><a href="https://tenderbase.co.uk/sme-tenders">Browse all sectors <ArrowUpRight size={14} /></a></Button>
       <Button variant="ghost" asChild><a href="https://tenderbase.co.uk/sme-tenders#location">Browse by location <ArrowUpRight size={14} /></a></Button>
     </div></div>
-    <div className="tb-sector-grid">{sectors.map(({ name, icon: Icon }) => <form key={name} action="https://tenderbase.co.uk/search-tenders" method="post"><input type="hidden" name="search_keyword" value={name} /><Button variant="ghost" type="submit"><Icon size={19} /><span>{name}</span><ArrowUpRight size={15} /></Button></form>)}</div>
+    <div className="tb-sector-grid">{sectors.map(({ name, icon: Icon }) => name === 'Construction' ? <Button key={name} variant="ghost" asChild><Link to="/sectors/construction"><Icon size={19} /><span>{name}</span><ArrowUpRight size={15} /></Link></Button> : <form key={name} action="https://tenderbase.co.uk/search-tenders" method="post"><input type="hidden" name="search_keyword" value={name} /><Button variant="ghost" type="submit"><Icon size={19} /><span>{name}</span><ArrowUpRight size={15} /></Button></form>)}</div>
   </div></section>;
 }
 

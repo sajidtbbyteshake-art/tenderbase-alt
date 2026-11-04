@@ -720,3 +720,48 @@
   .solution-page .sb-problem-card,.solution-page .sb-check-card { padding:22px; }
   .solution-page .sb-plan { padding:18px; }
 }
+
+/* Construction sector: content-led, compact interactive views. */
+.construction-hero { padding:56px 0 24px; }
+.construction-hero h1 { max-width:840px; }
+.construction-hero p:not(.tb-eyebrow) { max-width:720px; font-size:15px; }
+.construction-hero .sb-ticks { margin:24px 0 28px; }
+.construction-capabilities { display:flex; flex-wrap:wrap; gap:12px 28px; padding-top:20px; border-top:1px solid var(--border); font-size:11px; color:var(--muted-foreground); }
+.construction-latest { padding-top:48px; }
+.construction-heading .tb-eyebrow { margin-bottom:16px; }
+.construction-page .tb-section-head h2 { max-width:650px; }
+.construction-page .sb-section { border-bottom:1px solid var(--border); }
+.construction-list-panel { min-height:310px; padding-top:20px; }
+.construction-table-scroll { overflow-x:auto; }
+.construction-table { border-collapse:collapse; width:100%; text-align:left; font-size:12px; min-width:780px; }
+.construction-table caption { text-align:left; font-size:11px; color:var(--muted-foreground); padding:0 0 12px; }
+.construction-table thead { background:var(--muted); color:var(--muted-foreground); }
+.construction-table th,.construction-table td { padding:15px 12px; border-bottom:1px solid var(--border); font-weight:400; vertical-align:middle; }
+.construction-table th[scope=row] { font-weight:600; max-width:270px; }
+.construction-table tbody tr:hover { background:var(--muted); }
+.construction-table a:hover { color:var(--primary); }
+.construction-status { color:var(--primary); display:inline-flex; align-items:center; gap:6px; }
+.construction-status::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; }
+.construction-list-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:18px; }
+.construction-list-foot>span,.construction-table-note { font-size:11px; color:var(--muted-foreground); }
+.construction-awards { min-height:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; }
+.construction-awards>svg,.construction-buyers>article>svg,.construction-cpvs article>svg { color:var(--primary); flex:none; }
+.construction-awards p { font-size:14px; color:var(--muted-foreground); max-width:530px; margin:0; }
+.construction-buyers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.construction-buyers article { border:1px solid var(--border); border-radius:8px; padding:20px 16px; display:flex; flex-direction:column; align-items:start; gap:14px; }
+.construction-buyers h3 { font-size:14px; }
+.construction-buyers p { font-size:12px; color:var(--muted-foreground); margin:0; }
+.construction-buyers .tb-button { margin-top:auto; padding:0; font-size:11px; white-space:normal; }
+.construction-cpvs { max-width:740px; }
+.construction-cpvs article { display:flex; gap:20px; padding:22px 0; border-bottom:1px solid var(--border); }
+.construction-code { font:12px var(--font-mono); color:var(--primary); }
+.construction-cpvs h3 { font-size:18px; margin-top:6px; }
+.construction-cpvs p { font-size:13px; color:var(--muted-foreground); margin:6px 0 0; }
+.construction-early-tabs .tb-tabs { flex-direction:column; border:0; }
+.construction-early-tabs .tb-button { justify-content:flex-start; border:1px solid var(--border); white-space:normal; height:auto; text-align:left; padding:18px; }
+.construction-page .sb-check-body { padding-top:24px; min-height:270px; }
+.construction-showcase { min-height:290px; }
+.construction-showcase .tb-ui-row strong,.construction-showcase .tb-ui-row small { white-space:normal; }
+.construction-page .tb-feature-copy>p { color:var(--muted-foreground); }
+@media(max-width:900px) { .construction-buyers { grid-template-columns:repeat(2,minmax(0,1fr)); } .construction-hero { padding-top:44px; } }
+@media(max-width:560px) { .construction-buyers { grid-template-columns:1fr; } .construction-list-foot { align-items:start; flex-direction:column; } .construction-showcase .tb-ui-row { flex-wrap:wrap; } .construction-showcase .tb-ui-row>div { flex-basis:70%; } .construction-showcase .tb-match { margin-left:25px; } .construction-list-foot .tb-button { white-space:normal; text-align:left; padding-left:0; } }

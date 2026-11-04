@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { filterTenders, pageSize, ukRegions } from '@/components/tenderbase/construction-list-data';
+
+describe('Construction example list', () => {
+  it('supports all nine English regions and the other three UK nations', () => {
+    expect(ukRegions).toEqual(['North East', 'North West', 'Yorkshire and the Humber', 'East Midlands', 'West Midlands', 'East of England', 'London', 'South East', 'South West', 'Scotland', 'Wales', 'Northern Ireland']);
+    for (const region of ukRegions) expect(filterTenders({ region }).length).toBeGreaterThan(0);
+  });
+  it('filters Scotland separately from England', () => {
+    expect(filterTenders({ nation: 'Scotland' }).map(row => row.location)).toEqual(['Scotland', 'Scotland']);
+  });
+  it('excludes Irish notices when filtering the UK', () => {
+    expect(filterTenders({ nation: 'UK' })).toHaveLength(15);
+    expect(filterTenders({ nation: 'Ireland' })).toHaveLength(1);
+  });
+  it('combines trade search and location', () => {
+    expect(filterTenders({ query: 'drainage', region: 'North West' }).map(row => row.title)).toEqual(['Public Buildings Groundworks & Drainage']);
+  });
+  it('provides more samples than fit on one page', () => {
+    expect(filterTenders({}).length).toBe(16);
+    expect(pageSize).toBe(6);
+    expect(filterTenders({}).slice(pageSize, pageSize * 2)).toHaveLength(6);
+  });
+  it('orders closing dates chronologically', () => {
+    const rows = filterTenders({ sort: 'closing' });
+    expect(rows[0]?.date).toBe('2026-11-14');
+    expect(rows.at(-1)?.date).toBe('2026-12-21');
+  });
+});

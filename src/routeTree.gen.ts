@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
@@ -17,6 +18,11 @@ import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
+  id: '/sectors/construction',
+  path: '/sectors/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsBidManagersRoute = SolutionsBidManagersRouteImport.update({
@@ -39,12 +45,14 @@ const SolutionsSmallBusinessesRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
@@ -52,6 +60,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sectors/construction': typeof SectorsConstructionRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
@@ -60,18 +69,21 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
   id:
     | '__root__'
     | '/'
+    | '/sectors/construction'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
@@ -79,6 +91,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SectorsConstructionRoute: typeof SectorsConstructionRoute
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
@@ -91,6 +104,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/construction': {
+      id: '/sectors/construction'
+      path: '/sectors/construction'
+      fullPath: '/sectors/construction'
+      preLoaderRoute: typeof SectorsConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions/bid-managers': {
@@ -119,6 +139,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SectorsConstructionRoute: SectorsConstructionRoute,
   SolutionsBidManagersRoute: SolutionsBidManagersRoute,
   SolutionsSalesAndBusinessDevelopmentRoute:
     SolutionsSalesAndBusinessDevelopmentRoute,

@@ -58,7 +58,7 @@ export const navigationMenus: Menu[] = [
   ] },
   { label: 'Sectors', overview: 'Browse all sectors', href: `${base}/search-by-service/`, groups: [
     { label: 'Browse by industry', icon: BriefcaseBusiness, items: [
-      item('Construction tenders', 'Building, infrastructure and maintenance.', HardHat, search('Construction')),
+      item('Construction tenders', 'Building, infrastructure and maintenance.', HardHat, '/sectors/construction'),
       item('IT & software tenders', 'Technology and digital services.', Monitor, search('IT')),
       item('Security services tenders', 'Public safety and security contracts.', ShieldCheck, search('Security')),
       item('Healthcare tenders', 'Health, care and medical services.', HeartPulse, search('Healthcare'), true),

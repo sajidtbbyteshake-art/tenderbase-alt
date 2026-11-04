@@ -16,3 +16,4 @@
 - Keep sectors and FAQ in a separate supplement module; slice the preserved bottom at its footer boundary when placing additions, so original lower-section HTML remains unchanged.
 - Keep the interactive header and grouped menu data separate from preserved homepage HTML, so navigation revisions cannot alter the original page sections.
 - Keep Bid Managers and Sales & Business Development copy in document-derived data and render it with a shared solution-page module, so all supplied content survives presentation changes and both pages remain consistent with Small Businesses.
+- Keep sector-page copy in source-derived data with separate presentation modules; label supplied tender rows as examples and never fabricate missing live or awarded records.

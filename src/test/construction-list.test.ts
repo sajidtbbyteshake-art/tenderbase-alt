@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterTenders, pageSize, ukRegions } from '@/components/tenderbase/construction-list-data';
+import { constructionTrades, filterTenders, pageSize, ukRegions } from '@/components/tenderbase/construction-list-data';
 
 describe('Construction example list', () => {
   it('supports all nine English regions and the other three UK nations', () => {
@@ -25,5 +25,10 @@ describe('Construction example list', () => {
     const rows = filterTenders({ sort: 'closing' });
     expect(rows[0]?.date).toBe('2026-11-14');
     expect(rows.at(-1)?.date).toBe('2026-12-21');
+  });
+  it('gives every construction trade at least one example and filters by trade', () => {
+    for (const trade of constructionTrades) expect(filterTenders({ trade }).length).toBeGreaterThan(0);
+    expect(filterTenders({ trade: 'Roofing' }).map(row => row.title)).toEqual(['Community Centre Roof Replacement']);
+    expect(filterTenders({ trade: 'Civil engineering', nation: 'Wales' }).map(row => row.title)).toEqual(['Coastal Flood Defence Improvements']);
   });
 });

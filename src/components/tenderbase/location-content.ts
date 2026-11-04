@@ -38,7 +38,7 @@ export function draftContent(place: LocationPlace) {
     ],
     faqs: place.content?.faqs ?? [
       { q: `Where are ${n} tenders published?`, a: `${n} public sector opportunities are published on ${portals}, as well as some buyer-specific portals. Tenderbase brings them together in one search.` },
-      { q: `Who buys in ${n}?`, a: `Typical buyers include ${(buyerTypes[place.slug] ?? defaultBuyers).slice(0, 3).join(', ').toLowerCase()}.` },
+      { q: `Who buys in ${n}?`, a: `Typical buyers include ${(buyerTypes[place.slug] ?? defaultBuyers).slice(0, 3).join(', ')}.` },
       { q: `Can I get alerts for ${n} tenders only?`, a: `Yes. Save a search filtered to ${n} and your sectors, and Tenderbase will email you when new matching notices are published.` },
       { q: `Do I need to be based in ${n} to bid?`, a: 'Usually not. Most public contracts are open to any eligible supplier, though some lots or frameworks focus on local delivery.' },
       { q: 'Is there a free trial?', a: 'Yes. Tenderbase offers a 14-day free trial.' },

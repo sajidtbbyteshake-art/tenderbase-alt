@@ -2,6 +2,7 @@ import { ArrowRight, Bell, Bookmark, Building2, Check, CircleCheck, FileCheck2, 
 import { Button } from '@/components/ui/button';
 import bidVisual from '@/assets/professional-bid-visual.jpg';
 import logo from '@/assets/tenderbase-correct-logo.png.asset.json';
+import { NoticeTag } from './notice-tag';
 
 const services = [
   { title: 'Tender Management', icon: Search, copy: 'Search notices, save searches, shortlist opportunities and keep deadlines and tasks in one place.', action: 'Explore tender management', target: '#platform' },
@@ -51,7 +52,7 @@ export function DiscoveryVisual({ active }: { active: number }) {
     <div className="tb-ui-stats">{[['£86m', 'Annual spend'], ['214', 'Contracts'], ['38', 'Live & upcoming']].map(([v, l]) => <div key={l}><strong>{v}</strong><small>{l}</small></div>)}</div>
     <div className="tb-ui-chart" aria-hidden="true">{[42, 58, 50, 71, 64, 88].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }} />)}</div>
     <div className="tb-ui-axis"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-    {[['PIN', 'Parks maintenance framework', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'Expires Apr 2027']].map(([k, t, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${(i + 1) * 90}ms` }} key={t}><span className="tb-ui-kind" data-kind={k}>{k}</span><div><strong>{t}</strong><small>{d}</small></div></div>)}
+    {[['PIN', 'Parks maintenance framework', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'Expires Apr 2027']].map(([k = '', t, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${(i + 1) * 90}ms` }} key={t}><NoticeTag>{k}</NoticeTag><div><strong>{t}</strong><small>{d}</small></div></div>)}
   </Window>;
 }
 
@@ -66,7 +67,7 @@ export function IntelligenceVisual({ active }: { active: number }) {
     {[['idverde UK', 'Leeds City Council', '£2.1m', 'Mar 2026'], ['Ground Control', 'Sheffield CC', '£1.4m', 'Jan 2026'], ['Glendale Services', 'York CC', '£860k', 'Nov 2025'], ['idverde UK', 'Bradford MDC', '£1.1m', 'Sep 2025']].map(([s = '', b, v, d = ''], i) => <div className="tb-ui-row tb-ui-stagger" style={{ animationDelay: `${i * 80}ms` }} key={s + d}><span className="tb-ui-avatar">{s.slice(0, 2).toUpperCase()}</span><div><strong>{s}</strong><small>{b} · {d}</small></div><span className="tb-ui-value">{v}</span></div>)}
   </Window>;
   return <Window mode="i2" icon={TrendingUp} title="Future opportunities" meta="Next 12 months">
-    {[['PIN', 'Parks maintenance framework', 'Leeds City Council', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'NHS Property Services', 'Expires Apr 2027'], ['Framework', 'Facilities services DPS', 'YPO', 'Re-opens Jun 2027']].map(([k, t, b, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${i * 90}ms` }} key={t}><span className="tb-ui-kind" data-kind={k}>{k}</span><div><strong>{t}</strong><small>{b}</small></div><span className="tb-ui-date">{d}</span></div>)}
+    {[['PIN', 'Parks maintenance framework', 'Leeds City Council', 'Expected Jan 2027'], ['Renewal', 'Estate grounds contract', 'NHS Property Services', 'Expires Apr 2027'], ['Framework', 'Facilities services DPS', 'YPO', 'Re-opens Jun 2027']].map(([k = '', t, b, d], i) => <div className="tb-ui-row tb-ui-timeline tb-ui-stagger" style={{ animationDelay: `${i * 90}ms` }} key={t}><NoticeTag>{k}</NoticeTag><div><strong>{t}</strong><small>{b}</small></div><span className="tb-ui-date">{d}</span></div>)}
   </Window>;
 }
 

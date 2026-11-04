@@ -19,3 +19,5 @@
 - [x] Center-align the three service cards (icon, title, copy, link) per reference image.
 - [x] Add Bid Managers and Sales & Business Development pages from the supplied documents.
 - [x] Link both pages under Solutions and check their slides, content and compact layouts.
+- [ ] Add the supplied Construction tenders content as a consistent page under Sectors.
+- [ ] Connect Construction links and verify page controls and smaller-screen layouts.

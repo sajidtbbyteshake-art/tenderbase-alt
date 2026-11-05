@@ -1047,3 +1047,4 @@
 .construction-faq-list summary>.construction-faq-num::before,.construction-faq-list summary>.construction-faq-num::after { display:none; }
 .construction-faq-num { width:26px; }
 @media(max-width:900px) { .construction-float-top { left:0; top:-20px; } }
+.construction-float-top { top:-40px; left:-24px; }

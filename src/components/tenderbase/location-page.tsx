@@ -145,9 +145,12 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
         <div className="loc-chips">{sectors.map((s) => <a key={s} href={`${search}?search_keyword=${encodeURIComponent(`${s} ${place.name}`)}`}>{s}</a>)}</div>
       </div></section>
 
-      <section className="sb-section loc-band"><div className="tb-wrap loc-two">
-        <div><h2 className="loc-subhead"><Building2 size={18} /> Top buyers in {place.name}</h2><ul className="loc-list">{c.buyers.map((b) => <li key={b}>{b}</li>)}</ul></div>
-        <div><h2 className="loc-subhead"><Bell size={18} /> Procurement insight</h2><ul className="loc-list">{c.insights.map((i) => <li key={i.label}><strong>{i.label}.</strong> {i.text}</li>)}</ul></div>
+      <section className="sb-section loc-band"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Buyers &amp; insight</p><div className="tb-section-head"><h2>Who buys in {place.name}, and how</h2></div></div>
+        <div className="construction-checks">
+          <article className="construction-check-card"><span className="construction-check-head"><span className="construction-early-icon"><Building2 size={18} /></span><small>Top buyers</small></span><h3>Top buyers in {place.name}</h3><ul>{c.buyers.map((b) => <li key={b}><span><Check size={13} /></span>{b}</li>)}</ul></article>
+          <article className="construction-check-card"><span className="construction-check-head"><span className="construction-early-icon"><Bell size={18} /></span><small>Insight</small></span><h3>Procurement insight</h3><ul>{c.insights.map((i) => <li key={i.label}><span><Check size={13} /></span><div><strong>{i.label}.</strong> {i.text}</div></li>)}</ul></article>
+        </div>
       </div></section>
 
       <section className="sb-section loc-band"><div className="tb-wrap">

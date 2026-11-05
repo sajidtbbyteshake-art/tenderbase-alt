@@ -1,13 +1,17 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Bell, Building2, ChevronRight, MapPin, Search } from 'lucide-react';
+import { ArrowRight, Bell, Building2, CalendarClock, Check, ChevronRight, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { NoticeTag } from './notice-tag';
-import { draftContent, examplesFor } from './location-content';
+import { draftContent, examplesFor, portalsFor } from './location-content';
 import { childrenOf, locations, nations, trailOf, type LocationPlace } from './location-data';
+import { locationMaps } from './location-maps';
 
 const trial = 'https://tenderbase.co.uk/register';
+const search = 'https://tenderbase.co.uk/search-tenders';
+const contact = 'https://tenderbase.co.uk/contact';
 const sectors = ['Construction', 'IT & software', 'Healthcare', 'Security services', 'Consultancy', 'Facilities management'];
+const levelLabels: Record<LocationPlace['level'], string> = { country: 'Countrywide', nation: 'Nation', region: 'Region' };
 
 function Crumbs({ trail }: { trail: LocationPlace[] }) {
   return (
@@ -16,6 +20,19 @@ function Crumbs({ trail }: { trail: LocationPlace[] }) {
       <Link to="/locations">Locations</Link>
       {trail.map((p) => (<span key={p.slug}><ChevronRight size={14} /><Link to="/locations/$slug" params={{ slug: p.slug }}>{p.name}</Link></span>))}
     </nav>
+  );
+}
+
+function MapVisual({ place, eager }: { place: LocationPlace; eager?: boolean }) {
+  const src = locationMaps[place.slug] ?? locationMaps['united-kingdom'];
+  return (
+    <div className="sb-hero-visual loc-map-visual">
+      <div className="loc-map-card">
+        <img src={src} alt={`Map of ${place.name}`} width={1024} height={768} loading={eager ? 'eager' : 'lazy'} />
+      </div>
+      <span className="construction-float construction-float-top"><MapPin size={16} /><span><strong>{place.name}</strong><small>{levelLabels[place.level]}</small></span></span>
+      <span className="construction-float construction-float-bottom"><Bell size={14} />Alerts for {place.name}</span>
+    </div>
   );
 }
 
@@ -30,34 +47,56 @@ function PlaceCard({ place }: { place: LocationPlace }) {
   );
 }
 
+function FinalBand({ place }: { place?: string }) {
+  return (
+    <section className="sb-section construction-final"><div className="tb-wrap construction-final-band">
+      <div><h2>Get {place ? `${place} ` : ''}tender alerts</h2><p>Save a search once and hear about matching notices as soon as they are published. 14-day free trial.</p></div>
+      <Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button>
+    </div></section>
+  );
+}
+
+const uk = locations.find((l) => l.slug === 'united-kingdom')!;
+
 export function LocationHub() {
   const [q, setQ] = useState('');
   const needle = q.trim().toLowerCase();
   const matches = locations.filter((l) => l.name.toLowerCase().includes(needle) || l.areas.some((a) => a.toLowerCase().includes(needle)));
   return (
-    <div className="loc-page">
-      <section className="loc-hero">
-        <nav className="loc-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={14} /><span>Locations</span></nav>
-        <h1>Browse tenders by location</h1>
-        <p className="loc-intro">Public sector buyers procure locally as well as nationally. Browse tenders by nation and region to find contracts you can realistically deliver, then set alerts for the areas you cover.</p>
+    <div className="tb-middle sb-page solution-page loc-page">
+      <section className="sb-hero construction-hero"><div className="tb-wrap sb-hero-grid"><div>
+        <p className="tb-eyebrow construction-eyebrow"><MapPin size={14} />Tenders by location</p>
+        <h1>Find public sector tenders <span>where you work</span></h1>
+        <p>Public sector buyers procure locally as well as nationally. Browse tenders by nation and region to find contracts you can realistically deliver, then set alerts for the areas you cover.</p>
+        <div className="sb-ctas"><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href={search}><Search size={15} />Search tenders</a></Button></div>
+        <ul className="sb-ticks">{['UK & Ireland coverage', 'Alerts for your patch', 'Local buyer research'].map((x) => <li key={x}><Check size={14} />{x}</li>)}</ul>
+      </div><MapVisual place={uk} eager /></div></section>
+
+      <section className="sb-section"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Search</p><div className="tb-section-head"><h2>Search a nation, region or city</h2><p>Type a place to jump straight to its tender page.</p></div></div>
         <div className="loc-search"><Search size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a nation, region or city" aria-label="Search locations" /></div>
-        {needle && <div className="loc-grid">{matches.length ? matches.map((p) => <PlaceCard key={p.slug} place={p} />) : <p className="loc-muted">No matching location yet.</p>}</div>}
-      </section>
+        {needle && <div className="loc-grid loc-search-results">{matches.length ? matches.map((p) => <PlaceCard key={p.slug} place={p} />) : <p className="loc-muted">No matching location yet.</p>}</div>}
+      </div></section>
+
       {nations().map((n) => (
-        <section key={n.slug} className="loc-band">
+        <section key={n.slug} className="sb-section loc-band"><div className="tb-wrap">
           <div className="loc-band-head"><h2>{n.name}</h2><Link to="/locations/$slug" params={{ slug: n.slug }}>All {n.name} tenders <ArrowRight size={14} /></Link></div>
           <div className="loc-grid">
             {(childrenOf(n.slug).length ? childrenOf(n.slug) : [n]).map((p) => <PlaceCard key={p.slug} place={p} />)}
           </div>
-        </section>
+        </div></section>
       ))}
-      <section className="loc-band"><h2>Why search by location</h2>
+
+      <section className="sb-section"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Why location matters</p><div className="tb-section-head"><h2>Why search by location</h2></div></div>
         <div className="loc-points">
           <div><strong>Local buyers</strong><p>Councils, NHS trusts and housing providers often favour suppliers who can deliver nearby.</p></div>
           <div><strong>Regional frameworks</strong><p>Many contracts are let through regional frameworks with their own timelines and lots.</p></div>
           <div><strong>Workable contracts</strong><p>Focus on work within reach of your team, so every bid is one you can deliver.</p></div>
-        </div></section>
-      <Cta />
+        </div>
+      </div></section>
+
+      <FinalBand />
     </div>
   );
 }
@@ -70,54 +109,67 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
   const examples = examplesFor(place);
   const siblings = parent ? childrenOf(parent.slug).filter((s) => s.slug !== place.slug) : nations().filter((s) => s.slug !== place.slug);
   return (
-    <div className="loc-page">
-      <section className="loc-hero">
+    <div className="tb-middle sb-page solution-page loc-page">
+      <section className="sb-hero construction-hero"><div className="tb-wrap sb-hero-grid"><div>
         <Crumbs trail={trail} />
-        <h1>{place.name} tenders and public sector contracts</h1>
-        <p className="loc-intro">{c.intro}</p>
-        <div className="loc-actions"><Button asChild><a href={trial}>Start free trial</a></Button><Button variant="outline" asChild><a href="https://tenderbase.co.uk/search-tenders">Search tenders</a></Button></div>
-      </section>
+        <p className="tb-eyebrow construction-eyebrow"><MapPin size={14} />{levelLabels[place.level]} tenders</p>
+        <h1><span>{place.name}</span> tenders and contracts</h1>
+        <p>{c.intro}</p>
+        <div className="sb-ctas"><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href={search}><Search size={15} />Search {place.name} tenders</a></Button></div>
+        <ul className="sb-ticks">{[portalsFor(place), 'Local buyer research', 'Email alerts'].map((x) => <li key={x}><Check size={14} />{x}</li>)}</ul>
+      </div><MapVisual place={place} eager /></div></section>
 
-      <section className="loc-band"><h2>Latest {place.name} tenders</h2>
-        <p className="loc-muted">Example notices for illustration. Start a free trial to see live {place.name} tenders.</p>
+      <section className="sb-section loc-band"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="tb-section-head"><h2>Latest {place.name} tenders</h2><p>Start a free trial to see live {place.name} tenders.</p></div></div>
         {examples.length ? <ul className="loc-tenders">{examples.map((t) => (
           <li key={t.id}><div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><NoticeTag>Open</NoticeTag></div><strong>{t.title}</strong><small>{t.buyer} · {t.location} · {t.value} · Closes {t.deadline}</small></li>
-        ))}</ul> : <p className="loc-muted">Sample notices for this area are coming soon.</p>}
-        <Button variant="outline" asChild><a href="https://tenderbase.co.uk/search-tenders">Search all {place.name} tenders <ArrowRight size={14} /></a></Button></section>
+        ))}</ul> : <p className="loc-muted">Notices for this area are coming soon.</p>}
+        <Button variant="outline" asChild><a href={search}>Search all {place.name} tenders <ArrowRight size={14} /></a></Button>
+      </div></section>
 
       {kids.length > 0 && (
-        <section className="loc-band"><h2>Regions in {place.name}</h2><div className="loc-grid">{kids.map((k) => <PlaceCard key={k.slug} place={k} />)}</div></section>
+        <section className="sb-section loc-band"><div className="tb-wrap">
+          <div className="construction-heading"><p className="tb-eyebrow"><span />Browse deeper</p><div className="tb-section-head"><h2>Regions in {place.name}</h2></div></div>
+          <div className="loc-grid">{kids.map((k) => <PlaceCard key={k.slug} place={k} />)}</div>
+        </div></section>
       )}
       {place.areas.length > 0 && (
-        <section className="loc-band"><h2>Key areas</h2><div className="loc-chips">{place.areas.map((a) => <span key={a}>{a}</span>)}</div></section>
+        <section className="sb-section loc-band"><div className="tb-wrap">
+          <div className="construction-heading"><p className="tb-eyebrow"><span />Coverage</p><div className="tb-section-head"><h2>Key areas in {place.name}</h2></div></div>
+          <div className="loc-chips">{place.areas.map((a) => <span key={a}>{a}</span>)}</div>
+        </div></section>
       )}
 
-      <section className="loc-band"><h2>Popular sectors in {place.name}</h2>
-        <div className="loc-chips">{sectors.map((s) => <a key={s} href={`https://tenderbase.co.uk/search-tenders?search_keyword=${encodeURIComponent(`${s} ${place.name}`)}`}>{s}</a>)}</div>
-      </section>
+      <section className="sb-section loc-band"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Sectors</p><div className="tb-section-head"><h2>Popular sectors in {place.name}</h2></div></div>
+        <div className="loc-chips">{sectors.map((s) => <a key={s} href={`${search}?search_keyword=${encodeURIComponent(`${s} ${place.name}`)}`}>{s}</a>)}</div>
+      </div></section>
 
-      <section className="loc-band loc-two">
-        <div><h2><Building2 size={18} /> Top buyers in {place.name}</h2><ul className="loc-list">{c.buyers.map((b) => <li key={b}>{b}</li>)}</ul></div>
-        <div><h2><Bell size={18} /> Procurement insight</h2><ul className="loc-list">{c.insights.map((i) => <li key={i.label}><strong>{i.label}.</strong> {i.text}</li>)}</ul></div>
-      </section>
+      <section className="sb-section loc-band"><div className="tb-wrap loc-two">
+        <div><h2 className="loc-subhead"><Building2 size={18} /> Top buyers in {place.name}</h2><ul className="loc-list">{c.buyers.map((b) => <li key={b}>{b}</li>)}</ul></div>
+        <div><h2 className="loc-subhead"><Bell size={18} /> Procurement insight</h2><ul className="loc-list">{c.insights.map((i) => <li key={i.label}><strong>{i.label}.</strong> {i.text}</li>)}</ul></div>
+      </div></section>
 
-      <section className="loc-band"><h2>How to win tenders in {place.name}</h2><ol className="loc-steps">{c.steps.map((st, i) => <li key={st.title}><span>{i + 1}</span><div><strong>{st.title}</strong><p>{st.text}</p></div></li>)}</ol></section>
-      <section className="loc-band"><h2>{place.name} tenders: FAQs</h2><div className="loc-faq">{c.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>
+      <section className="sb-section loc-band"><div className="tb-wrap">
+        <div className="construction-heading"><p className="tb-eyebrow"><span />Win locally</p><div className="tb-section-head"><h2>How to win tenders in {place.name}</h2></div></div>
+        <ol className="loc-steps">{c.steps.map((st, i) => <li key={st.title}><span>{i + 1}</span><div><strong>{st.title}</strong><p>{st.text}</p></div></li>)}</ol>
+      </div></section>
+
+      <section className="sb-section"><div className="tb-wrap construction-faq-grid">
+        <aside className="construction-faq-aside"><p className="tb-eyebrow"><span />FAQ</p><h2>{place.name} tenders: FAQs</h2>
+          <div className="construction-faq-card"><h3>Still unsure?</h3><p>Talk to us about the sectors and areas you cover, and we will help you set up the right searches and alerts.</p><Button variant="outline" asChild><a href={contact}><CalendarClock size={15} />Book a meeting</a></Button></div>
+        </aside>
+        <div className="solution-faq construction-faq-list">{c.faqs.map((f, i) => <details key={f.q} name="loc-faq"><summary><span className="construction-faq-num">0{i + 1}</span>{f.q}<span aria-hidden="true" /></summary><p>{f.a}</p></details>)}</div>
+      </div></section>
 
       {siblings.length > 0 && (
-        <section className="loc-band"><h2>Nearby locations</h2><div className="loc-grid">{siblings.map((s) => <PlaceCard key={s.slug} place={s} />)}</div></section>
+        <section className="sb-section loc-band"><div className="tb-wrap">
+          <div className="construction-heading"><p className="tb-eyebrow"><span />Keep browsing</p><div className="tb-section-head"><h2>Nearby locations</h2></div></div>
+          <div className="loc-grid">{siblings.map((s) => <PlaceCard key={s.slug} place={s} />)}</div>
+        </div></section>
       )}
-      <Cta place={place.name} />
-    </div>
-  );
-}
 
-function Cta({ place }: { place?: string }) {
-  return (
-    <section className="loc-cta">
-      <h2>Get {place ? `${place} ` : ''}tender alerts</h2>
-      <p>14-day free trial.</p>
-      <Button asChild><a href={trial}>Start free trial</a></Button>
-    </section>
+      <FinalBand place={place.name} />
+    </div>
   );
 }

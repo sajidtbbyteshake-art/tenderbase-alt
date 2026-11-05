@@ -1037,3 +1037,13 @@
   .construction-early-card { padding:20px 18px 20px 70px; }
   .construction-hero { padding:44px 0 56px; }
 }
+
+/* Construction page fixes */
+.construction-float-top { top:-26px; left:-30px; }
+.construction-final-band a.tb-button { background:var(--background); color:var(--primary); }
+.construction-final-band a.tb-button:hover { background:var(--background); color:var(--primary); }
+.construction-faq-list summary { justify-content:flex-start; gap:10px; }
+.construction-faq-list summary>span:last-child { margin-left:auto; }
+.construction-faq-list summary>.construction-faq-num::before,.construction-faq-list summary>.construction-faq-num::after { display:none; }
+.construction-faq-num { width:26px; }
+@media(max-width:900px) { .construction-float-top { left:0; top:-20px; } }

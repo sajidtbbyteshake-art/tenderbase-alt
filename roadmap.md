@@ -23,3 +23,4 @@
 - [x] Connect Construction links and verify page controls and smaller-screen layouts.
 - [x] Refocus Construction on an improved tender list with UK location filters, more sample notices and pagination.
 - [x] Verify filtering, pagination and compact layouts.
+- [x] Rework Construction page to the finalised staging design: staging-style hero with floating chips, explore-by-work-type/location sections, static early-notice cards, side-by-side bid checks, clickable feature list with sticky visual, teal CTA band, numbered FAQ with aside card.

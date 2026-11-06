@@ -27,5 +27,5 @@
 - [x] Restyle location hub and detail pages to match the Construction page design (hero pill, teal accent, ticks, section headings, FAQ aside, teal CTA band).
 - [x] Add per-location map artwork to each location hero (UK, nations, England regions).
 - [x] Verify hub and detail pages on desktop and compact widths.
-- [ ] Complete all five Tender Management subpages from the supplied documents without rewriting copy.
-- [ ] Connect revised menu names and Overview links, and verify the five pages on desktop and mobile.
+- [x] Complete all five Tender Management subpages from the supplied documents without rewriting copy.
+- [x] Connect revised menu names and Overview links, and verify the five pages on desktop and mobile.

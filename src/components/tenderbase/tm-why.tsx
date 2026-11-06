@@ -34,7 +34,7 @@ const items: Item[] = [
 
 function Viz({ i }: { i: number }) {
   if (i === 0) return <div className="tw-viz"><div className="tw-search"><Search size={14} /> Facilities management, North West</div>
-    {[['Open', 'Grounds maintenance framework'], ['Awarded', 'Highways resurfacing works'], ['Closed', 'Office cleaning services']].map(([s, t]) => <div key={t} className="tw-row"><NoticeTag kind={s as 'Open'} /><span>{t}</span><FileText size={14} /></div>)}</div>;
+    {[['Open', 'Grounds maintenance framework'], ['Awarded', 'Highways resurfacing works'], ['Closed', 'Office cleaning services']].map(([s, t]) => <div key={t} className="tw-row"><NoticeTag>{s!}</NoticeTag><span>{t}</span><FileText size={14} /></div>)}</div>;
   if (i === 1) return <div className="tw-viz"><div className="tw-cols">{[['To Engage', 3], ['Nurturing', 2], ['Bid created', 1]].map(([n, c]) => <div key={n as string} className="tw-col"><b>{n}</b>{Array.from({ length: c as number }).map((_, k) => <i key={k} />)}</div>)}</div>
     <div className="tw-chips"><span><FolderKanban size={13} /> Folders</span><span><Users size={13} /> Team</span></div></div>;
   if (i === 2) return <div className="tw-viz">{[[FileText, 'Request Tender Documents'], [PenLine, 'Bid Writing Service'], [Check, 'Bid Review and Compliance Check']].map(([I, t]) => { const C = I as LucideIcon; return <div key={t as string} className="tw-row"><span className="tw-ic"><C size={14} /></span><span>{t as string}</span><em>Add-on</em></div>; })}</div>;

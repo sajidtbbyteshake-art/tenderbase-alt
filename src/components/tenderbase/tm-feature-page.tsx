@@ -14,10 +14,10 @@ type Item = { title: string; copy: string; link?: { text: string; href: string }
 type Section = { label: string; title: string; copy: string; items: Item[]; buttons?: string[]; note?: string };
 const sectionId = (s: Section) => ({ 'What It Fixes': 'benefits', 'How It Works': 'how-it-works', 'Related Features': 'related-features', 'Match Score vs Buyer Score': 'match-vs-buyer' })[s.label] ?? 'key-features';
 
-export function ServiceLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+export function ServiceLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string | undefined }) {
   const [url, hash] = href.split('#');
   const path = paths.find(p => p === url);
-  return path ? <Link to={path} hash={hash} className={className}>{children}</Link> : <a href={href} className={className}>{children}</a>;
+  return path ? <Link to={path} {...(hash ? { hash } : {})} className={className}>{children}</Link> : <a href={href} className={className}>{children}</a>;
 }
 
 function Copy({ text, links }: { text: string; links: Record<string, string> }) {

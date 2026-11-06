@@ -15,7 +15,7 @@ export function FeatureVisual({ kind, compact = false, index = 0 }: { kind: Feat
       {!compact && <><div className="tf-connector"><Sparkles size={13} /><span>Filters set</span><Check size={13} /></div><Result title="IT support services" match="Excellent" /><Result title="Managed technology services" match="Good" /><div className="tf-bottom"><Check size={13} />Keywords · Location · Buyer · Deadline</div></>}
     </div>}
     {kind === 'scoring' && <div className="tf-score-viz">
-      {(compact ? [(['Excellent', 'Good', 'Potential'] as const)[index % 3]] : ['Excellent', 'Good', 'Potential'] as const).map(match => <div className="tf-score-row" key={match}><div><b>{compact ? 'Profile match' : ({ Excellent: 'IT support services', Good: 'Digital workplace support', Potential: 'Technology consultancy' })[match]}</b><div className="tf-score-meter" data-m={match}><i /></div></div><span className="tm-match" data-m={match}>{match}</span></div>)}
+      {(compact ? [(['Excellent', 'Good', 'Potential'] as const)[index % 3] ?? 'Excellent'] : ['Excellent', 'Good', 'Potential'] as const).map(match => <div className="tf-score-row" key={match}><div><b>{compact ? 'Profile match' : ({ Excellent: 'IT support services', Good: 'Digital workplace support', Potential: 'Technology consultancy' })[match]}</b><div className="tf-score-meter" data-m={match}><i /></div></div><span className="tm-match" data-m={match}>{match}</span></div>)}
       {!compact && <div className="tf-criteria">{['Services', 'Location', 'Industry', 'Capabilities'].map(t => <span key={t}><Check size={13} />{t}</span>)}</div>}
     </div>}
     {kind === 'saved' && <div className="tf-saved-viz">

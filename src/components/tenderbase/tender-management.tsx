@@ -14,47 +14,53 @@ function Head({ title, copy }: { title: string; copy?: string }) {
   return <div className="tm-head"><h2>{title}</h2>{copy && <p>{copy}</p>}</div>;
 }
 
-function HeroBoard() {
-  const rows = [
-    { t: 'Highways maintenance framework', m: 'Excellent', s: 'Open' as const },
-    { t: 'Digital records platform', m: 'Good', s: 'PIN' as const },
-    { t: 'School estate refurbishment', m: 'Potential', s: 'Pipeline' as const },
-  ];
-  return <div className="tm-board" aria-hidden="true">
-    <div className="tm-board-search"><Search size={15} /><span>Road resurfacing work in the North West</span><Sparkles size={15} /></div>
-    <div className="tm-board-rows">{rows.map(r => <div key={r.t} className="tm-board-row"><div><strong>{r.t}</strong><small><NoticeTag>{r.s}</NoticeTag></small></div><span className="tm-match" data-m={r.m}>{r.m}</span></div>)}</div>
-    <div className="tm-board-foot"><span><FolderKanban size={14} />Shortlist · 3</span><span><ListTodo size={14} />Tasks · 5 due</span></div>
+const Bar = ({ w }: { w: number }) => <i className="tm-bar" style={{ width: `${w}%` }} />;
+
+function ToolViz({ i }: { i: number }) {
+  if (i === 0) return <div className="tv-stack">
+    <div className="tv-search"><Search size={12} /><Bar w={60} /><Sparkles size={12} /></div>
+    {[['Excellent', 'Today'], ['Good', '3 days'], ['Potential', 'Month']].map(([m, d]) => <div key={m} className="tv-row"><span className="tv-dot" data-m={m} /><div><Bar w={70} /><Bar w={45} /></div><small>{d}</small></div>)}
+  </div>;
+  if (i === 1) return <div className="tv-stack">
+    {[['Excellent', 92], ['Good', 74], ['Potential', 51]].map(([m, s]) => <div key={m} className="tv-row"><div style={{ flex: 1 }}><Bar w={60} /><div className="tv-meter"><i style={{ width: `${s}%` }} data-m={m} /></div></div><span className="tm-match" data-m={m}>{m}</span></div>)}
+  </div>;
+  if (i === 2) return <div className="tv-stack">
+    <div className="tv-row"><Bookmark size={13} className="tv-ic" /><div><Bar w={65} /></div><small>Daily</small></div>
+    <div className="tv-row"><Bookmark size={13} className="tv-ic" /><div><Bar w={50} /></div><small>Weekly</small></div>
+    <div className="tv-alert"><Bell size={13} />3 new matches</div>
+  </div>;
+  if (i === 3) return <div className="tv-pipe">
+    {(['PIN', 'Pipeline', 'Pre-Tender', 'Open'] as const).map((s, k) => <div key={s} className="tv-pstep" data-on={k < 3}><NoticeTag>{s}</NoticeTag></div>)}
+  </div>;
+  if (i === 4) return <div className="tv-phone">
+    <span className="tv-notch" />
+    {['Email', 'WhatsApp', 'CRM'].map(c => <div key={c} className="tv-note"><Bell size={11} /><div><b>{c}</b><Bar w={80} /></div></div>)}
+  </div>;
+  return <div className="tv-kanban">
+    {['To do', 'In progress', 'Done'].map((c, k) => <div key={c} className="tv-col"><small data-k={k}>{c}</small>{Array.from({ length: 3 - k }).map((_, n) => <div key={n} className="tv-task"><Bar w={80} /><Bar w={50} /></div>)}</div>)}
   </div>;
 }
 
 export function TenderManagement() {
-  const [tool, setTool] = useState(0);
   const [faq, setFaq] = useState(0);
-  const T = tm.tools.items[tool]!;
-  const ActiveIcon = toolIcons[tool]!;
   return <div className="tm">
-    <section className="tm-hero"><div className="tb-wrap tm-hero-grid">
-      <div>
-        <span className="tm-pill">Tender management</span>
-        <h1>{tm.hero.title}</h1>
-        <p className="tm-lead">{tm.hero.copy}</p>
-        <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
-        <div className="tm-ctas">{tm.hero.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'default'} asChild><a href={a.href}>{a.text}{!i && <ArrowRight size={16} />}</a></Button>)}</div>
-        <p className="tm-note">{tm.hero.note}</p>
-      </div>
-      <HeroBoard />
+    <section className="tm-hero tm-hero-c"><div className="tb-wrap">
+      <span className="tm-pill">Tender management</span>
+      <h1>{tm.hero.title}</h1>
+      <p className="tm-lead">{tm.hero.copy}</p>
+      <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
+      <div className="tm-ctas">{tm.hero.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'default'} asChild><a href={a.href}>{a.text}{!i && <ArrowRight size={16} />}</a></Button>)}</div>
+      <p className="tm-note">{tm.hero.note}</p>
+      <nav className="tm-jump" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['Why us', '#why-tenderbase'], ['FAQ', '#faqs']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
     </div></section>
 
-    <section className="tm-sec"><div className="tb-wrap">
+    <section className="tm-sec" id="tools"><div className="tb-wrap">
       <Head title={tm.tools.title} copy={tm.tools.copy} />
-      <div className="tm-tools">
-        <div className="tm-tool-list" role="tablist" aria-label="Tender management tools">{tm.tools.items.map((t, i) => { const I = toolIcons[i]!; return <button key={t.title} role="tab" aria-selected={tool === i} onClick={() => setTool(i)} className="tm-tool-tab"><I size={17} /><span>{t.title}</span></button>; })}</div>
-        <div className="tm-tool-panel" role="tabpanel" key={tool}>
-          <span className="tm-badge"><ActiveIcon size={20} /></span>
-          <h3>{T.title}</h3><p>{T.copy}</p>
-          <a className="tm-link" href={T.href}>{T.link}<ArrowUpRight size={15} /></a>
-        </div>
-      </div>
+      <div className="tm-grid6">{tm.tools.items.map((t, i) => <article key={t.title} className="tm-tcard">
+        <div className="tm-tviz" aria-hidden="true"><ToolViz i={i} /></div>
+        <h3>{t.title}</h3><p>{t.copy}</p>
+        <Button asChild size="sm"><a href={t.href}>Learn more</a></Button>
+      </article>)}</div>
     </div></section>
 
     <section className="tm-sec tm-soft" id="workspace"><div className="tb-wrap">

@@ -22,7 +22,7 @@ function HeroBoard() {
   ];
   return <div className="tm-board" aria-hidden="true">
     <div className="tm-board-search"><Search size={15} /><span>Road resurfacing work in the North West</span><Sparkles size={15} /></div>
-    <div className="tm-board-rows">{rows.map(r => <div key={r.t} className="tm-board-row"><div><strong>{r.t}</strong><small><NoticeTag value={r.s} /></small></div><span className="tm-match" data-m={r.m}>{r.m}</span></div>)}</div>
+    <div className="tm-board-rows">{rows.map(r => <div key={r.t} className="tm-board-row"><div><strong>{r.t}</strong><small><NoticeTag>{r.s}</NoticeTag></small></div><span className="tm-match" data-m={r.m}>{r.m}</span></div>)}</div>
     <div className="tm-board-foot"><span><FolderKanban size={14} />Shortlist · 3</span><span><ListTodo size={14} />Tasks · 5 due</span></div>
   </div>;
 }

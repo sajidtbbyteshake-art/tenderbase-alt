@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
+import { Route as ServicesTenderManagementRouteImport } from './routes/services.tender-management'
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
@@ -37,6 +38,12 @@ const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
   path: '/sectors/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesTenderManagementRoute =
+  ServicesTenderManagementRouteImport.update({
+    id: '/services/tender-management',
+    path: '/services/tender-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SolutionsBidManagersRoute = SolutionsBidManagersRouteImport.update({
   id: '/solutions/bid-managers',
   path: '/solutions/bid-managers',
@@ -59,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
@@ -98,6 +109,7 @@ export interface FileRouteTypes {
     | '/'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
@@ -107,6 +119,7 @@ export interface FileRouteTypes {
     | '/'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
@@ -117,6 +130,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
+  ServicesTenderManagementRoute: typeof ServicesTenderManagementRoute
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
@@ -153,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tender-management': {
+      id: '/services/tender-management'
+      path: '/services/tender-management'
+      fullPath: '/services/tender-management'
+      preLoaderRoute: typeof ServicesTenderManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions/bid-managers': {
       id: '/solutions/bid-managers'
       path: '/solutions/bid-managers'
@@ -181,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
+  ServicesTenderManagementRoute: ServicesTenderManagementRoute,
   SolutionsBidManagersRoute: SolutionsBidManagersRoute,
   SolutionsSalesAndBusinessDevelopmentRoute:
     SolutionsSalesAndBusinessDevelopmentRoute,

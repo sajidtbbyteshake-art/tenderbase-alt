@@ -1,0 +1,815 @@
+{
+  "search": {
+    "slug": "advanced-tender-search",
+    "label": "Advanced AI Tender Search",
+    "kind": "search",
+    "metaTitle": "AI Tender Search for UK & Ireland Public Contracts | Tenderbase",
+    "metaDescription": "Search UK and Ireland tenders in plain English. Tenderbase AI sets the location, date and buyer filters for you, so matching contracts surface faster.",
+    "hero": {
+      "title": "Find the Right Tenders in One Sentence With AI Tender Search",
+      "copy": "Type what you're looking for, the way you'd say it out loud. The AI reads your sentence, sets the filters and returns the tenders that match.",
+      "points": [
+        "Plain English, with no special terms or codes needed",
+        "Location, dates, keywords and buyers set for you",
+        "Catches tenders that buyers word differently",
+        "Up to 2x faster than filtering by hand"
+      ],
+      "buttons": [
+        "Start Free Trial",
+        "Book a Demo"
+      ],
+      "note": "14-day free trial. No payment today."
+    },
+    "sections": [
+      {
+        "label": "What It Fixes",
+        "items": [
+          {
+            "title": "Rigid Keyword Matching",
+            "copy": "Traditional tender search only matches your exact words, so you end up scrolling past hundreds of irrelevant listings. Tenderbase AI reads what you mean instead, and the results stay close to what you asked for."
+          },
+          {
+            "title": "Endless Filter Boxes",
+            "copy": "Ticking boxes for region, dates and buyer, then starting over with new criteria, eats into the day. Type one sentence, and the AI sets every filter in a single pass."
+          },
+          {
+            "title": "Tenders Worded Differently",
+            "copy": "One buyer writes \"grounds maintenance\", another writes \"landscaping services\". The search knows buyers describe the same job in different ways, so contracts that standard keyword search would miss still reach you."
+          },
+          {
+            "title": "Not Knowing the Jargon Yet",
+            "copy": "New to tendering and unsure which CPV code or term to use? You don't need either to begin. Anyone can search well from day one, with no training needed."
+          }
+        ],
+        "title": "The Search Problems AI Tender Search Was Built to Fix",
+        "copy": "Most tender searches go wrong in the same few places. Once the search understands what you mean, each one goes away."
+      },
+      {
+        "label": "How It Works",
+        "items": [
+          {
+            "title": "1. You Type It Your Way",
+            "copy": "Write the search the way you'd describe it to a colleague. There are no codes, special words or search operators to learn first."
+          },
+          {
+            "title": "2. The AI Reads Your Sentence",
+            "copy": "It picks out the service, the place, the type of buyer and the timing. Then it ticks the right filter boxes for you."
+          },
+          {
+            "title": "3. The Filters Are Set",
+            "copy": "\"Kent\" becomes a location filter, \"councils\" becomes a buyer filter, and \"closing next month\" turns into real calendar dates."
+          },
+          {
+            "title": "4. You Refine in Seconds",
+            "copy": "Add a few more words to narrow your results, or adjust any filter by hand. Happy with what you see? Save the search so it runs again tomorrow."
+          }
+        ],
+        "title": "How AI Tender Search Turns One Sentence Into the Right Filters",
+        "copy": "Take a search like \"IT support for councils in Kent, closing next month\". Here's what the AI does with it."
+      },
+      {
+        "label": "What the Search Understands",
+        "items": [
+          {
+            "title": "Plain English Input",
+            "copy": "Just type what you need. You don't have to know procurement terms or complex search syntax to find relevant public sector tenders."
+          },
+          {
+            "title": "Contextual Dates",
+            "copy": "Write deadlines naturally, like \"closing next month\" or \"published this week\". The search works out the exact calendar dates for you."
+          },
+          {
+            "title": "Smart Location",
+            "copy": "Name any city, county or region in your sentence. The search maps that area and keeps your results inside it."
+          },
+          {
+            "title": "Buyer Targeting",
+            "copy": "Looking for one organisation? Type a council or buyer name, and the results filter straight to that contracting authority."
+          },
+          {
+            "title": "One Query, Every Criterion",
+            "copy": "There's no need to run separate searches for each location, date range or buyer. A single query brings every matching opportunity together."
+          },
+          {
+            "title": "Full Filter Control",
+            "copy": "Want to go further? Fine-tune by tender text, CPV code, value, status, lifecycle, date, location, buyer or supplier at any point."
+          }
+        ],
+        "title": "Six Things AI Tender Search Understands for You",
+        "copy": "Each one removes a step you'd otherwise do by hand. Together, they give you a fuller view of the market from a single search bar."
+      },
+      {
+        "label": "Related Features",
+        "items": [
+          {
+            "title": "Tender Scoring System",
+            "copy": "Every match carries an Excellent, Good or Potential Match badge, so you know which result to open first.",
+            "link": {
+              "text": "See how tender scoring works",
+              "href": "/services/tender-management/tender-scoring-system"
+            }
+          },
+          {
+            "title": "Saved Searches and Alerts",
+            "copy": "Keep the searches you run often, and get an email when new tenders match them.",
+            "link": {
+              "text": "Set up saved searches",
+              "href": "/services/tender-management/saved-search-tenders-alert"
+            }
+          },
+          {
+            "title": "PIN and Pipeline Tracking",
+            "copy": "Look beyond live tenders to early notices and framework renewals that are still on the way.",
+            "link": {
+              "text": "Track PINs and renewals",
+              "href": "/services/tender-management/track-pin-pipeline"
+            }
+          },
+          {
+            "title": "Tender Alert Service",
+            "copy": "Prefer not to search at all? Let your business profile bring matching tenders to you instead.",
+            "link": {
+              "text": "Explore the Tender Alert Service",
+              "href": "/services/tender-management/tender-alerts-service"
+            }
+          }
+        ],
+        "title": "Pair AI Tender Search With the Rest of the Software",
+        "copy": "Search is where most tenders start. These tools take over once the results come in.",
+        "note": "See all the tools in our tender management software"
+      },
+      {
+        "label": "Final CTA",
+        "items": [],
+        "title": "Stop Ticking Filter Boxes. Start Finding Tenders.",
+        "copy": "Type one sentence and watch the filters set themselves. Your 14-day free trial starts today, with no payment needed.",
+        "buttons": [
+          "Try AI Tender Search Free",
+          "Book a Demo"
+        ],
+        "note": "Not ready yet? Search live tenders and see what's out there."
+      }
+    ],
+    "inlineLinks": {
+      "Save the search": "/services/tender-management/saved-search-tenders-alert",
+      "AI tender search": "/services/tender-management/advanced-tender-search",
+      "organise in your tender workspace": "/services/tender-management#workspace",
+      "bid/no-bid decision support": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision",
+      "Frameworks": "https://tenderbase.co.uk/resources/how-do-framework-agreements-work/",
+      "Dynamic Purchasing Systems": "https://tenderbase.co.uk/resources/dps-vs-dynamic-market-what-uk-irish-suppliers-need-to-know-under-the-new-procurement-rules/",
+      "connect WhatsApp or a CRM": "/services/tender-management#workspace",
+      "Search live tenders": "https://tenderbase.co.uk/search-tenders"
+    }
+  },
+  "scoring": {
+    "slug": "tender-scoring-system",
+    "label": "Tender Scoring System",
+    "kind": "scoring",
+    "metaTitle": "Tender Scoring System: See Which Tenders Fit You | Tenderbase",
+    "metaDescription": "Tenderbase scores every matching UK and Ireland tender as an Excellent, Good or Potential Match, so you know which ones deserve your bid time.",
+    "hero": {
+      "title": "A Tender Scoring System That Shows Which Tenders Are Worth Your Time",
+      "copy": "Every matching tender is checked against your business profile and given a clear badge. You see the strongest fits first, without opening dozens of notices.",
+      "points": [
+        "An Excellent, Good or Potential Match on every matching tender",
+        "Scored as soon as a tender reaches the platform",
+        "Clear reasons behind every badge",
+        "Scores that update when your profile changes"
+      ],
+      "buttons": [
+        "Start Free Trial",
+        "Book a Demo"
+      ],
+      "note": "14-day free trial. No payment today."
+    },
+    "sections": [
+      {
+        "label": "What It Fixes",
+        "items": [
+          {
+            "title": "Results Full of Noise",
+            "copy": "Broad searches bring back tenders that were never meant for you, even with AI tender search doing the filtering. Match badges show at a glance which ones fit, so the rest can wait."
+          },
+          {
+            "title": "Reading Notices Just to Rule Them Out",
+            "copy": "Opening tender documents only to learn a contract isn't right costs hours you don't get back. The score tells you where a tender stands before you open it."
+          },
+          {
+            "title": "Proposals for the Wrong Contracts",
+            "copy": "Writing a bid for a tender that was never a good fit drains time and budget. Start with your Excellent Matches, and your bid hours go where the fit is strongest."
+          },
+          {
+            "title": "Results You Can't Explain",
+            "copy": "When a tender turns up with no clear reason, it's hard to trust the rest of the list. Each badge shows why the tender scored the way it did."
+          }
+        ],
+        "title": "What Changes When Every Tender Comes With a Match Score",
+        "copy": "Without a score, every tender looks the same until you've read it. Here's what that costs, and what the score changes."
+      },
+      {
+        "label": "How It Works",
+        "items": [
+          {
+            "title": "1. Your Profile Sets the Benchmark",
+            "copy": "Your industry, services, location and business capabilities tell the system what a good fit looks like for you."
+          },
+          {
+            "title": "2. Each New Tender Is Checked",
+            "copy": "As a tender arrives on the platform, its requirements are compared against your profile, one criterion at a time."
+          },
+          {
+            "title": "3. A Colour-Coded Badge Is Added",
+            "copy": "The tender is tagged Excellent, Good or Potential Match, in a colour you can spot in any list. Then you can scan hundreds of tenders in seconds."
+          },
+          {
+            "title": "4. Scores Keep Up With Your Business",
+            "copy": "Add a new service or change your location, and your scores update straight away to reflect the profile you have now."
+          }
+        ],
+        "title": "How the Tender Scoring System Rates Each Tender",
+        "copy": "Scoring runs in the background from the moment a tender reaches Tenderbase. Here's what happens before it lands in your results."
+      },
+      {
+        "label": "The Three Match Levels",
+        "items": [
+          {
+            "title": "Excellent Match: Your Top Priority",
+            "copy": "The tender closely aligns with your industry, services, location and other key requirements. Review these first, because they're the strongest fits you have."
+          },
+          {
+            "title": "Good Match: Worth a Proper Look",
+            "copy": "The tender meets most of your key criteria and looks promising. Check the requirements against your capabilities before you commit time to it."
+          },
+          {
+            "title": "Potential Match: Read Before You Decide",
+            "copy": "There's some alignment, and the tender could still be worthwhile. Read the requirements carefully, then decide whether to pursue it or move on."
+          },
+          {
+            "title": "The Reasons Behind Every Badge",
+            "copy": "Each score shows which of your criteria matched, so nothing feels like guesswork. Your Excellent and Good Matches soon become a ready-made shortlist you can organise in your tender workspace."
+          }
+        ],
+        "title": "What Excellent, Good and Potential Match Mean for You",
+        "copy": "Each level tells you how closely a tender fits your profile, and what your next step should be."
+      },
+      {
+        "label": "Match Score vs Buyer Score",
+        "items": [
+          {
+            "title": "What Your Match Score Tells You",
+            "copy": "Your match score rates how well a tender fits your business before you bid. It helps you decide which opportunities deserve your time and effort."
+          },
+          {
+            "title": "What the Buyer's Score Decides",
+            "copy": "After submission, the contracting authority scores each bid against its published award criteria, usually weighing quality and price. If you're unsure a tender is worth bidding for, our bid/no-bid decision support can help you decide."
+          }
+        ],
+        "title": "Your Match Score Is Not the Buyer's Evaluation Score",
+        "copy": "\"Tender scoring\" can mean two different things. Knowing which is which helps you use your match score well."
+      },
+      {
+        "label": "Related Features",
+        "items": [
+          {
+            "title": "Advanced AI Tender Search",
+            "copy": "Describe the work you want in plain English, then see the match score on every result.",
+            "link": {
+              "text": "Explore Advanced AI Tender Search",
+              "href": "/services/tender-management/advanced-tender-search"
+            }
+          },
+          {
+            "title": "Saved Searches and Alerts",
+            "copy": "Save the searches you rely on, and get an email when new tenders match your filters.",
+            "link": {
+              "text": "Set up saved searches",
+              "href": "/services/tender-management/saved-search-tenders-alert"
+            }
+          },
+          {
+            "title": "PIN and Pipeline Tracking",
+            "copy": "Spot tenders before they go live, so you can check the fit while there's still time to prepare.",
+            "link": {
+              "text": "Track PINs and renewals",
+              "href": "/services/tender-management/track-pin-pipeline"
+            }
+          },
+          {
+            "title": "Tender Alert Service",
+            "copy": "Let your business profile bring matching tenders straight to you, without building a single search.",
+            "link": {
+              "text": "Explore the Tender Alert Service",
+              "href": "/services/tender-management/tender-alerts-service"
+            }
+          }
+        ],
+        "title": "Pair Tender Scoring With the Rest of the Software",
+        "copy": "Scores work best when the right tenders reach you in the first place. These tools make sure they do."
+      },
+      {
+        "label": "Final CTA",
+        "items": [],
+        "title": "Find Out Which Tenders Are Worth Bidding For",
+        "copy": "Set up your profile, and every matching tender arrives with its score. Start your 14-day free trial today, with no payment needed.",
+        "buttons": [
+          "See Your Match Scores Free",
+          "Book a Demo"
+        ],
+        "note": "Want to see scoring on tenders from your own sector? Book a demo, and we'll show you."
+      }
+    ],
+    "inlineLinks": {
+      "Save the search": "/services/tender-management/saved-search-tenders-alert",
+      "AI tender search": "/services/tender-management/advanced-tender-search",
+      "organise in your tender workspace": "/services/tender-management#workspace",
+      "bid/no-bid decision support": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision",
+      "Frameworks": "https://tenderbase.co.uk/resources/how-do-framework-agreements-work/",
+      "Dynamic Purchasing Systems": "https://tenderbase.co.uk/resources/dps-vs-dynamic-market-what-uk-irish-suppliers-need-to-know-under-the-new-procurement-rules/",
+      "connect WhatsApp or a CRM": "/services/tender-management#workspace",
+      "Search live tenders": "https://tenderbase.co.uk/search-tenders"
+    }
+  },
+  "saved": {
+    "slug": "saved-search-tenders-alert",
+    "label": "Saved Searches & Alerts",
+    "kind": "saved",
+    "metaTitle": "Saved Tender Searches and Custom Tender Alerts | Tenderbase",
+    "metaDescription": "Save any tender search in one click and get email alerts when new UK and Ireland tenders match. Unlimited searches, with value and location limits.",
+    "hero": {
+      "title": "Saved Tender Searches and Custom Alerts That Keep Watching for You",
+      "copy": "With work to deliver and bids to write, daily portal checks are often the first thing to slip. A saved search does that checking for you, then sends new matches to your inbox.",
+      "points": [
+        "Save any search in one click",
+        "As many saved searches as you need",
+        "Location and value limits on every search",
+        "Pause, edit or delete alerts at any time"
+      ],
+      "buttons": [
+        "Start Free Trial",
+        "Book a Demo"
+      ],
+      "note": "14-day free trial. No payment today."
+    },
+    "sections": [
+      {
+        "label": "What It Fixes",
+        "items": [
+          {
+            "title": "Same Portals, Same Keywords, Every Morning",
+            "copy": "You open the same portals, type the same keywords and scroll the same lists. Most days, all that effort turns up nothing new. Save the search once, and Tenderbase keeps running it for you."
+          },
+          {
+            "title": "The Tender You Found a Week Too Late",
+            "copy": "In your busiest week, there's no time to check for new tenders. That's exactly when the one that suited you opens and closes unseen. Email alerts flag new matches as they're published, so a busy week no longer means a missed tender."
+          },
+          {
+            "title": "Results Full of Work You'd Never Bid For",
+            "copy": "A tender three counties away. A contract ten times your size. Results like these bury the work you'd actually bid for. Value and location limits filter them out, so every alert is a contract you could take on."
+          },
+          {
+            "title": "More Tenders When You Can't Take Any On",
+            "copy": "When you're already stretched, every new alert adds pressure. Rather than ignoring them, pause your alerts with one click. Then switch them back on when you're ready for more work."
+          }
+        ],
+        "title": "The Daily Search Problems Saved Searches Put an End To",
+        "copy": "If any of these sound like your week, a saved search was built for you."
+      },
+      {
+        "label": "How It Works",
+        "items": [
+          {
+            "title": "1. Run the Search You Need",
+            "copy": "Start with the keywords, location, deadline and value that suit your business. If you'd rather not set filters, describe the work in plain English with AI tender search."
+          },
+          {
+            "title": "2. Save It With One Click",
+            "copy": "When the results look right, save that exact search in one click. From then on, you won't need to enter those filters again."
+          },
+          {
+            "title": "3. Get an Email When New Tenders Match",
+            "copy": "Tenderbase checks each new tender against your saved filters. When one matches, an email lands in your inbox."
+          },
+          {
+            "title": "4. Adjust It as Your Business Grows",
+            "copy": "Your saved searches can change as your business does. Edit the keywords when you add a service, pause alerts in busy spells or delete a search you've outgrown."
+          }
+        ],
+        "title": "How a Saved Search Turns Into Tender Alerts",
+        "copy": "It takes one search and a single click. After that, Tenderbase keeps watching for you."
+      },
+      {
+        "label": "What You Can Save",
+        "items": [
+          {
+            "title": "One-Click Save",
+            "copy": "Whether you search by keyword, location or deadline, one click saves that exact search. It then stays in your list, ready to reopen whenever you need it."
+          },
+          {
+            "title": "Unlimited Saved Searches",
+            "copy": "There's no limit on how many searches you save, so each one can have its own focus. Set one for council contracts, another for high-value work and one for each service."
+          },
+          {
+            "title": "Location Filtering",
+            "copy": "Save searches by region, by city or around your business. That way, every alert comes from an area you actually cover."
+          },
+          {
+            "title": "Budget and Value Limits",
+            "copy": "Set a minimum and maximum value for each search. Anything too small or too large for your business then stays out of your alerts."
+          },
+          {
+            "title": "Email Alerts for New Matches",
+            "copy": "Each saved search can email you when a new tender matches. So you'll often know about it before you've even logged in."
+          },
+          {
+            "title": "Easy Alert Management",
+            "copy": "All your searches and alerts sit on one screen. From there, you can pause, restart, edit or delete any of them with a click."
+          }
+        ],
+        "title": "Six Ways to Shape Your Saved Searches and Alerts",
+        "copy": "Mix these settings to build alerts around the way you bid."
+      },
+      {
+        "label": "Related Features",
+        "items": [
+          {
+            "title": "Advanced AI Tender Search",
+            "copy": "Describe what you need in one plain English sentence. Then save that search, and it keeps running for you.",
+            "link": {
+              "text": "Explore Advanced AI Tender Search",
+              "href": "/services/tender-management/advanced-tender-search"
+            }
+          },
+          {
+            "title": "Tender Scoring System",
+            "copy": "Every tender your searches find carries a match badge. That badge tells you which one to open first.",
+            "link": {
+              "text": "See how tender scoring works",
+              "href": "/services/tender-management/tender-scoring-system"
+            }
+          },
+          {
+            "title": "PIN and Pipeline Tracking",
+            "copy": "Follow early notices and renewals before they're published. Spotting them early leaves you time to plan the work.",
+            "link": {
+              "text": "Track PINs and renewals",
+              "href": "/services/tender-management/track-pin-pipeline"
+            }
+          },
+          {
+            "title": "Tender Alert Service",
+            "copy": "Rather not build searches at all? Then let your business profile bring matching tenders to you.",
+            "link": {
+              "text": "Explore the Tender Alert Service",
+              "href": "/services/tender-management/tender-alerts-service"
+            }
+          }
+        ],
+        "title": "Pair Saved Searches With the Rest of the Software",
+        "copy": "Saved searches keep new tenders coming your way. These tools help you judge them and plan ahead."
+      },
+      {
+        "label": "Final CTA",
+        "items": [],
+        "title": "Never Run the Same Tender Search Twice",
+        "copy": "Tomorrow's new tenders can be waiting in your inbox, already matched to your area and budget. All it takes is one saved search, and your 14-day free trial starts today with no payment.",
+        "buttons": [
+          "Save Your First Search Free",
+          "Book a Demo"
+        ],
+        "note": "Not sure which filters to start with? Book a demo, and we'll show you."
+      }
+    ],
+    "inlineLinks": {
+      "Save the search": "/services/tender-management/saved-search-tenders-alert",
+      "AI tender search": "/services/tender-management/advanced-tender-search",
+      "organise in your tender workspace": "/services/tender-management#workspace",
+      "bid/no-bid decision support": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision",
+      "Frameworks": "https://tenderbase.co.uk/resources/how-do-framework-agreements-work/",
+      "Dynamic Purchasing Systems": "https://tenderbase.co.uk/resources/dps-vs-dynamic-market-what-uk-irish-suppliers-need-to-know-under-the-new-procurement-rules/",
+      "connect WhatsApp or a CRM": "/services/tender-management#workspace",
+      "Search live tenders": "https://tenderbase.co.uk/search-tenders"
+    }
+  },
+  "pipeline": {
+    "slug": "track-pin-pipeline",
+    "label": "PIN & Pipeline Tracking",
+    "kind": "pipeline",
+    "metaTitle": "PIN Tracking and Procure Pipeline Alerts | Tenderbase",
+    "metaDescription": "Track prior information notices, frameworks and DPS renewals on one dashboard. Get an email when a PIN goes live and reminders months before contracts end.",
+    "hero": {
+      "title": "PIN and Pipeline Tracking That Shows You Tenders Before They Go Live",
+      "copy": "Buyers often signal a purchase long before the tender is published. PIN and Pipeline Tracking catches those signals, so you hear about them while there's still time to prepare.",
+      "points": [
+        "An email when a tracked PIN becomes a live tender",
+        "Framework and DPS dates on one dashboard",
+        "Reminders months before renewals and contract expiry",
+        "Only the PINs that fit your business"
+      ],
+      "buttons": [
+        "Start Free Trial",
+        "Book a Demo"
+      ],
+      "note": "14-day free trial. No payment today."
+    },
+    "sections": [
+      {
+        "label": "What It Fixes",
+        "items": [
+          {
+            "title": "The Tender Was Live Before You Knew It Existed",
+            "copy": "You find a contract that suits you, with ten days left on the clock. By then, there's barely time to pull a strong bid together. Tracking the PIN means you hear about it before the tender is even published."
+          },
+          {
+            "title": "A Renewal on Your Own Contract Slipped Past",
+            "copy": "Losing a contract you already hold hurts most when you didn't see the renewal coming. Reminders arrive months before it ends, so you're ready when it goes back out to tender."
+          },
+          {
+            "title": "Framework Dates Living in a Spreadsheet",
+            "copy": "Frameworks and DPS run for years, so their dates end up scattered across calendars and tracking sheets. Those sheets fall out of date the moment someone forgets them. The pipeline dashboard keeps every date in one view and manages them for you."
+          },
+          {
+            "title": "No Time to Plan Your Resources",
+            "copy": "When a contract appears with no warning, you can't line up people or partners in time. Seeing it months ahead changes that, because you can talk to buyers and build your team early."
+          }
+        ],
+        "title": "The Timing Problems PIN and Pipeline Tracking Solves",
+        "copy": "Most missed tenders aren't missed because nobody looked. They're missed because nobody looked early enough."
+      },
+      {
+        "label": "How It Works",
+        "items": [
+          {
+            "title": "1. Tenderbase Scans Notices Daily",
+            "copy": "Every day, the platform checks public sector notices for new PINs, frameworks and DPS. It then follows each PIN's progress automatically."
+          },
+          {
+            "title": "2. You Choose What to Track",
+            "copy": "Pick the PINs that fit your business and track them with one click. The ones that don't fit stay out of your way."
+          },
+          {
+            "title": "3. You Hear When a PIN Goes Live",
+            "copy": "When a tracked PIN becomes a live, open tender, Tenderbase emails you. Since you already know the opportunity, you can move straight to preparing."
+          },
+          {
+            "title": "4. Key Dates Land on Your Calendar",
+            "copy": "Framework and DPS start and end dates appear on your pipeline page in calendar form. From there, set a reminder months ahead of any date that matters."
+          }
+        ],
+        "title": "How PIN and Pipeline Tracking Keeps You Ahead",
+        "copy": "Tenderbase scans public sector notices every day. Here's what happens once it finds something relevant to you."
+      },
+      {
+        "label": "What You Can Track",
+        "items": [
+          {
+            "title": "What a PIN Tells You",
+            "copy": "A prior information notice is a buyer saying, \"We plan to buy this soon.\" Tracking it gives you an early look at the work before the formal tender appears."
+          },
+          {
+            "title": "PIN-to-Tender Alerts",
+            "copy": "Each PIN you track is watched until it turns into a live tender. At that point, an email lets you know it's open."
+          },
+          {
+            "title": "Frameworks and DPS in One View",
+            "copy": "Frameworks and Dynamic Purchasing Systems are large, multi-year agreements. Your dashboard shows each one's date range, so you can see what's coming up."
+          },
+          {
+            "title": "A Calendar for Procurement Dates",
+            "copy": "Complex procurement dates are laid out in an easy-to-read calendar. Instead of piecing the months together yourself, you see them at a glance."
+          },
+          {
+            "title": "Custom Countdowns",
+            "copy": "Set an email reminder months before a framework, DPS or contract ends. Because you choose the timing, it fits how long your bids take to prepare."
+          },
+          {
+            "title": "Expiring Contracts",
+            "copy": "Tenderbase monitors contracts nearing expiry across the UK and Ireland, including the ones you already hold. That way, a renewal never takes you by surprise."
+          }
+        ],
+        "title": "Everything PIN and Pipeline Tracking Keeps in View",
+        "copy": "From early notices to multi-year agreements, each part covers a different stage of the buying cycle."
+      },
+      {
+        "label": "Related Features",
+        "items": [
+          {
+            "title": "Advanced AI Tender Search",
+            "copy": "Not every opportunity starts with a PIN. For tenders already live, describe what you need in plain English and let the search set the filters.",
+            "link": {
+              "text": "Explore Advanced AI Tender Search",
+              "href": "/services/tender-management/advanced-tender-search"
+            }
+          },
+          {
+            "title": "Tender Scoring System",
+            "copy": "When a tracked PIN goes live, its match badge is already there. That badge tells you how closely the tender fits your business.",
+            "link": {
+              "text": "See how tender scoring works",
+              "href": "/services/tender-management/tender-scoring-system"
+            }
+          },
+          {
+            "title": "Saved Searches and Alerts",
+            "copy": "PIN tracking covers what's coming, while saved searches cover what's new today. Together, they cover both ends of the timeline.",
+            "link": {
+              "text": "Set up saved searches",
+              "href": "/services/tender-management/saved-search-tenders-alert"
+            }
+          },
+          {
+            "title": "Tender Alert Service",
+            "copy": "Prefer tenders to come to you without any set-up? Then let your business profile do the matching.",
+            "link": {
+              "text": "Explore the Tender Alert Service",
+              "href": "/services/tender-management/tender-alerts-service"
+            }
+          }
+        ],
+        "title": "Pair Pipeline Tracking With the Rest of the Software",
+        "copy": "Pipeline tracking shows you what's coming. These tools help with what's already live."
+      },
+      {
+        "label": "Final CTA",
+        "items": [],
+        "title": "Know What's Coming Before It's Published",
+        "copy": "Track your first PIN today, and the next tender that fits could reach you before it's even live. Your 14-day free trial starts now, with no payment needed.",
+        "buttons": [
+          "Start Tracking PINs Free",
+          "Book a Demo"
+        ],
+        "note": "Want to see the pipeline dashboard first? Book a demo, and we'll walk you through it."
+      }
+    ],
+    "inlineLinks": {
+      "Save the search": "/services/tender-management/saved-search-tenders-alert",
+      "AI tender search": "/services/tender-management/advanced-tender-search",
+      "organise in your tender workspace": "/services/tender-management#workspace",
+      "bid/no-bid decision support": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision",
+      "Frameworks": "https://tenderbase.co.uk/resources/how-do-framework-agreements-work/",
+      "Dynamic Purchasing Systems": "https://tenderbase.co.uk/resources/dps-vs-dynamic-market-what-uk-irish-suppliers-need-to-know-under-the-new-procurement-rules/",
+      "connect WhatsApp or a CRM": "/services/tender-management#workspace",
+      "Search live tenders": "https://tenderbase.co.uk/search-tenders"
+    }
+  },
+  "alerts": {
+    "slug": "tender-alerts-service",
+    "label": "Tender Alert Service",
+    "kind": "alerts",
+    "metaTitle": "Tender Alert Service for UK & Ireland Tenders | Tenderbase",
+    "metaDescription": "Get tender alerts matched to your business profile by email, WhatsApp or CRM. Choose daily or weekly delivery, and never see a tender that's already closed.",
+    "hero": {
+      "title": "A Tender Alert Service That Does the Searching for You",
+      "copy": "You know the kind of tenders you want, but there's rarely time to go looking for them. Tell Tenderbase about your business once, and matching tenders start arriving on your schedule.",
+      "points": [
+        "Matches built from your business profile",
+        "Daily or weekly, at a time you choose",
+        "Delivered by email, WhatsApp or your CRM",
+        "Closed tenders never sent"
+      ],
+      "buttons": [
+        "Start Free Trial",
+        "Book a Demo"
+      ],
+      "note": "14-day free trial. No payment today."
+    },
+    "sections": [
+      {
+        "label": "What It Fixes",
+        "items": [
+          {
+            "title": "No Time to Build Searches",
+            "copy": "Setting up filters takes time you'd rather spend on the work itself. So the alerts never get set up properly, and good tenders pass you by. Here, your business profile does the matching, so there's nothing to build."
+          },
+          {
+            "title": "Inboxes Full of Tenders That Don't Fit",
+            "copy": "When most alerts are irrelevant, you soon stop reading them. That's exactly when the one that mattered gets missed. Our alerts only go out when a tender genuinely matches your profile."
+          },
+          {
+            "title": "Alerts for Tenders That Have Already Closed",
+            "copy": "Opening an alert only to find the deadline has passed is worse than getting no alert. That's why closed tenders are never sent, so every alert is still worth acting on."
+          },
+          {
+            "title": "Alerts That Arrive at the Wrong Moment",
+            "copy": "An alert that lands at the wrong moment is easy to lose under the rest of your email. Choose daily or weekly delivery, then set the day and time that suit how you work."
+          }
+        ],
+        "title": "Why Most Tender Alerts Get Ignored, and How Ours Are Different",
+        "copy": "Plenty of suppliers sign up for tender alerts, then stop opening them. These are usually the reasons why."
+      },
+      {
+        "label": "How It Works",
+        "items": [
+          {
+            "title": "1. Set Up Your Business Profile",
+            "copy": "Add your CPV codes, keywords, location, business type and contract value. That profile becomes the brief Tenderbase works from."
+          },
+          {
+            "title": "2. New Tenders Are Matched",
+            "copy": "As new tenders are published, each one is checked against your profile. Only the ones that fit are kept for your alert."
+          },
+          {
+            "title": "3. Your Alert Arrives on Schedule",
+            "copy": "Your matches are gathered into one email and sent on the day and at the time you've chosen. If you've connected WhatsApp or your CRM, they can reach you there too."
+          },
+          {
+            "title": "4. Your Changes Apply Straight Away",
+            "copy": "Add a service or change your location whenever your business changes. Your next alert then reflects the new profile, with no waiting."
+          }
+        ],
+        "title": "How the Tender Alert Service Finds and Sends Your Matches",
+        "copy": "We build and run the alert service for you. All you do is tell us about your business."
+      },
+      {
+        "label": "What Every Alert Gives You",
+        "items": [
+          {
+            "title": "One Clean Email",
+            "copy": "All your new matches sit in one email, with clear headings and the key details for each. A link then takes you straight to the complete list on Tenderbase."
+          },
+          {
+            "title": "New, Updated and Closing Tenders",
+            "copy": "Alerts cover newly published tenders, plus updates and closing dates on relevant ones. So you hear when something changes, not just when something new appears."
+          },
+          {
+            "title": "Your Choice of Timing",
+            "copy": "Pick daily or weekly alerts, then set the day and time. That way, they arrive when you're ready to read them."
+          },
+          {
+            "title": "Email, WhatsApp or Your CRM",
+            "copy": "Alerts go to the email address you choose. Once you connect WhatsApp or a CRM such as HubSpot or Salesforce, they can reach you there as well."
+          },
+          {
+            "title": "Only Genuine Matches",
+            "copy": "You only hear about tenders that match your business profile. So when an alert lands, it's worth opening."
+          },
+          {
+            "title": "No Closed Tenders",
+            "copy": "A tender that has already closed never makes it into your alert. That means every opportunity you see is still open to bid on."
+          }
+        ],
+        "title": "What You Get in Every Tender Alert",
+        "copy": "Each alert is built to be read quickly, so you can spot the best tenders and get back to work."
+      },
+      {
+        "label": "Related Features",
+        "items": [
+          {
+            "title": "Advanced AI Tender Search",
+            "copy": "Want to look beyond your alerts? Describe any tender in plain English, and the search sets the filters for you.",
+            "link": {
+              "text": "Explore Advanced AI Tender Search",
+              "href": "/services/tender-management/advanced-tender-search"
+            }
+          },
+          {
+            "title": "Tender Scoring System",
+            "copy": "Every tender from your alert carries a match badge on the platform. That badge shows you which one to open first.",
+            "link": {
+              "text": "See how tender scoring works",
+              "href": "/services/tender-management/tender-scoring-system"
+            }
+          },
+          {
+            "title": "Saved Searches and Alerts",
+            "copy": "Prefer to control the exact filters yourself? Saved searches send alerts based on the filters you build and save.",
+            "link": {
+              "text": "Set up saved searches",
+              "href": "/services/tender-management/saved-search-tenders-alert"
+            }
+          },
+          {
+            "title": "PIN and Pipeline Tracking",
+            "copy": "Alerts cover tenders as they're published. PIN tracking shows you the ones still on their way.",
+            "link": {
+              "text": "Track PINs and renewals",
+              "href": "/services/tender-management/track-pin-pipeline"
+            }
+          }
+        ],
+        "title": "Pair Tender Alerts With the Rest of the Software",
+        "copy": "Alerts bring the right tenders to you. These tools help you dig deeper and look further ahead."
+      },
+      {
+        "label": "Final CTA",
+        "items": [],
+        "title": "Let the Right Tenders Find You",
+        "copy": "Set up your profile once, and your first matches could arrive with your very next alert. Your 14-day free trial starts today, with no payment needed.",
+        "buttons": [
+          "Get Your First Alert Free",
+          "Book a Demo"
+        ],
+        "note": "Want to see what an alert looks like? Book a demo, and we'll show you one."
+      }
+    ],
+    "inlineLinks": {
+      "Save the search": "/services/tender-management/saved-search-tenders-alert",
+      "AI tender search": "/services/tender-management/advanced-tender-search",
+      "organise in your tender workspace": "/services/tender-management#workspace",
+      "bid/no-bid decision support": "https://tenderbase.co.uk/services/bid-services/bid-no-bid-decision",
+      "Frameworks": "https://tenderbase.co.uk/resources/how-do-framework-agreements-work/",
+      "Dynamic Purchasing Systems": "https://tenderbase.co.uk/resources/dps-vs-dynamic-market-what-uk-irish-suppliers-need-to-know-under-the-new-procurement-rules/",
+      "connect WhatsApp or a CRM": "/services/tender-management#workspace",
+      "Search live tenders": "https://tenderbase.co.uk/search-tenders"
+    }
+  }
+}

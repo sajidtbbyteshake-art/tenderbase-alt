@@ -15,11 +15,11 @@ export const navigationMenus: Menu[] = [
   { label: 'Platform', overview: 'Explore the connected platform', href: management, groups: [
     { label: 'Tender management', icon: FolderKanban, items: [
       item('Tender management overview', 'Your pipeline, from search to submission.', FolderKanban, '/services/tender-management'),
-      item('AI-assisted tender search', 'Find relevant UK & Ireland contracts.', Search, management, true),
-      item('Tender matching', 'Prioritise opportunities that fit.', Target, management),
-      item('Saved searches & alerts', 'Keep up with new opportunities.', Bell, management, true),
-      item('Tender lifecycle & tasks', 'Track stages, deadlines and assignments.', Workflow, management),
-      item('Tender documents', 'Request documents for your next bid.', FileSearch, management),
+      item('Advanced AI Tender Search', 'Find relevant UK & Ireland contracts.', Search, '/services/tender-management/advanced-tender-search', true),
+      item('Tender Scoring System', 'Prioritise opportunities that fit.', Target, '/services/tender-management/tender-scoring-system'),
+      item('Saved Searches & Alerts', 'Keep up with new opportunities.', Bell, '/services/tender-management/saved-search-tenders-alert', true),
+      item('PIN & Pipeline Tracking', 'Track early notices, frameworks and renewals.', Network, '/services/tender-management/track-pin-pipeline'),
+      item('Tender Alert Service', 'Matching tenders, delivered on your schedule.', Bell, '/services/tender-management/tender-alerts-service'),
     ] },
     { label: 'Market intelligence', icon: ChartNoAxesCombined, items: [
       item('Market insights overview', 'Key buyer and competitor insights.', ChartNoAxesCombined, intelligence),

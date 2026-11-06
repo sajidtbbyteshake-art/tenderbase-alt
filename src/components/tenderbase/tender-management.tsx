@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { tm } from './tender-management-content';
 import { TmWhy } from './tm-why';
+import { ServiceLink } from './tm-feature-page';
 
 const Html = ({ html, as: T = 'p' }: { html: string; as?: 'p' | 'span' }) => <T dangerouslySetInnerHTML={{ __html: html }} />;
 const toolIcons: LucideIcon[] = [Sparkles, Target, Bell, Radar, Send, ListTodo];
@@ -78,7 +79,7 @@ export function TenderManagement() {
       <div className="tm-grid6">{tm.tools.items.map((t, i) => <article key={t.title} className="tm-tcard">
         <div className="tm-tviz" aria-hidden="true"><ToolViz i={i} /></div>
         <h3>{t.title}</h3><p>{t.copy}</p>
-        <Button asChild size="sm"><a href={t.href}>Learn more</a></Button>
+        <Button asChild size="sm"><ServiceLink href={t.href}>Learn more</ServiceLink></Button>
       </article>)}</div>
     </div></section>
 

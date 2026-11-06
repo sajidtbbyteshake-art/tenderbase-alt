@@ -17,6 +17,11 @@ import { Route as ServicesTenderManagementRouteImport } from './routes/services.
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
+import { Route as ServicesTenderManagementAdvancedTenderSearchRouteImport } from './routes/services.tender-management_.advanced-tender-search'
+import { Route as ServicesTenderManagementSavedSearchTendersAlertRouteImport } from './routes/services.tender-management_.saved-search-tenders-alert'
+import { Route as ServicesTenderManagementTenderAlertsServiceRouteImport } from './routes/services.tender-management_.tender-alerts-service'
+import { Route as ServicesTenderManagementTenderScoringSystemRouteImport } from './routes/services.tender-management_.tender-scoring-system'
+import { Route as ServicesTenderManagementTrackPinPipelineRouteImport } from './routes/services.tender-management_.track-pin-pipeline'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,6 +66,36 @@ const SolutionsSmallBusinessesRoute =
     path: '/solutions/small-businesses',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesTenderManagementAdvancedTenderSearchRoute =
+  ServicesTenderManagementAdvancedTenderSearchRouteImport.update({
+    id: '/services/tender-management_/advanced-tender-search',
+    path: '/services/tender-management/advanced-tender-search',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTenderManagementSavedSearchTendersAlertRoute =
+  ServicesTenderManagementSavedSearchTendersAlertRouteImport.update({
+    id: '/services/tender-management_/saved-search-tenders-alert',
+    path: '/services/tender-management/saved-search-tenders-alert',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTenderManagementTenderAlertsServiceRoute =
+  ServicesTenderManagementTenderAlertsServiceRouteImport.update({
+    id: '/services/tender-management_/tender-alerts-service',
+    path: '/services/tender-management/tender-alerts-service',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTenderManagementTenderScoringSystemRoute =
+  ServicesTenderManagementTenderScoringSystemRouteImport.update({
+    id: '/services/tender-management_/tender-scoring-system',
+    path: '/services/tender-management/tender-scoring-system',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTenderManagementTrackPinPipelineRoute =
+  ServicesTenderManagementTrackPinPipelineRouteImport.update({
+    id: '/services/tender-management_/track-pin-pipeline',
+    path: '/services/tender-management/track-pin-pipeline',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -71,6 +106,11 @@ export interface FileRoutesByFullPath {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
+  '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
+  '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
+  '/services/tender-management/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
+  '/services/tender-management/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -81,6 +121,11 @@ export interface FileRoutesByTo {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/locations': typeof LocationsIndexRoute
+  '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
+  '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
+  '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
+  '/services/tender-management/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
+  '/services/tender-management/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -92,6 +137,11 @@ export interface FileRoutesById {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/tender-management_/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
+  '/services/tender-management_/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
+  '/services/tender-management_/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
+  '/services/tender-management_/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
+  '/services/tender-management_/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -104,6 +154,11 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/locations/'
+    | '/services/tender-management/advanced-tender-search'
+    | '/services/tender-management/saved-search-tenders-alert'
+    | '/services/tender-management/tender-alerts-service'
+    | '/services/tender-management/tender-scoring-system'
+    | '/services/tender-management/track-pin-pipeline'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -114,6 +169,11 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/locations'
+    | '/services/tender-management/advanced-tender-search'
+    | '/services/tender-management/saved-search-tenders-alert'
+    | '/services/tender-management/tender-alerts-service'
+    | '/services/tender-management/tender-scoring-system'
+    | '/services/tender-management/track-pin-pipeline'
   id:
     | '__root__'
     | '/'
@@ -124,6 +184,11 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/locations/'
+    | '/services/tender-management_/advanced-tender-search'
+    | '/services/tender-management_/saved-search-tenders-alert'
+    | '/services/tender-management_/tender-alerts-service'
+    | '/services/tender-management_/tender-scoring-system'
+    | '/services/tender-management_/track-pin-pipeline'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -135,6 +200,11 @@ export interface RootRouteChildren {
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
+  ServicesTenderManagementAdvancedTenderSearchRoute: typeof ServicesTenderManagementAdvancedTenderSearchRoute
+  ServicesTenderManagementSavedSearchTendersAlertRoute: typeof ServicesTenderManagementSavedSearchTendersAlertRoute
+  ServicesTenderManagementTenderAlertsServiceRoute: typeof ServicesTenderManagementTenderAlertsServiceRoute
+  ServicesTenderManagementTenderScoringSystemRoute: typeof ServicesTenderManagementTenderScoringSystemRoute
+  ServicesTenderManagementTrackPinPipelineRoute: typeof ServicesTenderManagementTrackPinPipelineRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -195,6 +265,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSmallBusinessesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tender-management_/advanced-tender-search': {
+      id: '/services/tender-management_/advanced-tender-search'
+      path: '/services/tender-management/advanced-tender-search'
+      fullPath: '/services/tender-management/advanced-tender-search'
+      preLoaderRoute: typeof ServicesTenderManagementAdvancedTenderSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/tender-management_/saved-search-tenders-alert': {
+      id: '/services/tender-management_/saved-search-tenders-alert'
+      path: '/services/tender-management/saved-search-tenders-alert'
+      fullPath: '/services/tender-management/saved-search-tenders-alert'
+      preLoaderRoute: typeof ServicesTenderManagementSavedSearchTendersAlertRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/tender-management_/tender-alerts-service': {
+      id: '/services/tender-management_/tender-alerts-service'
+      path: '/services/tender-management/tender-alerts-service'
+      fullPath: '/services/tender-management/tender-alerts-service'
+      preLoaderRoute: typeof ServicesTenderManagementTenderAlertsServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/tender-management_/tender-scoring-system': {
+      id: '/services/tender-management_/tender-scoring-system'
+      path: '/services/tender-management/tender-scoring-system'
+      fullPath: '/services/tender-management/tender-scoring-system'
+      preLoaderRoute: typeof ServicesTenderManagementTenderScoringSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/tender-management_/track-pin-pipeline': {
+      id: '/services/tender-management_/track-pin-pipeline'
+      path: '/services/tender-management/track-pin-pipeline'
+      fullPath: '/services/tender-management/track-pin-pipeline'
+      preLoaderRoute: typeof ServicesTenderManagementTrackPinPipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -208,6 +313,16 @@ const rootRouteChildren: RootRouteChildren = {
     SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
+  ServicesTenderManagementAdvancedTenderSearchRoute:
+    ServicesTenderManagementAdvancedTenderSearchRoute,
+  ServicesTenderManagementSavedSearchTendersAlertRoute:
+    ServicesTenderManagementSavedSearchTendersAlertRoute,
+  ServicesTenderManagementTenderAlertsServiceRoute:
+    ServicesTenderManagementTenderAlertsServiceRoute,
+  ServicesTenderManagementTenderScoringSystemRoute:
+    ServicesTenderManagementTenderScoringSystemRoute,
+  ServicesTenderManagementTrackPinPipelineRoute:
+    ServicesTenderManagementTrackPinPipelineRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1057,7 +1057,7 @@
 .construction-hero-visual { padding-bottom:18px; }
 
 /* Tender management overview */
-.tm h1,.tm h2,.tm h3{color:var(--foreground);letter-spacing:-.02em}
+.tm h1,.tm h2,.tm h3{color:var(--foreground);letter-spacing:-.02em}.tm h3{font-weight:650}
 .tm a:not([class]){color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tm-hero{padding:64px 0 56px;background:var(--background)}
 .tm-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}

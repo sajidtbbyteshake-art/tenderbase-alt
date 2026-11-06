@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Archive, Bell, Bookmark, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, LayoutDashboard, ListTodo, Plug, Radar, Search, Send, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Archive, Bell, Bookmark, CalendarClock, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, LayoutDashboard, ListTodo, Plug, Radar, Search, Send, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { tm } from './tender-management-content';
@@ -101,11 +101,18 @@ export function TenderManagement() {
       <div className="tm-center-note"><a className="tm-link" href={tm.addons.link.href}>{tm.addons.link.text}<ArrowUpRight size={15} /></a></div>
     </div></section>
 
-    <section className="tm-sec" id="faqs"><div className="tb-wrap tm-faq-wrap">
-      <Head title={tm.faqs.title} />
+    <section className="tm-sec tm-faq-section" id="faqs" aria-labelledby="tm-faq-heading"><div className="tb-wrap tm-faq-wrap">
+      <aside className="tm-faq-aside">
+        <p className="tb-eyebrow"><span />FAQ</p>
+        <h2 id="tm-faq-heading">{tm.faqs.title}</h2>
+        <div className="tm-faq-demo">
+          <Html html={tm.cta.note} />
+          <Button asChild><a href={tm.hero.actions[1]?.href}><CalendarClock size={16} />{tm.hero.actions[1]?.text}<ArrowUpRight size={15} /></a></Button>
+        </div>
+      </aside>
       <div className="tm-faqs">{tm.faqs.items.map((f, i) => <div key={f.q} className="tm-faq" data-open={faq === i}>
-        <button aria-expanded={faq === i} onClick={() => setFaq(faq === i ? -1 : i)}><span>{f.q}</span><ChevronDown size={18} /></button>
-        {faq === i && <p>{f.a}</p>}
+        <h3><Button variant="ghost" className="tm-faq-trigger" id={`tm-faq-question-${i}`} aria-expanded={faq === i} aria-controls={`tm-faq-answer-${i}`} onClick={() => setFaq(faq === i ? -1 : i)}><span className="tm-faq-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="tm-faq-label">{f.q}</span><span className="tm-faq-toggle" aria-hidden="true"><ChevronDown size={16} /></span></Button></h3>
+        <div id={`tm-faq-answer-${i}`} role="region" aria-labelledby={`tm-faq-question-${i}`} hidden={faq !== i}><p>{f.a}</p></div>
       </div>)}</div>
     </div></section>
 

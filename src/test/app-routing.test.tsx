@@ -18,4 +18,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it.each(['advanced-tender-search', 'tender-scoring-system', 'saved-search-tenders-alert', 'track-pin-pipeline', 'tender-alerts-service'])('opens %s without nesting it inside the Overview', (slug) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(`/services/tender-management/${slug}`);
+    expect(matches.at(-1)?.routeId).toBe(`/services/tender-management_/${slug}`);
+    expect(matches.some(match => match.routeId === '/services/tender-management')).toBe(false);
+  });
 });

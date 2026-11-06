@@ -69,7 +69,7 @@ export function TenderManagement() {
       <div className="tm-center-note"><Html html={tm.workspace.note} /></div>
     </div></section>
 
-    <section className="tm-why" aria-labelledby="tm-why-title"><div className="tb-wrap"><div className="tm-why-box">
+    <section className="tm-why tm-sec" id="why-tenderbase" aria-labelledby="tm-why-title"><div className="tb-wrap"><div className="tm-why-box">
       <div className="tm-why-copy"><span className="tm-pill">Why Tenderbase</span><h2 id="tm-why-title">One feed. Six tools. <span>Every stage.</span></h2></div>
       <dl className="tm-why-stats">
         <div><dt>Thousands</dt><dd>of official portals in one feed</dd></div>
@@ -90,7 +90,7 @@ export function TenderManagement() {
       <div className="tm-center-note"><a className="tm-link" href={tm.addons.link.href}>{tm.addons.link.text}<ArrowUpRight size={15} /></a></div>
     </div></section>
 
-    <section className="tm-sec"><div className="tb-wrap tm-faq-wrap">
+    <section className="tm-sec" id="faqs"><div className="tb-wrap tm-faq-wrap">
       <Head title={tm.faqs.title} />
       <div className="tm-faqs">{tm.faqs.items.map((f, i) => <div key={f.q} className="tm-faq" data-open={faq === i}>
         <button aria-expanded={faq === i} onClick={() => setFaq(faq === i ? -1 : i)}><span>{f.q}</span><ChevronDown size={18} /></button>

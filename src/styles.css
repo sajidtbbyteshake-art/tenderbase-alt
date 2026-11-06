@@ -1178,3 +1178,5 @@
 .tv-task{border:1px solid var(--border);border-radius:6px;padding:5px;background:var(--card)}
 @media (max-width:1000px){.tm-grid6{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.tm-grid6{grid-template-columns:1fr}}
+.tm .tm-card{background:var(--card)}
+.tm-tcard .tm-tviz{background:var(--background)}

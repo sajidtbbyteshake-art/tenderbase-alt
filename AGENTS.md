@@ -19,3 +19,4 @@
 - Keep sector-page copy in source-derived data with separate presentation modules; label supplied tender rows as examples and never fabricate missing live or awarded records.
 - Keep Construction example filtering and pagination in a dedicated list module with browser-safe data and independently tested filters; never present illustrative notices as live procurement data.
 - Use the shared NoticeTag for procurement notice types and stages, with global semantic colour tokens; internal workflow and relevance badges remain separate concepts.
+- Keep Tender Management feature copy in document-derived data with a shared page and coded-visual module; use un-nested feature routes so the Overview remains a standalone page and supplied wording survives layout revisions.

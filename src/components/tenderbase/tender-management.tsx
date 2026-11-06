@@ -30,8 +30,8 @@ function HeroBoard() {
 export function TenderManagement() {
   const [tool, setTool] = useState(0);
   const [faq, setFaq] = useState(0);
-  const T = tm.tools.items[tool];
-  const ActiveIcon = toolIcons[tool];
+  const T = tm.tools.items[tool]!;
+  const ActiveIcon = toolIcons[tool]!;
   return <div className="tm">
     <section className="tm-hero"><div className="tb-wrap tm-hero-grid">
       <div>
@@ -48,7 +48,7 @@ export function TenderManagement() {
     <section className="tm-sec"><div className="tb-wrap">
       <Head title={tm.tools.title} copy={tm.tools.copy} />
       <div className="tm-tools">
-        <div className="tm-tool-list" role="tablist" aria-label="Tender management tools">{tm.tools.items.map((t, i) => { const I = toolIcons[i]; return <button key={t.title} role="tab" aria-selected={tool === i} onClick={() => setTool(i)} className="tm-tool-tab"><I size={17} /><span>{t.title}</span></button>; })}</div>
+        <div className="tm-tool-list" role="tablist" aria-label="Tender management tools">{tm.tools.items.map((t, i) => { const I = toolIcons[i]!; return <button key={t.title} role="tab" aria-selected={tool === i} onClick={() => setTool(i)} className="tm-tool-tab"><I size={17} /><span>{t.title}</span></button>; })}</div>
         <div className="tm-tool-panel" role="tabpanel" key={tool}>
           <span className="tm-badge"><ActiveIcon size={20} /></span>
           <h3>{T.title}</h3><p>{T.copy}</p>
@@ -59,7 +59,7 @@ export function TenderManagement() {
 
     <section className="tm-sec tm-soft" id="workspace"><div className="tb-wrap">
       <Head title={tm.workspace.title} copy={tm.workspace.copy} />
-      <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i]; return <article key={w.title} className="tm-card"><span className="tm-badge sm"><I size={17} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
+      <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i]!; return <article key={w.title} className="tm-card"><span className="tm-badge sm"><I size={17} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
       <div className="tm-center-note"><Html html={tm.workspace.note} /></div>
     </div></section>
 
@@ -75,12 +75,12 @@ export function TenderManagement() {
 
     <section className="tm-sec"><div className="tb-wrap">
       <Head title={tm.flow.title} copy={tm.flow.copy} />
-      <ol className="tm-flow">{tm.flow.items.map((f, i) => { const I = flowIcons[i]; return <li key={f.title}><span className="tm-step"><I size={18} /></span><small>Step {i + 1}</small><h3>{f.title}</h3><Html html={f.copy} /></li>; })}</ol>
+      <ol className="tm-flow">{tm.flow.items.map((f, i) => { const I = flowIcons[i]!; return <li key={f.title}><span className="tm-step"><I size={18} /></span><small>Step {i + 1}</small><h3>{f.title}</h3><Html html={f.copy} /></li>; })}</ol>
     </div></section>
 
     <section className="tm-sec tm-soft"><div className="tb-wrap">
       <Head title={tm.addons.title} copy={tm.addons.copy} />
-      <div className="tm-addons">{tm.addons.items.map((a, i) => { const I = addonIcons[i]; return <article key={a.title} className="tm-card row"><span className="tm-badge"><I size={20} /></span><div><h3>{a.title}</h3><Html html={a.copy} /></div></article>; })}</div>
+      <div className="tm-addons">{tm.addons.items.map((a, i) => { const I = addonIcons[i]!; return <article key={a.title} className="tm-card row"><span className="tm-badge"><I size={20} /></span><div><h3>{a.title}</h3><Html html={a.copy} /></div></article>; })}</div>
       <div className="tm-center-note"><a className="tm-link" href={tm.addons.link.href}>{tm.addons.link.text}<ArrowUpRight size={15} /></a></div>
     </div></section>
 

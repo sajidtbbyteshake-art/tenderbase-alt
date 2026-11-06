@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Archive, Bell, Bookmark, Check, ChevronDown, 
 import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { tm } from './tender-management-content';
+import { TmWhy } from './tm-why';
 
 const Html = ({ html, as: T = 'p' }: { html: string; as?: 'p' | 'span' }) => <T dangerouslySetInnerHTML={{ __html: html }} />;
 const toolIcons: LucideIcon[] = [Sparkles, Target, Bell, Radar, Send, ListTodo];
@@ -87,15 +88,7 @@ export function TenderManagement() {
       <div className="tm-center-note"><Html html={tm.workspace.note} /></div>
     </div></section>
 
-    <section className="tm-why tm-sec" id="why-tenderbase" aria-labelledby="tm-why-title"><div className="tb-wrap"><div className="tm-why-box">
-      <div className="tm-why-copy"><span className="tm-pill">Why Tenderbase</span><h2 id="tm-why-title">One feed. Six tools. <span>Every stage.</span></h2></div>
-      <dl className="tm-why-stats">
-        <div><dt>Thousands</dt><dd>of official portals in one feed</dd></div>
-        <div><dt>6</dt><dd>tools from search to submission</dd></div>
-        <div><dt>UK & Ireland</dt><dd>tenders, scored and tracked</dd></div>
-        <div><dt>14 days</dt><dd>free trial, no payment today</dd></div>
-      </dl>
-    </div></div></section>
+    <TmWhy />
 
     <section className="tm-sec"><div className="tb-wrap">
       <Head title={tm.flow.title} copy={tm.flow.copy} />

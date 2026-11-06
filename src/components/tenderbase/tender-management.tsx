@@ -41,16 +41,34 @@ function ToolViz({ i }: { i: number }) {
   </div>;
 }
 
+function HeroBoard() {
+  const rows = [
+    { t: 'Highways maintenance framework', m: 'Excellent', s: 'Open' as const, d: '12 days left' },
+    { t: 'Digital records platform', m: 'Good', s: 'PIN' as const, d: 'Expected Mar' },
+    { t: 'School estate refurbishment', m: 'Potential', s: 'Pipeline' as const, d: 'Renewal 2027' },
+  ];
+  return <div className="tm-board" aria-hidden="true">
+    <div className="tm-board-search"><Search size={15} /><span>Road resurfacing work in the North West</span><Sparkles size={15} /></div>
+    <div className="tm-board-rows">{rows.map(r => <div key={r.t} className="tm-board-row"><div><strong>{r.t}</strong><small className="tm-board-meta"><NoticeTag>{r.s}</NoticeTag><span>{r.d}</span></small></div><span className="tm-match" data-m={r.m}>{r.m}</span></div>)}</div>
+    <div className="tm-board-foot"><span><Bell size={14} />2 new alerts</span><span><FolderKanban size={14} />Shortlist · 3</span><span><ListTodo size={14} />Tasks · 5 due</span></div>
+  </div>;
+}
+
 export function TenderManagement() {
   const [faq, setFaq] = useState(0);
   return <div className="tm">
-    <section className="tm-hero tm-hero-c"><div className="tb-wrap">
-      <span className="tm-pill">Tender management</span>
-      <h1>{tm.hero.title}</h1>
-      <p className="tm-lead">{tm.hero.copy}</p>
-      <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
-      <div className="tm-ctas">{tm.hero.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'default'} asChild><a href={a.href}>{a.text}{!i && <ArrowRight size={16} />}</a></Button>)}</div>
-      <p className="tm-note">{tm.hero.note}</p>
+    <section className="tm-hero"><div className="tb-wrap">
+      <div className="tm-hero-grid">
+        <div>
+          <span className="tm-pill">Tender management</span>
+          <h1>{tm.hero.title}</h1>
+          <p className="tm-lead">{tm.hero.copy}</p>
+          <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
+          <div className="tm-ctas">{tm.hero.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'default'} asChild><a href={a.href}>{a.text}{!i && <ArrowRight size={16} />}</a></Button>)}</div>
+          <p className="tm-note">{tm.hero.note}</p>
+        </div>
+        <HeroBoard />
+      </div>
       <nav className="tm-jump" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['Why us', '#why-tenderbase'], ['FAQ', '#faqs']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
     </div></section>
 

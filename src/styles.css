@@ -1185,3 +1185,5 @@
 .tm .tm-pill{background:var(--muted);color:var(--foreground)}
 .tm-tviz .tv-stack{gap:5px}.tm-tviz .tv-row,.tm-tviz .tv-search{padding:5px 9px}
 .tv-pipe{transform:scale(1.15)}
+.tm-board-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted-foreground)}
+.tm-hero .tm-jump{margin-top:48px}

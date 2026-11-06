@@ -1180,3 +1180,8 @@
 @media (max-width:600px){.tm-grid6{grid-template-columns:1fr}}
 .tm .tm-card{background:var(--card)}
 .tm-tcard .tm-tviz{background:var(--background)}
+.tm .tm-jump a{color:var(--background);text-decoration:none}
+.tm .tm-jump a:hover{color:var(--primary-foreground)}
+.tm .tm-pill{background:var(--muted);color:var(--foreground)}
+.tm-tviz .tv-stack{gap:5px}.tm-tviz .tv-row,.tm-tviz .tv-search{padding:5px 9px}
+.tv-pipe{transform:scale(1.15)}

@@ -1284,3 +1284,5 @@
 .tfc-seg{display:flex;padding:3px;border-radius:6px;background:var(--border);gap:3px}.tfc-seg span{flex:1;text-align:center;font-size:11px;padding:5px;border-radius:4px}.tfc-seg span[data-on]{background:var(--card);font-weight:600}
 .tfc-lines{display:flex;flex-direction:column;gap:6px;padding:4px 10px}
 .tf-channels .tb-notice-tag{display:inline-flex;align-items:center;gap:5px}
+.tf-grid{align-items:stretch}.tf-grid>.tf-card{height:100%}
+.tf-detail .tf-visual-small{height:180px;min-height:180px;max-height:180px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}

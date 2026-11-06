@@ -1267,3 +1267,20 @@
 .tf-visual-small{min-height:150px;box-shadow:none;background:var(--tm-soft)}.tf-visual-small>div{padding:16px;gap:12px}.tf-visual-small .tf-query{font-size:12px;background:var(--card);padding:10px}.tf-visual-small .tf-score-row{padding-block:22px}.tf-visual-small .tf-mail{padding:10px}.tf-visual-small .tf-alert-head{padding:0}.tf-detail .tf-visual{align-self:stretch;margin-bottom:4px}
 @media(max-width:1000px){.tf-grid-three{grid-template-columns:repeat(2,minmax(0,1fr))}.tf .tm-hero-grid{gap:28px}}
 @media(max-width:600px){.tf .tm-hero h1{font-size:30px}.tf .tm-head h2,.tf .tm-cta h2{font-size:26px}.tf-grid,.tf-grid-three{grid-template-columns:1fr}.tf-card{padding:22px}.tf-search-viz,.tf-score-viz,.tf-saved-viz,.tf-pipeline-viz,.tf-alert-viz{padding:18px}.tf-result{padding:12px;gap:8px}.tf-result .tm-match{font-size:10px;padding:3px 7px}.tf .tm-jump{gap:8px}.tf .tm-jump a{padding:9px 12px;font-size:12px}.tf-flow{gap:30px}.tf-breadcrumb{margin-bottom:22px}}
+.tfc{display:flex;flex-direction:column;gap:8px}
+.tfc-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:12px}.tfc-row>div{flex:1;min-width:0}.tfc-row>b:first-of-type{flex:1}.tfc-row b{font-size:12px;display:block}.tfc-row small{font-size:10.5px;color:var(--muted-foreground);display:block}
+.tfc-row[data-off]{opacity:.55}.tfc-row[data-off] b{text-decoration:line-through;text-decoration-color:var(--muted-foreground)}
+.tfc-row:has(.tf-switch) b{text-decoration:none}
+.tfc-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;flex:none}
+.tfc-ic[data-tone],.tfc-actions [data-tone]{color:var(--notice-neutral);background:var(--notice-neutral-bg)}
+.tfc-ic[data-tone=tender]{color:var(--notice-tender);background:var(--notice-tender-bg)}.tfc-ic[data-tone=blue]{color:var(--notice-blue);background:var(--notice-blue-bg)}.tfc-ic[data-tone=green]{color:var(--notice-green);background:var(--notice-green-bg)}.tfc-ic[data-tone=violet]{color:var(--notice-violet);background:var(--notice-violet-bg)}.tfc-ic[data-tone=red],.tfc-actions [data-tone=red]{color:var(--notice-red);background:var(--notice-red-bg)}
+.tfc-muted{color:var(--muted-foreground);flex:none}.tfc-ok{color:var(--notice-green);flex:none}
+.tf-switch[data-on=false]{background:var(--border)}.tf-switch[data-on=false]::after{right:auto;left:3px}
+.tfc-actions{display:flex;gap:6px}.tfc-actions span{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid var(--border);border-radius:4px;background:var(--card);font-size:11px}
+.tfc-mix{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--border)}.tfc-mix i[data-m=Excellent]{background:var(--notice-blue)}.tfc-mix i[data-m=Good]{background:var(--notice-green)}.tfc-mix i[data-m=Potential]{background:var(--notice-tender)}
+.tfc-reasons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tfc-reasons span{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:4px;font-size:11px;background:var(--card);border:1px solid var(--border)}.tfc-reasons [data-m=Excellent] svg{color:var(--notice-blue)}.tfc-reasons [data-m=Good] svg{color:var(--notice-green)}.tfc-reasons [data-m=Potential] svg{color:var(--notice-tender)}
+.tfc-range{position:relative;height:5px;border-radius:5px;background:var(--border);margin:8px 0 6px}.tfc-range i{position:absolute;left:15%;right:30%;top:0;bottom:0;border-radius:5px;background:var(--notice-tender)}
+.tfc-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.tfc-cal span{font-size:10px;text-align:center;padding:3px 0;border-radius:4px;background:var(--card);color:var(--muted-foreground)}.tfc-cal span[data-on]{background:var(--notice-green);color:var(--card)}
+.tfc-seg{display:flex;padding:3px;border-radius:6px;background:var(--border);gap:3px}.tfc-seg span{flex:1;text-align:center;font-size:11px;padding:5px;border-radius:4px}.tfc-seg span[data-on]{background:var(--card);font-weight:600}
+.tfc-lines{display:flex;flex-direction:column;gap:6px;padding:4px 10px}
+.tf-channels .tb-notice-tag{display:inline-flex;align-items:center;gap:5px}

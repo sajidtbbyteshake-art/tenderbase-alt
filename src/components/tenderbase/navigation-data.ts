@@ -14,7 +14,7 @@ const item = (title: string, description: string, icon: LucideIcon, href: string
 export const navigationMenus: Menu[] = [
   { label: 'Platform', overview: 'Explore the connected platform', href: management, groups: [
     { label: 'Tender management', icon: FolderKanban, items: [
-      item('Tender management overview', 'Your pipeline, from search to submission.', FolderKanban, management),
+      item('Tender management overview', 'Your pipeline, from search to submission.', FolderKanban, '/services/tender-management'),
       item('AI-assisted tender search', 'Find relevant UK & Ireland contracts.', Search, management, true),
       item('Tender matching', 'Prioritise opportunities that fit.', Target, management),
       item('Saved searches & alerts', 'Keep up with new opportunities.', Bell, management, true),

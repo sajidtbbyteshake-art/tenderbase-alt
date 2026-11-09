@@ -1,3 +1,4 @@
+import { dual } from "./dual-title";
 import { useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarClock, Check, ChevronLeft, ChevronRight, ClipboardCheck, FileSearch, HardHat, MapPin, Radar, Search, ShieldCheck, Sparkles, Target, Users, Waypoints } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,7 @@ function Panel({ name, active, children, className }: { name: string; active: nu
   return <div id={`construction-${name}-panel`} role="tabpanel" aria-labelledby={`construction-${name}-${active}`} tabIndex={0} className={className}>{children}</div>;
 }
 function Title({ label, title, copy }: { label: string; title: string; copy?: string }) {
-  return <div className="construction-heading"><p className="tb-eyebrow"><span />{label}</p><div className="tb-section-head"><h2>{title}</h2>{copy && <p>{copy}</p>}</div></div>;
+  return <div className="construction-heading"><p className="tb-eyebrow"><span />{label}</p><div className="tb-section-head"><h2>{dual(title)}</h2>{copy && <p>{copy}</p>}</div></div>;
 }
 function Showcase({ active }: { active: number }) {
   const Icon = [Search, Target, Bell, Building2, Users, ClipboardCheck][active] ?? Search;
@@ -78,7 +79,7 @@ export function Construction() {
       <ul className="sb-ticks">{content.hero.assurances.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul></div>
       <div className="sb-hero-visual construction-hero-visual"><HeroBoard pick={pick} /><span className="construction-float construction-float-top"><Building2 size={16} /><span><strong>{content.hero.capabilities[0]}</strong><small>{content.hero.capabilities[1]}</small></span></span><span className="construction-float construction-float-bottom"><Sparkles size={14} />{content.hero.capabilities[2]}</span></div></div></section>
 
-    <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{content.latest.title}</h2><p>{content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Tenders', 'Awarded', 'Buyers', 'CPVs', 'Closing soon']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
+    <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{dual(content.latest.title)}</h2><p>{content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Tenders', 'Awarded', 'Buyers', 'CPVs', 'Closing soon']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
       {(list === 0 || list === 4) && <ConstructionTenderList key={`${list}-${seed.n}`} closing={list === 4} seed={list === 0 ? seed : {}} />}
       {list === 1 && <div className="construction-awards"><ClipboardCheck size={28} /><h3>Awarded construction tenders</h3><p>Start a free trial to open the full details, then check the buyer's earlier awards with buyer intelligence.</p><Button asChild><a href={trial}>Start a free trial to see full details<ArrowRight size={16} /></a></Button></div>}
       {list === 2 && <div className="construction-buyers">{content.latest.rows.map(row => <article key={row.buyer}><Building2 size={21} /><h3>{row.buyer}</h3><p>{row.title}</p><Button variant="ghost" asChild><a href={trial}>Research the buyer<ArrowUpRight size={14} /></a></Button></article>)}</div>}
@@ -96,8 +97,8 @@ export function Construction() {
 
     <section className="sb-section"><div className="tb-wrap"><Title label="How Tenderbase helps" title={content.features.title} /><div className="construction-features"><div className="construction-feature-list">{content.features.items.map((item, i) => { const Icon = featureIcons[i] ?? Search; return <button type="button" key={item.title} className="construction-feature" data-active={i === feature ? 'true' : undefined} onClick={() => setFeature(i)}><span className="construction-feature-icon"><Icon size={17} /></span><span><h3>{item.title}</h3><p>{item.copy}</p></span></button>; })}</div><div className="construction-feature-visual"><Showcase active={feature} /></div></div><div className="solution-evidence"><div><h3>In practice</h3><p>{content.features.example}</p></div></div></div></section>
 
-    <section className="sb-section construction-final"><div className="tb-wrap construction-final-band"><div><h2>{content.final.title}</h2><p>{content.final.copy}</p></div><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button></div></section>
+    <section className="sb-section construction-final"><div className="tb-wrap construction-final-band"><div><h2>{dual(content.final.title)}</h2><p>{content.final.copy}</p></div><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button></div></section>
 
-    <section className="sb-section"><div className="tb-wrap construction-faq-grid"><aside className="construction-faq-aside"><h2>{content.faq.title}</h2><div className="construction-faq-card"><h3>Still unsure?</h3><p>{content.faq.copy}</p><Button variant="outline" asChild><a href={contact}><CalendarClock size={15} />Book a meeting</a></Button></div></aside><div className="solution-faq construction-faq-list">{content.faq.items.map((x, i) => <details key={x.title} name="construction-faq"><summary><span className="construction-faq-num">0{i + 1}</span>{x.title}<span aria-hidden="true" /></summary><p>{x.copy}</p></details>)}</div></div></section>
+    <section className="sb-section"><div className="tb-wrap construction-faq-grid"><aside className="construction-faq-aside"><h2>{dual(content.faq.title)}</h2><div className="construction-faq-card"><h3>Still unsure?</h3><p>{content.faq.copy}</p><Button variant="outline" asChild><a href={contact}><CalendarClock size={15} />Book a meeting</a></Button></div></aside><div className="solution-faq construction-faq-list">{content.faq.items.map((x, i) => <details key={x.title} name="construction-faq"><summary><span className="construction-faq-num">0{i + 1}</span>{x.title}<span aria-hidden="true" /></summary><p>{x.copy}</p></details>)}</div></div></section>
   </div>;
 }

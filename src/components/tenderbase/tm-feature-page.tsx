@@ -1,3 +1,4 @@
+import { dual } from "./dual-title";
 import { Fragment } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, CalendarClock, Search, SlidersHorizontal, Bell, Target, type LucideIcon } from 'lucide-react';
@@ -52,7 +53,7 @@ export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
   return <><Header /><main className="tm tf">
     <section className="tm-hero"><div className="tb-wrap">
       <nav className="tf-breadcrumb" aria-label="Breadcrumb"><ServiceLink href={basePath}>Tender management</ServiceLink><ChevronRight size={13} /><span>{p.label}</span></nav>
-      <div className="tm-hero-grid"><div><h1>{p.hero.title}</h1><p className="tm-lead">{p.hero.copy}</p><ul className="tm-ticks">{p.hero.points.map(point => <li key={point}><Check size={16} />{point}</li>)}</ul><Actions labels={p.hero.buttons} /><p className="tm-note">{p.hero.note}</p></div><FeatureVisual kind={kind} /></div>
+      <div className="tm-hero-grid"><div><h1>{dual(p.hero.title)}</h1><p className="tm-lead">{p.hero.copy}</p><ul className="tm-ticks">{p.hero.points.map(point => <li key={point}><Check size={16} />{point}</li>)}</ul><Actions labels={p.hero.buttons} /><p className="tm-note">{p.hero.note}</p></div><FeatureVisual kind={kind} /></div>
     </div></section>
     <nav className="tm-jump tm-jump-sticky" aria-label="On this page">{sections.filter(s => s.label !== 'Final CTA').map(s => <Button asChild key={s.label} variant="ghost"><a href={`#${sectionId(s)}`}>{s.label}</a></Button>)}</nav>
     {sections.filter(s => s.label !== 'Final CTA').map((s, si) => {
@@ -60,7 +61,7 @@ export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
       const related = s.label === 'Related Features';
       const details = sectionId(s) === 'key-features';
       return <section key={s.title} id={sectionId(s)} className={`tm-sec${si % 2 === 1 ? ' tm-soft' : ''}`}><div className="tb-wrap">
-        <div className="tm-head"><h2>{s.title}</h2><p>{s.copy}</p></div>
+        <div className="tm-head"><h2>{dual(s.title)}</h2><p>{s.copy}</p></div>
         {how ? <ol className="tm-flow tf-flow">{s.items.map((item,i) => { const StepIcon = stepIcons[i] ?? Icon; return <li key={item.title}><span className="tm-step"><StepIcon size={18} /></span><h3>{item.title}</h3><p><Copy text={item.copy} links={p.inlineLinks} /></p></li>; })}</ol> :
         <div className={`tf-grid${details && s.items.length === 6 ? ' tf-grid-three' : ''}${related ? ' tf-related' : ''}`}>{s.items.map((item,i) => { const CardIcon = related ? relatedFeatureIcon(item) : Check; return <article key={item.title} className={`tm-card tf-card${details ? ' tf-detail' : ''}`}>
           {details ? <FeatureVisual kind={kind} compact index={i} /> : <span className="tm-badge sm"><CardIcon size={17} aria-hidden="true" /></span>}
@@ -69,7 +70,7 @@ export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
         </article>; })}</div>}
       </div></section>;
     })}
-    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{cta.title}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
+    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
     <nav className="tf-suite tb-wrap" aria-label="Tender management tools"><ServiceLink href={basePath}>Tender management overview</ServiceLink>{Object.values(content).map(feature => <ServiceLink key={feature.slug} href={`${basePath}/${feature.slug}`} className={feature.kind === kind ? 'is-current' : undefined}>{feature.label}</ServiceLink>)}</nav>
   </main><Preserved section="bottom" part="footer" /></>;
 }

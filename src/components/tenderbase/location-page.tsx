@@ -1,3 +1,4 @@
+import { dual } from "./dual-title";
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, Bell, Building2, CalendarClock, Check, ChevronRight, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';

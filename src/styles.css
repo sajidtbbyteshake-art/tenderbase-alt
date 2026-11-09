@@ -1355,3 +1355,7 @@ linear-gradient(var(--muted),var(--muted)) 94% 0/64px 100% no-repeat;
 .tm-cta .tm-ctas>a:last-child:not(:first-child),.tf .tm-cta .tm-ctas>a:last-child:not(:first-child){background:var(--background);color:oklch(0.68 0.18 50);border:1px solid oklch(0.85 0.08 55)}
 .tm-cta .tm-ctas>a:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px color-mix(in oklab,var(--foreground) 40%,transparent)}
 @media(max-width:700px){.tm-cta::after{display:none}.tm-cta{padding:72px 0}}
+
+/* Dual-tone headings */
+.tb-accent { color: var(--primary); }
+.construction-final-band .tb-accent { color: inherit; }

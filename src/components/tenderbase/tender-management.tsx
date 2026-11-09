@@ -1,3 +1,4 @@
+import { dual } from "./dual-title";
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Archive, Bell, Bookmark, CalendarClock, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, LayoutDashboard, ListTodo, Plug, Radar, Search, Send, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,7 +14,7 @@ const flowIcons: LucideIcon[] = [Radio, Zap, Gavel, Users];
 const addonIcons: LucideIcon[] = [FileSearch, ClipboardCheck];
 
 function Head({ title, copy }: { title: string; copy?: string }) {
-  return <div className="tm-head"><h2>{title}</h2>{copy && <p>{copy}</p>}</div>;
+  return <div className="tm-head"><h2>{dual(title)}</h2>{copy && <p>{copy}</p>}</div>;
 }
 
 const Bar = ({ w }: { w: number }) => <i className="tm-bar" style={{ width: `${w}%` }} />;
@@ -62,7 +63,7 @@ export function TenderManagement() {
     <section className="tm-hero"><div className="tb-wrap">
       <div className="tm-hero-grid">
         <div>
-          <h1>{tm.hero.title}</h1>
+          <h1>{dual(tm.hero.title)}</h1>
           <p className="tm-lead">{tm.hero.copy}</p>
           <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
           <div className="tm-ctas">{tm.hero.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'default'} asChild><a href={a.href}>{a.text}{!i && <ArrowRight size={16} />}</a></Button>)}</div>
@@ -102,7 +103,7 @@ export function TenderManagement() {
 
     <section className="tm-sec tm-faq-section" id="faqs" aria-labelledby="tm-faq-heading"><div className="tb-wrap tm-faq-wrap">
       <aside className="tm-faq-aside">
-        <h2 id="tm-faq-heading">{tm.faqs.title}</h2>
+        <h2 id="tm-faq-heading">{dual(tm.faqs.title)}</h2>
         <div className="tm-faq-demo">
           <Html html={tm.cta.note} />
           <Button asChild><a href={tm.hero.actions[1]?.href}><CalendarClock size={16} />{tm.hero.actions[1]?.text}<ArrowUpRight size={15} /></a></Button>
@@ -115,7 +116,7 @@ export function TenderManagement() {
     </div></section>
 
     <section className="tm-cta"><div className="tb-wrap">
-      <h2>{tm.cta.title}</h2><p>{tm.cta.copy}</p>
+      <h2>{dual(tm.cta.title)}</h2><p>{tm.cta.copy}</p>
       <div className="tm-ctas">{tm.cta.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'secondary'} asChild><a href={a.href}>{a.text}</a></Button>)}</div>
     </div></section>
   </div>;

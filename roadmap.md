@@ -29,4 +29,4 @@
 - [x] Verify hub and detail pages on desktop and compact widths.
 - [x] Complete all five Tender Management subpages from the supplied documents without rewriting copy.
 - [x] Connect revised menu names and Overview links, and verify the five pages on desktop and mobile.
-- [ ] Clean up Tender Management labels and redundant notes, pin section menus, and refine outlined CTAs; verify desktop and mobile.
+- [x] Clean up Tender Management labels and redundant notes, pin section menus, and refine outlined CTAs; verify desktop and mobile.

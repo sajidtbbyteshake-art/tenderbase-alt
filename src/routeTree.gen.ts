@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
@@ -28,6 +29,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuyersHampshireAndIsleOfWightConstabularyRoute =
+  BuyersHampshireAndIsleOfWightConstabularyRouteImport.update({
+    id: '/buyers/hampshire-and-isle-of-wight-constabulary',
+    path: '/buyers/hampshire-and-isle-of-wight-constabulary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
   id: '/locations/',
   path: '/locations/',
@@ -99,6 +106,7 @@ const ServicesTenderManagementTrackPinPipelineRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
@@ -114,6 +122,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
@@ -130,6 +139,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
     | '/services/tender-management'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
     | '/services/tender-management'
@@ -177,6 +189,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
     | '/services/tender-management'
@@ -193,6 +206,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
   ServicesTenderManagementRoute: typeof ServicesTenderManagementRoute
@@ -214,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buyers/hampshire-and-isle-of-wight-constabulary': {
+      id: '/buyers/hampshire-and-isle-of-wight-constabulary'
+      path: '/buyers/hampshire-and-isle-of-wight-constabulary'
+      fullPath: '/buyers/hampshire-and-isle-of-wight-constabulary'
+      preLoaderRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -305,6 +326,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuyersHampshireAndIsleOfWightConstabularyRoute:
+    BuyersHampshireAndIsleOfWightConstabularyRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
   ServicesTenderManagementRoute: ServicesTenderManagementRoute,

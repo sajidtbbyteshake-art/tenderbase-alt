@@ -62,7 +62,6 @@ export function TenderManagement() {
     <section className="tm-hero"><div className="tb-wrap">
       <div className="tm-hero-grid">
         <div>
-          <span className="tm-pill">Tender management</span>
           <h1>{tm.hero.title}</h1>
           <p className="tm-lead">{tm.hero.copy}</p>
           <ul className="tm-ticks">{tm.hero.points.map(p => <li key={p}><Check size={15} />{p}</li>)}</ul>
@@ -71,8 +70,8 @@ export function TenderManagement() {
         </div>
         <HeroBoard />
       </div>
-      <nav className="tm-jump" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['Why us', '#why-tenderbase'], ['FAQ', '#faqs']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
     </div></section>
+    <nav className="tm-jump tm-jump-sticky" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['Why us', '#why-tenderbase'], ['FAQ', '#faqs']].map(([l, h]) => <Button asChild key={h} variant="ghost"><a href={h}>{l}</a></Button>)}</nav>
 
     <section className="tm-sec" id="tools"><div className="tb-wrap">
       <Head title={tm.tools.title} copy={tm.tools.copy} />
@@ -86,7 +85,6 @@ export function TenderManagement() {
     <section className="tm-sec tm-soft" id="workspace"><div className="tb-wrap">
       <Head title={tm.workspace.title} copy={tm.workspace.copy} />
       <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i]!; return <article key={w.title} className="tm-card"><span className="tm-badge sm"><I size={17} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
-      <div className="tm-center-note"><Html html={tm.workspace.note} /></div>
     </div></section>
 
     <TmWhy />
@@ -99,12 +97,11 @@ export function TenderManagement() {
     <section className="tm-sec tm-soft"><div className="tb-wrap">
       <Head title={tm.addons.title} copy={tm.addons.copy} />
       <div className="tm-addons">{tm.addons.items.map((a, i) => { const I = addonIcons[i]!; return <article key={a.title} className="tm-card row"><span className="tm-badge"><I size={20} /></span><div><h3>{a.title}</h3><Html html={a.copy} /></div></article>; })}</div>
-      <div className="tm-center-note"><a className="tm-link" href={tm.addons.link.href}>{tm.addons.link.text}<ArrowUpRight size={15} /></a></div>
+      <div className="tm-center-note"><Button asChild variant="outline" className="tm-outline-cta"><a href={tm.addons.link.href}>{tm.addons.link.text}<ArrowUpRight size={16} /></a></Button></div>
     </div></section>
 
     <section className="tm-sec tm-faq-section" id="faqs" aria-labelledby="tm-faq-heading"><div className="tb-wrap tm-faq-wrap">
       <aside className="tm-faq-aside">
-        <p className="tb-eyebrow"><span />FAQ</p>
         <h2 id="tm-faq-heading">{tm.faqs.title}</h2>
         <div className="tm-faq-demo">
           <Html html={tm.cta.note} />
@@ -120,7 +117,6 @@ export function TenderManagement() {
     <section className="tm-cta"><div className="tb-wrap">
       <h2>{tm.cta.title}</h2><p>{tm.cta.copy}</p>
       <div className="tm-ctas">{tm.cta.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'secondary'} asChild><a href={a.href}>{a.text}</a></Button>)}</div>
-      <Html html={tm.cta.note} />
     </div></section>
   </div>;
 }

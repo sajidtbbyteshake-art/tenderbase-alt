@@ -157,7 +157,11 @@ export function BuyerProfile() {
         <span className="grid size-14 place-items-center rounded-2xl bg-accent text-primary"><ShieldCheck size={26} /></span>
         <div className="min-w-0 flex-1"><h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{dual(buyer.name)}</h1>
           <p className="mt-1.5 flex flex-wrap gap-x-3 text-sm text-muted-foreground"><span>{buyer.type}</span>·<span>{buyer.county}, {buyer.region}</span>·<span className="inline-flex items-center gap-1"><CalendarClock size={13} /> Updated {buyer.updated}</span></p></div>
-        <div className="flex flex-wrap gap-2"><Button onClick={g}><Plus size={15} /> Follow buyer</Button><Button variant="outline" onClick={g}><Bell size={15} /> Set alert</Button><Button variant="outline" size="icon" aria-label="Share"><Share2 size={15} /></Button><Button variant="outline" size="icon" aria-label="Export report" onClick={g}><Download size={15} /></Button></div>
+        <div className="flex flex-wrap items-center gap-2"><Button onClick={g}><Plus size={15} /> Follow buyer</Button><Button variant="outline" onClick={g}><Bell size={15} /> Set alert</Button><Button variant="outline" size="icon" aria-label="Share"><Share2 size={15} /></Button><Button variant="outline" size="icon" aria-label="Export report" onClick={g}><Download size={15} /></Button>
+          <button type="button" onClick={() => setGuest(v => !v)} aria-pressed={!guest} className="ml-1 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-sm hover:shadow">
+            <span className={`relative h-4.5 w-8 rounded-full transition-colors ${guest ? 'bg-muted' : 'bg-primary'}`}><span className={`absolute top-0.5 size-3.5 rounded-full bg-card shadow transition-all ${guest ? 'left-0.5' : 'left-[16px]'}`} /></span>
+            Subscribed user view
+          </button></div>
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{kpis.map((k, i) => { const Icon = [FileText, Layers, ShieldCheck, TrendingUp][i] ?? FileText; const c = tone[k.tone]; return <div key={k.label} className="rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"><div className="flex items-start justify-between gap-3"><p className="text-xs font-medium text-muted-foreground">{k.label}</p><span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `color-mix(in oklab, ${c} 12%, transparent)`, color: c }}><Icon size={17} /></span></div><p className="mt-1 text-2xl font-bold tracking-tight text-foreground">{i === 1 || i === 3 ? <Blur>{k.value}</Blur> : k.value}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium" style={{ background: `color-mix(in oklab, ${c} 10%, transparent)`, color: c }}>{i === 0 && <ArrowUpRight size={12} />}{k.note}</span></div>; })}</div>
       <div role="tablist" aria-label="Buyer profile sections" className="mt-6 flex gap-1 overflow-x-auto">{tabs.map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${tab === t ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{t}</button>)}</div>
@@ -170,10 +174,6 @@ export function BuyerProfile() {
       {tab === 'Decision makers' && <Contacts />}
       <p className="mt-6 text-xs text-muted-foreground">Sample profile figures for design review — replace with verified buyer data before launch.</p>
     </div>
-    <button type="button" onClick={() => setGuest(v => !v)} aria-pressed={!guest} className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground shadow-lg hover:shadow-xl">
-      <span className={`relative h-5 w-9 rounded-full transition-colors ${guest ? 'bg-muted' : 'bg-primary'}`}><span className={`absolute top-0.5 size-4 rounded-full bg-card shadow transition-all ${guest ? 'left-0.5' : 'left-[18px]'}`} /></span>
-      Subscribed user view
-    </button>
     {modal && <SignupModal onClose={() => setModal(false)} />}
   </div></Gate.Provider>;
 }

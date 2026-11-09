@@ -47,6 +47,10 @@ function Summary({ go }: { go: (t: Tab) => void }) {
         <div className="h-56"><ResponsiveContainer width="100%" height="100%"><AreaChart data={spend} margin={{ left: -20, right: 4 }}><defs><linearGradient id="bp-spend" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.3} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs><CartesianGrid vertical={false} stroke="var(--border)" /><XAxis dataKey="q" tickLine={false} axisLine={false} fontSize={12} /><YAxis tickLine={false} axisLine={false} fontSize={12} /><Tooltip /><Area dataKey="value" stroke="var(--primary)" strokeWidth={2} fill="url(#bp-spend)" /></AreaChart></ResponsiveContainer></div>
         <p className="mt-2 text-sm text-muted-foreground">Spending rises every <b className="text-foreground">Q4</b> as the financial year closes.</p>
       </Card>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div><p className="font-semibold text-foreground">Compare this buyer with the wider market</p><p className="text-sm text-muted-foreground">See industry-wide buyer spend, trends and rankings.</p></div>
+        <Button asChild><a href="https://tenderbase.co.uk/beta/analytics/buyers" target="_blank" rel="noreferrer">Visit advanced buyer analytics <ArrowUpRight size={14} /></a></Button>
+      </div>
     </div>
     <aside className="grid content-start gap-5">
       <Card title="Commercial profile" icon={ShieldCheck}>

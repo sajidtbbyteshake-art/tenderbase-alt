@@ -1,5 +1,6 @@
-// Copy supplied verbatim in Tender_Management.docx (SEO-approved). Do not edit wording.
+// Copy supplied verbatim in Tender_Management.docx; workspace replaced by the approved November 9 image.
 const B = 'https://tenderbase.co.uk';
+const workspaceTeamMemberLimit = 3;
 export const tm = {
   metaTitle: 'Tender Management Software for UK & Ireland Suppliers | Tenderbase',
   metaDescription: 'Tender management software with six tools inside: AI search, match scores, saved searches, PIN tracking, alerts and a shared workspace. Try it free.',
@@ -23,14 +24,16 @@ export const tm = {
     ],
   },
   workspace: {
-    title: 'A Shared Workspace for the Bids You Decide to Chase',
-    copy: 'Finding the right tender is only half the job. The workspace keeps each one organised, owned and on schedule until you submit it.',
+    title: 'Advanced Tender Management Features to Give You More Control',
+    copy: 'Go beyond tender discovery with powerful tools to organise opportunities, manage your team and streamline your entire tendering process.',
+    teamMemberLimit: workspaceTeamMemberLimit,
     items: [
-      { title: 'Shortlist', copy: 'Save tenders from anywhere on the platform. Then come back to them from one list whenever you’re ready.' },
-      { title: 'Folders and Archives', copy: 'Sort tenders into folders by buyer, sector or priority. Once a bid is finished, archive it so your live folders stay clear.' },
-      { title: 'Tasks and Deadlines', copy: 'Split each bid into tasks and give every task a due date. Then track progress as the work comes in.' },
-      { title: 'Your Dashboard', copy: 'Start each session from a dashboard built around your tenders, tasks and saved work. You’ll see where things stand before you open anything.' },
-      { title: 'Integrations and API', copy: 'Send tenders to Microsoft Teams, HubSpot, Salesforce, WhatsApp or monday.com. Need the data in your own systems? <a href="https://tenderbase.co.uk/api-integration">Stream it through the API.</a>' },
+      { title: 'Team Collaboration & Tasks', copy: `Bring your team together, assign responsibilities, set deadlines and track bid progress. Manage team activities in one place with support for up to ${workspaceTeamMemberLimit} team members.` },
+      { title: 'Tender Lifecycle & Pipeline Tracking', copy: 'Track opportunities from early-stage PIN notices and pre-tender activity through to open, awarded and closed stages. Monitor procurement progress and manage your tender pipeline with greater visibility.' },
+      { title: 'Customisable Folders', copy: 'Organise saved tenders into folders by buyer, sector, project or priority. Keep opportunities accessible, structured and easy to manage with system archives.' },
+      { title: 'Personalised Tender Profiles', copy: 'Tailor your profile using CPV codes, keywords, locations, business types and contract values to discover opportunities that better match your business.' },
+      { title: 'Tender Shortlisting', copy: 'Save relevant opportunities from anywhere across the platform. Build your shortlist, revisit promising tenders and keep your potential bids in one dedicated place.' },
+      { title: 'Platform Integrations & API', copy: 'Connect Tenderbase with Microsoft Teams, HubSpot, Salesforce, WhatsApp and monday.com. Use API access to bring tender data into your own systems.' },
     ],
     note: 'Colleagues can join from Regional Plus and above. <a href="https://tenderbase.co.uk/pricing">Compare plans</a>',
   },

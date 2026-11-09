@@ -18,6 +18,7 @@ import { Route as ServicesTenderManagementRouteImport } from './routes/services.
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
+import { Route as TendersHounslowHomecareServicesRouteImport } from './routes/tenders.hounslow-homecare-services'
 import { Route as ServicesTenderManagementAdvancedTenderSearchRouteImport } from './routes/services.tender-management_.advanced-tender-search'
 import { Route as ServicesTenderManagementSavedSearchTendersAlertRouteImport } from './routes/services.tender-management_.saved-search-tenders-alert'
 import { Route as ServicesTenderManagementTenderAlertsServiceRouteImport } from './routes/services.tender-management_.tender-alerts-service'
@@ -73,6 +74,12 @@ const SolutionsSmallBusinessesRoute =
     path: '/solutions/small-businesses',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TendersHounslowHomecareServicesRoute =
+  TendersHounslowHomecareServicesRouteImport.update({
+    id: '/tenders/hounslow-homecare-services',
+    path: '/tenders/hounslow-homecare-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesTenderManagementAdvancedTenderSearchRoute =
   ServicesTenderManagementAdvancedTenderSearchRouteImport.update({
     id: '/services/tender-management_/advanced-tender-search',
@@ -113,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
@@ -129,6 +137,7 @@ export interface FileRoutesByTo {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
   '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
@@ -146,6 +155,7 @@ export interface FileRoutesById {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/services/tender-management_/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management_/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/services/tender-management/advanced-tender-search'
     | '/services/tender-management/saved-search-tenders-alert'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/tenders/hounslow-homecare-services'
     | '/locations'
     | '/services/tender-management/advanced-tender-search'
     | '/services/tender-management/saved-search-tenders-alert'
@@ -196,6 +208,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/services/tender-management_/advanced-tender-search'
     | '/services/tender-management_/saved-search-tenders-alert'
@@ -213,6 +226,7 @@ export interface RootRouteChildren {
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
+  TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
   ServicesTenderManagementAdvancedTenderSearchRoute: typeof ServicesTenderManagementAdvancedTenderSearchRoute
   ServicesTenderManagementSavedSearchTendersAlertRoute: typeof ServicesTenderManagementSavedSearchTendersAlertRoute
@@ -286,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSmallBusinessesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenders/hounslow-homecare-services': {
+      id: '/tenders/hounslow-homecare-services'
+      path: '/tenders/hounslow-homecare-services'
+      fullPath: '/tenders/hounslow-homecare-services'
+      preLoaderRoute: typeof TendersHounslowHomecareServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/tender-management_/advanced-tender-search': {
       id: '/services/tender-management_/advanced-tender-search'
       path: '/services/tender-management/advanced-tender-search'
@@ -335,6 +356,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsSalesAndBusinessDevelopmentRoute:
     SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
+  TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
   ServicesTenderManagementAdvancedTenderSearchRoute:
     ServicesTenderManagementAdvancedTenderSearchRoute,

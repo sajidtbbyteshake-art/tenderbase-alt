@@ -159,7 +159,7 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
       </div></section>
 
       <section className="sb-section"><div className="tb-wrap construction-faq-grid">
-        <aside className="construction-faq-aside"><p className="tb-eyebrow"><span />FAQ</p><h2>{place.name} tenders: FAQs</h2>
+        <aside className="construction-faq-aside"><h2>{place.name} tenders: FAQs</h2>
           <div className="construction-faq-card"><h3>Still unsure?</h3><p>Talk to us about the sectors and areas you cover, and we will help you set up the right searches and alerts.</p><Button variant="outline" asChild><a href={contact}><CalendarClock size={15} />Book a meeting</a></Button></div>
         </aside>
         <div className="solution-faq construction-faq-list">{c.faqs.map((f, i) => <details key={f.q} name="loc-faq"><summary><span className="construction-faq-num">0{i + 1}</span>{f.q}<span aria-hidden="true" /></summary><p>{f.a}</p></details>)}</div>

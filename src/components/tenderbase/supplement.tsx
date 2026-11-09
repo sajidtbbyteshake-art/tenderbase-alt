@@ -34,7 +34,7 @@ const faqs = [
 export function FAQs() {
   const [open, setOpen] = useState<number | null>(null);
   return <section className="tb-supplement tb-faq" aria-labelledby="faq-heading"><div className="tb-wrap">
-    <div className="tb-supplement-heading"><div><p className="tb-eyebrow"><span />FAQ</p><h2 id="faq-heading">Frequently asked questions.</h2></div></div>
+    <div className="tb-supplement-heading"><div><h2 id="faq-heading">Frequently asked questions.</h2></div></div>
     <div className="tb-faq-grid">{faqs.map((faq, i) => <div className="tb-faq-item" key={faq.question}><Button variant="ghost" className="tb-faq-question" id={`faq-question-${i}`} aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>{faq.question}<ChevronDown size={16} /></Button><p className="tb-faq-answer" id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-question-${i}`} hidden={open !== i}>{faq.answer}</p></div>)}</div>
   </div></section>;
 }

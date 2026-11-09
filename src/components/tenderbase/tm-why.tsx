@@ -46,7 +46,7 @@ export function TmWhy() {
   const cur = items[open] ?? items[0]!;
   const CurIcon = cur.icon;
   return <section className="tm-sec tw" id="why-tenderbase" aria-labelledby="tm-why-title"><div className="tb-wrap">
-    <div className="tm-head"><h2 id="tm-why-title">Comprehensive Services to Help You Maximise Tender Success</h2></div>
+    <div className="tm-head"><h2 id="tm-why-title">Comprehensive Services to Help You <span className="tb-accent">Maximise Tender Success</span></h2></div>
     <div className="tw-grid">
       <div className="tw-panel" aria-hidden="true"><div className="tw-panel-top"><span className="tm-badge sm"><CurIcon size={17} /></span><b>{cur.title}</b></div><Viz i={open} /></div>
       <div className="tw-acc">{items.map((it, i) => { const on = i === open; const I = it.icon; return <div key={it.title} className={`tw-item${on ? ' on' : ''}`}>

@@ -39,6 +39,11 @@ export function featureHead(kind: FeatureKind) {
 
 const stepIcons: LucideIcon[] = [Search, SlidersHorizontal, Bell, Target];
 
+function relatedFeatureIcon(item: Item): LucideIcon {
+  const feature = Object.values(content).find(p => item.link?.href === `${basePath}/${p.slug}`);
+  return feature ? featureIcons[feature.kind as FeatureKind] : ArrowUpRight;
+}
+
 export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
   const p = content[kind];
   const sections: Section[] = p.sections;
@@ -57,11 +62,11 @@ export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
       return <section key={s.title} id={sectionId(s)} className={`tm-sec${si % 2 === 1 ? ' tm-soft' : ''}`}><div className="tb-wrap">
         <div className="tm-head"><h2>{s.title}</h2><p>{s.copy}</p></div>
         {how ? <ol className="tm-flow tf-flow">{s.items.map((item,i) => { const StepIcon = stepIcons[i] ?? Icon; return <li key={item.title}><span className="tm-step"><StepIcon size={18} /></span><h3>{item.title}</h3><p><Copy text={item.copy} links={p.inlineLinks} /></p></li>; })}</ol> :
-        <div className={`tf-grid${details && s.items.length === 6 ? ' tf-grid-three' : ''}${related ? ' tf-related' : ''}`}>{s.items.map((item,i) => <article key={item.title} className={`tm-card tf-card${details ? ' tf-detail' : ''}`}>
-          {details ? <FeatureVisual kind={kind} compact index={i} /> : <span className="tm-badge sm">{related ? <Icon size={17} /> : <Check size={17} />}</span>}
+        <div className={`tf-grid${details && s.items.length === 6 ? ' tf-grid-three' : ''}${related ? ' tf-related' : ''}`}>{s.items.map((item,i) => { const CardIcon = related ? relatedFeatureIcon(item) : Check; return <article key={item.title} className={`tm-card tf-card${details ? ' tf-detail' : ''}`}>
+          {details ? <FeatureVisual kind={kind} compact index={i} /> : <span className="tm-badge sm"><CardIcon size={17} aria-hidden="true" /></span>}
           <h3>{item.title}</h3><p><Copy text={item.copy} links={p.inlineLinks} /></p>
           {item.link && <Button asChild variant="link" className="tf-card-link"><ServiceLink href={item.link.href}>{item.link.text}<ArrowUpRight size={15} /></ServiceLink></Button>}
-        </article>)}</div>}
+        </article>; })}</div>}
         {s.note && <div className="tm-center-note"><ServiceLink href={basePath}>{s.note}</ServiceLink></div>}
       </div></section>;
     })}

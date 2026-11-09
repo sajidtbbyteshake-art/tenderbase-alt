@@ -93,7 +93,7 @@ function Contacts() {
 
 export function BuyerProfile() {
   const [tab, setTab] = useState<Tab>('Summary');
-  return <div className="bg-[oklch(98.6%_.003_175)] pb-20">
+  return <div className="bg-muted/40 pb-20">
     <div className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-5 pt-6 pb-0">
       <nav className="mb-5 text-xs text-muted-foreground" aria-label="Breadcrumb">Home <span className="mx-1">/</span> Buyers <span className="mx-1">/</span> {buyer.region} <span className="mx-1">/</span> <span className="text-foreground">{buyer.name}</span></nav>
       <div className="flex flex-wrap items-start gap-5">

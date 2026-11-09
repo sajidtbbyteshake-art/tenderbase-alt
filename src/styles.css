@@ -1358,4 +1358,4 @@ linear-gradient(var(--muted),var(--muted)) 94% 0/64px 100% no-repeat;
 
 /* Dual-tone headings */
 .tb-accent { color: var(--primary); }
-.tm-cta .tb-accent, .construction-final-band .tb-accent { color: inherit; }
+.construction-final-band .tb-accent { color: inherit; }

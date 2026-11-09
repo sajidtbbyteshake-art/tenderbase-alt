@@ -1,6 +1,6 @@
 import { dual } from "./dual-title";
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Archive, Bell, Bookmark, CalendarClock, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, LayoutDashboard, ListTodo, Plug, Radar, Search, Send, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Bookmark, BookmarkCheck, CalendarClock, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, FolderOpen, GitBranch, ListTodo, Plug, Radar, Search, Send, SlidersHorizontal, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { tm } from './tender-management-content';
@@ -9,7 +9,7 @@ import { ServiceLink } from './tm-feature-page';
 
 const Html = ({ html, as: T = 'p' }: { html: string; as?: 'p' | 'span' }) => <T dangerouslySetInnerHTML={{ __html: html }} />;
 const toolIcons: LucideIcon[] = [Sparkles, Target, Bell, Radar, Send, ListTodo];
-const wsIcons: LucideIcon[] = [Bookmark, Archive, ListTodo, LayoutDashboard, Plug];
+const wsIcons: LucideIcon[] = [Users, GitBranch, FolderOpen, SlidersHorizontal, BookmarkCheck, Plug];
 const flowIcons: LucideIcon[] = [Radio, Zap, Gavel, Users];
 const addonIcons: LucideIcon[] = [FileSearch, ClipboardCheck];
 
@@ -85,7 +85,7 @@ export function TenderManagement() {
 
     <section className="tm-sec tm-soft" id="workspace"><div className="tb-wrap">
       <Head title={tm.workspace.title} copy={tm.workspace.copy} />
-      <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i]!; return <article key={w.title} className="tm-card"><span className="tm-badge sm"><I size={17} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
+      <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i] ?? FolderKanban; return <article key={w.title} className="tm-card"><span className="tm-badge" aria-hidden="true"><I size={23} strokeWidth={1.8} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
     </div></section>
 
     <TmWhy />

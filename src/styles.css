@@ -1099,7 +1099,11 @@
 .tm-badge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--primary);flex:none}
 .tm-badge.sm{width:38px;height:38px}
 .tm-link{display:inline-flex;gap:6px;align-items:center;color:var(--primary);font-weight:600;font-size:14.5px}
-.tm-ws{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tm-ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tm-ws .tm-card{min-width:0;border-radius:8px;padding:26px 28px}
+.tm-ws .tm-card h3{font-size:18px;line-height:1.4;margin:18px 0 10px}
+.tm-ws .tm-card p{font-size:14.5px;line-height:1.7}
+.tm-ws .tm-badge{border-radius:8px;width:48px;height:48px}
 .tm-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
 .tm-card h3{font-size:16px;margin:14px 0 8px}
 .tm-card p{font-size:14px;line-height:1.6;color:var(--muted-foreground);margin:0}

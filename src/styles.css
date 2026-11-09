@@ -1299,3 +1299,33 @@
 .tm .tm-faq-aside,.tm .tw-panel{top:164px;}
 @media(max-width:1023px){.tm .tm-jump-sticky{top:68px;}}
 @media(max-width:600px){.tm .tm-jump-sticky{padding:10px 16px;justify-content:flex-start;}.tm-sec[id]{scroll-margin-top:146px;}}
+
+/* Subtle multi-colour icon palette */
+:root{--ic1:oklch(53% .099 181);--ic1-bg:oklch(94.5% .03 177);--ic2:oklch(66% .16 50);--ic2-bg:oklch(95% .035 60);--ic3:oklch(58% .17 320);--ic3-bg:oklch(95.5% .03 320);--ic4:oklch(58% .14 255);--ic4-bg:oklch(95.5% .025 250);--ic5:oklch(60% .13 150);--ic5-bg:oklch(95.5% .03 150)}
+:is(.tm-badge,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon){--c:var(--ic1);--cb:var(--ic1-bg);background:var(--cb)!important;color:var(--c)!important}
+:is(.tm-step){--c:var(--ic1);background:var(--c)!important;color:var(--primary-foreground)!important}
+:nth-child(5n+2)>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon),:nth-child(5n+2)>*>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon){--c:var(--ic2);--cb:var(--ic2-bg)}
+:nth-child(5n+3)>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon),:nth-child(5n+3)>*>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon){--c:var(--ic3);--cb:var(--ic3-bg)}
+:nth-child(5n+4)>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon),:nth-child(5n+4)>*>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon){--c:var(--ic4);--cb:var(--ic4-bg)}
+:nth-child(5n)>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon),:nth-child(5n)>*>:is(.tm-badge,.tm-step,.tb-service-icon,.sb-icon,.construction-early-icon,.construction-feature-icon,.tb-map-icon){--c:var(--ic5);--cb:var(--ic5-bg)}
+
+/* Site footer */
+.sf{background:linear-gradient(var(--background),oklch(97% 0 0));color:var(--foreground);padding:72px 24px 0;border-top:1px solid var(--border)}
+.sf-grid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:32px}
+.sf h2{font-size:17px;font-weight:600;margin-bottom:28px}
+.sf ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.sf ul a{font-size:15px;color:var(--muted-foreground)}.sf ul a:hover{color:var(--primary)}
+.sf-essex{margin-top:40px;width:90px;height:auto;border-radius:6px}
+.sf-sub{display:flex;align-items:center;gap:12px;padding:5px 5px 5px 18px;border:1px solid var(--border);border-radius:8px;background:var(--background)}
+.sf-sub input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px}
+.sf-sub button{background:var(--foreground);color:var(--background);font-weight:600;font-size:14px;padding:10px 28px;border-radius:5px}
+.sf-social{display:flex;justify-content:space-between;align-items:center;margin:22px 0;font-size:15px}
+.sf-social div{display:flex;gap:6px}.sf-social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--muted)}.sf-social a:hover{color:var(--primary)}
+.sf-tabs{display:flex;gap:14px;flex-wrap:wrap}
+.sf-tabs button{display:flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--border);border-radius:6px;font-size:15px;color:var(--muted-foreground);background:var(--background)}
+.sf-tabs button[aria-selected=true]{border-color:transparent;background:transparent;color:var(--foreground);font-weight:600}
+.sf-contact{display:block;margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--muted);font-size:15px}
+.sf-logo{display:block;width:fit-content;margin:56px auto 36px}.sf-logo img{width:240px;height:auto}
+.sf-copy{text-align:center;border-top:1px solid var(--border);padding:18px 0;font-size:13px;color:var(--muted-foreground);margin:0 -24px}
+@media(max-width:1000px){.sf-grid{grid-template-columns:repeat(2,1fr)}.sf-side{grid-column:1/-1}}
+@media(max-width:520px){.sf-grid{grid-template-columns:1fr}.sf-sub button{padding:10px 16px}}

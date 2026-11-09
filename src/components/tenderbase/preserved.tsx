@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import original from './original-sections.json';
+import { SiteFooter } from './site-footer';
 
 export function Preserved({ section, part }: { section: keyof typeof original; part?: 'content' | 'footer' }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,5 +41,6 @@ export function Preserved({ section, part }: { section: keyof typeof original; p
   const html = original[section];
   const footerStart = html.indexOf('<footer');
   const content = footerStart >= 0 && part ? (part === 'footer' ? html.slice(footerStart) : html.slice(0, footerStart)) : html;
+  if (part === 'footer') return <SiteFooter />;
   return <div ref={ref} className="preserved" dangerouslySetInnerHTML={{ __html: content }} />;
 }

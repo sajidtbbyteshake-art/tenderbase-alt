@@ -31,7 +31,7 @@ function TenderTable({ rows }: { rows: typeof tenders }) {
 }
 
 function Summary({ go }: { go: (t: Tab) => void }) {
-  const latest = tenders[0];
+  const latest = tenders[0]!;
   return <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
     <div className="grid gap-5">
       <Card title="Latest opportunity" icon={FileText} action={<NoticeTag>Open</NoticeTag>}>

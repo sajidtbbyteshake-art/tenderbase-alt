@@ -1,0 +1,68 @@
+/** Illustrative sample profile for layout design. Replace with verified buyer data before publishing as live. */
+export const buyer = {
+  name: 'Hampshire and Isle of Wight Constabulary',
+  type: 'Police authority',
+  region: 'South East England',
+  county: 'Hampshire',
+  address: 'Strategic Headquarters, Leigh Road, Eastleigh, SO50 9SJ, England',
+  website: 'https://www.hampshire.police.uk',
+  portal: 'Find a Tender / Contracts Finder',
+  inbox: 'Procurement team (via tender portal)',
+  frequency: 'Every 2–3 days',
+  updated: '9 Nov 2026',
+};
+
+export const kpis = [
+  { label: 'Total notices', value: '108', note: '+14% vs last year', tone: 'teal' },
+  { label: 'Notice value', value: '£78.1m', note: 'All published notices', tone: 'blue' },
+  { label: 'Awarded contracts', value: '79', note: '73% award rate', tone: 'green' },
+  { label: 'Awarded value', value: '£17.4m', note: 'Last 5 years', tone: 'orange' },
+] as const;
+
+export const monthly = [
+  ['Nov', 3], ['Dec', 6], ['Jan', 9], ['Feb', 4], ['Mar', 14], ['Apr', 12],
+  ['May', 10], ['Jun', 16], ['Jul', 27], ['Aug', 17], ['Sep', 16], ['Oct', 14],
+].map(([month, notices]) => ({ month: month as string, notices: notices as number }));
+
+export const spend = [
+  ['Q1 24', 1.2], ['Q2 24', 2.8], ['Q3 24', 1.6], ['Q4 24', 4.1], ['Q1 25', 1.9], ['Q2 25', 3.4],
+  ['Q3 25', 2.2], ['Q4 25', 5.6], ['Q1 26', 2.6], ['Q2 26', 3.9], ['Q3 26', 2.9],
+].map(([q, value]) => ({ q: q as string, value: value as number }));
+
+export const categories = [
+  { name: 'IT & software services', cpv: '72000000', share: 28, color: 'var(--primary)' },
+  { name: 'Police & security equipment', cpv: '35000000', share: 21, color: 'var(--notice-blue)' },
+  { name: 'Vehicles & fleet', cpv: '34000000', share: 16, color: 'var(--notice-tender)' },
+  { name: 'Facilities & building works', cpv: '45000000', share: 13, color: 'var(--notice-violet)' },
+  { name: 'Health & forensic services', cpv: '85000000', share: 12, color: 'var(--notice-green)' },
+  { name: 'Other', cpv: '—', share: 10, color: 'var(--notice-neutral)' },
+];
+
+export type Stage = 'Open' | 'PIN' | 'Awarded' | 'Closed' | 'Framework';
+export const tenders: { id: string; title: string; stage: Stage; cpv: string; published: string; deadline: string; value: string }[] = [
+  { id: 'HC-2026-114', title: 'Supply and installation of custody suite CCTV upgrade', stage: 'Open', cpv: 'Security', published: '9 Nov 2026', deadline: '20 Nov 2026', value: '£640k' },
+  { id: 'HC-2026-112', title: 'Fleet telematics and vehicle tracking services', stage: 'Open', cpv: 'Fleet', published: '4 Nov 2026', deadline: '1 Dec 2026', value: '£1.2m' },
+  { id: 'HC-2026-109', title: 'Digital evidence management platform renewal', stage: 'PIN', cpv: 'IT', published: '28 Oct 2026', deadline: 'Expected Q1 2027', value: '£2.4m' },
+  { id: 'HC-2026-104', title: 'Forensic toxicology and DNA analysis services', stage: 'Framework', cpv: 'Forensics', published: '20 Oct 2026', deadline: '18 Nov 2026', value: '£3.1m' },
+  { id: 'HC-2026-098', title: 'Estate cleaning and hygiene services – Eastleigh HQ', stage: 'Awarded', cpv: 'Facilities', published: '2 Oct 2026', deadline: 'Awarded 30 Oct 2026', value: '£480k' },
+  { id: 'HC-2026-091', title: 'Body-worn video cameras and docking stations', stage: 'Awarded', cpv: 'Security', published: '18 Sep 2026', deadline: 'Awarded 22 Oct 2026', value: '£1.9m' },
+  { id: 'HC-2026-087', title: 'Occupational health and wellbeing provision', stage: 'Closed', cpv: 'Health', published: '9 Sep 2026', deadline: '7 Oct 2026', value: '£750k' },
+  { id: 'HC-2026-080', title: 'Network infrastructure refresh across 23 stations', stage: 'Open', cpv: 'IT', published: '1 Sep 2026', deadline: '25 Nov 2026', value: '£2.8m' },
+];
+
+export const suppliers = [
+  { name: 'Axon Public Safety UK', awards: 6, value: '£4.2m', trade: 'Security equipment', last: 'Oct 2026', renewal: '2028' },
+  { name: 'Lex Autolease', awards: 4, value: '£3.6m', trade: 'Fleet & vehicles', last: 'Jul 2026', renewal: '2027' },
+  { name: 'Computacenter', awards: 5, value: '£2.9m', trade: 'IT infrastructure', last: 'Jun 2026', renewal: '2027' },
+  { name: 'Eurofins Forensic Services', awards: 3, value: '£2.1m', trade: 'Forensic services', last: 'Mar 2026', renewal: '2026' },
+  { name: 'Mitie', awards: 3, value: '£1.4m', trade: 'Facilities management', last: 'Oct 2026', renewal: '2029' },
+];
+
+export const contacts = [
+  { role: 'Head of Procurement & Commercial', dept: 'Joint Commercial Services', areas: 'All categories' },
+  { role: 'Category Manager – Digital & Technology', dept: 'Joint Commercial Services', areas: 'IT, software, networks' },
+  { role: 'Category Manager – Fleet & Estates', dept: 'Estates & Fleet', areas: 'Vehicles, facilities, works' },
+  { role: 'Contracts Officer', dept: 'Joint Commercial Services', areas: 'Forensics, health, services' },
+];
+
+export const similarBuyers = ['Thames Valley Police', 'Sussex Police', 'Dorset Police', 'Surrey Police'];

@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight, Bell, Bookmark, BookmarkCheck, CalendarClock,
 import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { tm } from './tender-management-content';
-import { TmWhy } from './tm-why';
 import { ServiceLink } from './tm-feature-page';
 
 const Html = ({ html, as: T = 'p' }: { html: string; as?: 'p' | 'span' }) => <T dangerouslySetInnerHTML={{ __html: html }} />;
@@ -72,7 +71,7 @@ export function TenderManagement() {
         <HeroBoard />
       </div>
     </div></section>
-    <nav className="tm-jump tm-jump-sticky" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['Why us', '#why-tenderbase'], ['FAQ', '#faqs']].map(([l, h]) => <Button asChild key={h} variant="ghost"><a href={h}>{l}</a></Button>)}</nav>
+    <nav className="tm-jump tm-jump-sticky" aria-label="On this page">{[['Key features', '#tools'], ['Additional features', '#workspace'], ['FAQ', '#faqs']].map(([l, h]) => <Button asChild key={h} variant="ghost"><a href={h}>{l}</a></Button>)}</nav>
 
     <section className="tm-sec" id="tools"><div className="tb-wrap">
       <Head title={tm.tools.title} copy={tm.tools.copy} />
@@ -87,8 +86,6 @@ export function TenderManagement() {
       <Head title={tm.workspace.title} copy={tm.workspace.copy} />
       <div className="tm-ws">{tm.workspace.items.map((w, i) => { const I = wsIcons[i] ?? FolderKanban; return <article key={w.title} className="tm-card"><span className="tm-badge" aria-hidden="true"><I size={23} strokeWidth={1.8} /></span><h3>{w.title}</h3><Html html={w.copy} /></article>; })}</div>
     </div></section>
-
-    <TmWhy />
 
     <section className="tm-sec"><div className="tb-wrap">
       <Head title={tm.flow.title} copy={tm.flow.copy} />

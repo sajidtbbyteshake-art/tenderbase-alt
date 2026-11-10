@@ -14,7 +14,7 @@ export function FeatureVisual({ kind, compact = false, index = 0 }: { kind: Feat
     {!compact && <div className="tf-window"><span><i /><i /><i /></span><b><Icon size={14} />{({ search: 'AI tender search', scoring: 'Your tender matches', saved: 'Saved searches', pipeline: 'Procurement pipeline', alerts: 'Your tender alert' })[kind]}</b><SlidersHorizontal size={14} /></div>}
     {kind === 'search' && <div className="tf-search-viz">
       <div className="tf-query"><Search size={17} /><span>{compact ? ['Plain English search', 'Closing next month', 'Kent', 'Councils', 'One search', 'Your filters'][index % 6] : 'IT support for councils in Kent, closing next month'}</span><Sparkles size={16} /></div>
-      <div className="tf-filter-chips"><span><MapPin size={12} />Kent</span><span><Building2 size={12} />Councils</span><span><CalendarClock size={12} />Next month</span></div>
+      <div className="tf-filter-chips">{([[MapPin, 'Kent'], [Building2, 'Councils'], [CalendarClock, 'Next month']] as [LucideIcon, string][]).map(([I, l]) => <span key={l} data-tone={chipTone(I)}><I size={12} />{l}</span>)}</div>
       {!compact && <><div className="tf-connector"><Sparkles size={13} /><span>Filters set</span><Check size={13} /></div><Result title="IT support services" match="Excellent" /><Result title="Managed technology services" match="Good" /><div className="tf-bottom"><Check size={13} />Keywords · Location · Buyer · Deadline</div></>}
     </div>}
     {kind === 'scoring' && <div className="tf-score-viz">
@@ -43,6 +43,8 @@ function Result({ title, match }: { title: string; match: string }) {
   return <div className="tf-result"><div><b>{title}</b><small><NoticeTag>Open</NoticeTag>UK & Ireland</small></div><span className="tm-match" data-m={match}>{match}</span></div>;
 }
 type Tone = 'tender' | 'blue' | 'green' | 'neutral' | 'violet' | 'red';
+const chipTone = (I: LucideIcon): Tone =>
+  I === Building2 ? 'blue' : I === MapPin ? 'green' : I === PoundSterling ? 'tender' : I === Timer ? 'red' : I === CalendarClock ? 'violet' : 'neutral';
 const Ic = ({ i: I, tone }: { i: LucideIcon; tone: Tone }) => <span className="tfc-ic" data-tone={tone}><I size={14} /></span>;
 const Pill = ({ tone, children }: { tone: Tone; children: React.ReactNode }) => <span className="tb-notice-tag" data-tone={tone}>{children}</span>;
 const Row = ({ children, off }: { children: React.ReactNode; off?: boolean }) => <div className="tfc-row" data-off={off || undefined}>{children}</div>;
@@ -60,10 +62,10 @@ function CompactVisual({ kind, index }: { kind: FeatureKind; index: number }) {
   if (kind === 'search') {
     if (index === 5) return <div className="tfc">
       <Row><SlidersHorizontal size={14} className="tfc-muted" /><b>Refine results</b><small>4 filters</small></Row>
-      <div className="tf-filter-chips">{[['Scotland', MapPin], ['Home Office', Building2], ['£250k – £1m', PoundSterling], ['Framework', Bookmark]].map(([l, I]) => { const C = I as LucideIcon; return <span key={l as string}><C size={12} />{l as string}<X size={11} /></span>; })}</div>
+      <div className="tf-filter-chips">{[['Scotland', MapPin], ['Home Office', Building2], ['£250k – £1m', PoundSterling], ['Framework', Bookmark]].map(([l, I]) => { const C = I as LucideIcon; return <span key={l as string} data-tone={chipTone(C)}><C size={12} />{l as string}<X size={11} /></span>; })}</div>
     </div>;
     const c = searchCards[index % 5]!;
-    return <div className="tfc"><div className="tf-query"><Search size={16} /><span>{c.q}</span><Sparkles size={15} /></div><div className="tf-filter-chips">{c.chips.map(([I, l]) => <span key={l}><I size={12} />{l}</span>)}</div></div>;
+    return <div className="tfc"><div className="tf-query"><Search size={16} /><span>{c.q}</span><Sparkles size={15} /></div><div className="tf-filter-chips">{c.chips.map(([I, l]) => <span key={l} data-tone={chipTone(I)}><I size={12} />{l}</span>)}</div></div>;
   }
   if (kind === 'scoring') {
     if (index === 3) return <div className="tfc">

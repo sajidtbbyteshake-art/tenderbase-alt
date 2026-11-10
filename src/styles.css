@@ -1257,6 +1257,11 @@
 .tf-search-viz,.tf-score-viz,.tf-saved-viz,.tf-pipeline-viz,.tf-alert-viz{padding:24px;display:grid;gap:16px}
 .tf-query{display:flex;gap:10px;align-items:center;padding:14px;border:1px solid var(--primary);border-radius:6px;font-size:13px;line-height:1.6}.tf-query svg{flex:none;color:var(--primary)}
 .tf-filter-chips,.tf-channels{display:flex;flex-wrap:wrap;gap:8px}.tf-filter-chips span,.tf-channels span{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--border);border-radius:4px;background:var(--tm-soft);font-size:11px;color:var(--muted-foreground)}
+.tf-filter-chips span[data-tone=tender]{color:var(--notice-tender);background:var(--notice-tender-bg);border-color:color-mix(in oklab,var(--notice-tender) 22%,transparent)}
+.tf-filter-chips span[data-tone=blue]{color:var(--notice-blue);background:var(--notice-blue-bg);border-color:color-mix(in oklab,var(--notice-blue) 22%,transparent)}
+.tf-filter-chips span[data-tone=green]{color:var(--notice-green);background:var(--notice-green-bg);border-color:color-mix(in oklab,var(--notice-green) 22%,transparent)}
+.tf-filter-chips span[data-tone=violet]{color:var(--notice-violet);background:var(--notice-violet-bg);border-color:color-mix(in oklab,var(--notice-violet) 22%,transparent)}
+.tf-filter-chips span[data-tone=red]{color:var(--notice-red);background:var(--notice-red-bg);border-color:color-mix(in oklab,var(--notice-red) 22%,transparent)}
 .tf-connector,.tf-bottom{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--primary)}.tf-connector{justify-content:center;padding:4px}
 .tf-result{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:6px;padding:14px;min-width:0}.tf-result b{display:block;font-size:13px;font-weight:600}.tf-result small{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:var(--muted-foreground)}
 .tf-score-row{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}.tf-score-row>div{flex:1;min-width:0}.tf-score-row b{font-size:13px;font-weight:600}

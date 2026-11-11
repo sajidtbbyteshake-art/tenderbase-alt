@@ -1368,3 +1368,35 @@ linear-gradient(var(--muted),var(--muted)) 94% 0/64px 100% no-repeat;
 /* Dual-tone headings */
 .tb-accent { color: var(--primary); }
 .construction-final-band .tb-accent { color: inherit; }
+
+/* Market intelligence pages */
+.mi-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--primary);background:color-mix(in oklab,var(--primary) 12%,transparent)}
+.mi-ic.lg{width:46px;height:46px;border-radius:12px}
+.mi-ic[data-tone=tender]{color:var(--notice-tender);background:var(--notice-tender-bg)}
+.mi-ic[data-tone=blue]{color:var(--notice-blue);background:var(--notice-blue-bg)}
+.mi-ic[data-tone=green]{color:var(--notice-green);background:var(--notice-green-bg)}
+.mi-ic[data-tone=violet]{color:var(--notice-violet);background:var(--notice-violet-bg)}
+.mi-ic[data-tone=red]{color:var(--notice-red);background:var(--notice-red-bg)}
+.mi .mi-card{display:flex;flex-direction:column;gap:4px;transition:transform .2s,box-shadow .2s}
+.mi .mi-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px color-mix(in oklab,var(--foreground) 35%,transparent)}
+.mi .mi-card h3{margin-top:14px}
+.mi .mi-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mi .mi-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mi .mi-lookup{grid-column:1/-1;flex-direction:row;align-items:center;gap:18px;background:color-mix(in oklab,var(--primary) 5%,var(--card))}
+.mi .mi-lookup h3{margin-top:0}
+.mi-viz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 24px 50px -30px color-mix(in oklab,var(--foreground) 40%,transparent);display:grid;gap:18px}
+.mi-viz-top{display:flex;align-items:center;gap:12px}.mi-viz-top>div{flex:1;display:grid;gap:6px}
+.mi-live{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--primary);background:color-mix(in oklab,var(--primary) 12%,transparent)}
+.mi-viz-chart{height:110px;display:flex;align-items:flex-end;gap:6px;padding:12px;border-radius:12px;background:var(--muted)}
+.mi-viz-chart i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(to top,var(--primary),color-mix(in oklab,var(--primary) 45%,transparent))}
+.mi-viz-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mi-viz-rows li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font-size:14px;font-weight:500}
+.mi-viz-rows li>span:nth-child(2){flex:1}.mi-ok{color:var(--primary)}
+.mi-faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.mi-faq-item{border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.mi-faq-item button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font-weight:600;font-size:15.5px}
+.mi-faq-item button svg{color:var(--primary);transition:transform .2s;flex:none}
+.mi-faq-item[data-open=true] button svg{transform:rotate(180deg)}
+.mi-faq-item p{margin:0;padding:0 20px 18px;color:var(--muted-foreground);font-size:14.5px;line-height:1.7}
+.mi-cta-note{font-size:13.5px;margin-top:16px}.mi-cta-note a{color:var(--primary);text-decoration:underline}
+@media(max-width:900px){.mi .mi-tools,.mi .mi-two{grid-template-columns:1fr}.mi .mi-lookup{flex-direction:column;align-items:flex-start}}

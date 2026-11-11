@@ -35,7 +35,7 @@ export const navigationMenus: Menu[] = [
     ] },
     { label: 'Platform tools', icon: Settings2, items: [
       item('Search tenders', 'Find relevant public sector contracts.', Search, `${base}/search-tenders`),
-      item('Buyer tracker', 'Explore buyer pipelines and spending.', Building2, '/services/market-insights/complete-buyer-intel', true),
+      item('Buyer tracker', 'Explore buyer pipelines and spending.', Building2, intelligence, true),
       item('Supplier tracker', 'Track competitor and supplier wins.', Users, intelligence),
       item('API integration', 'Stream tender data into your systems.', Cloud, '#teams'),
     ] },

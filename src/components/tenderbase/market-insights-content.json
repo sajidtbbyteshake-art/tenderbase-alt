@@ -14,8 +14,9 @@
     ],
     "buttons": [
      "Start Free Trial",
-     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
-    ]
+     "Book a Demo"
+    ],
+    "note": "14-day free trial. No payment today."
    },
    {
     "label": "The Tools",
@@ -23,20 +24,32 @@
     "copy": "Each tool answers one question you'd otherwise spend hours researching. Start with the one you're asking right now.",
     "items": [
      {
-      "title": "Complete Buyer Intel\n It's hard to judge a tender when you know nothing about the buyer behind it. Buyer profiles show what they buy, what they usually spend and which suppliers they use.",
-      "copy": "See how buyer intelligence works"
+      "title": "Complete Buyer Intel",
+      "copy": "It's hard to judge a tender when you know nothing about the buyer behind it. Buyer profiles show what they buy, what they usually spend and which suppliers they use.",
+      "link": {
+       "text": "See how buyer intelligence works",
+       "href": "/services/market-insights/complete-buyer-intel"
+      }
      },
      {
-      "title": "Complete Supplier Intel\n Bidding without knowing your competition means guessing at price and positioning. Supplier profiles show what rivals have won, at what values and for which buyers.",
-      "copy": "Start your competitor analysis"
+      "title": "Complete Supplier Intel",
+      "copy": "Bidding without knowing your competition means guessing at price and positioning. Supplier profiles show what rivals have won, at what values and for which buyers.",
+      "link": {
+       "text": "Start your competitor analysis",
+       "href": "/services/market-insights/complete-supplier-intel"
+      }
      },
      {
-      "title": "Decision Maker Directory\n A shared inbox rarely leads to a real conversation. The directory shows the names and roles of the people managing public contracts, so you know who to approach.",
-      "copy": "Find public sector decision makers"
+      "title": "Decision Maker Directory",
+      "copy": "A shared inbox rarely leads to a real conversation. The directory shows the names and roles of the people managing public contracts, so you know who to approach.",
+      "link": {
+       "text": "Find public sector decision makers",
+       "href": "/services/market-insights/decision-makers-service"
+      }
      },
      {
-      "title": "Buyer and Supplier Lookups\n Want to check one organisation right now? Look up a buyer in the Buyer Tracker, or a supplier in the Supplier Tracker.",
-      "copy": ""
+      "title": "Buyer and Supplier Lookups",
+      "copy": "Want to check one organisation right now? Look up a buyer in the Buyer Tracker, or a supplier in the Supplier Tracker."
      }
     ],
     "points": []
@@ -47,20 +60,20 @@
     "copy": "The three tools work best as one route. Follow it before you commit time to a tender.",
     "items": [
      {
-      "title": "1. Check the Buyer\n Look at what the buyer has published and awarded in the past. Then see whether their usual contract size and categories fit your business.",
-      "copy": ""
+      "title": "1. Check the Buyer",
+      "copy": "Look at what the buyer has published and awarded in the past. Then see whether their usual contract size and categories fit your business."
      },
      {
-      "title": "2. Size Up the Competition\n Find out which suppliers this buyer already works with, and what similar contracts were awarded at. That tells you who you're really bidding against.",
-      "copy": ""
+      "title": "2. Size Up the Competition",
+      "copy": "Find out which suppliers this buyer already works with, and what similar contracts were awarded at. That tells you who you're really bidding against."
      },
      {
-      "title": "3. Find the Key People\n See who manages purchases in that organisation and how their team is organised. Then plan your conversations ahead of the next notice.",
-      "copy": ""
+      "title": "3. Find the Key People",
+      "copy": "See who manages purchases in that organisation and how their team is organised. Then plan your conversations ahead of the next notice."
      },
      {
-      "title": "4. Decide With the Full Picture\n With the buyer, competition and contacts in view, decide whether to bid. If it's a go, track it in our tender management software. Still unsure? Our bid/no-bid decision support can help.",
-      "copy": ""
+      "title": "4. Decide With the Full Picture",
+      "copy": "With the buyer, competition and contacts in view, decide whether to bid. If it's a go, track it in our tender management software. Still unsure? Our bid/no-bid decision support can help."
      }
     ],
     "points": []
@@ -71,28 +84,28 @@
     "copy": "These answers come from public procurement records, not guesswork. Each one takes minutes to find instead of days.",
     "items": [
      {
-      "title": "Who Spends Most in Our Sector?\n See which public sector organisations spend most in your industry. Then put your effort into the buyers that matter most.",
-      "copy": ""
+      "title": "Who Spends Most in Our Sector?",
+      "copy": "See which public sector organisations spend most in your industry. Then put your effort into the buyers that matter most."
      },
      {
-      "title": "Which Buyers Are Looking Right Now?\n A live list shows the buyers currently looking for services like yours. That way, you reach them while their need is still current.",
-      "copy": ""
+      "title": "Which Buyers Are Looking Right Now?",
+      "copy": "A live list shows the buyers currently looking for services like yours. That way, you reach them while their need is still current."
      },
      {
-      "title": "Who's Winning the Contracts We Want?\n See which competitors win the work you're after. You'll also notice when a new one starts moving into your sector.",
-      "copy": ""
+      "title": "Who's Winning the Contracts We Want?",
+      "copy": "See which competitors win the work you're after. You'll also notice when a new one starts moving into your sector."
      },
      {
-      "title": "What Do Contracts Like This Go For?\n Award values show what similar contracts were actually awarded at. Your pricing then has a real reference point, not a guess.",
-      "copy": ""
+      "title": "What Do Contracts Like This Go For?",
+      "copy": "Award values show what similar contracts were actually awarded at. Your pricing then has a real reference point, not a guess."
      },
      {
-      "title": "Who Manages This Purchase?\n Find the names, job titles and roles of the people managing a buyer's tenders. Then you're not guessing from a contact line on a notice.",
-      "copy": ""
+      "title": "Who Manages This Purchase?",
+      "copy": "Find the names, job titles and roles of the people managing a buyer's tenders. Then you're not guessing from a contact line on a notice."
      },
      {
-      "title": "Who Should We Talk to First?\n Knowing the key person early lets you ask useful questions while there's still time. Leave it until after you submit, and the chance has gone.",
-      "copy": ""
+      "title": "Who Should We Talk to First?",
+      "copy": "Knowing the key person early lets you ask useful questions while there's still time. Leave it until after you submit, and the chance has gone."
      }
     ],
     "points": []
@@ -103,12 +116,16 @@
     "copy": "Buyer and supplier insights come from published tender and contract award notices, organised into dashboards you can read at a glance.",
     "items": [
      {
-      "title": "Buyer Analysis on Every Plan\n Every plan includes unlimited buyer behaviour analysis across the regions it covers. As your coverage grows, so does the number of buyers you can research.",
-      "copy": ""
+      "title": "Buyer Analysis on Every Plan",
+      "copy": "Every plan includes unlimited buyer behaviour analysis across the regions it covers. As your coverage grows, so does the number of buyers you can research."
      },
      {
-      "title": "Competitor Tracking That Grows With You\n Local and Regional Plus include regional competitor tracking and alerts. UK Wide and UK + Ireland open that up to unlimited competitors across their full coverage.",
-      "copy": "Compare plans"
+      "title": "Competitor Tracking That Grows With You",
+      "copy": "Local and Regional Plus include regional competitor tracking and alerts. UK Wide and UK + Ireland open that up to unlimited competitors across their full coverage.",
+      "link": {
+       "text": "Compare plans",
+       "href": "/pricing"
+      }
      }
     ],
     "points": []
@@ -119,36 +136,36 @@
     "copy": "",
     "items": [
      {
-      "title": "What Is Public Sector Market Intelligence?\n It's research into contracting authorities, competing suppliers and the people behind each purchase. You use it to decide which tenders to pursue and how to position your bid.",
-      "copy": ""
+      "title": "What Is Public Sector Market Intelligence?",
+      "copy": "It's research into contracting authorities, competing suppliers and the people behind each purchase. You use it to decide which tenders to pursue and how to position your bid."
      },
      {
-      "title": "Where Does Tenderbase's Market Intelligence Come From?\n Buyer and supplier intelligence comes from published tender and contract award notices. Tenderbase organises those records into profiles you can read quickly.",
-      "copy": ""
+      "title": "Where Does Tenderbase's Market Intelligence Come From?",
+      "copy": "Buyer and supplier intelligence comes from published tender and contract award notices. Tenderbase organises those records into profiles you can read quickly."
      },
      {
-      "title": "Can I See How Much a Specific Buyer Spends?\n Yes. Each buyer profile shows the value of their published tenders and awards, alongside their top suppliers and active tenders.",
-      "copy": ""
+      "title": "Can I See How Much a Specific Buyer Spends?",
+      "copy": "Yes. Each buyer profile shows the value of their published tenders and awards, alongside their top suppliers and active tenders."
      },
      {
-      "title": "Can I See Which Contracts My Competitors Have Won?\n Yes. Every supplier profile includes a full list of their awarded tenders, which you can filter by value, date, buyer or keyword.",
-      "copy": ""
+      "title": "Can I See Which Contracts My Competitors Have Won?",
+      "copy": "Yes. Every supplier profile includes a full list of their awarded tenders, which you can filter by value, date, buyer or keyword."
      },
      {
-      "title": "Do I Get Notified About New Buyer Activity?\n Yes. Follow any buyer, and you'll get an alert whenever they publish a new tender.",
-      "copy": ""
+      "title": "Do I Get Notified About New Buyer Activity?",
+      "copy": "Yes. Follow any buyer, and you'll get an alert whenever they publish a new tender."
      },
      {
-      "title": "Can I Contact Decision Makers Through Tenderbase?\n Tenderbase shows you their names and roles, so you know exactly who to approach. You then contact them through your own business channels.",
-      "copy": ""
+      "title": "Can I Contact Decision Makers Through Tenderbase?",
+      "copy": "Tenderbase shows you their names and roles, so you know exactly who to approach. You then contact them through your own business channels."
      },
      {
-      "title": "When Should I Contact a Public Sector Buyer?\n The best time is before a tender notice is published, through pre-market engagement. Once a tender is live, use only the communication route set out in the notice.",
-      "copy": ""
+      "title": "When Should I Contact a Public Sector Buyer?",
+      "copy": "The best time is before a tender notice is published, through pre-market engagement. Once a tender is live, use only the communication route set out in the notice."
      },
      {
-      "title": "Is Market Intelligence Included in My Plan?\n Buyer behaviour analysis comes with every plan, across that plan's coverage. Competitor tracking is regional on Local and Regional Plus, and unlimited on UK Wide and UK + Ireland.",
-      "copy": ""
+      "title": "Is Market Intelligence Included in My Plan?",
+      "copy": "Buyer behaviour analysis comes with every plan, across that plan's coverage. Competitor tracking is regional on Local and Regional Plus, and unlimited on UK Wide and UK + Ireland."
      }
     ],
     "points": []
@@ -161,8 +178,9 @@
     "points": [],
     "buttons": [
      "Start Your Research Free",
-     "Book a Demo\n Line under the buttons: Want to see a real buyer profile first? Book a demo, and we'll show you one."
-    ]
+     "Book a Demo"
+    ],
+    "note": "Want to see a real buyer profile first? Book a demo, and we'll show you one."
    }
   ],
   "url": "https://tenderbase.co.uk/services/market-insights",
@@ -194,8 +212,9 @@
     ],
     "buttons": [
      "Start Free Trial",
-     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
-    ]
+     "Book a Demo"
+    ],
+    "note": "14-day free trial. No payment today."
    },
    {
     "label": "What It Fixes",
@@ -203,20 +222,20 @@
     "copy": "Each of these costs bid time when nobody checks the buyer first.",
     "items": [
      {
-      "title": "We Don't Know Who Buys What We Sell\n You know your service suits the public sector, but not which councils or trusts actually buy it. Buyer Intel shows the organisations that purchase it, so your list starts with real buyers.",
-      "copy": ""
+      "title": "We Don't Know Who Buys What We Sell",
+      "copy": "You know your service suits the public sector, but not which councils or trusts actually buy it. Buyer Intel shows the organisations that purchase it, so your list starts with real buyers."
      },
      {
-      "title": "We Bid Without Knowing the Incumbent\n Halfway through a bid, you find out the buyer has used the same supplier for years. Supplier and framework history shows who already works with them, so there are no surprises mid-bid.",
-      "copy": ""
+      "title": "We Bid Without Knowing the Incumbent",
+      "copy": "Halfway through a bid, you find out the buyer has used the same supplier for years. Supplier and framework history shows who already works with them, so there are no surprises mid-bid."
      },
      {
-      "title": "Our Price Was Nowhere Near\n Pricing without a reference point is a risk on any bid. Past tender and award values give you a realistic range for what this buyer usually awards.",
-      "copy": ""
+      "title": "Our Price Was Nowhere Near",
+      "copy": "Pricing without a reference point is a risk on any bid. Past tender and award values give you a realistic range for what this buyer usually awards."
      },
      {
-      "title": "Their Tenders Always Catch Us Out\n When a key buyer publishes without warning, your team ends up scrambling. Publishing patterns show whether they go to market monthly, quarterly or seasonally, so you can plan capacity.",
-      "copy": ""
+      "title": "Their Tenders Always Catch Us Out",
+      "copy": "When a key buyer publishes without warning, your team ends up scrambling. Publishing patterns show whether they go to market monthly, quarterly or seasonally, so you can plan capacity."
      }
     ],
     "points": []
@@ -227,20 +246,20 @@
     "copy": "Each profile draws on published tender and contract award records. Here's how you put one to work.",
     "items": [
      {
-      "title": "1. Find Your Buyers\n Search for the buyers that purchase what you offer. Or look one up by name in the Buyer Tracker.",
-      "copy": ""
+      "title": "1. Find Your Buyers",
+      "copy": "Search for the buyers that purchase what you offer. Or look one up by name in the Buyer Tracker."
      },
      {
-      "title": "2. Read the Profile\n Each profile brings the buyer's tenders, awards, suppliers and categories onto one dashboard. Four key metrics then give you the picture fast.",
-      "copy": ""
+      "title": "2. Read the Profile",
+      "copy": "Each profile brings the buyer's tenders, awards, suppliers and categories onto one dashboard. Four key metrics then give you the picture fast."
      },
      {
-      "title": "3. Compare and Qualify\n Set the buyer against others in the same sector, then check their contract sizes and usual suppliers. That shows whether they're worth your time.",
-      "copy": ""
+      "title": "3. Compare and Qualify",
+      "copy": "Set the buyer against others in the same sector, then check their contract sizes and usual suppliers. That shows whether they're worth your time."
      },
      {
-      "title": "4. Follow the Ones That Matter\n Follow your target buyers, and you'll get an alert when they publish a new tender. That way, new work from them doesn't slip past.",
-      "copy": ""
+      "title": "4. Follow the Ones That Matter",
+      "copy": "Follow your target buyers, and you'll get an alert when they publish a new tender. That way, new work from them doesn't slip past."
      }
     ],
     "points": []
@@ -251,28 +270,28 @@
     "copy": "This is where buyer intelligence pays off. Each part settles a question you'd want answered early.",
     "items": [
      {
-      "title": "Spending History\n A buyer's tender and award values show what they spend, along with their typical contract sizes. Your pricing then has a grounded starting point.",
-      "copy": ""
+      "title": "Spending History",
+      "copy": "A buyer's tender and award values show what they spend, along with their typical contract sizes. Your pricing then has a grounded starting point."
      },
      {
-      "title": "Preferred Suppliers and Frameworks\n Which suppliers have won work here, and who holds active framework places? You'll know the incumbent while you're still deciding whether to bid.",
-      "copy": ""
+      "title": "Preferred Suppliers and Frameworks",
+      "copy": "Which suppliers have won work here, and who holds active framework places? You'll know the incumbent while you're still deciding whether to bid."
      },
      {
-      "title": "CPV and Category Breakdown\n The CPV codes and categories a buyer spends most on reveal their real priorities. Then you can match your pitch to what they actually buy.",
-      "copy": ""
+      "title": "CPV and Category Breakdown",
+      "copy": "The CPV codes and categories a buyer spends most on reveal their real priorities. Then you can match your pitch to what they actually buy."
      },
      {
-      "title": "Publishing Patterns\n Some buyers go to market monthly, others quarterly or seasonally. Knowing their rhythm lets your bid team plan ahead.",
-      "copy": ""
+      "title": "Publishing Patterns",
+      "copy": "Some buyers go to market monthly, others quarterly or seasonally. Knowing their rhythm lets your bid team plan ahead."
      },
      {
-      "title": "Buyer-to-Buyer Comparison\n Put a target buyer side by side with other authorities in the same sector. It shows which of them spends more on work like yours.",
-      "copy": ""
+      "title": "Buyer-to-Buyer Comparison",
+      "copy": "Put a target buyer side by side with other authorities in the same sector. It shows which of them spends more on work like yours."
      },
      {
-      "title": "Filtered Tender History\n Every profile keeps the buyer's past tenders in one list, filtered by value, dates, status or keywords. Finding an old notice takes seconds.",
-      "copy": ""
+      "title": "Filtered Tender History",
+      "copy": "Every profile keeps the buyer's past tenders in one list, filtered by value, dates, status or keywords. Finding an old notice takes seconds."
      }
     ],
     "points": []
@@ -283,20 +302,20 @@
     "copy": "Every buyer profile includes four headline metrics, so you can judge the account quickly.",
     "items": [
      {
-      "title": "Total Tenders\n How many tenders has this buyer published over time? The answer is a quick read on how active the account really is.",
-      "copy": ""
+      "title": "Total Tenders",
+      "copy": "How many tenders has this buyer published over time? The answer is a quick read on how active the account really is."
      },
      {
-      "title": "Total Tender Value\n This is the combined value of everything they've put out to tender. It shows you the scale of the account.",
-      "copy": ""
+      "title": "Total Tender Value",
+      "copy": "This is the combined value of everything they've put out to tender. It shows you the scale of the account."
      },
      {
-      "title": "Total Awarded Tenders\n Compare how many of their tenders ended in an award. A big gap between the two is worth a closer look before you commit.",
-      "copy": ""
+      "title": "Total Awarded Tenders",
+      "copy": "Compare how many of their tenders ended in an award. A big gap between the two is worth a closer look before you commit."
      },
      {
-      "title": "Annual Publication Volume\n A chart tracks how many tenders they published over the last 12 months. You'll see whether their activity is rising or slowing.",
-      "copy": ""
+      "title": "Annual Publication Volume",
+      "copy": "A chart tracks how many tenders they published over the last 12 months. You'll see whether their activity is rising or slowing."
      }
     ],
     "points": []
@@ -307,20 +326,36 @@
     "copy": "Knowing the buyer is the first step. These tools take you through the rest.",
     "items": [
      {
-      "title": "Complete Supplier Intel\n Once you know who supplies this buyer, look closer at those competitors. See what they've won and at what values.",
-      "copy": "Compare the competition"
+      "title": "Complete Supplier Intel",
+      "copy": "Once you know who supplies this buyer, look closer at those competitors. See what they've won and at what values.",
+      "link": {
+       "text": "Compare the competition",
+       "href": "/services/market-insights/complete-supplier-intel"
+      }
      },
      {
-      "title": "Decision Maker Directory\n Know the buyer, then find the people inside it. See the names and roles of those managing its purchases.",
-      "copy": "Find the people behind the buyer"
+      "title": "Decision Maker Directory",
+      "copy": "Know the buyer, then find the people inside it. See the names and roles of those managing its purchases.",
+      "link": {
+       "text": "Find the people behind the buyer",
+       "href": "/services/market-insights/decision-makers-service"
+      }
      },
      {
-      "title": "PIN and Pipeline Tracking\n Track early notices and framework renewals, so you see what's coming before it reaches the open market.",
-      "copy": "Track PINs and renewals"
+      "title": "PIN and Pipeline Tracking",
+      "copy": "Track early notices and framework renewals, so you see what's coming before it reaches the open market.",
+      "link": {
+       "text": "Track PINs and renewals",
+       "href": "/services/tender-management/track-pin-pipeline"
+      }
      },
      {
-      "title": "Tender Scoring System\n When this buyer publishes, a match badge shows how well the tender fits your business.",
-      "copy": "See how tender scoring works"
+      "title": "Tender Scoring System",
+      "copy": "When this buyer publishes, a match badge shows how well the tender fits your business.",
+      "link": {
+       "text": "See how tender scoring works",
+       "href": "/services/tender-management/tender-scoring-system"
+      }
      }
     ],
     "points": []
@@ -333,8 +368,9 @@
     "points": [],
     "buttons": [
      "Research Your First Buyer Free",
-     "Book a Demo\n Line under the buttons: Have a buyer in mind already? Search for them now."
-    ]
+     "Book a Demo"
+    ],
+    "note": "Have a buyer in mind already? Search for them now."
    }
   ],
   "url": "https://tenderbase.co.uk/services/market-insights/complete-buyer-intel",
@@ -367,8 +403,9 @@
     ],
     "buttons": [
      "Start Free Trial",
-     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
-    ]
+     "Book a Demo"
+    ],
+    "note": "14-day free trial. No payment today."
    },
    {
     "label": "What It Fixes",
@@ -376,20 +413,20 @@
     "copy": "Each one means making a call on a bid, a lead or a partner with only half the picture.",
     "items": [
      {
-      "title": "We Don't Know Who We're Up Against\n Without research, you only find out who won once the award is published. By then, it's too late to adjust. Supplier Intel reveals who secures work in your sector, so you know the field from the start.",
-      "copy": ""
+      "title": "We Don't Know Who We're Up Against",
+      "copy": "Without research, you only find out who won once the award is published. By then, it's too late to adjust. Supplier Intel reveals who secures work in your sector, so you know the field from the start."
      },
      {
-      "title": "We Keep Meeting the Same Incumbent\n Some suppliers have worked with a buyer for years, and that history is hard to compete with. Seeing those ties early helps you judge which contracts are worth bidding for.",
-      "copy": ""
+      "title": "We Keep Meeting the Same Incumbent",
+      "copy": "Some suppliers have worked with a buyer for years, and that history is hard to compete with. Seeing those ties early helps you judge which contracts are worth bidding for."
      },
      {
-      "title": "Our Sales Team Doesn't Know Where to Look\n A good pipeline needs names, not guesses. The buyers already working with your competitors give your team somewhere real to start.",
-      "copy": ""
+      "title": "Our Sales Team Doesn't Know Where to Look",
+      "copy": "A good pipeline needs names, not guesses. The buyers already working with your competitors give your team somewhere real to start."
      },
      {
-      "title": "This Contract Is Too Big to Bid Alone\n Some contracts are simply too large for one smaller supplier to take on. That's where a partner comes in, and supplier profiles help you find one.",
-      "copy": ""
+      "title": "This Contract Is Too Big to Bid Alone",
+      "copy": "Some contracts are simply too large for one smaller supplier to take on. That's where a partner comes in, and supplier profiles help you find one."
      }
     ],
     "points": []
@@ -400,20 +437,20 @@
     "copy": "Every profile starts with published contract award notices. Turning them into useful competitor analysis takes four simple steps.",
     "items": [
      {
-      "title": "1. Pick a Supplier\n Search for a competitor or a possible partner by name in the Supplier Tracker. Or start from your sector and see who's active there.",
-      "copy": ""
+      "title": "1. Pick a Supplier",
+      "copy": "Search for a competitor or a possible partner by name in the Supplier Tracker. Or start from your sector and see who's active there."
      },
      {
-      "title": "2. Read Their Track Record\n The profile gathers the contracts they've been awarded, each with its own details. Four headline figures then sum up the size of work they take on.",
-      "copy": ""
+      "title": "2. Read Their Track Record",
+      "copy": "The profile gathers the contracts they've been awarded, each with its own details. Four headline figures then sum up the size of work they take on."
      },
      {
-      "title": "3. Compare Side by Side\n Put two or more suppliers next to each other. Their win frequency, contract values and core sectors tell you who's gaining ground.",
-      "copy": ""
+      "title": "3. Compare Side by Side",
+      "copy": "Put two or more suppliers next to each other. Their win frequency, contract values and core sectors tell you who's gaining ground."
      },
      {
-      "title": "4. Follow the Rivals That Matter\n Follow the competitors you care about, then get alerts on their activity. You won't need to check their record by hand.",
-      "copy": ""
+      "title": "4. Follow the Rivals That Matter",
+      "copy": "Follow the competitors you care about, then get alerts on their activity. You won't need to check their record by hand."
      }
     ],
     "points": []
@@ -424,28 +461,28 @@
     "copy": "Good supplier intelligence looks at more than one notice. These six views give you the fuller picture.",
     "items": [
      {
-      "title": "Full Award History, Filtered Your Way\n Each profile lists the contracts a supplier has been awarded. Filter by value, date, buyer or keyword, and their biggest projects surface in seconds.",
-      "copy": ""
+      "title": "Full Award History, Filtered Your Way",
+      "copy": "Each profile lists the contracts a supplier has been awarded. Filter by value, date, buyer or keyword, and their biggest projects surface in seconds."
      },
      {
-      "title": "Client Lists That Double as Sales Leads\n Buyers working with a competitor in your field already buy services like yours. That makes them warm leads for your sales team.",
-      "copy": ""
+      "title": "Client Lists That Double as Sales Leads",
+      "copy": "Buyers working with a competitor in your field already buy services like yours. That makes them warm leads for your sales team."
      },
      {
-      "title": "Incumbent Ties Spotted Early\n Some suppliers secure work with the same buyers year after year. Spotting those ties tells you where a contract may be hard to move.",
-      "copy": ""
+      "title": "Incumbent Ties Spotted Early",
+      "copy": "Some suppliers secure work with the same buyers year after year. Spotting those ties tells you where a contract may be hard to move."
      },
      {
-      "title": "Category Focus by CPV Code\n Their CPV codes and categories reveal where a competitor concentrates its work. Just as usefully, they point to the areas it barely touches.",
-      "copy": ""
+      "title": "Category Focus by CPV Code",
+      "copy": "Their CPV codes and categories reveal where a competitor concentrates its work. Just as usefully, they point to the areas it barely touches."
      },
      {
-      "title": "Regional Strengths at a Glance\n A regional view maps where a supplier is most active, and where it's thin on the ground. That helps you choose where to compete.",
-      "copy": ""
+      "title": "Regional Strengths at a Glance",
+      "copy": "A regional view maps where a supplier is most active, and where it's thin on the ground. That helps you choose where to compete."
      },
      {
-      "title": "Partners for Bigger Contracts\n Looking for help on a larger contract? Find suppliers with relevant award history, then approach them as potential partners.",
-      "copy": ""
+      "title": "Partners for Bigger Contracts",
+      "copy": "Looking for help on a larger contract? Find suppliers with relevant award history, then approach them as potential partners."
      }
     ],
     "points": []
@@ -456,20 +493,20 @@
     "copy": "Each supplier profile includes these headline figures, all based on the contracts they've been awarded.",
     "items": [
      {
-      "title": "Total Awarded Value: Their Overall Footprint\n This is the combined value of the contracts they've secured through published tenders. It tells you how big their public sector presence really is.",
-      "copy": ""
+      "title": "Total Awarded Value: Their Overall Footprint",
+      "copy": "This is the combined value of the contracts they've secured through published tenders. It tells you how big their public sector presence really is."
      },
      {
-      "title": "Minimum Contract Value: Smallest Award on Record\n Their smallest award marks the lower end of what they take on. Set it against your own contract sizes, and you'll see how far your markets overlap.",
-      "copy": ""
+      "title": "Minimum Contract Value: Smallest Award on Record",
+      "copy": "Their smallest award marks the lower end of what they take on. Set it against your own contract sizes, and you'll see how far your markets overlap."
      },
      {
-      "title": "Maximum Contract Value: Largest Award on Record\n Their largest award marks the upper end of what they've delivered. It tells you whether they've already handled work at the scale of larger frameworks.",
-      "copy": ""
+      "title": "Maximum Contract Value: Largest Award on Record",
+      "copy": "Their largest award marks the upper end of what they've delivered. It tells you whether they've already handled work at the scale of larger frameworks."
      },
      {
-      "title": "Average Awarded Value: Their Typical Contract\n The average gives you a sense of their typical contract size. It's a handy benchmark when you're weighing up a similar tender.",
-      "copy": ""
+      "title": "Average Awarded Value: Their Typical Contract",
+      "copy": "The average gives you a sense of their typical contract size. It's a handy benchmark when you're weighing up a similar tender."
      }
     ],
     "points": []
@@ -480,20 +517,36 @@
     "copy": "Knowing your rivals is only part of the picture. These tools fill in the rest.",
     "items": [
      {
-      "title": "Complete Buyer Intel\n Flip the view and look at the buyer instead. See what they spend, what they buy and which suppliers they use.",
-      "copy": "Research the buyer next"
+      "title": "Complete Buyer Intel",
+      "copy": "Flip the view and look at the buyer instead. See what they spend, what they buy and which suppliers they use.",
+      "link": {
+       "text": "Research the buyer next",
+       "href": "/services/market-insights/complete-buyer-intel"
+      }
      },
      {
-      "title": "Decision Maker Directory\n Found a buyer your competitor works with? See the names and roles of the people managing its purchases.",
-      "copy": "Find the right contacts"
+      "title": "Decision Maker Directory",
+      "copy": "Found a buyer your competitor works with? See the names and roles of the people managing its purchases.",
+      "link": {
+       "text": "Find the right contacts",
+       "href": "/services/market-insights/decision-makers-service"
+      }
      },
      {
-      "title": "PIN and Pipeline Tracking\n Contracts your competitors hold won't run forever. Track early notices and renewals, so you're ready when the work comes back to market.",
-      "copy": "Track PINs and renewals"
+      "title": "PIN and Pipeline Tracking",
+      "copy": "Contracts your competitors hold won't run forever. Track early notices and renewals, so you're ready when the work comes back to market.",
+      "link": {
+       "text": "Track PINs and renewals",
+       "href": "/services/tender-management/track-pin-pipeline"
+      }
      },
      {
-      "title": "Tender Scoring System\n Pair what you know about rivals with a match badge that shows how well each tender fits you.",
-      "copy": "See how tender scoring works"
+      "title": "Tender Scoring System",
+      "copy": "Pair what you know about rivals with a match badge that shows how well each tender fits you.",
+      "link": {
+       "text": "See how tender scoring works",
+       "href": "/services/tender-management/tender-scoring-system"
+      }
      }
     ],
     "points": []
@@ -506,8 +559,9 @@
     "points": [],
     "buttons": [
      "Look Up a Competitor Free",
-     "Book a Demo\n Line under the buttons: Want a quick look first? Search the Supplier Tracker."
-    ]
+     "Book a Demo"
+    ],
+    "note": "Want a quick look first? Search the Supplier Tracker."
    }
   ],
   "url": "https://tenderbase.co.uk/services/market-insights/complete-supplier-intel",
@@ -543,8 +597,9 @@
     ],
     "buttons": [
      "Start Free Trial",
-     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
-    ]
+     "Book a Demo"
+    ],
+    "note": "14-day free trial. No payment today."
    },
    {
     "label": "What It Fixes",
@@ -552,20 +607,20 @@
     "copy": "Each one leaves your message unread, or your bid built on guesswork instead of a real conversation.",
     "items": [
      {
-      "title": "The Single Name on the Notice\n A notice often lists just one contact, and they may not be the person shaping the work. The directory shows the people managing that buyer's contracts, so you start with a name, not a guess.",
-      "copy": ""
+      "title": "The Single Name on the Notice",
+      "copy": "A notice often lists just one contact, and they may not be the person shaping the work. The directory shows the people managing that buyer's contracts, so you start with a name, not a guess."
      },
      {
-      "title": "The Shared Inbox That Swallows Your Email\n Generic inboxes are busy, shared and easy to ignore. Reaching the right person directly gives your message a fair chance of being read.",
-      "copy": ""
+      "title": "The Shared Inbox That Swallows Your Email",
+      "copy": "Generic inboxes are busy, shared and easy to ignore. Reaching the right person directly gives your message a fair chance of being read."
      },
      {
-      "title": "The Org Chart You Can't See From Outside\n From the outside, a public sector organisation can look like a maze of departments. The directory lays out how the buying team is organised, so you can see who leads and who supports.",
-      "copy": ""
+      "title": "The Org Chart You Can't See From Outside",
+      "copy": "From the outside, a public sector organisation can look like a maze of departments. The directory lays out how the buying team is organised, so you can see who leads and who supports."
      },
      {
-      "title": "The Window That Shuts When the Notice Goes Live\n Once a tender is published, open conversation with the buyer largely stops. The directory helps you reach the right people earlier, while their needs are still taking shape.",
-      "copy": ""
+      "title": "The Window That Shuts When the Notice Goes Live",
+      "copy": "Once a tender is published, open conversation with the buyer largely stops. The directory helps you reach the right people earlier, while their needs are still taking shape."
      }
     ],
     "points": []
@@ -576,20 +631,20 @@
     "copy": "The directory brings scattered contact research into one clean view. Four steps take you from search to outreach.",
     "items": [
      {
-      "title": "1. Choose Your Buyer\n Start with a buyer you're targeting, perhaps one you've already researched in buyer intel. Then open its list of decision makers.",
-      "copy": ""
+      "title": "1. Choose Your Buyer",
+      "copy": "Start with a buyer you're targeting, perhaps one you've already researched in buyer intel. Then open its list of decision makers."
      },
      {
-      "title": "2. Filter to the Right People\n Use the advanced filters to narrow thousands of names down to the few who matter. A focused prospect list takes seconds to build, not days.",
-      "copy": ""
+      "title": "2. Filter to the Right People",
+      "copy": "Use the advanced filters to narrow thousands of names down to the few who matter. A focused prospect list takes seconds to build, not days."
      },
      {
-      "title": "3. Read Each Profile\n Every profile gives a full name, job title, department and contact details. You'll see how senior someone is and which part of the organisation they work in.",
-      "copy": ""
+      "title": "3. Read Each Profile",
+      "copy": "Every profile gives a full name, job title, department and contact details. You'll see how senior someone is and which part of the organisation they work in."
      },
      {
-      "title": "4. Contact Them Your Way\n Reach out through your own email, phone or post. Tenderbase gives you the details, and the conversation is yours to lead.",
-      "copy": ""
+      "title": "4. Contact Them Your Way",
+      "copy": "Reach out through your own email, phone or post. Tenderbase gives you the details, and the conversation is yours to lead."
      }
     ],
     "points": []
@@ -600,28 +655,28 @@
     "copy": "Profiles cover stakeholders across hundreds of buying authorities. Every profile is built to make your first contact count.",
     "items": [
      {
-      "title": "Full Names for Personal Outreach\n Address people by name, not by job function. Your outreach then reads as professional and direct from the very first line.",
-      "copy": ""
+      "title": "Full Names for Personal Outreach",
+      "copy": "Address people by name, not by job function. Your outreach then reads as professional and direct from the very first line."
      },
      {
-      "title": "Job Titles That Reveal Seniority\n Titles range from procurement officers to director-level decision makers. You'll know who manages the day-to-day and who's likely to sign it off.",
-      "copy": ""
+      "title": "Job Titles That Reveal Seniority",
+      "copy": "Titles range from procurement officers to director-level decision makers. You'll know who manages the day-to-day and who's likely to sign it off."
      },
      {
-      "title": "Departments That Sharpen Your Pitch\n Each profile names the division someone works in, such as Estates and Facilities or IT Infrastructure. That lets you shape your message around their team's priorities.",
-      "copy": ""
+      "title": "Departments That Sharpen Your Pitch",
+      "copy": "Each profile names the division someone works in, such as Estates and Facilities or IT Infrastructure. That lets you shape your message around their team's priorities."
      },
      {
-      "title": "Direct Phone and Email Details\n Profiles include phone numbers and business email addresses. Your introduction reaches a person, not a shared inbox.",
-      "copy": ""
+      "title": "Direct Phone and Email Details",
+      "copy": "Profiles include phone numbers and business email addresses. Your introduction reaches a person, not a shared inbox."
      },
      {
-      "title": "Office Addresses for Postal Outreach\n Registered office addresses support postal campaigns and local relationship building. They're useful when an email alone won't do.",
-      "copy": ""
+      "title": "Office Addresses for Postal Outreach",
+      "copy": "Registered office addresses support postal campaigns and local relationship building. They're useful when an email alone won't do."
      },
      {
-      "title": "Buyer Structures Laid Out Clearly\n See how a purchasing team is organised, including who supports a project behind the scenes. You'll stop guessing at the hierarchy.",
-      "copy": ""
+      "title": "Buyer Structures Laid Out Clearly",
+      "copy": "See how a purchasing team is organised, including who supports a project behind the scenes. You'll stop guessing at the hierarchy."
      }
     ],
     "points": []
@@ -632,12 +687,12 @@
     "copy": "Good timing keeps your outreach welcome and your bid compliant.",
     "items": [
      {
-      "title": "Before the Notice Goes Live\n Pre-market engagement is the time for open conversation. Buyers often want to hear from suppliers while they're still shaping their requirements.",
-      "copy": ""
+      "title": "Before the Notice Goes Live",
+      "copy": "Pre-market engagement is the time for open conversation. Buyers often want to hear from suppliers while they're still shaping their requirements."
      },
      {
-      "title": "Once the Tender Is Published\n From then on, use only the communication route set out in the notice, usually clarification questions. Contacting decision makers outside that route can put your bid at risk.",
-      "copy": ""
+      "title": "Once the Tender Is Published",
+      "copy": "From then on, use only the communication route set out in the notice, usually clarification questions. Contacting decision makers outside that route can put your bid at risk."
      }
     ],
     "points": []
@@ -648,20 +703,36 @@
     "copy": "Contacts work best when you understand the organisation behind them. These tools give you that context.",
     "items": [
      {
-      "title": "Complete Buyer Intel\n Before you pick up the phone, check what the buyer spends and which suppliers they already use.",
-      "copy": "Research the buyer first"
+      "title": "Complete Buyer Intel",
+      "copy": "Before you pick up the phone, check what the buyer spends and which suppliers they already use.",
+      "link": {
+       "text": "Research the buyer first",
+       "href": "/services/market-insights/complete-buyer-intel"
+      }
      },
      {
-      "title": "Complete Supplier Intel\n Find out who already works with that buyer, so your conversation starts from a stronger position.",
-      "copy": "See who you're up against"
+      "title": "Complete Supplier Intel",
+      "copy": "Find out who already works with that buyer, so your conversation starts from a stronger position.",
+      "link": {
+       "text": "See who you're up against",
+       "href": "/services/market-insights/complete-supplier-intel"
+      }
      },
      {
-      "title": "PIN and Pipeline Tracking\n A prior information notice is a good moment to start a conversation. Track early notices, so you know when a buyer is preparing to buy.",
-      "copy": "Spot early notices"
+      "title": "PIN and Pipeline Tracking",
+      "copy": "A prior information notice is a good moment to start a conversation. Track early notices, so you know when a buyer is preparing to buy.",
+      "link": {
+       "text": "Spot early notices",
+       "href": "/services/tender-management/track-pin-pipeline"
+      }
      },
      {
-      "title": "Tender Scoring System\n When a tender from your target buyer lands, its match badge tells you how well it fits your business.",
-      "copy": "See how tender scoring works"
+      "title": "Tender Scoring System",
+      "copy": "When a tender from your target buyer lands, its match badge tells you how well it fits your business.",
+      "link": {
+       "text": "See how tender scoring works",
+       "href": "/services/tender-management/tender-scoring-system"
+      }
      }
     ],
     "points": []
@@ -674,8 +745,9 @@
     "points": [],
     "buttons": [
      "Find Your First Contact Free",
-     "Book a Demo\n Line under the buttons: Want to see a profile first? Book a demo, and we'll walk you through one."
-    ]
+     "Book a Demo"
+    ],
+    "note": "Want to see a profile first? Book a demo, and we'll walk you through one."
    }
   ],
   "url": "https://tenderbase.co.uk/services/market-insights/decision-makers-service",

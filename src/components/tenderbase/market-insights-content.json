@@ -176,8 +176,7 @@
    "Supplier Tracker": "/supplier/tracker",
    "tender management software": "/services/tender-management",
    "bid/no-bid decision support": "/services/bid-services/bid-no-bid-decision",
-   "Compare plans": "/pricing",
-   "Start Free Trial / Start Your Research Free": "/signup"
+   "Compare plans": "/pricing"
   }
  },
  "buyer": {
@@ -350,8 +349,7 @@
    "Track PINs and renewals": "/services/tender-management/track-pin-pipeline",
    "See how tender scoring works": "/services/tender-management/tender-scoring-system",
    "See all the tools in our public sector market intelligence": "/services/market-insights",
-   "Search for them now": "/buyer/tracker",
-   "Start Free Trial / Research Your First Buyer Free": "/signup"
+   "Search for them now": "/buyer/tracker"
   }
  },
  "supplier": {
@@ -527,8 +525,7 @@
    "Track PINs and renewals": "/services/tender-management/track-pin-pipeline",
    "See how tender scoring works": "/services/tender-management/tender-scoring-system",
    "See all the tools in our public sector market intelligence": "/services/market-insights",
-   "Search the Supplier Tracker": "/supplier/tracker",
-   "Start Free Trial / Look Up a Competitor Free": "/signup"
+   "Search the Supplier Tracker": "/supplier/tracker"
   }
  },
  "decision": {
@@ -684,6 +681,12 @@
   "url": "https://tenderbase.co.uk/services/market-insights/decision-makers-service",
   "metaTitle": "Public Sector Decision Makers Directory | Tenderbase",
   "metaDescription": "Find the names, job titles and contact details of the people behind public sector purchases, then engage early and the right way.",
-  "links": {}
+  "links": {
+   "buyer intel": "/services/market-insights/complete-buyer-intel",
+   "Research the buyer first": "/services/market-insights/complete-buyer-intel",
+   "See who you're up against": "/services/market-insights/complete-supplier-intel",
+   "Spot early notices": "/services/tender-management/track-pin-pipeline",
+   "See how tender scoring works": "/services/tender-management/tender-scoring-system"
+  }
  }
 }

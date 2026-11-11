@@ -161,7 +161,7 @@ export function TenderDetails() {
         <Activity />
       </div>
 
-      <aside className="grid content-start gap-5">
+      <aside className="order-first grid content-start gap-5 lg:order-none">
         <div className="grid grid-cols-4 overflow-hidden rounded-xl border border-border bg-card">{[
           { l: 'Report', i: Flag, on: g() },
           { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)) },

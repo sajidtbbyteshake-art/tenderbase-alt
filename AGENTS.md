@@ -21,3 +21,4 @@
 - Use the shared NoticeTag for procurement notice types and stages, with global semantic colour tokens; internal workflow and relevance badges remain separate concepts.
 - Keep Tender Management feature copy in document-derived data with a shared page and coded-visual module; use un-nested feature routes so the Overview remains a standalone page and supplied wording survives layout revisions.
 - Render the site footer from the shared SiteFooter component (Preserved part="footer" delegates to it), so every page shares one footer design.
+- Keep Market Intelligence page copy in document-derived JSON rendered by one shared market-insights page module, so all four pages stay consistent and supplied wording survives layout changes.

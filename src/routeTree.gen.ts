@@ -14,11 +14,15 @@ import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from '.
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
+import { Route as ServicesMarketInsightsRouteImport } from './routes/services.market-insights'
 import { Route as ServicesTenderManagementRouteImport } from './routes/services.tender-management'
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
 import { Route as TendersHounslowHomecareServicesRouteImport } from './routes/tenders.hounslow-homecare-services'
+import { Route as ServicesMarketInsightsCompleteBuyerIntelRouteImport } from './routes/services.market-insights_.complete-buyer-intel'
+import { Route as ServicesMarketInsightsCompleteSupplierIntelRouteImport } from './routes/services.market-insights_.complete-supplier-intel'
+import { Route as ServicesMarketInsightsDecisionMakersServiceRouteImport } from './routes/services.market-insights_.decision-makers-service'
 import { Route as ServicesTenderManagementAdvancedTenderSearchRouteImport } from './routes/services.tender-management_.advanced-tender-search'
 import { Route as ServicesTenderManagementSavedSearchTendersAlertRouteImport } from './routes/services.tender-management_.saved-search-tenders-alert'
 import { Route as ServicesTenderManagementTenderAlertsServiceRouteImport } from './routes/services.tender-management_.tender-alerts-service'
@@ -51,6 +55,11 @@ const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
   path: '/sectors/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesMarketInsightsRoute = ServicesMarketInsightsRouteImport.update({
+  id: '/services/market-insights',
+  path: '/services/market-insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesTenderManagementRoute =
   ServicesTenderManagementRouteImport.update({
     id: '/services/tender-management',
@@ -78,6 +87,24 @@ const TendersHounslowHomecareServicesRoute =
   TendersHounslowHomecareServicesRouteImport.update({
     id: '/tenders/hounslow-homecare-services',
     path: '/tenders/hounslow-homecare-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMarketInsightsCompleteBuyerIntelRoute =
+  ServicesMarketInsightsCompleteBuyerIntelRouteImport.update({
+    id: '/services/market-insights_/complete-buyer-intel',
+    path: '/services/market-insights/complete-buyer-intel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMarketInsightsCompleteSupplierIntelRoute =
+  ServicesMarketInsightsCompleteSupplierIntelRouteImport.update({
+    id: '/services/market-insights_/complete-supplier-intel',
+    path: '/services/market-insights/complete-supplier-intel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMarketInsightsDecisionMakersServiceRoute =
+  ServicesMarketInsightsDecisionMakersServiceRouteImport.update({
+    id: '/services/market-insights_/decision-makers-service',
+    path: '/services/market-insights/decision-makers-service',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicesTenderManagementAdvancedTenderSearchRoute =
@@ -116,12 +143,16 @@ export interface FileRoutesByFullPath {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/market-insights/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
+  '/services/market-insights/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
+  '/services/market-insights/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
   '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
   '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
@@ -133,12 +164,16 @@ export interface FileRoutesByTo {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
+  '/services/market-insights/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
+  '/services/market-insights/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
+  '/services/market-insights/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
   '/services/tender-management/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
   '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
@@ -151,12 +186,16 @@ export interface FileRoutesById {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/market-insights_/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
+  '/services/market-insights_/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
+  '/services/market-insights_/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
   '/services/tender-management_/advanced-tender-search': typeof ServicesTenderManagementAdvancedTenderSearchRoute
   '/services/tender-management_/saved-search-tenders-alert': typeof ServicesTenderManagementSavedSearchTendersAlertRoute
   '/services/tender-management_/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
@@ -170,12 +209,16 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/services/market-insights/complete-buyer-intel'
+    | '/services/market-insights/complete-supplier-intel'
+    | '/services/market-insights/decision-makers-service'
     | '/services/tender-management/advanced-tender-search'
     | '/services/tender-management/saved-search-tenders-alert'
     | '/services/tender-management/tender-alerts-service'
@@ -187,12 +230,16 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations'
+    | '/services/market-insights/complete-buyer-intel'
+    | '/services/market-insights/complete-supplier-intel'
+    | '/services/market-insights/decision-makers-service'
     | '/services/tender-management/advanced-tender-search'
     | '/services/tender-management/saved-search-tenders-alert'
     | '/services/tender-management/tender-alerts-service'
@@ -204,12 +251,16 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/services/market-insights_/complete-buyer-intel'
+    | '/services/market-insights_/complete-supplier-intel'
+    | '/services/market-insights_/decision-makers-service'
     | '/services/tender-management_/advanced-tender-search'
     | '/services/tender-management_/saved-search-tenders-alert'
     | '/services/tender-management_/tender-alerts-service'
@@ -222,12 +273,16 @@ export interface RootRouteChildren {
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
+  ServicesMarketInsightsRoute: typeof ServicesMarketInsightsRoute
   ServicesTenderManagementRoute: typeof ServicesTenderManagementRoute
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
   TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
+  ServicesMarketInsightsCompleteBuyerIntelRoute: typeof ServicesMarketInsightsCompleteBuyerIntelRoute
+  ServicesMarketInsightsCompleteSupplierIntelRoute: typeof ServicesMarketInsightsCompleteSupplierIntelRoute
+  ServicesMarketInsightsDecisionMakersServiceRoute: typeof ServicesMarketInsightsDecisionMakersServiceRoute
   ServicesTenderManagementAdvancedTenderSearchRoute: typeof ServicesTenderManagementAdvancedTenderSearchRoute
   ServicesTenderManagementSavedSearchTendersAlertRoute: typeof ServicesTenderManagementSavedSearchTendersAlertRoute
   ServicesTenderManagementTenderAlertsServiceRoute: typeof ServicesTenderManagementTenderAlertsServiceRoute
@@ -272,6 +327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/market-insights': {
+      id: '/services/market-insights'
+      path: '/services/market-insights'
+      fullPath: '/services/market-insights'
+      preLoaderRoute: typeof ServicesMarketInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/tender-management': {
       id: '/services/tender-management'
       path: '/services/tender-management'
@@ -305,6 +367,27 @@ declare module '@tanstack/react-router' {
       path: '/tenders/hounslow-homecare-services'
       fullPath: '/tenders/hounslow-homecare-services'
       preLoaderRoute: typeof TendersHounslowHomecareServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/market-insights_/complete-buyer-intel': {
+      id: '/services/market-insights_/complete-buyer-intel'
+      path: '/services/market-insights/complete-buyer-intel'
+      fullPath: '/services/market-insights/complete-buyer-intel'
+      preLoaderRoute: typeof ServicesMarketInsightsCompleteBuyerIntelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/market-insights_/complete-supplier-intel': {
+      id: '/services/market-insights_/complete-supplier-intel'
+      path: '/services/market-insights/complete-supplier-intel'
+      fullPath: '/services/market-insights/complete-supplier-intel'
+      preLoaderRoute: typeof ServicesMarketInsightsCompleteSupplierIntelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/market-insights_/decision-makers-service': {
+      id: '/services/market-insights_/decision-makers-service'
+      path: '/services/market-insights/decision-makers-service'
+      fullPath: '/services/market-insights/decision-makers-service'
+      preLoaderRoute: typeof ServicesMarketInsightsDecisionMakersServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/tender-management_/advanced-tender-search': {
@@ -351,6 +434,7 @@ const rootRouteChildren: RootRouteChildren = {
     BuyersHampshireAndIsleOfWightConstabularyRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
+  ServicesMarketInsightsRoute: ServicesMarketInsightsRoute,
   ServicesTenderManagementRoute: ServicesTenderManagementRoute,
   SolutionsBidManagersRoute: SolutionsBidManagersRoute,
   SolutionsSalesAndBusinessDevelopmentRoute:
@@ -358,6 +442,12 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
   TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
+  ServicesMarketInsightsCompleteBuyerIntelRoute:
+    ServicesMarketInsightsCompleteBuyerIntelRoute,
+  ServicesMarketInsightsCompleteSupplierIntelRoute:
+    ServicesMarketInsightsCompleteSupplierIntelRoute,
+  ServicesMarketInsightsDecisionMakersServiceRoute:
+    ServicesMarketInsightsDecisionMakersServiceRoute,
   ServicesTenderManagementAdvancedTenderSearchRoute:
     ServicesTenderManagementAdvancedTenderSearchRoute,
   ServicesTenderManagementSavedSearchTendersAlertRoute:

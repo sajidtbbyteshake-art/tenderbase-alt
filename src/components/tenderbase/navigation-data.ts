@@ -22,10 +22,10 @@ export const navigationMenus: Menu[] = [
       item('Tender Alert Service', 'Matching tenders, delivered on your schedule.', Bell, '/services/tender-management/tender-alerts-service'),
     ] },
     { label: 'Market intelligence', icon: ChartNoAxesCombined, items: [
-      item('Market insights overview', 'Key buyer and competitor insights.', ChartNoAxesCombined, intelligence),
-      item('Buyer intelligence', 'Analyse buyer spending and history.', Building2, intelligence, true),
-      item('Supplier intelligence', 'Track competitor wins and partners.', FileCheck2, intelligence),
-      item('Decision maker details', 'Direct contact info for key buyers.', Contact, intelligence),
+      item('Market insights overview', 'Key buyer and competitor insights.', ChartNoAxesCombined, '/services/market-insights'),
+      item('Buyer intelligence', 'Analyse buyer spending and history.', Building2, '/services/market-insights/complete-buyer-intel', true),
+      item('Supplier intelligence', 'Track competitor wins and partners.', FileCheck2, '/services/market-insights/complete-supplier-intel'),
+      item('Decision maker details', 'Direct contact info for key buyers.', Contact, '/services/market-insights/decision-makers-service'),
     ] },
     { label: 'Professional bid services', icon: ClipboardCheck, items: [
       item('Bid services overview', 'Expert tender strategy and support.', ClipboardCheck, bids),
@@ -46,7 +46,7 @@ export const navigationMenus: Menu[] = [
       item('Get tender alerts', 'Hear about opportunities that matter.', Bell, management, true),
       item('Track upcoming contracts', 'Follow pipelines, frameworks and renewals.', Network, intelligence),
       item('Evaluate tender opportunities', 'Check the fit before you commit.', Target, management),
-      item('Research buyers & competitors', 'Turn market insight into a clearer plan.', ChartNoAxesCombined, intelligence),
+      item('Research buyers & competitors', 'Turn market insight into a clearer plan.', ChartNoAxesCombined, '/services/market-insights'),
       item('Get professional bid support', 'Bring in specialists for your submission.', ClipboardCheck, bids, true),
     ] },
     { label: 'By customer type', icon: Users, items: [

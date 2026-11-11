@@ -1,0 +1,689 @@
+{
+ "overview": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Public Sector Market Intelligence That Shows Who Buys, Who Competes and Who Decides",
+    "copy": "Too many bids get written before anyone has properly checked the buyer or the competition. Tenderbase puts that research in one place, so you know where you stand from the start.",
+    "items": [],
+    "points": [
+     "Buyer profiles built from published tender and award history",
+     "Competitor award history and typical contract sizes",
+     "The names and roles of the people behind public sector purchases",
+     "Alerts on the buyers you follow"
+    ],
+    "buttons": [
+     "Start Free Trial",
+     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
+    ]
+   },
+   {
+    "label": "The Tools",
+    "title": "The Market Intelligence Tools Inside Tenderbase",
+    "copy": "Each tool answers one question you'd otherwise spend hours researching. Start with the one you're asking right now.",
+    "items": [
+     {
+      "title": "Complete Buyer Intel\n It's hard to judge a tender when you know nothing about the buyer behind it. Buyer profiles show what they buy, what they usually spend and which suppliers they use.",
+      "copy": "See how buyer intelligence works"
+     },
+     {
+      "title": "Complete Supplier Intel\n Bidding without knowing your competition means guessing at price and positioning. Supplier profiles show what rivals have won, at what values and for which buyers.",
+      "copy": "Start your competitor analysis"
+     },
+     {
+      "title": "Decision Maker Directory\n A shared inbox rarely leads to a real conversation. The directory shows the names and roles of the people managing public contracts, so you know who to approach.",
+      "copy": "Find public sector decision makers"
+     },
+     {
+      "title": "Buyer and Supplier Lookups\n Want to check one organisation right now? Look up a buyer in the Buyer Tracker, or a supplier in the Supplier Tracker.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "How It Fits Together",
+    "title": "How Market Intelligence Fits Into Every Bid Decision",
+    "copy": "The three tools work best as one route. Follow it before you commit time to a tender.",
+    "items": [
+     {
+      "title": "1. Check the Buyer\n Look at what the buyer has published and awarded in the past. Then see whether their usual contract size and categories fit your business.",
+      "copy": ""
+     },
+     {
+      "title": "2. Size Up the Competition\n Find out which suppliers this buyer already works with, and what similar contracts were awarded at. That tells you who you're really bidding against.",
+      "copy": ""
+     },
+     {
+      "title": "3. Find the Key People\n See who manages purchases in that organisation and how their team is organised. Then plan your conversations ahead of the next notice.",
+      "copy": ""
+     },
+     {
+      "title": "4. Decide With the Full Picture\n With the buyer, competition and contacts in view, decide whether to bid. If it's a go, track it in our tender management software. Still unsure? Our bid/no-bid decision support can help.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Questions It Answers",
+    "title": "Six Questions Suppliers Usually Guess At, Answered",
+    "copy": "These answers come from public procurement records, not guesswork. Each one takes minutes to find instead of days.",
+    "items": [
+     {
+      "title": "Who Spends Most in Our Sector?\n See which public sector organisations spend most in your industry. Then put your effort into the buyers that matter most.",
+      "copy": ""
+     },
+     {
+      "title": "Which Buyers Are Looking Right Now?\n A live list shows the buyers currently looking for services like yours. That way, you reach them while their need is still current.",
+      "copy": ""
+     },
+     {
+      "title": "Who's Winning the Contracts We Want?\n See which competitors win the work you're after. You'll also notice when a new one starts moving into your sector.",
+      "copy": ""
+     },
+     {
+      "title": "What Do Contracts Like This Go For?\n Award values show what similar contracts were actually awarded at. Your pricing then has a real reference point, not a guess.",
+      "copy": ""
+     },
+     {
+      "title": "Who Manages This Purchase?\n Find the names, job titles and roles of the people managing a buyer's tenders. Then you're not guessing from a contact line on a notice.",
+      "copy": ""
+     },
+     {
+      "title": "Who Should We Talk to First?\n Knowing the key person early lets you ask useful questions while there's still time. Leave it until after you submit, and the chance has gone.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Plans and Data",
+    "title": "Built From Public Records, Sized to Your Plan",
+    "copy": "Buyer and supplier insights come from published tender and contract award notices, organised into dashboards you can read at a glance.",
+    "items": [
+     {
+      "title": "Buyer Analysis on Every Plan\n Every plan includes unlimited buyer behaviour analysis across the regions it covers. As your coverage grows, so does the number of buyers you can research.",
+      "copy": ""
+     },
+     {
+      "title": "Competitor Tracking That Grows With You\n Local and Regional Plus include regional competitor tracking and alerts. UK Wide and UK + Ireland open that up to unlimited competitors across their full coverage.",
+      "copy": "Compare plans"
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "FAQs",
+    "title": "Questions About Public Sector Market Intelligence",
+    "copy": "",
+    "items": [
+     {
+      "title": "What Is Public Sector Market Intelligence?\n It's research into contracting authorities, competing suppliers and the people behind each purchase. You use it to decide which tenders to pursue and how to position your bid.",
+      "copy": ""
+     },
+     {
+      "title": "Where Does Tenderbase's Market Intelligence Come From?\n Buyer and supplier intelligence comes from published tender and contract award notices. Tenderbase organises those records into profiles you can read quickly.",
+      "copy": ""
+     },
+     {
+      "title": "Can I See How Much a Specific Buyer Spends?\n Yes. Each buyer profile shows the value of their published tenders and awards, alongside their top suppliers and active tenders.",
+      "copy": ""
+     },
+     {
+      "title": "Can I See Which Contracts My Competitors Have Won?\n Yes. Every supplier profile includes a full list of their awarded tenders, which you can filter by value, date, buyer or keyword.",
+      "copy": ""
+     },
+     {
+      "title": "Do I Get Notified About New Buyer Activity?\n Yes. Follow any buyer, and you'll get an alert whenever they publish a new tender.",
+      "copy": ""
+     },
+     {
+      "title": "Can I Contact Decision Makers Through Tenderbase?\n Tenderbase shows you their names and roles, so you know exactly who to approach. You then contact them through your own business channels.",
+      "copy": ""
+     },
+     {
+      "title": "When Should I Contact a Public Sector Buyer?\n The best time is before a tender notice is published, through pre-market engagement. Once a tender is live, use only the communication route set out in the notice.",
+      "copy": ""
+     },
+     {
+      "title": "Is Market Intelligence Included in My Plan?\n Buyer behaviour analysis comes with every plan, across that plan's coverage. Competitor tracking is regional on Local and Regional Plus, and unlimited on UK Wide and UK + Ireland.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Know Who You're Up Against Before You Write a Word",
+    "copy": "Check the buyer, the competition and the people in one place, then bid with your eyes open. Your 14-day free trial starts today, with no payment needed.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Start Your Research Free",
+     "Book a Demo\n Line under the buttons: Want to see a real buyer profile first? Book a demo, and we'll show you one."
+    ]
+   }
+  ],
+  "url": "https://tenderbase.co.uk/services/market-insights",
+  "metaTitle": "Public Sector Market Intelligence for UK & Ireland | Tenderbase",
+  "metaDescription": "Research public sector buyers, track competitor contract awards and find the people behind public sector purchases. Market intelligence for UK and Ireland suppliers.",
+  "links": {
+   "See how buyer intelligence works": "/services/market-insights/complete-buyer-intel",
+   "Start your competitor analysis": "/services/market-insights/complete-supplier-intel",
+   "Find public sector decision makers": "/services/market-insights/decision-makers-service",
+   "Buyer Tracker": "/buyer/tracker",
+   "Supplier Tracker": "/supplier/tracker",
+   "tender management software": "/services/tender-management",
+   "bid/no-bid decision support": "/services/bid-services/bid-no-bid-decision",
+   "Compare plans": "/pricing",
+   "Start Free Trial / Start Your Research Free": "/signup"
+  }
+ },
+ "buyer": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Public Sector Buyer Intelligence to Know the Buyer Before You Bid",
+    "copy": "Every buyer has habits: what they buy, what they spend, who they trust and when they publish. Buyer profiles show you those habits, so you can decide early whether a tender is worth bidding for.",
+    "items": [],
+    "points": [
+     "Find the buyers that purchase what you sell",
+     "Past tender and award values for realistic pricing",
+     "Their usual suppliers and framework holders",
+     "Alerts when a buyer you follow publishes"
+    ],
+    "buttons": [
+     "Start Free Trial",
+     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
+    ]
+   },
+   {
+    "label": "What It Fixes",
+    "title": "The Buyer Questions That Usually Go Unanswered Until It's Too Late",
+    "copy": "Each of these costs bid time when nobody checks the buyer first.",
+    "items": [
+     {
+      "title": "We Don't Know Who Buys What We Sell\n You know your service suits the public sector, but not which councils or trusts actually buy it. Buyer Intel shows the organisations that purchase it, so your list starts with real buyers.",
+      "copy": ""
+     },
+     {
+      "title": "We Bid Without Knowing the Incumbent\n Halfway through a bid, you find out the buyer has used the same supplier for years. Supplier and framework history shows who already works with them, so there are no surprises mid-bid.",
+      "copy": ""
+     },
+     {
+      "title": "Our Price Was Nowhere Near\n Pricing without a reference point is a risk on any bid. Past tender and award values give you a realistic range for what this buyer usually awards.",
+      "copy": ""
+     },
+     {
+      "title": "Their Tenders Always Catch Us Out\n When a key buyer publishes without warning, your team ends up scrambling. Publishing patterns show whether they go to market monthly, quarterly or seasonally, so you can plan capacity.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "How It Works",
+    "title": "How Buyer Intel Builds a Profile of Each Buyer",
+    "copy": "Each profile draws on published tender and contract award records. Here's how you put one to work.",
+    "items": [
+     {
+      "title": "1. Find Your Buyers\n Search for the buyers that purchase what you offer. Or look one up by name in the Buyer Tracker.",
+      "copy": ""
+     },
+     {
+      "title": "2. Read the Profile\n Each profile brings the buyer's tenders, awards, suppliers and categories onto one dashboard. Four key metrics then give you the picture fast.",
+      "copy": ""
+     },
+     {
+      "title": "3. Compare and Qualify\n Set the buyer against others in the same sector, then check their contract sizes and usual suppliers. That shows whether they're worth your time.",
+      "copy": ""
+     },
+     {
+      "title": "4. Follow the Ones That Matter\n Follow your target buyers, and you'll get an alert when they publish a new tender. That way, new work from them doesn't slip past.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "What Each Profile Shows",
+    "title": "Six Things Every Buyer Profile Shows You",
+    "copy": "This is where buyer intelligence pays off. Each part settles a question you'd want answered early.",
+    "items": [
+     {
+      "title": "Spending History\n A buyer's tender and award values show what they spend, along with their typical contract sizes. Your pricing then has a grounded starting point.",
+      "copy": ""
+     },
+     {
+      "title": "Preferred Suppliers and Frameworks\n Which suppliers have won work here, and who holds active framework places? You'll know the incumbent while you're still deciding whether to bid.",
+      "copy": ""
+     },
+     {
+      "title": "CPV and Category Breakdown\n The CPV codes and categories a buyer spends most on reveal their real priorities. Then you can match your pitch to what they actually buy.",
+      "copy": ""
+     },
+     {
+      "title": "Publishing Patterns\n Some buyers go to market monthly, others quarterly or seasonally. Knowing their rhythm lets your bid team plan ahead.",
+      "copy": ""
+     },
+     {
+      "title": "Buyer-to-Buyer Comparison\n Put a target buyer side by side with other authorities in the same sector. It shows which of them spends more on work like yours.",
+      "copy": ""
+     },
+     {
+      "title": "Filtered Tender History\n Every profile keeps the buyer's past tenders in one list, filtered by value, dates, status or keywords. Finding an old notice takes seconds.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Key Metrics",
+    "title": "Four Numbers That Size Up a Buyer at a Glance",
+    "copy": "Every buyer profile includes four headline metrics, so you can judge the account quickly.",
+    "items": [
+     {
+      "title": "Total Tenders\n How many tenders has this buyer published over time? The answer is a quick read on how active the account really is.",
+      "copy": ""
+     },
+     {
+      "title": "Total Tender Value\n This is the combined value of everything they've put out to tender. It shows you the scale of the account.",
+      "copy": ""
+     },
+     {
+      "title": "Total Awarded Tenders\n Compare how many of their tenders ended in an award. A big gap between the two is worth a closer look before you commit.",
+      "copy": ""
+     },
+     {
+      "title": "Annual Publication Volume\n A chart tracks how many tenders they published over the last 12 months. You'll see whether their activity is rising or slowing.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Related Features",
+    "title": "Pair Buyer Intel With the Rest of the Software",
+    "copy": "Knowing the buyer is the first step. These tools take you through the rest.",
+    "items": [
+     {
+      "title": "Complete Supplier Intel\n Once you know who supplies this buyer, look closer at those competitors. See what they've won and at what values.",
+      "copy": "Compare the competition"
+     },
+     {
+      "title": "Decision Maker Directory\n Know the buyer, then find the people inside it. See the names and roles of those managing its purchases.",
+      "copy": "Find the people behind the buyer"
+     },
+     {
+      "title": "PIN and Pipeline Tracking\n Track early notices and framework renewals, so you see what's coming before it reaches the open market.",
+      "copy": "Track PINs and renewals"
+     },
+     {
+      "title": "Tender Scoring System\n When this buyer publishes, a match badge shows how well the tender fits your business.",
+      "copy": "See how tender scoring works"
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Meet Your Next Buyer Before Their Next Tender",
+    "copy": "Open a buyer profile and see what they buy, spend and award before you put a single hour into the bid. Your 14-day free trial starts today, with no payment needed.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Research Your First Buyer Free",
+     "Book a Demo\n Line under the buttons: Have a buyer in mind already? Search for them now."
+    ]
+   }
+  ],
+  "url": "https://tenderbase.co.uk/services/market-insights/complete-buyer-intel",
+  "metaTitle": "Public Sector Buyer Intelligence | Tenderbase",
+  "metaDescription": "See what public sector buyers purchase, what they spend and which suppliers they use. Buyer profiles, publishing patterns and alerts for UK and Ireland suppliers.",
+  "links": {
+   "Buyer Tracker": "/buyer/tracker",
+   "framework": "/resources/how-do-framework-agreements-work/",
+   "CPV codes": "/search-by-service",
+   "Compare the competition": "/services/market-insights/complete-supplier-intel",
+   "Find the people behind the buyer": "/services/market-insights/decision-makers-service",
+   "Track PINs and renewals": "/services/tender-management/track-pin-pipeline",
+   "See how tender scoring works": "/services/tender-management/tender-scoring-system",
+   "See all the tools in our public sector market intelligence": "/services/market-insights",
+   "Search for them now": "/buyer/tracker",
+   "Start Free Trial / Research Your First Buyer Free": "/signup"
+  }
+ },
+ "supplier": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Supplier Intelligence to See Who You're Up Against and Who You Could Partner With",
+    "copy": "It's hard to price or position a bid when you can't see who else is competing. Supplier Intel builds profiles from public contract award records. They show who's winning, who they sell to, who's dug in and who could work alongside you.",
+    "items": [],
+    "points": [
+     "Find out which competitors win tenders in your industry",
+     "Discover the buyers your competitors work with",
+     "Spot suppliers with long-term ties to a buyer",
+     "Find partners to team up with on larger projects"
+    ],
+    "buttons": [
+     "Start Free Trial",
+     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
+    ]
+   },
+   {
+    "label": "What It Fixes",
+    "title": "Four Gaps in What You Know About Your Market",
+    "copy": "Each one means making a call on a bid, a lead or a partner with only half the picture.",
+    "items": [
+     {
+      "title": "We Don't Know Who We're Up Against\n Without research, you only find out who won once the award is published. By then, it's too late to adjust. Supplier Intel reveals who secures work in your sector, so you know the field from the start.",
+      "copy": ""
+     },
+     {
+      "title": "We Keep Meeting the Same Incumbent\n Some suppliers have worked with a buyer for years, and that history is hard to compete with. Seeing those ties early helps you judge which contracts are worth bidding for.",
+      "copy": ""
+     },
+     {
+      "title": "Our Sales Team Doesn't Know Where to Look\n A good pipeline needs names, not guesses. The buyers already working with your competitors give your team somewhere real to start.",
+      "copy": ""
+     },
+     {
+      "title": "This Contract Is Too Big to Bid Alone\n Some contracts are simply too large for one smaller supplier to take on. That's where a partner comes in, and supplier profiles help you find one.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "How It Works",
+    "title": "From Published Awards to a Full Picture of Your Rivals",
+    "copy": "Every profile starts with published contract award notices. Turning them into useful competitor analysis takes four simple steps.",
+    "items": [
+     {
+      "title": "1. Pick a Supplier\n Search for a competitor or a possible partner by name in the Supplier Tracker. Or start from your sector and see who's active there.",
+      "copy": ""
+     },
+     {
+      "title": "2. Read Their Track Record\n The profile gathers the contracts they've been awarded, each with its own details. Four headline figures then sum up the size of work they take on.",
+      "copy": ""
+     },
+     {
+      "title": "3. Compare Side by Side\n Put two or more suppliers next to each other. Their win frequency, contract values and core sectors tell you who's gaining ground.",
+      "copy": ""
+     },
+     {
+      "title": "4. Follow the Rivals That Matter\n Follow the competitors you care about, then get alerts on their activity. You won't need to check their record by hand.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "What Each Profile Shows",
+    "title": "Six Insights an Award Notice Alone Won't Give You",
+    "copy": "Good supplier intelligence looks at more than one notice. These six views give you the fuller picture.",
+    "items": [
+     {
+      "title": "Full Award History, Filtered Your Way\n Each profile lists the contracts a supplier has been awarded. Filter by value, date, buyer or keyword, and their biggest projects surface in seconds.",
+      "copy": ""
+     },
+     {
+      "title": "Client Lists That Double as Sales Leads\n Buyers working with a competitor in your field already buy services like yours. That makes them warm leads for your sales team.",
+      "copy": ""
+     },
+     {
+      "title": "Incumbent Ties Spotted Early\n Some suppliers secure work with the same buyers year after year. Spotting those ties tells you where a contract may be hard to move.",
+      "copy": ""
+     },
+     {
+      "title": "Category Focus by CPV Code\n Their CPV codes and categories reveal where a competitor concentrates its work. Just as usefully, they point to the areas it barely touches.",
+      "copy": ""
+     },
+     {
+      "title": "Regional Strengths at a Glance\n A regional view maps where a supplier is most active, and where it's thin on the ground. That helps you choose where to compete.",
+      "copy": ""
+     },
+     {
+      "title": "Partners for Bigger Contracts\n Looking for help on a larger contract? Find suppliers with relevant award history, then approach them as potential partners.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Key Figures",
+    "title": "Four Figures That Show Whether They're in Your League",
+    "copy": "Each supplier profile includes these headline figures, all based on the contracts they've been awarded.",
+    "items": [
+     {
+      "title": "Total Awarded Value: Their Overall Footprint\n This is the combined value of the contracts they've secured through published tenders. It tells you how big their public sector presence really is.",
+      "copy": ""
+     },
+     {
+      "title": "Minimum Contract Value: Smallest Award on Record\n Their smallest award marks the lower end of what they take on. Set it against your own contract sizes, and you'll see how far your markets overlap.",
+      "copy": ""
+     },
+     {
+      "title": "Maximum Contract Value: Largest Award on Record\n Their largest award marks the upper end of what they've delivered. It tells you whether they've already handled work at the scale of larger frameworks.",
+      "copy": ""
+     },
+     {
+      "title": "Average Awarded Value: Their Typical Contract\n The average gives you a sense of their typical contract size. It's a handy benchmark when you're weighing up a similar tender.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Related Features",
+    "title": "Next Steps Once You've Sized Up the Competition",
+    "copy": "Knowing your rivals is only part of the picture. These tools fill in the rest.",
+    "items": [
+     {
+      "title": "Complete Buyer Intel\n Flip the view and look at the buyer instead. See what they spend, what they buy and which suppliers they use.",
+      "copy": "Research the buyer next"
+     },
+     {
+      "title": "Decision Maker Directory\n Found a buyer your competitor works with? See the names and roles of the people managing its purchases.",
+      "copy": "Find the right contacts"
+     },
+     {
+      "title": "PIN and Pipeline Tracking\n Contracts your competitors hold won't run forever. Track early notices and renewals, so you're ready when the work comes back to market.",
+      "copy": "Track PINs and renewals"
+     },
+     {
+      "title": "Tender Scoring System\n Pair what you know about rivals with a match badge that shows how well each tender fits you.",
+      "copy": "See how tender scoring works"
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Look Up Your Biggest Competitor Today",
+    "copy": "Open their profile and see what they've been awarded, who they sell to and where they're strongest. Your 14-day free trial starts today, with no payment needed.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Look Up a Competitor Free",
+     "Book a Demo\n Line under the buttons: Want a quick look first? Search the Supplier Tracker."
+    ]
+   }
+  ],
+  "url": "https://tenderbase.co.uk/services/market-insights/complete-supplier-intel",
+  "metaTitle": "Supplier Intelligence for Public Sector Tenders | Tenderbase",
+  "metaDescription": "Supplier intelligence for UK and Ireland tenders: see who wins, who they sell to and at what values, then find partners for bigger work.",
+  "links": {
+   "worth bidding for": "/services/bid-services/bid-no-bid-decision",
+   "smaller supplier": "/solutions/small-businesses",
+   "Supplier Tracker": "/supplier/tracker",
+   "sales team": "/solutions/sales-business-development-teams",
+   "CPV codes": "/search-by-service",
+   "frameworks": "/resources/how-do-framework-agreements-work/",
+   "Research the buyer next": "/services/market-insights/complete-buyer-intel",
+   "Find the right contacts": "/services/market-insights/decision-makers-service",
+   "Track PINs and renewals": "/services/tender-management/track-pin-pipeline",
+   "See how tender scoring works": "/services/tender-management/tender-scoring-system",
+   "See all the tools in our public sector market intelligence": "/services/market-insights",
+   "Search the Supplier Tracker": "/supplier/tracker",
+   "Start Free Trial / Look Up a Competitor Free": "/signup"
+  }
+ },
+ "decision": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Reach the Public Sector Decision Makers Behind the Tenders You Want",
+    "copy": "Shared inboxes and front desks rarely get you to the person who actually runs a purchase. The Decision Maker Directory lists the people behind public sector buying. It shows who they are, how to reach them, who works alongside them and when to make contact.",
+    "items": [],
+    "points": [
+     "See the names, job titles and contact details of contract managers",
+     "Skip generic inboxes and reach decision makers directly",
+     "Find out who supports a project behind the scenes",
+     "Reach out early, while a buyer's needs are still taking shape"
+    ],
+    "buttons": [
+     "Start Free Trial",
+     "Book a Demo\n Line under the buttons: 14-day free trial. No payment today."
+    ]
+   },
+   {
+    "label": "What It Fixes",
+    "title": "Four Reasons Outreach to Public Buyers Stalls",
+    "copy": "Each one leaves your message unread, or your bid built on guesswork instead of a real conversation.",
+    "items": [
+     {
+      "title": "The Single Name on the Notice\n A notice often lists just one contact, and they may not be the person shaping the work. The directory shows the people managing that buyer's contracts, so you start with a name, not a guess.",
+      "copy": ""
+     },
+     {
+      "title": "The Shared Inbox That Swallows Your Email\n Generic inboxes are busy, shared and easy to ignore. Reaching the right person directly gives your message a fair chance of being read.",
+      "copy": ""
+     },
+     {
+      "title": "The Org Chart You Can't See From Outside\n From the outside, a public sector organisation can look like a maze of departments. The directory lays out how the buying team is organised, so you can see who leads and who supports.",
+      "copy": ""
+     },
+     {
+      "title": "The Window That Shuts When the Notice Goes Live\n Once a tender is published, open conversation with the buyer largely stops. The directory helps you reach the right people earlier, while their needs are still taking shape.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "How It Works",
+    "title": "From a Buyer's Name to the Right Conversation",
+    "copy": "The directory brings scattered contact research into one clean view. Four steps take you from search to outreach.",
+    "items": [
+     {
+      "title": "1. Choose Your Buyer\n Start with a buyer you're targeting, perhaps one you've already researched in buyer intel. Then open its list of decision makers.",
+      "copy": ""
+     },
+     {
+      "title": "2. Filter to the Right People\n Use the advanced filters to narrow thousands of names down to the few who matter. A focused prospect list takes seconds to build, not days.",
+      "copy": ""
+     },
+     {
+      "title": "3. Read Each Profile\n Every profile gives a full name, job title, department and contact details. You'll see how senior someone is and which part of the organisation they work in.",
+      "copy": ""
+     },
+     {
+      "title": "4. Contact Them Your Way\n Reach out through your own email, phone or post. Tenderbase gives you the details, and the conversation is yours to lead.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "What Each Profile Includes",
+    "title": "Everything You Need Before You Reach Out",
+    "copy": "Profiles cover stakeholders across hundreds of buying authorities. Every profile is built to make your first contact count.",
+    "items": [
+     {
+      "title": "Full Names for Personal Outreach\n Address people by name, not by job function. Your outreach then reads as professional and direct from the very first line.",
+      "copy": ""
+     },
+     {
+      "title": "Job Titles That Reveal Seniority\n Titles range from procurement officers to director-level decision makers. You'll know who manages the day-to-day and who's likely to sign it off.",
+      "copy": ""
+     },
+     {
+      "title": "Departments That Sharpen Your Pitch\n Each profile names the division someone works in, such as Estates and Facilities or IT Infrastructure. That lets you shape your message around their team's priorities.",
+      "copy": ""
+     },
+     {
+      "title": "Direct Phone and Email Details\n Profiles include phone numbers and business email addresses. Your introduction reaches a person, not a shared inbox.",
+      "copy": ""
+     },
+     {
+      "title": "Office Addresses for Postal Outreach\n Registered office addresses support postal campaigns and local relationship building. They're useful when an email alone won't do.",
+      "copy": ""
+     },
+     {
+      "title": "Buyer Structures Laid Out Clearly\n See how a purchasing team is organised, including who supports a project behind the scenes. You'll stop guessing at the hierarchy.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "When to Make Contact",
+    "title": "The Right Time to Contact a Public Sector Buyer",
+    "copy": "Good timing keeps your outreach welcome and your bid compliant.",
+    "items": [
+     {
+      "title": "Before the Notice Goes Live\n Pre-market engagement is the time for open conversation. Buyers often want to hear from suppliers while they're still shaping their requirements.",
+      "copy": ""
+     },
+     {
+      "title": "Once the Tender Is Published\n From then on, use only the communication route set out in the notice, usually clarification questions. Contacting decision makers outside that route can put your bid at risk.",
+      "copy": ""
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Related Features",
+    "title": "Know the Buyer and the Field Before You Call",
+    "copy": "Contacts work best when you understand the organisation behind them. These tools give you that context.",
+    "items": [
+     {
+      "title": "Complete Buyer Intel\n Before you pick up the phone, check what the buyer spends and which suppliers they already use.",
+      "copy": "Research the buyer first"
+     },
+     {
+      "title": "Complete Supplier Intel\n Find out who already works with that buyer, so your conversation starts from a stronger position.",
+      "copy": "See who you're up against"
+     },
+     {
+      "title": "PIN and Pipeline Tracking\n A prior information notice is a good moment to start a conversation. Track early notices, so you know when a buyer is preparing to buy.",
+      "copy": "Spot early notices"
+     },
+     {
+      "title": "Tender Scoring System\n When a tender from your target buyer lands, its match badge tells you how well it fits your business.",
+      "copy": "See how tender scoring works"
+     }
+    ],
+    "points": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Put a Name to Your Next Buyer Today",
+    "copy": "Open the directory, find the people behind the purchases you want and start the conversation early. Your 14-day free trial starts today, with no payment needed.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Find Your First Contact Free",
+     "Book a Demo\n Line under the buttons: Want to see a profile first? Book a demo, and we'll walk you through one."
+    ]
+   }
+  ],
+  "url": "https://tenderbase.co.uk/services/market-insights/decision-makers-service",
+  "metaTitle": "Public Sector Decision Makers Directory | Tenderbase",
+  "metaDescription": "Find the names, job titles and contact details of the people behind public sector purchases, then engage early and the right way.",
+  "links": {}
+ }
+}

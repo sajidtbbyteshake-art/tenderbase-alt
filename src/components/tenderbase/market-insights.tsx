@@ -22,7 +22,7 @@ const signup = 'https://tenderbase.co.uk/signup';
 type Tone = 'tender' | 'blue' | 'green' | 'violet' | 'red' | 'teal';
 const tones: Tone[] = ['teal', 'blue', 'tender', 'violet', 'green', 'red'];
 
-function MiLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+function MiLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string | undefined }) {
   const [url, hash] = href.split('#');
   const path = local.find(p => p === url);
   if (path) return <Link to={path} {...(hash ? { hash } : {})} className={className}>{children}</Link>;

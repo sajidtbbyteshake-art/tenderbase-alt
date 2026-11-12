@@ -1391,3 +1391,13 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .mi-faq-item p{margin:0;padding:0 20px 18px;color:var(--muted-foreground);font-size:14.5px;line-height:1.7}
 .mi-cta-note{font-size:13.5px;margin-top:16px}.mi-cta-note a{color:var(--primary);text-decoration:underline}
 @media(max-width:900px){.mi .mi-tools,.mi .mi-two{grid-template-columns:1fr}.mi .mi-lookup{flex-direction:column;align-items:flex-start}}
+
+/* Sector SEO matrix */
+.sx-matrix .sx-group{margin-top:1.75rem}
+.sx-matrix h3{display:flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:700;color:var(--foreground);margin-bottom:.8rem}
+.sx-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.sx-pills a{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:.875rem;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.sx-pills a:hover{border-color:var(--primary);color:var(--primary)}
+.sx-pills a[aria-current=page]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.sx-pills b{font-size:.72rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;background:color-mix(in oklab,var(--primary) 12%,transparent);color:var(--primary)}
+.sx-pills a[aria-current=page] b{background:color-mix(in oklab,var(--primary-foreground) 22%,transparent);color:inherit}

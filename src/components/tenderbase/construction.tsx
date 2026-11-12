@@ -67,12 +67,12 @@ const earlyIcons = [Radar, Waypoints, Bell];
 const featureIcons = [Search, Target, Bell, Building2, Users, ClipboardCheck];
 const checkIcons = [FileSearch, ClipboardCheck];
 
-export function Construction() {
+export function Construction({ region, trade }: { region?: string; trade?: string } = {}) {
   const [list, setList] = useState(0);
   const [feature, setFeature] = useState(0);
-  const [seed, setSeed] = useState<ListSeed & { n: number }>({ n: 0 });
+  const [seed, setSeed] = useState<ListSeed & { n: number }>({ n: 0, region, trade });
   function pick(next: ListSeed) { setList(0); setSeed(prev => ({ ...next, n: prev.n + 1 })); document.getElementById('construction-latest')?.scrollIntoView({ behavior: 'smooth' }); }
-  const [heroLead, heroAccent] = ['Construction and Infrastructure Tenders in the', 'UK and Ireland'];
+  const [heroLead, heroAccent] = [trade ? `${trade} Tenders in` : region ? 'Construction Tenders and Contracts in' : 'Construction and Infrastructure Tenders in the', region ?? 'UK and Ireland'];
   return <div className="tb-middle sb-page solution-page construction-page">
     <section className="sb-hero construction-hero"><div className="tb-wrap sb-hero-grid"><div><p className="tb-eyebrow construction-eyebrow"><HardHat size={14} />{content.hero.label}</p><h1>{heroLead} <span>{heroAccent}</span></h1><p>{content.hero.copy}</p>
       <div className="sb-ctas"><Button asChild><a href="#construction-latest">Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href="#construction-early"><Bell size={15} />Set alerts for construction tenders</a></Button></div>
@@ -80,7 +80,7 @@ export function Construction() {
       <div className="sb-hero-visual construction-hero-visual"><HeroBoard pick={pick} /><span className="construction-float construction-float-top"><Building2 size={16} /><span><strong>{content.hero.capabilities[0]}</strong><small>{content.hero.capabilities[1]}</small></span></span><span className="construction-float construction-float-bottom"><Sparkles size={14} />{content.hero.capabilities[2]}</span></div></div></section>
 
     <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{dual(content.latest.title)}</h2><p>{content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Tenders', 'Awarded', 'Buyers', 'CPVs', 'Closing soon']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
-      {(list === 0 || list === 4) && <ConstructionTenderList key={`${list}-${seed.n}`} closing={list === 4} seed={list === 0 ? seed : {}} />}
+      {(list === 0 || list === 4) && <ConstructionTenderList key={`${list}-${seed.n}-${region}-${trade}`} closing={list === 4} seed={list === 0 ? seed : {}} />}
       {list === 1 && <div className="construction-awards"><ClipboardCheck size={28} /><h3>Awarded construction tenders</h3><p>Start a free trial to open the full details, then check the buyer's earlier awards with buyer intelligence.</p><Button asChild><a href={trial}>Start a free trial to see full details<ArrowRight size={16} /></a></Button></div>}
       {list === 2 && <div className="construction-buyers">{content.latest.rows.map(row => <article key={row.buyer}><Building2 size={21} /><h3>{row.buyer}</h3><p>{row.title}</p><Button variant="ghost" asChild><a href={trial}>Research the buyer<ArrowUpRight size={14} /></a></Button></article>)}</div>}
       {list === 3 && <div className="construction-cpvs">{[['45000000', 'Construction work', 'Building and civil engineering works'], ['71000000', 'Architecture and engineering', 'Professional services']].map(([code, title, copy]) => <article key={code}><HardHat size={22} /><div><span className="construction-code">{code}</span><h3>{title}</h3><p>{copy}</p></div></article>)}<p>Every plan includes a CPV guide.</p></div>}

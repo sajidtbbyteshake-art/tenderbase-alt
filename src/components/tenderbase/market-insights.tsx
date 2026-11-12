@@ -113,7 +113,7 @@ export function MarketInsightsPage({ kind }: { kind: MiKind }) {
   return <><Header /><main className="tm tf mi">
     <section className="tm-hero"><div className="tb-wrap">
       <nav className="tf-breadcrumb" aria-label="Breadcrumb"><MiLink href={base}>Market intelligence</MiLink>{kind !== 'overview' && <><ChevronRight size={13} /><span>{labels[kind]}</span></>}</nav>
-      <div className="tm-hero-grid"><div><h1>{dual(hero.title)}</h1><p className="tm-lead">{hero.copy}</p><ul className="tm-ticks">{hero.points.map(pt => <li key={pt}><Check size={16} />{pt}</li>)}</ul><Actions labels={hero.buttons ?? []} />{hero.note && <p className="tm-note">{hero.note}</p>}</div><HeroVisual kind={kind} /></div>
+      <div className="tm-hero-grid"><div><h1>{dual(hero.title)}</h1><p className="tm-lead">{hero.copy}</p><ul className="tm-ticks">{hero.points.map(pt => <li key={pt}><Check size={16} />{pt}</li>)}</ul><Actions labels={hero.buttons ?? []} /></div><HeroVisual kind={kind} /></div>
     </div></section>
     <nav className="tm-jump tm-jump-sticky" aria-label="On this page">{body.map(s => <Button asChild key={s.label} variant="ghost"><a href={`#${sectionId(s.label)}`}>{s.label}</a></Button>)}</nav>
     {body.map((s, si) => {
@@ -132,7 +132,6 @@ export function MarketInsightsPage({ kind }: { kind: MiKind }) {
         </article>; })}</div>}
       </div></section>;
     })}
-    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} />{cta.note && <p className="mi-cta-note"><Copy text={cta.note} links={links} /></p>}</div></section>}
-    <nav className="tf-suite tb-wrap" aria-label="Market intelligence tools">{(Object.keys(miPaths) as MiKind[]).map(k => <MiLink key={k} href={miPaths[k]} className={k === kind ? 'is-current' : undefined}>{labels[k]}</MiLink>)}</nav>
+    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
   </main><Preserved section="bottom" part="footer" /></>;
 }

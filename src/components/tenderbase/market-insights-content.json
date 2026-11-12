@@ -378,7 +378,7 @@
   "metaDescription": "See what public sector buyers purchase, what they spend and which suppliers they use. Buyer profiles, publishing patterns and alerts for UK and Ireland suppliers.",
   "links": {
    "Buyer Tracker": "/buyer/tracker",
-   "framework": "/resources/how-do-framework-agreements-work/",
+   "framework places": "/resources/how-do-framework-agreements-work/",
    "CPV codes": "/search-by-service",
    "Compare the competition": "/services/market-insights/complete-supplier-intel",
    "Find the people behind the buyer": "/services/market-insights/decision-makers-service",
@@ -754,6 +754,7 @@
   "metaTitle": "Public Sector Decision Makers Directory | Tenderbase",
   "metaDescription": "Find the names, job titles and contact details of the people behind public sector purchases, then engage early and the right way.",
   "links": {
+   "prospect list": "https://tenderbase.co.uk/solutions/sales-business-development-teams",
    "buyer intel": "/services/market-insights/complete-buyer-intel",
    "Research the buyer first": "/services/market-insights/complete-buyer-intel",
    "See who you're up against": "/services/market-insights/complete-supplier-intel",

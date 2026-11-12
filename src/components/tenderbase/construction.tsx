@@ -67,7 +67,7 @@ const earlyIcons = [Radar, Waypoints, Bell];
 const featureIcons = [Search, Target, Bell, Building2, Users, ClipboardCheck];
 const checkIcons = [FileSearch, ClipboardCheck];
 
-export function Construction({ region, trade }: { region?: string; trade?: string } = {}) {
+export function Construction({ region, trade }: { region?: string | undefined; trade?: string | undefined } = {}) {
   const [list, setList] = useState(0);
   const [feature, setFeature] = useState(0);
   const [seed, setSeed] = useState<ListSeed & { n: number }>({ n: 0, region, trade });

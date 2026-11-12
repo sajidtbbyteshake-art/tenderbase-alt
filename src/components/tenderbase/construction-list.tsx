@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { NoticeTag } from './notice-tag';
 import { constructionTrades, countBy, filterTenders, pageSize, ukRegions } from './construction-list-data';
 
-export type ListSeed = { query?: string; trade?: string; region?: string };
+export type ListSeed = { query?: string | undefined; trade?: string | undefined; region?: string | undefined };
 const tradeCounts = countBy('trade');
 const regionCounts = countBy('location');
 const maxRegion = Math.max(...regionCounts.values());

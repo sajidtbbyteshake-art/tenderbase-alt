@@ -5,7 +5,7 @@ import { dual } from './dual-title';
 import { relatedSectors, slugify } from './sector-seo';
 
 const regionCounts = countBy('location');
-export function SectorMatrix({ region, trade }: { region?: string; trade?: string }) {
+export function SectorMatrix({ region, trade }: { region?: string | undefined; trade?: string | undefined }) {
   const r = region ? slugify(region) : undefined;
   const t = trade ? slugify(trade) : undefined;
   return <section className="sb-section sx-matrix" aria-label="Browse construction tenders"><div className="tb-wrap">

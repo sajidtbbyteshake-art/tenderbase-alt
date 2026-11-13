@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { Header } from '@/components/tenderbase/header';
 import { Preserved } from '@/components/tenderbase/preserved';
 import { Construction } from '@/components/tenderbase/construction';
-import { SectorMatrix } from '@/components/tenderbase/sector-matrix';
 import { constructionSeo, regionFromSlug, tradeFromSlug } from '@/components/tenderbase/sector-seo';
 
 const search = z.object({ region: z.string().optional(), trade: z.string().optional() });
@@ -35,5 +34,5 @@ export const Route = createFileRoute('/sectors/construction')({
 function ConstructionPage() {
   const { region, trade } = Route.useLoaderData();
   const r = region ?? undefined, t = trade ?? undefined;
-  return <><Header /><main><Construction region={r} trade={t} /><SectorMatrix region={r} trade={t} /></main><Preserved section="bottom" part="footer" /></>;
+  return <><Header /><main><Construction region={r} trade={t} /></main><Preserved section="bottom" part="footer" /></>;
 }

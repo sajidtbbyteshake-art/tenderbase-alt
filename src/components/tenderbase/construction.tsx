@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Building2, CalendarClock, ClipboardCheck, Har
 import { Button } from '@/components/ui/button';
 import content from './construction-content.json';
 import { ConstructionTenderList, type ListSeed } from './construction-list';
+import { SectorMatrix } from './sector-matrix';
 
 
 
@@ -47,6 +48,8 @@ export function Construction({ region, trade }: { region?: string | undefined; t
       {list === 3 && <div className="construction-awards"><ClipboardCheck size={28} /><h3>Awarded contracts and incumbent suppliers</h3><p>Find out who won recent construction contracts, what they were worth and when they come up for renewal. Start a free trial to open the full details.</p><Button asChild><a href={trial}>Start a free trial to see full details<ArrowRight size={16} /></a></Button></div>}
       {list === 4 && <div className="construction-cpvs">{[['45000000', 'Construction work', 'Building and civil engineering works'], ['71000000', 'Architecture and engineering', 'Professional services']].map(([code, title, copy]) => <article key={code}><HardHat size={22} /><div><span className="construction-code">{code}</span><h3>{title}</h3><p>{copy}</p></div></article>)}<p>Every plan includes a CPV guide.</p></div>}
     </Panel></div></section>
+
+    <SectorMatrix region={region} trade={trade} />
 
     <section className="sb-section construction-final"><div className="tb-wrap construction-final-band"><div><h2>{dual(content.final.title)}</h2><p>{content.final.copy}</p></div><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button></div></section>
 

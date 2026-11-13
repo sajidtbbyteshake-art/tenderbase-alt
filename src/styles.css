@@ -1420,3 +1420,18 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .construction-lean-hero h1{max-width:30ch;margin-inline:auto}
 .construction-lean-hero p:not(.tb-eyebrow){max-width:70ch;margin-inline:auto}
 .construction-lean-hero .tb-eyebrow{margin-inline:auto}
+
+/* Notice type pills */
+.ct-types{margin:0 0 22px}
+.ct-types>span{display:block;font-size:12px;font-weight:550;margin-bottom:8px}
+.ct-types>div{display:flex;flex-wrap:wrap;gap:6px}
+.ct-type-pill{--tone:var(--muted-foreground);--tone-bg:var(--muted);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:550;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ct-type-pill[data-tone=tender]{--tone:var(--notice-tender);--tone-bg:var(--notice-tender-bg)}
+.ct-type-pill[data-tone=blue]{--tone:var(--notice-blue);--tone-bg:var(--notice-blue-bg)}
+.ct-type-pill[data-tone=green]{--tone:var(--notice-green);--tone-bg:var(--notice-green-bg)}
+.ct-type-pill i{width:7px;height:7px;border-radius:50%;background:var(--tone)}
+.ct-type-pill small{font-size:10px;color:var(--muted-foreground);background:var(--muted);border-radius:999px;padding:1px 6px}
+.ct-type-pill:hover{border-color:var(--tone)}
+.ct-type-pill[aria-pressed=true]{background:var(--tone-bg);border-color:color-mix(in oklab,var(--tone) 40%,transparent);color:var(--tone)}
+.ct-type-pill[data-tone=neutral][aria-pressed=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.ct-type-pill[aria-pressed=true] small{background:color-mix(in oklab,currentColor 14%,transparent);color:inherit}

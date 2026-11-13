@@ -21,6 +21,8 @@ const additional: [string, string, string, string, string, string, string][] = [
   ['Council Property Maintenance Framework', 'Glasgow City Council', '£3.8m', 'Scotland', 'Scotland', '2026-12-16', 'Framework'],
   ['Coastal Flood Defence Improvements', 'Swansea Council', '£2.7m', 'Wales', 'Wales', '2026-12-18', 'Tender'],
   ['School Playground & External Works', 'Lancashire County Council', '£340k', 'North West', 'England', '2026-12-21', 'Tender'],
+  ['Minor Building Works Dynamic Purchasing System', 'Leeds City Council', '£6m', 'Yorkshire and the Humber', 'England', '2026-12-23', 'DPS'],
+  ['Highways & Civil Works DPS', 'Kent County Council', '£12m', 'South East', 'England', '2027-01-08', 'DPS'],
 ];
 additional.forEach(([title, buyer, value, location, nation, date, type], i) => tenderExamples.push({ id: `CT-${1005 + i}`, title, buyer, value, location, nation, date, deadline: new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }), type, status: 'Open', description: `${type} notice: ${title.toLowerCase()}. Full scope, requirements and closing details are available in the tender documents.`, trade: tradeByIndex[i + 4] ?? 'Building construction' }));
 
@@ -29,8 +31,10 @@ export function filterTenders({ query = '', nation = 'All', region = 'All', type
   const rows = tenderExamples.filter(row => (nation === 'All' || row.nation === nation || (nation === 'UK' && row.nation !== 'Ireland')) && (region === 'All' || row.location === region) && (type === 'All' || row.type === type) && (trade === 'All' || row.trade === trade) && (!needle || `${row.title} ${row.buyer} ${row.location} ${row.trade}`.toLowerCase().includes(needle)));
   return sort === 'closing' ? rows.sort((a, b) => a.date.localeCompare(b.date)) : rows;
 }
-export function countBy(key: 'trade' | 'location') {
+export function countBy(key: 'trade' | 'location' | 'type') {
   const counts = new Map<string, number>();
   for (const row of tenderExamples) counts.set(row[key], (counts.get(row[key]) ?? 0) + 1);
   return counts;
 }
+
+export const noticeTypes = ['Tender', 'Framework', 'DPS'];

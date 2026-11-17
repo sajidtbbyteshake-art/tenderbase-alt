@@ -28,10 +28,10 @@ export const navigationMenus: Menu[] = [
       item('Decision maker details', 'Direct contact info for key buyers.', Contact, '/services/market-insights/decision-makers-service'),
     ] },
     { label: 'Professional bid services', icon: ClipboardCheck, items: [
-      item('Bid services overview', 'Expert tender strategy and support.', ClipboardCheck, bids),
-      item('End-to-end bid writing', 'Full support from drafting to filing.', PenLine, bids, true),
-      item('Bid editing & polishing', 'Refine bids for maximum win impact.', FilePen, bids),
-      item('Bid / no-bid decision support', 'Evaluate fit and risks before bidding.', Scale, bids),
+      item('Bid services overview', 'Expert tender strategy and support.', ClipboardCheck, '/services/bid-services'),
+      item('End-to-end bid writing', 'Full support from drafting to filing.', PenLine, '/services/bid-services/end-to-end-bid-writing', true),
+      item('Bid editing & polishing', 'Refine bids for maximum win impact.', FilePen, '/services/bid-services/bid-editing-polishing'),
+      item('Bid / no-bid decision support', 'Evaluate fit and risks before bidding.', Scale, '/services/bid-services/bid-no-bid-decision'),
     ] },
     { label: 'Platform tools', icon: Settings2, items: [
       item('Search tenders', 'Find relevant public sector contracts.', Search, `${base}/search-tenders`),

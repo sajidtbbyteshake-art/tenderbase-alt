@@ -1,0 +1,613 @@
+{
+ "overview": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Bid Services for Every Stage of Your Tender, From Bid/No-Bid to Final Draft",
+    "copy": "Public sector tenders come with fixed deadlines and long documents. The wrong bid, or a rushed draft, can cost you days you won't get back. Tenderbase bid services put professional bid writers on your tender at the stage you need them:",
+    "items": [],
+    "points": [
+     "A bid/no-bid recommendation first",
+     "Full bid writing, plan to draft",
+     "Expert editing of your draft",
+     "A strategy session to talk it through"
+    ],
+    "buttons": [
+     "Request a Bid Service"
+    ]
+   },
+   {
+    "label": "Which Service Fits",
+    "title": "Choose the Bid Service That Fits Where You Are",
+    "copy": "Each service matches a different point in the bid. Pick the one you need right now.",
+    "items": [
+     {
+      "title": "Bid/No-Bid Review for the Decision Stage",
+      "copy": "A tender has landed, but you're not sure it's worth days of work. We check pass/fail requirements, competition, capacity and risk, then recommend bid or no-bid.",
+      "link": {
+       "text": "Get a bid/no-bid review",
+       "href": "/services/bid-services/bid-no-bid-decision"
+      }
+     },
+     {
+      "title": "End-to-End Bid Writing for a Blank Page",
+      "copy": "You've decided to bid, and now the hours have to come from somewhere. Bid writers take it from first plan to final draft, with your input throughout.",
+      "link": {
+       "text": "See our bid writing services",
+       "href": "/services/bid-services/end-to-end-bid-writing"
+      }
+     },
+     {
+      "title": "Bid Editing and Polishing for a Finished Draft",
+      "copy": "Your draft is written, though you're too close to it to judge it fairly. We review it against the tender, flag gaps and improve its clarity, structure and tone.",
+      "link": {
+       "text": "Have your draft edited",
+       "href": "/services/bid-services/bid-editing-polishing"
+      }
+     },
+     {
+      "title": "A Strategy Session When You're Still Unsure",
+      "copy": "Some tenders don't fit neatly into one service. A strategy session lets you talk it through, so you know which kind of help makes sense.",
+      "link": {
+       "text": "Book a Strategy Session",
+       "href": "https://calendly.com/d/cvrs-3g7-trn/tenderbase-presentation"
+      }
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "How We Work",
+    "title": "How Our Bid Services Work Alongside You",
+    "copy": "The same few principles run through every service. They keep you informed and in control of the bid.",
+    "items": [
+     {
+      "title": "Bid Help From the Place You Find Tenders",
+      "copy": "Tenderbase is where you search and track public sector tenders. So when one needs bid support, you can request it from the same place."
+     },
+     {
+      "title": "Your Knowledge Shapes the Bid",
+      "copy": "Nobody knows your business, people and results like you do. You provide the core information and subject-matter input, and we build on it."
+     },
+     {
+      "title": "Contact That Fits Around Your Week",
+      "copy": "Drafts and questions move by email, phone or platform messaging. You stay close to the work without it taking over your week."
+     },
+     {
+      "title": "The Final Say Stays With You",
+      "copy": "You approve the final version and confirm everything in it is accurate. The bid goes in under your name, submitted by you."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Pricing",
+    "title": "How Pricing Works for Our Bid Services",
+    "copy": "Each tender is different, so each quote is too. You'll see the cost before any work starts.",
+    "items": [
+     {
+      "title": "A Quote Built Around Your Tender",
+      "copy": "We read your tender documents first, then quote for the work. Nothing starts until you've agreed the scope and made the initial payment."
+     },
+     {
+      "title": "A £10 Add-On for Bid Service Requests",
+      "copy": "The bid service request add-on is £10 a month for a bundle of five requests. It covers arranging quotes from bid writers, not the bid work itself.",
+      "link": {
+       "text": "See plans and pricing",
+       "href": "https://tenderbase.co.uk/pricing"
+      }
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "FAQ",
+    "title": "Common Questions Before You Request a Bid Service",
+    "copy": "",
+    "items": [
+     {
+      "title": "What are bid services?",
+      "copy": "Bid services are expert help with public sector tenders, from deciding whether to bid to the final draft. Tenderbase offers three: bid/no-bid reviews, end-to-end bid writing, and bid editing and polishing."
+     },
+     {
+      "title": "Can you guarantee we'll win the tender?",
+      "copy": "No. No one can guarantee a win, because the buyer evaluates every bid against the criteria published in the tender. What we can do is help you submit a clear, well-structured bid that answers what was asked."
+     },
+     {
+      "title": "How much do bid services cost?",
+      "copy": "Each service is quoted once bid writers have read your tender documents, so there's no fixed price list. Separately, the bid service request add-on is £10 a month for five requests."
+     },
+     {
+      "title": "What do you need from us?",
+      "copy": "We need the tender documents, your deadline and the core information about your business. For editing, send your draft too."
+     },
+     {
+      "title": "Which parts of a tender can you help with?",
+      "copy": "That depends on the tender and the service you choose. Share the tender documents, and we'll confirm what's in scope when we quote."
+     },
+     {
+      "title": "Who signs off and submits the bid?",
+      "copy": "You do. You check the final version, confirm it's accurate and complete any declarations. Then you submit it as the tender documents instruct, usually through the buyer's e-tendering portal."
+     },
+     {
+      "title": "How much notice do you need?",
+      "copy": "As much as you can give. Sending the tender early leaves time for the quote, the work and any clarification questions before the buyer's cut-off."
+     },
+     {
+      "title": "Do you work with small businesses across the UK and Ireland?",
+      "copy": "Yes. We work with SMEs and larger firms on public sector tenders across the UK and Ireland. Some need help with one bid, while others need extra capacity for a big one."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Send the Tender, and We'll Help You Find the Right Support",
+    "copy": "The sooner we see it, the more room you have before the deadline. We'll read it first, then quote before any work begins.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Request a Bid Service"
+    ]
+   }
+  ],
+  "metaTitle": "Bid Services for UK & Ireland Tenders | Tenderbase",
+  "metaDescription": "Bid services for UK and Ireland public sector tenders: bid/no-bid reviews, full bid writing and bid editing, quoted once we've read your tender."
+ },
+ "writing": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Bid Writing Services That Take Your Tender From Blank Page to Final Draft",
+    "copy": "A strong public sector bid needs time, skill and focus that most businesses rarely have spare. Bid writing services mean professional bid writers plan and write your response, working from your input. Whether you're a small firm or a stretched bid team, here's what you get:",
+    "items": [],
+    "points": [
+     "A bid strategy shaped around the buyer's priorities",
+     "Responses written to the tender's evaluation criteria",
+     "Your strengths drawn out from what you tell us",
+     "Every response reviewed before it comes back to you"
+    ],
+    "buttons": [
+     "Request Bid Writing"
+    ]
+   },
+   {
+    "label": "What It Fixes",
+    "title": "When Writing the Bid Yourself Stops Making Sense",
+    "copy": "Most suppliers can write a bid. The hard part is finding the hours, and knowing what the buyer wants to read.",
+    "items": [
+     {
+      "title": "The Bid Written at Midnight After a Full Day's Work",
+      "copy": "When you run the business and write the bids, the writing gets whatever hours are left. With bid writers drafting, your time goes on input and review, not blank pages."
+     },
+     {
+      "title": "The Blank Page and a Long List of Questions",
+      "copy": "Tender questions can be hard to read, let alone answer well. We work out what each one is really asking, then plan the answer around it."
+     },
+     {
+      "title": "The Strengths That Never Made It Onto the Page",
+      "copy": "You know your work is good, but a bid only scores what's written down. We draw out your strengths from your input and set them out clearly."
+     },
+     {
+      "title": "The Big Deadline Landing on a Busy Bid Team",
+      "copy": "Even experienced teams run out of capacity when a major tender lands. Professional bid writers can take on the writing as an extension of your team."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "What You Get",
+    "title": "What Our Bid Writing Services Cover",
+    "copy": "This is tender response writing shaped by the documents in front of you. Each part builds towards one clear, well-structured bid.",
+    "items": [
+     {
+      "title": "A Bid Strategy Shaped Around the Buyer",
+      "copy": "We start by agreeing a strategy around the buyer's priorities. Your responses are then written in line with it."
+     },
+     {
+      "title": "Answers Planned and Written to the Criteria",
+      "copy": "Each answer is planned around what the question asks before it's drafted. It's then written to the evaluation criteria the buyer has set out."
+     },
+     {
+      "title": "Your Experience, Turned Into Evidence",
+      "copy": "Your results, case studies and know-how become the evidence behind each answer. We turn what you tell us into clear, evidenced content."
+     },
+     {
+      "title": "Expert Review of Every Response",
+      "copy": "Every response is reviewed by experienced bid professionals before it reaches you. The review checks it against the buyer's priorities and the evaluation criteria."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "How It Works",
+    "title": "How Our Tender Writing Services Work Once the Scope Is Agreed",
+    "copy": "Writing starts once you've agreed the scope and made the initial payment. Unsure whether to bid at all? Start with a bid/no-bid review.",
+    "items": [
+     {
+      "title": "Share What We Need to Know",
+      "copy": "You provide the core business information and subject-matter input the bid needs. Questions and documents move by email, phone or platform messaging."
+     },
+     {
+      "title": "Receive Your First Draft",
+      "copy": "We prepare your first draft against the agreed scope and the tender requirements. It sets out your answers to the tender's questions, ready for you to read."
+     },
+     {
+      "title": "Stay Close to the Bid",
+      "copy": "Your knowledge keeps the writing true to how your business really works. So share questions, corrections and extra detail as the bid takes shape."
+     },
+     {
+      "title": "Final Check and Handover",
+      "copy": "We give the responses we've written a final check against the tender's requirements, then hand them back. You submit the bid as the tender documents instruct, usually through the buyer's e-tendering portal."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "What Stays With You",
+    "title": "What Stays in Your Hands",
+    "copy": "We write the bid with you, not instead of you. Two things never leave your control.",
+    "items": [
+     {
+      "title": "Your Sign-Off and Your Submission",
+      "copy": "You approve the final version, confirm it's accurate and complete any declarations the buyer requires. Then you submit it yourself, so the bid stays in your hands."
+     },
+     {
+      "title": "An Honest Promise",
+      "copy": "No one can guarantee a contract win, however strong the bid. What you get is a clear, well-structured response to what the buyer asked."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Related Services",
+    "title": "Services and Tools That Work Alongside Bid Writing",
+    "copy": "Strong bids rest on good decisions and good research. These help before and after the writing.",
+    "items": [
+     {
+      "title": "Bid/No-Bid Review",
+      "copy": "Not sure the tender is worth the effort? Get a go/no-go recommendation with reasons first.",
+      "link": {
+       "text": "Get bid/no-bid review service",
+       "href": "/services/bid-services/bid-no-bid-decision"
+      }
+     },
+     {
+      "title": "Bid Editing and Polishing",
+      "copy": "Already have a draft of your own? Send it for an expert look instead of a full write.",
+      "link": {
+       "text": "Check Bid Editing and Polishing",
+       "href": "/services/bid-services/bid-editing-polishing"
+      }
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Hand Over the Writing, Keep Control of the Bid",
+    "copy": "Tell us about the tender and your deadline. We quote once we've read the documents, and drafting starts when you've agreed the scope and made the initial payment.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Request Bid Writing"
+    ]
+   }
+  ],
+  "metaTitle": "Bid Writing Services for UK & Ireland Tenders | Tenderbase",
+  "metaDescription": "Bid writing services for UK and Ireland public sector tenders. Professional bid writers plan and write your response, quoted once they've read the tender."
+ },
+ "nobid": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Get a Bid/No-Bid Review Before You Spend Days on the Wrong Tender",
+    "copy": "A public sector bid can take days, and a deal-breaker found halfway through wastes them all. A bid/no-bid review is an expert check of a tender against your business, ending in a clear go/no-go recommendation. It weighs up four things:",
+    "items": [],
+    "points": [
+     "How well the opportunity fits your services and goals",
+     "Whether you meet the pass/fail requirements",
+     "Whether you have the time and people to bid and deliver",
+     "The commercial, delivery and compliance risks involved"
+    ],
+    "buttons": [
+     "Request a Bid/No-Bid Review"
+    ]
+   },
+   {
+    "label": "Warning Signs",
+    "title": "Four Signs a Tender Needs a Second Look Before You Bid",
+    "copy": "Whether it's your first tender or your fifth, most bids that fail showed a warning sign early. Often it was sitting in the documents all along.",
+    "items": [
+     {
+      "title": "An Accreditation You Don't Hold Yet",
+      "copy": "A requirement like ISO 9001, or an equivalent, is easy to miss in the selection questionnaire or specification. That's why the assessment checks pass/fail requirements before anything else."
+     },
+     {
+      "title": "A Financial Requirement That Rules You Out",
+      "copy": "Some tenders set financial requirements, such as a minimum turnover, that a smaller firm may not meet. Spotting one early saves you writing a bid that can't go through."
+     },
+     {
+      "title": "An Incumbent Who's Held the Contract for Years",
+      "copy": "Long-standing suppliers know the buyer and the service inside out. That doesn't make the contract unwinnable, but published award data shows how firm their hold is."
+     },
+     {
+      "title": "A Contract Bigger Than Your Team",
+      "copy": "Winning is only half the job, because you then have to deliver it. So the assessment weighs your resources and timescales before you commit."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "What You Receive",
+    "title": "What Your Bid/No-Bid Review Gives You",
+    "copy": "It ends in a clear recommendation, not a pile of notes. Here's what lands in front of you.",
+    "items": [
+     {
+      "title": "A Plain-English Summary of the Tender",
+      "copy": "The key requirements and the submission deadline come first, in one short summary. You'll know what's being asked before reading every document."
+     },
+     {
+      "title": "A View of the Competition",
+      "copy": "Where award data is published, you'll see who has won similar work before. For a deeper look at any rival, open their profile in Supplier Intel."
+     },
+     {
+      "title": "A Clear Assessment of the Risks",
+      "copy": "Commercial, delivery and compliance risks are set out one by one. Each comes with a short note on why it matters to your decision."
+     },
+     {
+      "title": "A Go/No-Go Recommendation With Reasons",
+      "copy": "You get a recommendation with supporting reasons and the key points from your strategy session. The final decision always stays with you."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "What We Assess",
+    "title": "What the Assessment Checks, Pass/Fail Requirements First",
+    "copy": "Some requirements are simply met or not met, so they come first. Everything else is weighed once those are clear.",
+    "items": [
+     {
+      "title": "Eligibility and Requirements",
+      "copy": "First come the eligibility criteria, accreditations and financial requirements in the tender. The assessment also reviews the contract scope and its key conditions."
+     },
+     {
+      "title": "Fit With Your Business",
+      "copy": "Next, it looks at how closely the work matches your services, experience and coverage area. Your wider business goals are part of that picture too."
+     },
+     {
+      "title": "Capacity to Bid and Deliver",
+      "copy": "Preparing a strong bid takes time and effort, and so does delivering the contract. The assessment weighs your capacity against both, including the submission timeline."
+     },
+     {
+      "title": "Commercial and Delivery Risk",
+      "copy": "Finally, it identifies the contractual, financial and delivery risks that could affect your decision. You'll see which ones are manageable and which ones aren't."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "How It Works",
+    "title": "From Tender to Recommendation in Four Steps",
+    "copy": "Send the tender as soon as it's published. The earlier you start, the more options you keep.",
+    "items": [
+     {
+      "title": "Share the Tender and Your Deadline",
+      "copy": "Use the request form to tell us about the tender and your business. Then send the documents and the submission deadline."
+     },
+     {
+      "title": "Read the Key Requirements Summary",
+      "copy": "A short summary comes back, covering the key requirements and the submission deadline. It gives you the essentials before any deeper discussion."
+     },
+     {
+      "title": "Work Through the Detail Together",
+      "copy": "In a strategy session, you talk through your capabilities, your challenges and the compliance requirements. That conversation shapes the recommendation."
+     },
+     {
+      "title": "Make the Call With Clear Reasons",
+      "copy": "You receive the go/no-go recommendation and the reasons behind it. If it's a go, you can ask for a quote for our bid writing services."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Match Score vs Bid/No-Bid Review",
+    "title": "When a Match Score Is Enough, and When You Need a Bid/No-Bid Review",
+    "copy": "Both help you choose tenders, but they do different jobs.",
+    "items": [
+     {
+      "title": "A Match Score Sorts Your Tenders",
+      "copy": "The Tender Scoring System gives each matching tender an Excellent, Good or Potential Match badge. Use those badges to build your shortlist and set aside the clear misfits."
+     },
+     {
+      "title": "A Bid/No-Bid Review Settles the Ones That Matter",
+      "copy": "A review goes further, reading the requirements, the competition and the risks in detail. Save it for tenders that are borderline, high in value or important to your plans."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Related Services",
+    "title": "Services to Support Your Bid After a Go Decision",
+    "copy": "A go decision is where the real work starts. These services and tools help with what comes next.",
+    "items": [
+     {
+      "title": "End-to-End Bid Writing",
+      "copy": "Decided to bid but short on time or writing support? The bid writers quote first, and you agree the scope before the first draft.",
+      "link": {
+       "text": "See how bid writing works",
+       "href": "/services/bid-services/end-to-end-bid-writing"
+      }
+     },
+     {
+      "title": "Bid Editing and Polishing",
+      "copy": "Prefer to write it yourself? Send your draft for an expert check before you submit.",
+      "link": {
+       "text": "Get your draft checked",
+       "href": "/services/bid-services/bid-editing-polishing"
+      }
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Decide Before You Spend a Day Writing",
+    "copy": "Send the tender while there's still time to choose. No one can guarantee a win, but you'll have a clear recommendation with reasons.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Request a Bid/No-Bid Review"
+    ]
+   }
+  ],
+  "metaTitle": "Bid/No-Bid Review Service for UK & Ireland Tenders | Tenderbase",
+  "metaDescription": "Get an expert bid/no-bid review before you commit days to a tender. We check fit, pass/fail rules, capacity and risk, then give a go/no-go call."
+ },
+ "editing": {
+  "sections": [
+   {
+    "label": "Hero",
+    "title": "Bid Editing and Polishing That Strengthens the Draft You've Already Written",
+    "copy": "After weeks on a bid, it's hard to spot what's missing or unclear in your own words. And evaluators can only score what's on the page. Bid editing and polishing is an expert review of your draft against the tender, followed by edits and feedback. Here's what it covers:",
+    "items": [],
+    "points": [
+     "Answers checked against the evaluation criteria",
+     "Gaps and possible compliance issues flagged",
+     "Clearer structure, wording and tone",
+     "Your services presented credibly"
+    ],
+    "buttons": [
+     "Request Bid Editing & Polishing"
+    ]
+   },
+   {
+    "label": "What the Review Covers",
+    "title": "What Our Bid Review Checks Before an Evaluator Does",
+    "copy": "Every review is shaped around your draft and the tender in front of you. That holds for a one-person bid or a team with several authors.",
+    "items": [
+     {
+      "title": "Your Answers, Read the Way an Evaluator Would",
+      "copy": "We read each response against the tender requirements and the evaluation criteria. Where an answer drifts from the question, we show you how to bring it back."
+     },
+     {
+      "title": "Missing Detail Spotted Before the Buyer Notices",
+      "copy": "It's easy to leave out a detail the buyer expects to see. We flag missing information like this, and you decide what to add."
+     },
+     {
+      "title": "Mismatched Figures and Claims Picked Up",
+      "copy": "When different people write sections at different times, figures and claims can stop matching. We point out where they drift, so you can bring the bid back into line."
+     },
+     {
+      "title": "Possible Compliance Issues Flagged Early",
+      "copy": "Missing one of the tender's instructions can cost you marks. We read your draft against the buyer's specifications and flag anything that looks like an issue."
+     },
+     {
+      "title": "Polished Wording, Structure and Tone",
+      "copy": "Long sentences, mixed styles and buried points make a bid harder to score. Our edits tighten the language and structure into one professional voice."
+     },
+     {
+      "title": "Your Services, Described So Evaluators Can Score Them",
+      "copy": "Good work can still sound vague on paper. We show you where a claim needs an example or more detail to be credible."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "How It Works",
+    "title": "How Bid Editing Works, From Draft to Final Version",
+    "copy": "Send your draft as early as you can. More time before the deadline leaves more room to act on the feedback.",
+    "items": [
+     {
+      "title": "Send Your Draft and the Tender",
+      "copy": "Use the request form to share your draft, the tender documents and your deadline. Include any clarification responses, and tell us which sections worry you most."
+     },
+     {
+      "title": "Agree the Quote and Scope",
+      "copy": "We read the documents first, then quote for the work. It starts once you've agreed the scope and made the initial payment."
+     },
+     {
+      "title": "Receive Edits and Expert Feedback",
+      "copy": "Your draft comes back edited, with detailed expert feedback alongside it. If any note is unclear, ask us by email, phone or platform messaging."
+     },
+     {
+      "title": "Finalise and Submit",
+      "copy": "You check the final version, confirm it's accurate and complete any declarations the buyer requires. Then you submit it as the tender documents instruct, usually through the buyer's e-tendering portal."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Review or Full Writing",
+    "title": "Choosing Between a Bid Review and Full Bid Writing",
+    "copy": "Both are there to strengthen your bid. The right one depends on how far you've already got.",
+    "items": [
+     {
+      "title": "A Bid Review Suits a Draft That's Nearly There",
+      "copy": "You've written most of the answers and know your material well. A review sharpens what you have and checks it against the tender."
+     },
+     {
+      "title": "Full Bid Writing Suits a Blank Page or a Stretched Team",
+      "copy": "If you haven't started, or don't have the hours, a review won't be enough. Our bid writing services take the bid from first plan to final draft instead."
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Related Services",
+    "title": "Other Ways to Strengthen Your Next Bid",
+    "copy": "A good draft is only one part of a bid. These services help at the stages either side of it.",
+    "items": [
+     {
+      "title": "Bid/No-Bid Review",
+      "copy": "Next time, decide before you write. Get a go/no-go recommendation with reasons first.",
+      "link": {
+       "text": "Check whether to bid",
+       "href": "/services/bid-services/bid-no-bid-decision"
+      }
+     },
+     {
+      "title": "End-to-End Bid Writing",
+      "copy": "Rather not write the next one yourself? Bring in bid writers from the start.",
+      "link": {
+       "text": "See how bid writing works",
+       "href": "/services/bid-services/end-to-end-bid-writing"
+      }
+     }
+    ],
+    "points": [],
+    "buttons": []
+   },
+   {
+    "label": "Final CTA",
+    "title": "Let a Fresh Pair of Eyes Read It Before the Buyer Does",
+    "copy": "The buyer will read your bid against the criteria, one answer at a time. Send your draft while there's still room to act on what a second reader finds.",
+    "items": [],
+    "points": [],
+    "buttons": [
+     "Request Bid Editing & Polishing"
+    ]
+   }
+  ],
+  "metaTitle": "Bid Editing & Polishing Service for UK & Ireland Tenders | Tenderbase",
+  "metaDescription": "Bid editing and polishing for UK and Ireland tenders. We review your draft against the evaluation criteria, flag gaps and edit it before you submit."
+ }
+}

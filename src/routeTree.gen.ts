@@ -14,12 +14,16 @@ import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from '.
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
+import { Route as ServicesBidServicesRouteImport } from './routes/services.bid-services'
 import { Route as ServicesMarketInsightsRouteImport } from './routes/services.market-insights'
 import { Route as ServicesTenderManagementRouteImport } from './routes/services.tender-management'
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
 import { Route as TendersHounslowHomecareServicesRouteImport } from './routes/tenders.hounslow-homecare-services'
+import { Route as ServicesBidServicesBidEditingPolishingRouteImport } from './routes/services.bid-services_.bid-editing-polishing'
+import { Route as ServicesBidServicesBidNoBidDecisionRouteImport } from './routes/services.bid-services_.bid-no-bid-decision'
+import { Route as ServicesBidServicesEndToEndBidWritingRouteImport } from './routes/services.bid-services_.end-to-end-bid-writing'
 import { Route as ServicesMarketInsightsCompleteBuyerIntelRouteImport } from './routes/services.market-insights_.complete-buyer-intel'
 import { Route as ServicesMarketInsightsCompleteSupplierIntelRouteImport } from './routes/services.market-insights_.complete-supplier-intel'
 import { Route as ServicesMarketInsightsDecisionMakersServiceRouteImport } from './routes/services.market-insights_.decision-makers-service'
@@ -55,6 +59,11 @@ const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
   path: '/sectors/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesBidServicesRoute = ServicesBidServicesRouteImport.update({
+  id: '/services/bid-services',
+  path: '/services/bid-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesMarketInsightsRoute = ServicesMarketInsightsRouteImport.update({
   id: '/services/market-insights',
   path: '/services/market-insights',
@@ -87,6 +96,24 @@ const TendersHounslowHomecareServicesRoute =
   TendersHounslowHomecareServicesRouteImport.update({
     id: '/tenders/hounslow-homecare-services',
     path: '/tenders/hounslow-homecare-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesBidServicesBidEditingPolishingRoute =
+  ServicesBidServicesBidEditingPolishingRouteImport.update({
+    id: '/services/bid-services_/bid-editing-polishing',
+    path: '/services/bid-services/bid-editing-polishing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesBidServicesBidNoBidDecisionRoute =
+  ServicesBidServicesBidNoBidDecisionRouteImport.update({
+    id: '/services/bid-services_/bid-no-bid-decision',
+    path: '/services/bid-services/bid-no-bid-decision',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesBidServicesEndToEndBidWritingRoute =
+  ServicesBidServicesEndToEndBidWritingRouteImport.update({
+    id: '/services/bid-services_/end-to-end-bid-writing',
+    path: '/services/bid-services/end-to-end-bid-writing',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicesMarketInsightsCompleteBuyerIntelRoute =
@@ -143,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
@@ -150,6 +178,9 @@ export interface FileRoutesByFullPath {
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
+  '/services/bid-services/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
+  '/services/bid-services/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
   '/services/market-insights/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
   '/services/market-insights/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
   '/services/market-insights/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
@@ -164,6 +195,7 @@ export interface FileRoutesByTo {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
@@ -171,6 +203,9 @@ export interface FileRoutesByTo {
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
+  '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
+  '/services/bid-services/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
+  '/services/bid-services/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
   '/services/market-insights/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
   '/services/market-insights/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
   '/services/market-insights/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
@@ -186,6 +221,7 @@ export interface FileRoutesById {
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
+  '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
   '/services/tender-management': typeof ServicesTenderManagementRoute
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
@@ -193,6 +229,9 @@ export interface FileRoutesById {
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/services/bid-services_/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
+  '/services/bid-services_/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
+  '/services/bid-services_/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
   '/services/market-insights_/complete-buyer-intel': typeof ServicesMarketInsightsCompleteBuyerIntelRoute
   '/services/market-insights_/complete-supplier-intel': typeof ServicesMarketInsightsCompleteSupplierIntelRoute
   '/services/market-insights_/decision-makers-service': typeof ServicesMarketInsightsDecisionMakersServiceRoute
@@ -209,6 +248,7 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/bid-services'
     | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
@@ -216,6 +256,9 @@ export interface FileRouteTypes {
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/services/bid-services/bid-editing-polishing'
+    | '/services/bid-services/bid-no-bid-decision'
+    | '/services/bid-services/end-to-end-bid-writing'
     | '/services/market-insights/complete-buyer-intel'
     | '/services/market-insights/complete-supplier-intel'
     | '/services/market-insights/decision-makers-service'
@@ -230,6 +273,7 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/bid-services'
     | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
@@ -237,6 +281,9 @@ export interface FileRouteTypes {
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations'
+    | '/services/bid-services/bid-editing-polishing'
+    | '/services/bid-services/bid-no-bid-decision'
+    | '/services/bid-services/end-to-end-bid-writing'
     | '/services/market-insights/complete-buyer-intel'
     | '/services/market-insights/complete-supplier-intel'
     | '/services/market-insights/decision-makers-service'
@@ -251,6 +298,7 @@ export interface FileRouteTypes {
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
+    | '/services/bid-services'
     | '/services/market-insights'
     | '/services/tender-management'
     | '/solutions/bid-managers'
@@ -258,6 +306,9 @@ export interface FileRouteTypes {
     | '/solutions/small-businesses'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/services/bid-services_/bid-editing-polishing'
+    | '/services/bid-services_/bid-no-bid-decision'
+    | '/services/bid-services_/end-to-end-bid-writing'
     | '/services/market-insights_/complete-buyer-intel'
     | '/services/market-insights_/complete-supplier-intel'
     | '/services/market-insights_/decision-makers-service'
@@ -273,6 +324,7 @@ export interface RootRouteChildren {
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
+  ServicesBidServicesRoute: typeof ServicesBidServicesRoute
   ServicesMarketInsightsRoute: typeof ServicesMarketInsightsRoute
   ServicesTenderManagementRoute: typeof ServicesTenderManagementRoute
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
@@ -280,6 +332,9 @@ export interface RootRouteChildren {
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
   TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
+  ServicesBidServicesBidEditingPolishingRoute: typeof ServicesBidServicesBidEditingPolishingRoute
+  ServicesBidServicesBidNoBidDecisionRoute: typeof ServicesBidServicesBidNoBidDecisionRoute
+  ServicesBidServicesEndToEndBidWritingRoute: typeof ServicesBidServicesEndToEndBidWritingRoute
   ServicesMarketInsightsCompleteBuyerIntelRoute: typeof ServicesMarketInsightsCompleteBuyerIntelRoute
   ServicesMarketInsightsCompleteSupplierIntelRoute: typeof ServicesMarketInsightsCompleteSupplierIntelRoute
   ServicesMarketInsightsDecisionMakersServiceRoute: typeof ServicesMarketInsightsDecisionMakersServiceRoute
@@ -327,6 +382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/bid-services': {
+      id: '/services/bid-services'
+      path: '/services/bid-services'
+      fullPath: '/services/bid-services'
+      preLoaderRoute: typeof ServicesBidServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/market-insights': {
       id: '/services/market-insights'
       path: '/services/market-insights'
@@ -367,6 +429,27 @@ declare module '@tanstack/react-router' {
       path: '/tenders/hounslow-homecare-services'
       fullPath: '/tenders/hounslow-homecare-services'
       preLoaderRoute: typeof TendersHounslowHomecareServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bid-services_/bid-editing-polishing': {
+      id: '/services/bid-services_/bid-editing-polishing'
+      path: '/services/bid-services/bid-editing-polishing'
+      fullPath: '/services/bid-services/bid-editing-polishing'
+      preLoaderRoute: typeof ServicesBidServicesBidEditingPolishingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bid-services_/bid-no-bid-decision': {
+      id: '/services/bid-services_/bid-no-bid-decision'
+      path: '/services/bid-services/bid-no-bid-decision'
+      fullPath: '/services/bid-services/bid-no-bid-decision'
+      preLoaderRoute: typeof ServicesBidServicesBidNoBidDecisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bid-services_/end-to-end-bid-writing': {
+      id: '/services/bid-services_/end-to-end-bid-writing'
+      path: '/services/bid-services/end-to-end-bid-writing'
+      fullPath: '/services/bid-services/end-to-end-bid-writing'
+      preLoaderRoute: typeof ServicesBidServicesEndToEndBidWritingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/market-insights_/complete-buyer-intel': {
@@ -434,6 +517,7 @@ const rootRouteChildren: RootRouteChildren = {
     BuyersHampshireAndIsleOfWightConstabularyRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
+  ServicesBidServicesRoute: ServicesBidServicesRoute,
   ServicesMarketInsightsRoute: ServicesMarketInsightsRoute,
   ServicesTenderManagementRoute: ServicesTenderManagementRoute,
   SolutionsBidManagersRoute: SolutionsBidManagersRoute,
@@ -442,6 +526,12 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
   TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
+  ServicesBidServicesBidEditingPolishingRoute:
+    ServicesBidServicesBidEditingPolishingRoute,
+  ServicesBidServicesBidNoBidDecisionRoute:
+    ServicesBidServicesBidNoBidDecisionRoute,
+  ServicesBidServicesEndToEndBidWritingRoute:
+    ServicesBidServicesEndToEndBidWritingRoute,
   ServicesMarketInsightsCompleteBuyerIntelRoute:
     ServicesMarketInsightsCompleteBuyerIntelRoute,
   ServicesMarketInsightsCompleteSupplierIntelRoute:

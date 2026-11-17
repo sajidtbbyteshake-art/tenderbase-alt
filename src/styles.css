@@ -1435,3 +1435,10 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .ct-type-pill[aria-pressed=true]{background:var(--tone-bg);border-color:color-mix(in oklab,var(--tone) 40%,transparent);color:var(--tone)}
 .ct-type-pill[data-tone=neutral][aria-pressed=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
 .ct-type-pill[aria-pressed=true] small{background:color-mix(in oklab,currentColor 14%,transparent);color:inherit}
+
+/* Construction list refinements */
+.ct-trades { flex-wrap:wrap; overflow:visible; padding-bottom:0; }
+.ct-regions > div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ct-region-tile small { white-space:normal; overflow:visible; font-size:11px; }
+.ct-search-bar { position:sticky; top:74px; z-index:20; background:var(--background); padding-top:12px; margin-top:-12px; box-shadow:0 8px 12px -12px oklch(23% .034 177 / .25); }
+@media(max-width:1023px) { .ct-search-bar { top:67px; } }

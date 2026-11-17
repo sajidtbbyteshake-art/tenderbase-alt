@@ -31,6 +31,14 @@ function Panel({ name, active, children, className }: { name: string; active: nu
 
 const keywords = ['construction tenders', 'building contracts', 'groundworks', 'civil engineering', 'roofing', 'refurbishment', 'demolition', 'fit out', 'cladding', 'highways', 'drainage', 'fire safety', 'asbestos removal', 'mechanical and electrical', 'social housing', 'school buildings', 'construction framework', 'maintenance works'];
 
+const tabCopy = [
+  "Tenders here come from UK and Irish councils, NHS bodies, central government and other public buyers. Start a free trial to open the full details, then check the buyer's earlier awards with buyer intelligence.",
+  "Prior information notices show construction work that buyers are planning before the formal tender opens, giving you time to talk to the buyer and prepare.",
+  "These public bodies are regularly buying construction and infrastructure work. Research their past spending, preferred suppliers and upcoming plans.",
+  "See who won recent construction contracts, what they were worth and when they are due for renewal, so you can plan your next bid.",
+  "CPV codes are the standard categories buyers use to label construction work. Track the right codes so no relevant notice slips past you.",
+];
+
 export function Construction({ region, trade }: { region?: string | undefined; trade?: string | undefined } = {}) {
   const [list, setList] = useState(0);
   const [seed, setSeed] = useState<ListSeed & { n: number }>({ n: 0, region, trade });
@@ -41,7 +49,7 @@ export function Construction({ region, trade }: { region?: string | undefined; t
 
     <section className="construction-keywords" aria-labelledby="construction-keywords-title"><div className="tb-wrap"><div className="construction-keywords-box"><h2 id="construction-keywords-title"><Search size={16} />Search keywords</h2><div className="construction-keyword-chips">{keywords.map(k => <button type="button" key={k} onClick={() => pick({ query: k })}>{k}</button>)}</div><Button asChild><a href={trial}>Search all notices<ArrowRight size={15} /></a></Button></div></div></section>
 
-    <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{dual(content.latest.title)}</h2><p>{content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Live Tenders', 'Early Pipeline (PINs)', 'Active Buyers', 'Awarded & Incumbents', 'CPV Codes']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
+    <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{dual(content.latest.title)}</h2><p>{tabCopy[list] ?? content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Live Tenders', 'Early Pipeline (PINs)', 'Active Buyers', 'Awarded & Incumbents', 'CPV Codes']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
       {list === 0 && <ConstructionTenderList key={`${seed.n}-${region}-${trade}`} seed={seed} />}
       {list === 1 && <div className="construction-awards"><CalendarClock size={28} /><h3>Early pipeline and prior information notices</h3><p>See planned construction work before the formal tender opens, so you can speak to the buyer and prepare early. Start a free trial to open pipeline notices.</p><Button asChild><a href={trial}>Start a free trial to see pipeline notices<ArrowRight size={16} /></a></Button></div>}
       {list === 2 && <div className="construction-buyers">{content.latest.rows.map(row => <article key={row.buyer}><Building2 size={21} /><h3>{row.buyer}</h3><p>{row.title}</p><Button variant="ghost" asChild><a href="/services/market-insights/complete-buyer-intel">Research the buyer<ArrowUpRight size={14} /></a></Button></article>)}</div>}

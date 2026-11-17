@@ -1446,7 +1446,7 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 /* Bid services */
 .bs-doc{display:grid;gap:9px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--background);margin:14px 0}
 .bs-doc i{display:block;height:8px;border-radius:99px;background:color-mix(in oklab,var(--muted-foreground) 18%,transparent)}
-.bs-flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.bs-flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch}
 .bs-flow li{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 16px;display:flex;flex-direction:column;gap:8px}
 .bs-flow li:not(:last-child)::after{content:'→';position:absolute;right:-13px;top:38px;color:var(--muted-foreground);font-size:14px}
 .bs-flow small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--primary)}
@@ -1454,10 +1454,13 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .bs-flow h3{font-size:16px;line-height:1.3;margin:0}.bs-flow p{font-size:13.5px;color:var(--muted-foreground);margin:0}
 .bs-decision{border:2px solid var(--primary)!important;background:color-mix(in oklab,var(--primary) 6%,var(--card))!important;padding-top:30px!important}
 .bs-badge{position:absolute;top:-12px;left:12px;right:12px;text-align:center;background:var(--primary);color:var(--primary-foreground);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:5px 8px;white-space:nowrap;font-size:10.5px}
-.bs-branch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.bs-branch div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 4px;border-radius:10px;background:var(--card);border:1px solid color-mix(in oklab,var(--notice-tender) 30%,transparent);color:var(--notice-tender);font-size:11.5px}
-.bs-branch div[data-go]{border-color:color-mix(in oklab,var(--primary) 25%,transparent);color:var(--primary)}
-.bs-branch span{color:var(--muted-foreground)}
+.bs-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:34px auto 0;position:relative}
+.bs-paths::before{content:'';position:absolute;top:-20px;left:50%;width:1px;height:20px;background:var(--border)}
+.bs-paths div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 14px;border-radius:14px;background:var(--card);border:1px solid color-mix(in oklab,var(--notice-tender) 35%,transparent);color:var(--notice-tender);font-size:14px;box-shadow:0 1px 2px color-mix(in oklab,var(--foreground) 5%,transparent)}
+.bs-paths div[data-go]{border-color:color-mix(in oklab,var(--primary) 35%,transparent);color:var(--primary)}
+.bs-paths strong{font-size:15px}
+.bs-paths span{color:var(--muted-foreground);font-size:13px}
+@media (max-width:640px){.bs-paths{grid-template-columns:1fr}}
 .bs-flow-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:13px;color:var(--muted-foreground)}
 @media (max-width:1100px){.bs-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.bs-flow li::after{display:none}}
 @media (max-width:640px){.bs-flow{grid-template-columns:1fr}}

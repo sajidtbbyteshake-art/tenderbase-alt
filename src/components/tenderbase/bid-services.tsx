@@ -77,8 +77,11 @@ function Workflow() {
       {decision && <span className="bs-badge">Same-day decision</span>}
       <span className="mi-ic lg" data-tone={s.tone}><I size={20} strokeWidth={1.8} /></span>
       <small>{s.label}</small><h3>{s.title}</h3><p>{s.copy}</p>
-      {decision && <div className="bs-branch"><div data-go="true"><CheckCircle2 size={18} /><strong>Go</strong><span>Proceed to bid planning.</span></div><div><XCircle size={18} /><strong>No-go</strong><span>The process ends here.</span></div></div>}
     </li>; })}</ol>
+    <div className="bs-paths">
+      <div data-go="true"><CheckCircle2 size={20} /><strong>Go</strong><span>Proceed to bid planning.</span></div>
+      <div><XCircle size={20} /><strong>No-go</strong><span>The process ends here.</span></div>
+    </div>
     <p className="bs-flow-note"><Ban size={14} />If no-go, the process ends at Step 4. If go, it continues to Step 5.</p>
   </div></section>;
 }

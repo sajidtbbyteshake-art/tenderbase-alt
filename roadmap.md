@@ -32,3 +32,4 @@
 - [x] Clean up Tender Management labels and redundant notes, pin section menus, and refine outlined CTAs; verify desktop and mobile.
 - [x] Make Construction page listing-first (remove blog-style sections) and add a Stotles-style keyword panel.
 - [x] Build Platform Tools pages (Search Tenders, Buyer Tracker, Supplier Tracker, API Integration) from supplied docs; link them in the Platform menu.
+- [x] Match the three search directories to the staging full-width filter-and-two-column-list layout and verify desktop/mobile filtering.

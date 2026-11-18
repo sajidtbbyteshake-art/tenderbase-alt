@@ -104,12 +104,10 @@ export function ToolPage({ kind }: { kind: ToolKind }) {
   const active = regions.length + sectors.length + values.length + (sme ? 1 : 0);
   const clear = () => { setRegions([]); setSectors([]); setValues([]); setSme(false); setQ(''); };
   return <><Header /><main className="tm tf pt">
-    <section className="pt-top"><div className="tb-wrap">
+    <div className="pt-breadcrumb-band">
       <nav className="tf-breadcrumb" aria-label="Breadcrumb"><a href="https://tenderbase.co.uk/">Home</a><ChevronRight size={13} /><span>{p.crumb}</span></nav>
-      <h1>{dual(p.h1)}</h1><p className="tm-lead">{p.lead}</p>
-      <a className="pt-trial" href={signup}><Sparkles size={15} />Start 14 days free trial and explore beyond tenders & contracts<ArrowRight size={15} /></a>
-    </div></section>
-    <section className="pt-dir"><div className="tb-wrap pt-layout">
+    </div>
+     <section className="pt-dir"><div className="pt-layout">
       <aside className="pt-filters" data-open={open}>
         <div className="pt-filters-head"><strong><Filter size={15} />Filters{active ? ` (${active})` : ''}</strong>{active > 0 && <button type="button" onClick={clear}>Clear all</button>}<button type="button" className="pt-close" aria-label="Close filters" onClick={() => setOpen(false)}><X size={18} /></button></div>
         <FilterGroup title="Filter by Region" rows={c.regions} picked={regions} toggle={flip(setRegions)} limit={8} />
@@ -119,11 +117,12 @@ export function ToolPage({ kind }: { kind: ToolKind }) {
         <Button className="pt-apply" onClick={() => setOpen(false)}>Apply Filters</Button>
       </aside>
       <div className="pt-results">
+         <header className="pt-directory-heading"><h1>{dual(p.h1)}</h1><p className="tm-lead">{p.lead}</p></header>
         <form className="pt-search" onSubmit={e => e.preventDefault()} role="search">
           <label htmlFor="pt-q">{kind === 'tenders' && <Sparkles size={14} />}{p.searchLabel}</label>
           <div><Search size={18} /><input id="pt-q" value={q} onChange={e => setQ(e.target.value)} placeholder={p.placeholder} /><Button type="submit">Search</Button></div>
         </form>
-        <div className="pt-bar"><span>Showing {list.length} example {p.unit}</span><button type="button" className="pt-open" onClick={() => setOpen(true)}><Filter size={14} />Filters{active ? ` (${active})` : ''}</button></div>
+         <div className="pt-bar"><span>Showing {list.length} example {p.unit}</span><Button type="button" variant="outline" size="sm" className="pt-open" onClick={() => setOpen(true)}><Filter size={14} />Filters{active ? ` (${active})` : ''}</Button></div>
         {list.length ? <div className="pt-list">{list.map((r, i) => <ResultCard key={r.org + r.title} kind={kind} r={r} i={i} />)}</div>
           : <div className="pt-empty"><p>No example {p.unit} match these filters.</p><Button variant="outline" onClick={clear}>Clear filters</Button></div>}
         <div className="pt-gate"><span className="mi-ic" data-tone="teal"><Lock size={17} /></span><div><strong>Sign up for more {p.unit}</strong><p>Unlock the details of all {p.unit} in your regions.</p></div><Button asChild><a href={signup}>Sign up now<ArrowRight size={15} /></a></Button></div>

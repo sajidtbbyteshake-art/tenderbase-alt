@@ -24,3 +24,4 @@
 - Keep Market Intelligence page copy in document-derived JSON rendered by one shared market-insights page module, so all four pages stay consistent and supplied wording survives layout changes.
 - Sector pages derive title, canonical and breadcrumb JSON-LD from validated region/trade search params via a shared sector-seo module, so every filter combination is an indexable landing page.
 - Platform Tools pages (Search Tenders, Buyer/Supplier Tracker) render from platform-tools-content.ts through one shared ToolPage directory module; API Integration has its own module reusing its CTA — keeps supplied copy intact and the three directories consistent.
+- Platform search directories use an edge-to-edge filter rail and a right-hand heading, search and two-column listing area; supporting copy stays below the directory so the first screen remains focused on discovery.

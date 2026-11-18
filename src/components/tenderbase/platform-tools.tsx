@@ -46,7 +46,7 @@ export function LinkedCopy({ text }: { text: string }) {
 }
 
 export function ToolCta({ title, copy, primary = 'Start Your Free Trial', primaryHref = signup }: { title: string; copy: string; primary?: string; primaryHref?: string }) {
-  return <section className="tm-cta"><div className="tb-wrap"><h2>{dual(title)}</h2><p>{copy}</p>
+  return <section className="tm-cta"><div className="tb-wrap pt-wide"><h2>{dual(title)}</h2><p>{copy}</p>
     <div className="tm-ctas"><Button asChild><a href={primaryHref}>{primary}<ArrowRight size={16} /></a></Button><Button asChild variant="outline"><a href={demo}><CalendarClock size={16} />Book a Demo</a></Button></div>
   </div></section>;
 }
@@ -133,7 +133,7 @@ export function ToolPage({ kind }: { kind: ToolKind }) {
       const set = icons[`${kind}:${s.id}`] ?? [];
       const plans = s.id === 'plan-coverage';
       const grid = s.items.length === 6 ? ' tf-grid-three' : s.items.length === 2 ? ' pt-two' : '';
-      return <section key={s.id} id={s.id} className={`tm-sec${si % 2 === 0 ? ' tm-soft' : ''}`}><div className="tb-wrap">
+      return <section key={s.id} id={s.id} className={`tm-sec pt-wide-sec${si % 2 === 0 ? ' tm-soft' : ''}`}><div className="tb-wrap pt-wide">
         <div className="tm-head"><h2>{dual(s.title)}</h2><p><LinkedCopy text={s.copy} /></p></div>
         <div className={`tf-grid${grid}${plans ? ' pt-plans' : ''}`}>{s.items.map((it, i) => { const I = set[i] ?? Check; const price = plans ? it.copy.match(/£\d+/)?.[0] : undefined;
           return <article key={it.title} className="tm-card tf-card mi-card">

@@ -1559,3 +1559,13 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 @media(max-width:1000px){.api-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.api-tables{grid-template-columns:1fr}.api-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.api-steps,.api-fields{grid-template-columns:1fr}.api-table td:first-child{width:auto}}
 .pt .mi-card p.pt-price{font-size:28px;font-weight:800;color:var(--foreground);margin:10px 0 6px;line-height:1.1}.pt .mi-card p.pt-price span{font-size:13px;font-weight:500;color:var(--muted-foreground)}
+
+/* Platform tools: full-width content flow below the directory */
+.pt-wide{max-width:none;width:100%;padding-inline:clamp(20px,3.2vw,48px)}
+.pt-wide-sec .tm-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;text-align:left;margin-inline:0}
+.pt-wide-sec .tm-head h2,.pt-wide-sec .tm-head p{margin-inline:0;max-width:none}
+.pt-wide-sec .tf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pt-wide-sec .tf-grid.tf-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt-wide-sec .tf-grid.pt-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1100px){.pt-wide-sec .tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.pt-wide-sec .tm-head{grid-template-columns:1fr}.pt-wide-sec .tf-grid,.pt-wide-sec .tf-grid.tf-grid-three,.pt-wide-sec .tf-grid.pt-two{grid-template-columns:1fr}}

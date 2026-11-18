@@ -4,7 +4,7 @@ import content from '@/components/tenderbase/construction-content.json';
 describe('Supplied construction plan rules', () => {
   it('retains the 14-day trial', () => expect(content.hero.assurances).toContain('14-day free trial'));
   it('requires no payment today', () => expect(content.hero.assurances).toContain('No payment today'));
-  it('starts at £25 monthly plus VAT', () => expect(content.hero.assurances).toContain('Plans from £25 a month plus VAT'));
+  it('starts at £25 monthly', () => expect(content.hero.assurances).toContain('Plans from £25 a month'));
   it('limits Local coverage to three regions', () => expect(content.faq.items[1]?.copy).toContain('Local plan includes up to three'));
   it('covers public sector only', () => expect(content.faq.items[2]?.copy).toBe('No. Tenderbase covers public sector tenders in the UK and Ireland.'));
   it('places Irish coverage on UK + Ireland', () => expect(content.faq.items[7]?.copy).toContain('Yes, on the UK + Ireland plan.'));

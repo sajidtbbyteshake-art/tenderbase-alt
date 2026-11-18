@@ -1467,3 +1467,6 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .bs-flow-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:13px;color:var(--muted-foreground)}
 @media (max-width:1100px){.bs-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.bs-flow li::after{display:none}}
 @media (max-width:640px){.bs-flow{grid-template-columns:1fr}}
+
+/* Space between sticky search and work-type pills */
+.ct-trades { margin-top:18px; margin-bottom:20px; }

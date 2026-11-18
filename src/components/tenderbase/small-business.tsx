@@ -52,7 +52,7 @@ const plans = [
 ];
 
 const extras = [
-  { label: 'What’s included', title: 'What’s included, and what costs extra', copy: 'Every plan includes full tender details, PDF downloads, saved searches and tender alerts. Tender document requests are a paid add-on, from £10 a month for five requests, plus VAT. Bid services are quoted separately, and the fee applies whether or not you subscribe.' },
+  { label: 'What’s included', title: 'What’s included, and what costs extra', copy: 'Every plan includes full tender details, PDF downloads, saved searches and tender alerts. Tender document requests are a paid add-on, from £10 a month for five requests. Bid services are quoted separately, and the fee applies whether or not you subscribe.' },
   { label: 'Free trial', title: 'Test the platform with your own services', copy: 'Start a 14-day free trial with no payment today. Search for your own services, review two or three buyers and set one alert. Cancel before your first billing date, and you pay nothing.' },
 ];
 
@@ -79,7 +79,7 @@ export function SmallBusiness() {
     <section className="sb-hero"><div className="tb-wrap sb-hero-grid">
       <div><Eyebrow>Solutions for small businesses</Eyebrow><h1>Tender Software for Small Businesses in the <span>UK and Ireland</span></h1>
         <p>Small businesses and SMEs often compete for public sector work with no bid team behind them. Sole traders, solo bidders and very small teams need the right tenders without losing their week. Tenderbase brings relevant UK and Irish tenders into one search, with matched results and alerts. You decide which bids are worth your time, and we help you keep track of them.</p>
-        <ul className="sb-ticks">{['14-day free trial', 'UK and Ireland coverage options', 'Plans from £25 a month plus VAT'].map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+        <ul className="sb-ticks">{['14-day free trial', 'UK and Ireland coverage options', 'Plans from £25 a month'].map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
         <div className="sb-ctas"><Button asChild><a href={TRIAL}>Start a free 14-day trial <ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href={MATCHING}>Explore tender matching</a></Button></div>
       </div>
       <div className="sb-hero-visual"><DiscoveryVisual active={0} /><div className="sb-hero-chip"><Bell size={14} />Saved search · Email alerts active</div></div>
@@ -126,7 +126,7 @@ export function SmallBusiness() {
 
     <section className="sb-section sb-soft"><div className="tb-wrap">
       <div className="sb-center-head"><Eyebrow>Pricing</Eyebrow><h2>Choose a Plan for Your<br /><span>Area and Team Size</span></h2><p>Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.</p></div>
-      <div className="sb-plans">{plans.map((x, i) => <button key={x.name} className="sb-plan" aria-pressed={plan === i} onClick={() => setPlan(i)}><span className="sb-plan-name">{x.name}</span><span className="sb-price"><strong>{x.price}</strong> a month plus VAT</span><span className="sb-plan-copy">{x.copy}</span><span className="sb-plan-meta">{x.meta.map(m => <span key={m}><Check size={13} />{m}.</span>)}</span></button>)}</div>
+      <div className="sb-plans">{plans.map((x, i) => <button key={x.name} className="sb-plan" aria-pressed={plan === i} onClick={() => setPlan(i)}><span className="sb-plan-name">{x.name}</span><span className="sb-price"><strong>{x.price}</strong> a month</span><span className="sb-plan-copy">{x.copy}</span><span className="sb-plan-meta">{x.meta.map(m => <span key={m}><Check size={13} />{m}.</span>)}</span></button>)}</div>
       <div className="sb-extra"><div className="sb-toggle" role="tablist">{extras.map((x, i) => <button key={x.label} role="tab" aria-selected={extra === i} onClick={() => setExtra(i)}>{x.label}</button>)}</div><div key={extra} className="sb-extra-body"><h3>{e.title}</h3><p>{e.copy}</p></div><div className="sb-ctas"><Button asChild><a href={TRIAL}>Start a free 14-day trial <ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href="https://tenderbase.co.uk/pricing">Compare plan details</a></Button></div></div>
     </div></section>
 

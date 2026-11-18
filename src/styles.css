@@ -1552,3 +1552,4 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .api-fields>.tm-card{display:flex;gap:12px;align-items:flex-start;padding:18px}.api-fields p{margin:8px 0 0;font-size:14px;color:var(--muted-foreground)}
 @media(max-width:1000px){.api-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.api-tables{grid-template-columns:1fr}.api-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.api-steps,.api-fields{grid-template-columns:1fr}.api-table td:first-child{width:auto}}
+.pt .mi-card p.pt-price{font-size:28px;font-weight:800;color:var(--foreground);margin:10px 0 6px;line-height:1.1}.pt .mi-card p.pt-price span{font-size:13px;font-weight:500;color:var(--muted-foreground)}

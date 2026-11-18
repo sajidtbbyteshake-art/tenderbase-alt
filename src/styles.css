@@ -1343,10 +1343,11 @@
 .tm-cta,.tf .tm-cta{position:relative;overflow:hidden;isolation:isolate;background:var(--background);color:var(--foreground);padding:96px 0}
 .tm-cta{border-block:1px solid var(--border)}
 .tm-cta::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-background-image:linear-gradient(color-mix(in oklab,var(--foreground) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--foreground) 6%,transparent) 1px,transparent 1px);background-size:36px 36px;
--webkit-mask:radial-gradient(ellipse 55% 60% at 50% 50%,transparent 30%,#000 100%);mask:radial-gradient(ellipse 55% 60% at 50% 50%,transparent 30%,#000 100%)}
+background:repeating-radial-gradient(circle at 50% 50%,transparent 0 79px,color-mix(in oklab,var(--primary) 16%,transparent) 79px 80px,transparent 80px 160px);
+-webkit-mask:radial-gradient(circle at 50% 50%,transparent 18%,#000 40%,transparent 72%);mask:radial-gradient(circle at 50% 50%,transparent 18%,#000 40%,transparent 72%)}
 .tm-cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--primary) 14%,transparent),transparent 70%),radial-gradient(ellipse 45% 55% at 50% 50%,color-mix(in oklab,var(--primary) 7%,transparent),transparent 70%),radial-gradient(ellipse 40% 60% at 94% 92%,color-mix(in oklab,var(--warm) 11%,transparent),transparent 70%)}
+background:conic-gradient(from 210deg at 50% 50%,transparent 0deg,color-mix(in oklab,var(--primary) 9%,transparent) 50deg,transparent 52deg,transparent 360deg),radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--primary) 9%,transparent),transparent 45%),radial-gradient(ellipse 40% 60% at 94% 92%,color-mix(in oklab,var(--warm) 9%,transparent),transparent 70%);
+-webkit-mask:radial-gradient(circle at 50% 50%,#000 30%,transparent 70%);mask:radial-gradient(circle at 50% 50%,#000 30%,transparent 70%)}
 .tm-cta h2,.tf .tm-cta h2{color:var(--foreground);max-width:560px;margin:0 auto 14px;line-height:1.15}
 .tm-cta>div>p{color:var(--muted-foreground);opacity:1}
 .tm-cta a:not([class]){color:var(--primary)}
@@ -1484,7 +1485,7 @@ background:radial-gradient(ellipse 40% 60% at 8% 15%,color-mix(in oklab,var(--pr
 .pt-filters{position:sticky;top:74px;min-height:calc(100vh - 74px);max-height:calc(100vh - 74px);overflow:auto;background:var(--card);border-right:1px solid var(--border);padding:28px 20px;display:grid;align-content:start;gap:18px;scrollbar-width:thin}
 .pt-results{min-width:0;padding:28px 24px 48px}
 .pt-directory-heading{text-align:center;margin:0 auto 24px;max-width:880px}
-.pt-directory-heading h1{font-size:36px;line-height:1.2;margin:0 0 12px}
+.pt-directory-heading h1{font-size:36px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .pt-directory-heading .tm-lead{font-size:15px;line-height:1.6;margin:0 auto;max-width:760px}
 .pt-filters-head{display:flex;align-items:center;gap:10px}.pt-filters-head strong{display:flex;align-items:center;gap:8px;flex:1;font-size:15px}
 .pt-filters-head button{all:unset;cursor:pointer;font-size:12.5px;color:var(--primary);font-weight:600}.pt-close{display:none!important}

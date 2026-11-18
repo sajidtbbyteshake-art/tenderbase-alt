@@ -125,7 +125,7 @@ export function SmallBusiness() {
     </div></section>
 
     <section className="sb-section sb-soft"><div className="tb-wrap">
-      <div className="sb-center-head"><Eyebrow>Pricing</Eyebrow><h2>Choose a Plan for Your<br /><span>Area and Team Size</span></h2><p>Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.</p></div>
+      <div className="sb-center-head"><Eyebrow>Pricing</Eyebrow><h2>Choose a Plan for Your<br /><span>Area and Team Size</span></h2><p>Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling. Yearly plans save 25%.</p></div>
       <div className="sb-plans">{plans.map((x, i) => <button key={x.name} className="sb-plan" aria-pressed={plan === i} onClick={() => setPlan(i)}><span className="sb-plan-name">{x.name}</span><span className="sb-price"><strong>{x.price}</strong> a month</span><span className="sb-plan-copy">{x.copy}</span><span className="sb-plan-meta">{x.meta.map(m => <span key={m}><Check size={13} />{m}.</span>)}</span></button>)}</div>
       <div className="sb-extra"><div className="sb-toggle" role="tablist">{extras.map((x, i) => <button key={x.label} role="tab" aria-selected={extra === i} onClick={() => setExtra(i)}>{x.label}</button>)}</div><div key={extra} className="sb-extra-body"><h3>{e.title}</h3><p>{e.copy}</p></div><div className="sb-ctas"><Button asChild><a href={TRIAL}>Start a free 14-day trial <ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href="https://tenderbase.co.uk/pricing">Compare plan details</a></Button></div></div>
     </div></section>

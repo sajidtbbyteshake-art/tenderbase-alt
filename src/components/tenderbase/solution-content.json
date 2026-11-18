@@ -185,7 +185,7 @@
     },
     "pricing": {
       "title": "Choose Bid Management Software That Fits How You Work",
-      "copy": "Choose a plan by the regions you bid in and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.",
+      "copy": "Choose a plan by the regions you bid in and the people who need access. Prices are in pounds sterling. Yearly plans save 25%.",
       "plans": [
         {
           "title": "Local",
@@ -500,7 +500,7 @@
     },
     "pricing": {
       "title": "Choose a Plan by the Regions You Sell In",
-      "copy": "Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling and exclude VAT. Yearly plans save 25%.",
+      "copy": "Choose a plan by the regions you cover and the people who need access. Prices are in pounds sterling. Yearly plans save 25%.",
       "plans": [
         {
           "title": "Local",

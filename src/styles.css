@@ -1570,3 +1570,4 @@ background:conic-gradient(from 210deg at 50% 50%,transparent 0deg,color-mix(in o
 .pt-wide-sec .tf-grid.pt-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1100px){.pt-wide-sec .tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pt-wide-sec .tm-head{grid-template-columns:1fr}.pt-wide-sec .tf-grid,.pt-wide-sec .tf-grid.tf-grid-three,.pt-wide-sec .tf-grid.pt-two{grid-template-columns:1fr}}
+@media(max-width:700px){.tm-cta::before{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 55px,color-mix(in oklab,var(--primary) 18%,transparent) 55px 56px,transparent 56px 110px);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 10%,#000 35%,transparent 80%);mask:radial-gradient(circle at 50% 50%,transparent 10%,#000 35%,transparent 80%)}}

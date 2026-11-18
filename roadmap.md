@@ -31,3 +31,4 @@
 - [x] Connect revised menu names and Overview links, and verify the five pages on desktop and mobile.
 - [x] Clean up Tender Management labels and redundant notes, pin section menus, and refine outlined CTAs; verify desktop and mobile.
 - [x] Make Construction page listing-first (remove blog-style sections) and add a Stotles-style keyword panel.
+- [x] Build Platform Tools pages (Search Tenders, Buyer Tracker, Supplier Tracker, API Integration) from supplied docs; link them in the Platform menu.

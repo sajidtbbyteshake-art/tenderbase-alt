@@ -23,3 +23,4 @@
 - Render the site footer from the shared SiteFooter component (Preserved part="footer" delegates to it), so every page shares one footer design.
 - Keep Market Intelligence page copy in document-derived JSON rendered by one shared market-insights page module, so all four pages stay consistent and supplied wording survives layout changes.
 - Sector pages derive title, canonical and breadcrumb JSON-LD from validated region/trade search params via a shared sector-seo module, so every filter combination is an indexable landing page.
+- Platform Tools pages (Search Tenders, Buyer/Supplier Tracker) render from platform-tools-content.ts through one shared ToolPage directory module; API Integration has its own module reusing its CTA — keeps supplied copy intact and the three directories consistent.

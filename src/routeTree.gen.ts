@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiIntegrationRouteImport } from './routes/api-integration'
+import { Route as SearchTendersRouteImport } from './routes/search-tenders'
+import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
@@ -20,6 +23,7 @@ import { Route as ServicesTenderManagementRouteImport } from './routes/services.
 import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid-managers'
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
+import { Route as SupplierTrackerRouteImport } from './routes/supplier.tracker'
 import { Route as TendersHounslowHomecareServicesRouteImport } from './routes/tenders.hounslow-homecare-services'
 import { Route as ServicesBidServicesBidEditingPolishingRouteImport } from './routes/services.bid-services_.bid-editing-polishing'
 import { Route as ServicesBidServicesBidNoBidDecisionRouteImport } from './routes/services.bid-services_.bid-no-bid-decision'
@@ -36,6 +40,21 @@ import { Route as ServicesTenderManagementTrackPinPipelineRouteImport } from './
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiIntegrationRoute = ApiIntegrationRouteImport.update({
+  id: '/api-integration',
+  path: '/api-integration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchTendersRoute = SearchTendersRouteImport.update({
+  id: '/search-tenders',
+  path: '/search-tenders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuyerTrackerRoute = BuyerTrackerRouteImport.update({
+  id: '/buyer/tracker',
+  path: '/buyer/tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuyersHampshireAndIsleOfWightConstabularyRoute =
@@ -92,6 +111,11 @@ const SolutionsSmallBusinessesRoute =
     path: '/solutions/small-businesses',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SupplierTrackerRoute = SupplierTrackerRouteImport.update({
+  id: '/supplier/tracker',
+  path: '/supplier/tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TendersHounslowHomecareServicesRoute =
   TendersHounslowHomecareServicesRouteImport.update({
     id: '/tenders/hounslow-homecare-services',
@@ -167,6 +191,9 @@ const ServicesTenderManagementTrackPinPipelineRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api-integration': typeof ApiIntegrationRoute
+  '/search-tenders': typeof SearchTendersRoute
+  '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
@@ -176,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
@@ -192,6 +220,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api-integration': typeof ApiIntegrationRoute
+  '/search-tenders': typeof SearchTendersRoute
+  '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
@@ -201,6 +232,7 @@ export interface FileRoutesByTo {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
   '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
@@ -218,6 +250,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api-integration': typeof ApiIntegrationRoute
+  '/search-tenders': typeof SearchTendersRoute
+  '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/sectors/construction': typeof SectorsConstructionRoute
@@ -227,6 +262,7 @@ export interface FileRoutesById {
   '/solutions/bid-managers': typeof SolutionsBidManagersRoute
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
+  '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/services/bid-services_/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
@@ -245,6 +281,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api-integration'
+    | '/search-tenders'
+    | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
@@ -254,6 +293,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/services/bid-services/bid-editing-polishing'
@@ -270,6 +310,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/api-integration'
+    | '/search-tenders'
+    | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
@@ -279,6 +322,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations'
     | '/services/bid-services/bid-editing-polishing'
@@ -295,6 +339,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/api-integration'
+    | '/search-tenders'
+    | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
     | '/sectors/construction'
@@ -304,6 +351,7 @@ export interface FileRouteTypes {
     | '/solutions/bid-managers'
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
+    | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/services/bid-services_/bid-editing-polishing'
@@ -321,6 +369,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiIntegrationRoute: typeof ApiIntegrationRoute
+  SearchTendersRoute: typeof SearchTendersRoute
+  BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
@@ -330,6 +381,7 @@ export interface RootRouteChildren {
   SolutionsBidManagersRoute: typeof SolutionsBidManagersRoute
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
+  SupplierTrackerRoute: typeof SupplierTrackerRoute
   TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
   ServicesBidServicesBidEditingPolishingRoute: typeof ServicesBidServicesBidEditingPolishingRoute
@@ -352,6 +404,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api-integration': {
+      id: '/api-integration'
+      path: '/api-integration'
+      fullPath: '/api-integration'
+      preLoaderRoute: typeof ApiIntegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search-tenders': {
+      id: '/search-tenders'
+      path: '/search-tenders'
+      fullPath: '/search-tenders'
+      preLoaderRoute: typeof SearchTendersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buyer/tracker': {
+      id: '/buyer/tracker'
+      path: '/buyer/tracker'
+      fullPath: '/buyer/tracker'
+      preLoaderRoute: typeof BuyerTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buyers/hampshire-and-isle-of-wight-constabulary': {
@@ -422,6 +495,13 @@ declare module '@tanstack/react-router' {
       path: '/solutions/small-businesses'
       fullPath: '/solutions/small-businesses'
       preLoaderRoute: typeof SolutionsSmallBusinessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier/tracker': {
+      id: '/supplier/tracker'
+      path: '/supplier/tracker'
+      fullPath: '/supplier/tracker'
+      preLoaderRoute: typeof SupplierTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tenders/hounslow-homecare-services': {
@@ -513,6 +593,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiIntegrationRoute: ApiIntegrationRoute,
+  SearchTendersRoute: SearchTendersRoute,
+  BuyerTrackerRoute: BuyerTrackerRoute,
   BuyersHampshireAndIsleOfWightConstabularyRoute:
     BuyersHampshireAndIsleOfWightConstabularyRoute,
   LocationsSlugRoute: LocationsSlugRoute,
@@ -524,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsSalesAndBusinessDevelopmentRoute:
     SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
+  SupplierTrackerRoute: SupplierTrackerRoute,
   TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
   ServicesBidServicesBidEditingPolishingRoute:

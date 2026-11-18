@@ -34,10 +34,10 @@ export const navigationMenus: Menu[] = [
       item('Bid / no-bid decision support', 'Evaluate fit and risks before bidding.', Scale, '/services/bid-services/bid-no-bid-decision'),
     ] },
     { label: 'Platform tools', icon: Settings2, items: [
-      item('Search tenders', 'Find relevant public sector contracts.', Search, `${base}/search-tenders`),
-      item('Buyer tracker', 'Explore buyer pipelines and spending.', Building2, intelligence, true),
-      item('Supplier tracker', 'Track competitor and supplier wins.', Users, intelligence),
-      item('API integration', 'Stream tender data into your systems.', Cloud, '#teams'),
+      item('Search tenders', 'Find relevant public sector contracts.', Search, '/search-tenders'),
+      item('Buyer tracker', 'Explore buyer pipelines and spending.', Building2, '/buyer/tracker', true),
+      item('Supplier tracker', 'Track competitor and supplier wins.', Users, '/supplier/tracker'),
+      item('API integration', 'Stream tender data into your systems.', Cloud, '/api-integration'),
     ] },
   ] },
   { label: 'Solutions', overview: 'Find the right solution for your team', href: '#teams', groups: [

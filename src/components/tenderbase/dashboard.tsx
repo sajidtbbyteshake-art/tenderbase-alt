@@ -100,7 +100,7 @@ export function Dashboard() {
               {stepOrder.map((k) => { const j = journey[k]; const I = stepIcons[k]; const idx = stepOrder.indexOf(step ?? 'discover'); const st = step === k ? 'on' : j.n - 1 < idx ? 'past' : '';
                 return <li key={k} className={st}>
                   <button className="db-node" onClick={() => setStep(k)} aria-pressed={step === k} aria-label={j.title}>{st === 'past' ? <Check size={14} /> : j.n}</button>
-                  <div className="db-tlc" onClick={() => setStep(k)}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
+                  <div className={`db-tlc s-${k}`} onClick={() => setStep(k)}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
                     <button onClick={(e) => { e.stopPropagation(); setStep(k); goStep(j.to); }}>{j.cta}<ArrowRight size={12} /></button></div>
                 </li>; })}
             </ol>
@@ -120,7 +120,11 @@ export function Dashboard() {
           <div className="db-g2 db-ft">
           {panel('features', null,
             <div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
-              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
+              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>
+            <div className="db-spot"><div className="db-spot-h"><span className="db-eyebrow"><Sparkles size={12} /> Spotlight opportunity</span><span className="db-spot-m">94% match</span></div>
+              <strong>Electrical Maintenance Framework 2027–2031</strong><small>Hampshire County Council · Example notice</small>
+              <div className="db-spot-f"><span><b>£2.4m</b>Est. value</span><span><b>14 days</b>To deadline</span><span><b>Framework</b>Notice type</span></div>
+              <div className="db-lbtns"><a className="pri" href="/tenders/hounslow-homecare-services">View tender<ArrowRight size={14} /></a><button><Star size={14} className="db-star" />Shortlist</button></div></div>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
               <div className="db-tip-vp"><ul style={{ transform: `translateX(-${tipPage * 100}%)` }}>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, pg) => <li key={pg} className="db-tip-slide">{tips.slice(pg * 3, pg * 3 + 3).map((t) => <div key={t.title} className="db-tip"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>)}</li>)}</ul></div>

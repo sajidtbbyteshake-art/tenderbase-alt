@@ -1821,7 +1821,7 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .db-tlc[class*=" s-"] .ic{background:color-mix(in oklab,var(--s) 14%,var(--card));color:var(--s)}.db-tlc[class*=" s-"] button{color:var(--s)}
 .db-spot{margin:0 14px 14px;padding:16px;border:1px solid color-mix(in oklab,var(--primary) 30%,var(--border));border-radius:14px;background:linear-gradient(135deg,color-mix(in oklab,var(--primary) 7%,var(--card)),var(--card))}
 .db-spot-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.db-spot-h .db-eyebrow{display:inline-flex;gap:5px;align-items:center}
-.db-spot-m{font-size:11.5px;font-weight:700;color:var(--primary);background:color-mix(in oklab,var(--primary) 12%,var(--card));padding:3px 9px;border-radius:999px}
+.db-spot-m{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;letter-spacing:.01em}
 .db-spot>strong{display:block;font-size:15px}.db-spot>small{color:var(--muted-foreground);font-size:12px}
 .db-spot-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.db-spot-f span{display:flex;flex-direction:column;font-size:11px;color:var(--muted-foreground);padding:8px 10px;border-radius:10px;background:var(--muted)}.db-spot-f b{font-size:13.5px;color:var(--foreground)}
 .db-star{color:var(--db-amber)}

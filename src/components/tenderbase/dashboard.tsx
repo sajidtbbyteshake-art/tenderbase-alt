@@ -121,7 +121,7 @@ export function Dashboard() {
           {panel('features', null,
             <><div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
               <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>
-            <div className="db-spot"><div className="db-spot-h"><span className="db-eyebrow"><Sparkles size={12} /> Spotlight opportunity</span><span className="db-spot-m">94% match</span></div>
+            <div className="db-spot"><div className="db-spot-h"><span className="db-eyebrow"><Sparkles size={12} /> Spotlight opportunity</span><span className="tm-match db-spot-m" data-m="Excellent">Excellent match</span></div>
               <strong>Electrical Maintenance Framework 2027–2031</strong><small>Hampshire County Council · Example notice</small>
               <div className="db-spot-f"><span><b>£2.4m</b>Est. value</span><span><b>14 days</b>To deadline</span><span><b>Framework</b>Notice type</span></div>
               <div className="db-lbtns"><a className="pri" href="/tenders/hounslow-homecare-services">View tender<ArrowRight size={14} /></a><button><Star size={14} className="db-star" />Shortlist</button></div></div></>)}

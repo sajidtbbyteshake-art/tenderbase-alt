@@ -6,20 +6,20 @@ export type PanelKey = 'matches' | 'closing' | 'intel' | 'pipeline' | 'tasks';
 export const matchLabel: Record<Match, string> = { ex: 'Excellent', gd: 'Good', po: 'Potential' };
 
 export const tenders = [
-  { id: 1, m: 'ex' as Match, title: 'Supply and Installation of Solar Panels – Cairngorms Park', buyer: 'Cairngorms National Park Authority', value: '£450k', due: 'Today', urgent: true, type: 'Tender' },
-  { id: 2, m: 'ex' as Match, title: 'Framework for the Provision of Electrical Works and Goods', buyer: 'Sizewell C Ltd', value: '4 years', due: '27 Nov', urgent: false, type: 'Framework' },
-  { id: 3, m: 'ex' as Match, title: 'WWP Works at Waunarlwydd Phase 2', buyer: 'City & County of Swansea', value: '£2.1m', due: 'Today', urgent: true, type: 'Tender' },
-  { id: 4, m: 'gd' as Match, title: 'Capacity Enhancement Works at Connolly Station', buyer: 'Iarnród Éireann', value: '£6.4m', due: '4 Dec', urgent: false, type: 'Tender' },
-  { id: 5, m: 'gd' as Match, title: 'SZC CWA – Pool Bunker Construction', buyer: 'Sizewell C Ltd', value: '£780k', due: '11 Dec', urgent: false, type: 'Tender' },
-  { id: 6, m: 'gd' as Match, title: 'Maintenance Services 2026', buyer: "YMCA St. Paul's Group", value: '£95k', due: 'Today', urgent: true, type: 'DPS' },
-  { id: 7, m: 'po' as Match, title: 'Extra Care Support Services', buyer: 'Local authority', value: '£1.5m', due: '18 Dec', urgent: false, type: 'Tender' },
+  { id: 1, m: 'ex' as Match, title: 'Supply and Installation of Solar Panels – Cairngorms Park', buyer: 'Cairngorms National Park Authority', value: '£450k', due: '16 Dec', left: 26, urgent: false, type: 'Tender' },
+  { id: 2, m: 'ex' as Match, title: 'Framework for the Provision of Electrical Works and Goods', buyer: 'Sizewell C Ltd', value: '4 years', due: '4 Dec', left: 14, urgent: true, type: 'Framework' },
+  { id: 3, m: 'ex' as Match, title: 'WWP Works at Waunarlwydd Phase 2', buyer: 'City & County of Swansea', value: '£2.1m', due: '22 Dec', left: 32, urgent: false, type: 'Tender' },
+  { id: 4, m: 'gd' as Match, title: 'Capacity Enhancement Works at Connolly Station', buyer: 'Iarnród Éireann', value: '£6.4m', due: '8 Jan', left: 49, urgent: false, type: 'Tender' },
+  { id: 5, m: 'gd' as Match, title: 'SZC CWA – Pool Bunker Construction', buyer: 'Sizewell C Ltd', value: '£780k', due: '11 Dec', left: 21, urgent: false, type: 'Tender' },
+  { id: 6, m: 'gd' as Match, title: 'Maintenance Services 2026', buyer: "YMCA St. Paul's Group", value: '£95k', due: '18 Dec', left: 28, urgent: false, type: 'DPS' },
+  { id: 7, m: 'po' as Match, title: 'Extra Care Support Services', buyer: 'Local authority', value: '£1.5m', due: '15 Jan', left: 56, urgent: false, type: 'Tender' },
 ];
 
 export const closing = [
-  { day: 'TODAY', d: 20, urgent: true, title: 'Solar Panels – Cairngorms Park', sub: 'Cairngorms National Park Authority' },
-  { day: 'TODAY', d: 20, urgent: true, title: 'Maintenance Services 2026', sub: "YMCA St. Paul's Group" },
-  { day: 'MON', d: 23, urgent: false, title: 'Electrical Works and Goods Framework', sub: 'Draft submission due' },
-  { day: 'FRI', d: 27, urgent: false, title: 'Pool Bunker Construction', sub: 'Clarification window closes' },
+  { day: 'FRI', d: 4, urgent: true, title: 'Electrical Works and Goods Framework', sub: '14 days left · decide bid / no-bid this week' },
+  { day: 'FRI', d: 11, urgent: false, title: 'Pool Bunker Construction', sub: '21 days left · clarification window closes 1 Dec' },
+  { day: 'WED', d: 16, urgent: false, title: 'Solar Panels – Cairngorms Park', sub: '26 days left · ideal time to start the bid' },
+  { day: 'FRI', d: 18, urgent: false, title: 'Maintenance Services 2026 (DPS)', sub: '28 days left · prepare your application' },
 ];
 
 export const intel = [
@@ -51,8 +51,8 @@ export const goals: Record<GoalKey, { label: string; sub: string; headline: stri
     steps: [ { t: 'Review your best matches', p: 'Excellent matches fit your profile most closely.', cta: 'View matches', to: 'matches' },
       { t: "Save what's worth a bid", p: 'Saved tenders move straight into your pipeline.', cta: 'Open list', to: 'matches' },
       { t: 'Narrow it down', p: 'Describe what you want in plain English.', cta: 'Try AI Search', to: 'search' } ] },
-  deadline: { label: 'Hit a deadline', sub: 'Closing and overdue', headline: 'Here is what needs you before it closes.', panels: ['closing', 'tasks'],
-    steps: [ { t: 'Handle what closes today', p: 'Two tenders close today.', cta: 'See deadlines', to: 'closing' },
+  deadline: { label: 'Hit a deadline', sub: 'Closing and overdue', headline: 'Decide early, while there is still time to bid well.', panels: ['closing', 'tasks'],
+    steps: [ { t: 'Make bid / no-bid calls', p: 'Two good matches have 14–21 days left — enough time to bid well.', cta: 'See deadlines', to: 'closing' },
       { t: 'Clear overdue tasks', p: 'Two team tasks are overdue.', cta: 'Open tasks', to: 'tasks' },
       { t: 'Plan the week', p: 'Check where each bid sits.', cta: 'Open pipeline', to: 'pipeline' } ] },
   intel: { label: 'Research the market', sub: 'Buyers and rivals', headline: 'Know your buyers and competitors.', panels: ['intel'],

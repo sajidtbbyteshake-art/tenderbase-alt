@@ -87,7 +87,7 @@ export function Dashboard() {
           <div className="db-focus">
             <div className="db-next">
               <span className="ic"><Target size={18} /></span>
-              <div><span className="db-eyebrow">Next best action</span><strong>2 excellent matches close today — decide before 5pm</strong><p>Solar Panels – Cairngorms Park and WWP Works at Waunarlwydd.</p></div>
+              <div><span className="db-eyebrow">Next best action</span><strong>2 strong matches need a bid / no-bid decision this week</strong><p>Electrical Works Framework (14 days left) and Pool Bunker Construction (21 days left).</p></div>
               <button onClick={() => { setFilter('ex'); go('matches'); }}>Review now<ArrowRight size={14} /></button>
             </div>
             {!hideSetup && pct < 100 && <div className="db-setup">
@@ -102,7 +102,7 @@ export function Dashboard() {
           <div className="db-stats">
             {[
               { n: '14', l: 'New matches today', I: Target, tone: 'teal', to: 'matches' as PanelKey },
-              { n: '6', l: 'Closing in 7 days', I: Clock, tone: 'red', to: 'closing' as PanelKey },
+              { n: '2', l: 'Decisions due in 14–21 days', I: Clock, tone: 'red', to: 'closing' as PanelKey },
               { n: '9', l: 'In your pipeline', I: ListChecks, tone: 'amber', to: 'pipeline' as PanelKey },
               { n: '5', l: 'Competitor awards this week', I: Award, tone: 'blue', to: 'intel' as PanelKey },
             ].map(({ n, l, I, tone, to }) => (
@@ -119,14 +119,14 @@ export function Dashboard() {
                 <button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>All {tenders.length}</button>
                 {(['ex', 'gd', 'po'] as Match[]).map((m) => <button key={m} className={filter === m ? 'on' : ''} onClick={() => setFilter(m)}>{matchLabel[m]} {count(m)}</button>)}
               </div>,
-              <div>{list.map((t) => { const s = saved.includes(t.id); return (
+              <div>{list.slice(0, 4).map((t) => { const s = saved.includes(t.id); return (
                 <div className="db-row" key={t.id}>
                   <span className={`db-b m-${t.m}`}>{matchLabel[t.m]}</span>
                   <div className="db-ti"><a>{t.title}</a><small>{t.buyer} · {t.value} · {t.type}</small></div>
-                  <div className={`db-dl${t.urgent ? ' u' : ''}`}>{t.due}<em>{t.urgent ? 'Closes today' : 'Deadline'}</em></div>
+                  <div className={`db-dl${t.urgent ? ' u' : ''}`}>{t.due}<em>{t.left} days left</em></div>
                   <button className={`db-save${s ? ' on' : ''}`} onClick={() => setSaved((x) => s ? x.filter((y) => y !== t.id) : [...x, t.id])}>
                     {s ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}{s ? 'Saved' : 'Save'}</button>
-                </div>); })}</div>, 'db-wide')}
+                </div>); })}<a className="db-viewall" href="/search-tenders">View all {list.length} matches<ArrowRight size={13} /></a></div>, 'db-wide')}
 
             {panel('closing', <CalendarDays size={15} className="db-muted" />,
               <div>{closing.map((c) => (

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Search, Clock, BookOpen, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart } from 'lucide-react';
+import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart } from 'lucide-react';
 import { intel, pipeline, tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 import hubspot from '@/assets/int-hubspot.png.asset.json';
@@ -116,9 +116,16 @@ export function Dashboard() {
             ))}
           </div>
 
+          <div className="db-g2 db-ft">
           {panel('features', null,
             <div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
-              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={18} /></span><strong>{f.title}</strong><p>{f.desc}</p><em>Explore<ArrowRight size={12} /></em></a>); })}</div>, 'db-mb')}
+              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
+            <aside className="db-card db-tips" aria-label="Tips for success">
+              <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
+              <ul>{tips.slice(0, 3).map((t) => <li key={t.title}><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></li>)}</ul>
+              <button className="db-viewall" onClick={() => setDrawer('guide')}>View all {tips.length} tips<ArrowRight size={13} /></button>
+            </aside>
+          </div>
 
           <div className="db-g2 db-it">
           {panel('intel',
@@ -127,11 +134,6 @@ export function Dashboard() {
               <div className="db-row top" key={i.title}><span className="db-fi">{i.kind === 'Suppliers' ? <Award size={15} /> : i.kind === 'Buyers' ? <Building2 size={15} /> : i.kind === 'PINs' ? <Clock size={15} /> : <Users size={15} />}</span>
                 <div className="db-ti"><strong>{i.title}</strong><small>{i.sub}</small></div><span className="db-tag">{i.when}</span></div>
             ))}<div className="db-intel-links">{[['Buyer tracker', '/buyer/tracker'], ['Supplier tracker', '/supplier/tracker'], ['Decision makers', '/services/market-insights/decision-makers-service']].map(([l, h]) => <a key={h} href={h}>{l}<ArrowRight size={12} /></a>)}</div></div>)}
-            <aside className="db-card db-tips" aria-label="Tips for success">
-              <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
-              <ul>{tips.map((t) => <li key={t.title}><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></li>)}</ul>
-              <button className="db-viewall" onClick={() => setDrawer('guide')}>Read the full platform guide<ArrowRight size={13} /></button>
-            </aside>
           </div>
 
           <div className="db-g2">
@@ -148,7 +150,7 @@ export function Dashboard() {
           <section className="db-card db-integ" aria-label="Integrations">
             <div><span className="db-eyebrow">Integrations</span><h2>Connect Tenderbase to the <span className="tb-accent">tools you use</span></h2><p>Send shortlisted tenders to your CRM, push tasks to project boards and get alerts where your team already talks.</p><a className="db-int-api" href="/api-integration">Explore the API<ArrowRight size={13} /></a></div>
             <div className="db-int-grid">{integrations.map((x) => { const on = connected.includes(x.name); return (
-              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={30} height={30} loading="lazy" /><span><b>{x.name}</b><small>{x.use}</small></span>
+              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={24} height={24} loading="lazy" /><span><b>{x.name}</b><small>{x.use}</small></span>
                 <button className={on ? 'on' : ''} onClick={() => setConnected((c) => on ? c.filter((y) => y !== x.name) : [...c, x.name])}>{on ? <><Check size={12} />Connected</> : 'Connect'}</button></div>); })}</div>
           </section>
         </div>
@@ -170,6 +172,7 @@ export function Dashboard() {
           </div>}
         </div>
       </div>}
+      <a className="db-support" href="mailto:support@tenderbase.co.uk" aria-label="Contact Tenderbase support"><LifeBuoy size={15} />Tenderbase Support</a>
     </div>
   );
 }

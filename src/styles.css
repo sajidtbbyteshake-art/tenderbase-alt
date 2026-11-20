@@ -1772,3 +1772,26 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media(max-width:560px){.db-feat{grid-template-columns:1fr;padding:14px}}
 .db-tips li{display:block}.db-tip-tag{white-space:nowrap}
 .db-intel-links{padding:14px 18px}
+
+/* Dashboard polish: compact feature cards, features+tips row, sleek integrations, support button */
+.db-ft{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.db-feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+.db-fc{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border-radius:12px}
+.db-fc .ic{width:32px;height:32px;border-radius:9px;margin-bottom:0;flex:none}
+.db-fc strong{font-size:13.5px;flex:1;min-width:0}
+.db-fc-arrow{color:var(--t);flex:none;opacity:.7;transition:transform .2s,opacity .2s}
+.db-fc:hover .db-fc-arrow{transform:translateX(2px);opacity:1}
+.db-tips ul{padding:12px 14px;gap:8px}
+.db-tips li{padding:10px 12px}
+.db-int-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.db-int{padding:8px 12px;border-radius:10px;gap:9px}
+.db-int img{width:24px;height:24px;border-radius:6px}
+.db-int b{font-size:12.5px}
+.db-int small{font-size:11px;display:block;margin-top:1px}
+.db-int button{padding:3px 9px;font-size:11px}
+.db-support{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;gap:7px;align-items:center;background:var(--primary);color:var(--primary-foreground);border-radius:24px;padding:10px 16px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px color-mix(in oklab,var(--primary) 35%,transparent);transition:transform .2s}
+.db-support:hover{transform:translateY(-2px)}
+@media(max-width:1100px){.db-ft{grid-template-columns:1fr}.db-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.db-feat{grid-template-columns:1fr}.db-support{right:12px;bottom:12px;padding:9px 13px;font-size:12px}}
+.db-ft{align-items:start}
+.db-it{grid-template-columns:1fr}

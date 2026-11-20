@@ -41,14 +41,6 @@ export const navigationMenus: Menu[] = [
     ] },
   ] },
   { label: 'Solutions', overview: 'Find the right solution for your team', href: '#teams', groups: [
-    { label: 'By business goal', icon: Target, items: [
-      item('Find government tenders', 'Discover relevant public sector contracts.', Search, `${base}/search-tenders`),
-      item('Get tender alerts', 'Hear about opportunities that matter.', Bell, management, true),
-      item('Track upcoming contracts', 'Follow pipelines, frameworks and renewals.', Network, intelligence),
-      item('Evaluate tender opportunities', 'Check the fit before you commit.', Target, management),
-      item('Research buyers & competitors', 'Turn market insight into a clearer plan.', ChartNoAxesCombined, '/services/market-insights'),
-      item('Get professional bid support', 'Bring in specialists for your submission.', ClipboardCheck, bids, true),
-    ] },
     { label: 'By customer type', icon: Users, items: [
       item('All use cases', 'Explore tools for your business needs.', Users, '#teams'),
       item('Solutions for small businesses', 'Tools to help SMEs win public tenders.', BriefcaseBusiness, '/solutions/small-businesses', true),

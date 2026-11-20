@@ -36,3 +36,4 @@
 - [x] Radar ring CTA background; bold headings on 3 directory pages
 - [x] Replace added content on the three search directories with supplied FAQs after the final CTA; verify accordion and mobile layouts.
 - [x] Match the three directory FAQ sections to the supplied numbered accordion and meeting-card design; verify desktop and mobile.
+- [x] Move Search Tenders ahead of Platform in the top nav; drop the Solutions "By business goal" group and its lone "By customer type" label; verify desktop and mobile menus.

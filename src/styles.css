@@ -1561,6 +1561,27 @@ background:conic-gradient(from 210deg at 50% 50%,transparent 0deg,color-mix(in o
 @media(max-width:640px){.api-steps,.api-fields{grid-template-columns:1fr}.api-table td:first-child{width:auto}}
 .pt .mi-card p.pt-price{font-size:28px;font-weight:800;color:var(--foreground);margin:10px 0 6px;line-height:1.1}.pt .mi-card p.pt-price span{font-size:13px;font-weight:500;color:var(--muted-foreground)}
 
+/* Platform tools: reference-style FAQ, scoped to the three directories. */
+.pt-faq-section{background:var(--background)}
+.pt-faq-section .tm-faq-wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
+.pt-faq-section .tm-faq-aside{position:static}
+.pt-faq-section .tm-faq-aside h2{max-width:440px;margin:0 0 24px;font-size:30px;line-height:1.25}
+.pt-faq-help{border:1px solid var(--border);border-radius:8px;padding:24px;background:var(--card)}
+.pt .pt-faq-help h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.pt .pt-faq-help p{margin:0 0 18px;color:var(--muted-foreground);font-size:13px;line-height:1.65}
+.pt-faq-help a{border-radius:6px;gap:8px}
+.pt-faq-section .tm-faq-list{display:grid;gap:12px;min-width:0}
+.pt-faq-section .tm-faq{box-shadow:var(--tb-fine-shadow)}
+.pt-faq-section .tm-faq[data-open=true]{background:var(--card)}
+.pt-faq-section .tm-faq-trigger{min-height:60px;padding:16px 20px;gap:16px;font-size:14px;line-height:1.5}
+.pt-faq-section .tm-faq-number{align-self:center;padding-top:0;font-size:11px;flex-basis:18px}
+.pt-faq-section .tm-faq-toggle{width:18px;height:20px;border:0;border-radius:0;color:var(--foreground);background:none}
+.pt-faq-section .tm-faq[data-open=true] .tm-faq-toggle{background:none;color:var(--primary)}
+.pt-faq-section .tm-faq-toggle svg{width:14px;height:14px}
+.pt-faq-section .tm-faq p{padding:0 54px 20px;font-size:14px}
+@media(max-width:800px){.pt-faq-section .tm-faq-wrap{grid-template-columns:1fr;gap:28px}.pt-faq-section .tm-faq-aside h2{max-width:none;font-size:26px}.pt-faq-help{padding:20px}}
+@media(max-width:520px){.pt-faq-section .tm-faq-trigger{padding:16px 14px;gap:10px}.pt-faq-section .tm-faq p{padding:0 24px 20px 42px}}
+
 /* Platform tools: full-width content flow below the directory */
 .pt-wide{max-width:none;width:100%;padding-inline:clamp(20px,3.2vw,48px)}
 .pt-wide-sec .tm-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;text-align:left;margin-inline:0}

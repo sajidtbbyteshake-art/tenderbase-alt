@@ -18,9 +18,16 @@ const fmt = (n: number) => n.toLocaleString('en-GB');
 
 function ToolFaq({ kind }: { kind: ToolKind }) {
   const [open, setOpen] = useState<number | null>(null);
-  return <section className="tm-sec" aria-labelledby="pt-faq-heading"><div className="tb-wrap pt-wide">
+  const headings = {
+    tenders: 'Questions About Finding Public Sector Tenders',
+    buyers: 'Questions About Researching Public Sector Buyers',
+    suppliers: 'Questions About Tracking Public Sector Suppliers',
+  };
+  return <section className="tm-sec pt-faq-section" aria-labelledby="pt-faq-heading"><div className="tb-wrap pt-wide">
     <div className="tm-faq-wrap">
-      <div className="tm-faq-aside"><h2 id="pt-faq-heading">{dual('Frequently Asked Questions')}</h2></div>
+      <div className="tm-faq-aside"><h2 id="pt-faq-heading">{dual(headings[kind])}</h2>
+        <div className="pt-faq-help"><h3>Still unsure?</h3><p>Talk to our team about coverage, plans and support.</p><Button asChild><a href={demo}><CalendarClock size={15} />Book a meeting</a></Button></div>
+      </div>
       <div className="tm-faq-list">{toolFaqs[kind].map((faq, i) => <article className="tm-faq" data-open={open === i} key={faq.question}>
         <h3><Button variant="ghost" className="tm-faq-trigger" aria-expanded={open === i} aria-controls={`pt-faq-answer-${i}`} id={`pt-faq-question-${i}`} onClick={() => setOpen(open === i ? null : i)}>
           <span className="tm-faq-number">{String(i + 1).padStart(2, '0')}</span><span className="tm-faq-label">{faq.question}</span><span className="tm-faq-toggle"><ChevronDown size={15} /></span>

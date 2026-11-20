@@ -34,3 +34,4 @@
 - [x] Build Platform Tools pages (Search Tenders, Buyer Tracker, Supplier Tracker, API Integration) from supplied docs; link them in the Platform menu.
 - [x] Match the three search directories to the staging full-width filter-and-two-column-list layout and verify desktop/mobile filtering.
 - [x] Radar ring CTA background; bold headings on 3 directory pages
+- [x] Replace added content on the three search directories with supplied FAQs after the final CTA; verify accordion and mobile layouts.

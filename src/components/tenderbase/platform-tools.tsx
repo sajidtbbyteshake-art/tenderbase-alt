@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Building2, CalendarClock, CalendarRange, Check, ChevronRight, ClipboardCheck, Clock, FileSearch, FileText, Filter, Layers, ListChecks, Lock, MapPin, Paperclip, PenLine, FilePen, PoundSterling, Scale, Search, Share2, Sparkles, Swords, Tags, Users, UserRound, Wallet, X, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Building2, CalendarClock, ChevronDown, ChevronRight, Filter, Lock, MapPin, Search, Share2, Sparkles, Swords, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { Header } from './header';
 import { SiteFooter } from './site-footer';
 import { NoticeTag } from './notice-tag';
 import { counts, results, toolLinks, toolPages, valueBands, type Result, type ToolKind } from './platform-tools-content';
+import toolFaqs from './platform-tools-faq.json';
 
 const signup = 'https://tenderbase.co.uk/signup';
 const demo = 'https://calendly.com/d/cvrs-3g7-trn/tenderbase-presentation';
@@ -15,17 +16,20 @@ type Tone = 'teal' | 'blue' | 'tender' | 'violet' | 'green' | 'red';
 const tones: Tone[] = ['teal', 'blue', 'tender', 'violet', 'green', 'red'];
 const fmt = (n: number) => n.toLocaleString('en-GB');
 
-const icons: Record<string, LucideIcon[]> = {
-  'tenders:filters': [MapPin, Layers, PoundSterling, Check],
-  'tenders:the-notice': [FileText, CalendarRange, Tags, ListChecks, Paperclip, Building2],
-  'tenders:next-steps': [FileSearch, Scale, PenLine, FilePen],
-  'buyers:buyer-profile': [FileText, Users, Tags, UserRound],
-  'buyers:buyer-card': [Clock, MapPin, Wallet, Tags],
-  'buyers:next-steps': [Building2, Swords],
-  'suppliers:supplier-card': [ClipboardCheck, MapPin, PoundSterling, Share2],
-  'suppliers:plan-coverage': [MapPin, MapPin, MapPin, MapPin],
-  'suppliers:next-steps': [Swords, Building2],
-};
+function ToolFaq({ kind }: { kind: ToolKind }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return <section className="tm-sec" aria-labelledby="pt-faq-heading"><div className="tb-wrap pt-wide">
+    <div className="tm-faq-wrap">
+      <div className="tm-faq-aside"><h2 id="pt-faq-heading">{dual('Frequently Asked Questions')}</h2></div>
+      <div className="tm-faq-list">{toolFaqs[kind].map((faq, i) => <article className="tm-faq" data-open={open === i} key={faq.question}>
+        <h3><Button variant="ghost" className="tm-faq-trigger" aria-expanded={open === i} aria-controls={`pt-faq-answer-${i}`} id={`pt-faq-question-${i}`} onClick={() => setOpen(open === i ? null : i)}>
+          <span className="tm-faq-number">{String(i + 1).padStart(2, '0')}</span><span className="tm-faq-label">{faq.question}</span><span className="tm-faq-toggle"><ChevronDown size={15} /></span>
+        </Button></h3>
+        <p id={`pt-faq-answer-${i}`} role="region" aria-labelledby={`pt-faq-question-${i}`} hidden={open !== i}>{faq.answer}</p>
+      </article>)}</div>
+    </div>
+  </div></section>;
+}
 
 export function toolHead(kind: ToolKind) {
   const p = toolPages[kind];
@@ -129,20 +133,7 @@ export function ToolPage({ kind }: { kind: ToolKind }) {
         <p className="pt-note">Results shown here are illustrative examples.</p>
       </div>
     </div></section>
-    {p.sections.map((s, si) => {
-      const set = icons[`${kind}:${s.id}`] ?? [];
-      const plans = s.id === 'plan-coverage';
-      const grid = s.items.length === 6 ? ' tf-grid-three' : s.items.length === 2 ? ' pt-two' : '';
-      return <section key={s.id} id={s.id} className={`tm-sec pt-wide-sec${si % 2 === 0 ? ' tm-soft' : ''}`}><div className="tb-wrap pt-wide">
-        <div className="tm-head"><h2>{dual(s.title)}</h2><p><LinkedCopy text={s.copy} /></p></div>
-        <div className={`tf-grid${grid}${plans ? ' pt-plans' : ''}`}>{s.items.map((it, i) => { const I = set[i] ?? Check; const price = plans ? it.copy.match(/£\d+/)?.[0] : undefined;
-          return <article key={it.title} className="tm-card tf-card mi-card">
-            <span className="mi-ic lg" data-tone={tones[i % tones.length]}><I size={20} strokeWidth={1.8} /></span>
-            <div>{price && <p className="pt-price">{price}<span> a month</span></p>}<h3>{it.title}</h3><p><LinkedCopy text={it.copy} /></p></div>
-          </article>; })}</div>
-        {plans && <div className="pt-plan-link"><Button asChild variant="outline" className="tm-outline-cta"><a href="https://tenderbase.co.uk/pricing">Compare plans<ArrowUpRight size={15} /></a></Button></div>}
-      </div></section>;
-    })}
     <ToolCta title={p.cta.title} copy={p.cta.copy} />
+    <ToolFaq kind={kind} />
   </main><SiteFooter /></>;
 }

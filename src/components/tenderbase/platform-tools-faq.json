@@ -1,0 +1,92 @@
+{
+  "buyers": [
+    {
+      "question": "How do I find public sector buyers in the UK and Ireland?",
+      "answer": "Search by buyer name or keyword, then filter by region, sector and contract value. Choose Ireland in the region filter to see Irish buyers. Irish coverage comes with the UK + Ireland plan."
+    },
+    {
+      "question": "What does a buyer card show?",
+      "answer": "Each card shows the buyer’s name, last published tender, published date, location and value. It also lists the buyer’s total tenders and the CPV codes it has worked on, with percentage shares."
+    },
+    {
+      "question": "What’s inside a buyer profile?",
+      "answer": "A profile has four tabs: Tenders, Supplier Worked With, CPV Code Worked On and Decision Makers. Sign up to unlock the full details behind each one."
+    },
+    {
+      "question": "How can I tell what a buyer actually buys?",
+      "answer": "Look at the CPV codes on its card, which come with percentage shares. A buyer with a high share in your category buys what you sell, so it’s worth opening its profile."
+    },
+    {
+      "question": "Why research a buyer before I bid?",
+      "answer": "A tender tells you what’s being bought, but not who’s buying and how they spend. A profile shows its tenders, the suppliers it has worked with and the categories it buys. That helps you judge whether a bid suits you before you spend time on it."
+    },
+    {
+      "question": "Do I need an account to see every buyer?",
+      "answer": "Some buyers show without an account, but a notice asks you to sign up to unlock the details of all buyers. The 14-day free trial needs no payment today."
+    },
+    {
+      "question": "What does buyer research cost?",
+      "answer": "Unlimited buyer behaviour analysis comes with every plan, within the regions on your plan. Plans start at £25 a month, and if you cancel before your first billing date you pay nothing."
+    }
+  ],
+  "tenders": [
+    {
+      "question": "How do I search for public sector tenders in the UK and Ireland?",
+      "answer": "Type a keyword into the search bar, then narrow the results by region, sector and contract value. Tenderbase covers notices from across the UK and Ireland, so you can search them in one place."
+    },
+    {
+      "question": "What can I filter tenders by?",
+      "answer": "You can filter by region, sector and contract value. Tick Suitable for SME to see tenders flagged as suitable for smaller businesses. Regions include Ireland and the Channel Islands, and values run from under £50k to over £100B."
+    },
+    {
+      "question": "Can I see awarded and expired tenders as well as open ones?",
+      "answer": "Yes. Every plan gives full access to open, awarded and expired tenders within the regions on your plan. Awarded notices show who won, so they’re a good place to start your competitor research."
+    },
+    {
+      "question": "What does a tender show when I open it?",
+      "answer": "An opened tender shows its description, procurement timeline, classification by region and CPV code, tender lots and attachments. It also shows buyer intelligence, so you can check who’s buying. Read the timeline first so you know when to respond."
+    },
+    {
+      "question": "Can I get the tender documents?",
+      "answer": "Full tender details and PDFs come with your plan. Requests for the buyer’s tender documents are a paid add-on, at £10 a month for a bundle of 5 requests."
+    },
+    {
+      "question": "Can I get help with a tender I’ve found?",
+      "answer": "Use the Request for bid service button on any tender and pick the help you need. Options are bid or no-bid advice, end-to-end bid writing, or bid editing and polishing. Our bid writers quote once they’ve seen the tender documents, and you sign off before you submit."
+    },
+    {
+      "question": "Is there a free trial, and what does it cost?",
+      "answer": "The 14-day free trial needs no payment today, and if you cancel before your first billing date you pay nothing. Plans then run from £25 a month for Local to £55 for UK + Ireland."
+    }
+  ],
+  "suppliers": [
+    {
+      "question": "How do I find out who wins public sector contracts?",
+      "answer": "Search by keyword, then filter suppliers by region, sector and contract value. Each supplier card shows what it’s been awarded, so you can see who’s winning contracts like yours."
+    },
+    {
+      "question": "What does a supplier card show?",
+      "answer": "It shows the supplier’s last awarded tender and its award date, its location and its total awarded value. Some cards list several locations, so you can see where a supplier is active. Sign up to unlock the details behind the last award."
+    },
+    {
+      "question": "How can I tell how big a competitor is?",
+      "answer": "Use the total awarded value, which adds up what the supplier has been awarded in published contracts. Set it against the contracts you usually bid for to see who works at your scale."
+    },
+    {
+      "question": "Can I see which contracts a competitor has won?",
+      "answer": "The card names the supplier’s last awarded tender. For more, search awarded tenders in Tenderbase, where every plan gives access to awarded notices within your regions."
+    },
+    {
+      "question": "Can I track competitors and get alerts?",
+      "answer": "Yes. Competitor tracking and alerts come with your plan: regional on Local and Regional Plus, and unlimited on UK Wide and UK + Ireland. Local covers up to three regions and Regional Plus up to five."
+    },
+    {
+      "question": "Can I find suppliers in Ireland?",
+      "answer": "Yes. UK + Ireland extends competitor tracking to Irish suppliers. UK Wide covers the whole UK, and the other plans cover the regions you choose."
+    },
+    {
+      "question": "Is there a free trial?",
+      "answer": "Yes. Your 14-day free trial needs no payment today, and if you cancel before your first billing date you pay nothing. Plans start at £25 a month."
+    }
+  ]
+}

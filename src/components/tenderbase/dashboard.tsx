@@ -1,33 +1,43 @@
 import { useMemo, useRef, useState } from 'react';
-import { Search, Clock, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, BookmarkCheck, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, CalendarDays } from 'lucide-react';
-import { tenders, closing, intel, pipeline, tasks, setup, goals, matchLabel, type GoalKey, type Match, type PanelKey } from './dashboard-data';
+import { Search, Clock, BookOpen, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, BookmarkCheck, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, CalendarDays } from 'lucide-react';
+import { tenders, closing, intel, pipeline, tasks, setup, journey, stepOrder, profile, tips, guideSections, matchLabel, type StepKey, type Match, type PanelKey } from './dashboard-data';
+import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
+import hubspot from '@/assets/int-hubspot.png.asset.json';
+import salesforce from '@/assets/int-salesforce.png.asset.json';
+import monday from '@/assets/int-monday.png.asset.json';
+import teams from '@/assets/int-teams.png.asset.json';
+import whatsapp from '@/assets/int-whatsapp.png.asset.json';
 
-const goalIcons: Record<GoalKey, typeof Search> = { find: Search, deadline: Clock, intel: BarChart3, bids: ListChecks, improve: Sparkles };
-const panelTitles: Record<PanelKey, string> = { matches: 'Matching Tenders', closing: 'Closing Soon', intel: 'Market Intelligence', pipeline: 'Tender Pipeline', tasks: 'Team Tasks' };
+const integrations = [
+  { name: 'HubSpot', use: 'Push shortlisted tenders to deals', logo: hubspot.url },
+  { name: 'Salesforce', use: 'Sync opportunities and stages', logo: salesforce.url },
+  { name: 'Monday.com', use: 'Turn bid tasks into board items', logo: monday.url },
+  { name: 'Microsoft Teams', use: 'Share new matches with your team', logo: teams.url },
+  { name: 'WhatsApp', use: 'Instant alerts on your phone', logo: whatsapp.url },
+];
+
+const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
+const panelTitles: Record<PanelKey, string> = { matches: 'Matching Tenders', closing: 'Closing Soon', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Team Tasks' };
 
 export function Dashboard() {
-  const [goal, setGoal] = useState<GoalKey | null>(null);
+  const [step, setStep] = useState<StepKey | null>(null);
+  const [drawer, setDrawer] = useState<null | 'profile' | 'guide'>(null);
+  const [guideTab, setGuideTab] = useState(0);
+  const [connected, setConnected] = useState<string[]>([]);
   const [filter, setFilter] = useState<'all' | Match>('all');
   const [intelTab, setIntelTab] = useState('All');
   const [saved, setSaved] = useState<number[]>([]);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
-  const [hideSetup, setHideSetup] = useState(false);
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const g = goal ? goals[goal] : null;
-  const focus = (p: PanelKey) => g ? (g.panels.includes(p) ? ' is-hl' : ' is-dim') : '';
+  const hl = step ? journey[step].panels : null;
+  const focus = (p: PanelKey) => hl ? (hl.includes(p) ? ' is-hl' : ' is-dim') : '';
   const go = (to: PanelKey | 'search') => {
     if (to === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); searchRef.current?.focus(); return; }
     refs.current[to]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
-  const pick = (k: GoalKey) => {
-    setGoal(k);
-    if (k === 'improve') setFilter('po');
-    if (k === 'find') setFilter('ex');
-    const first = goals[k].panels[0];
-    if (first) setTimeout(() => go(first), 80);
-  };
+  const goStep = (to: PanelKey | 'search' | 'profile') => to === 'profile' ? setDrawer('profile') : go(to);
   const list = useMemo(() => tenders.filter((t) => filter === 'all' || t.m === filter), [filter]);
   const count = (m: Match) => tenders.filter((t) => t.m === m).length;
   const pct = Math.round((done.length / setup.length) * 100);
@@ -67,37 +77,35 @@ export function Dashboard() {
             </form>
           </div>
 
-          <section className="db-guide" aria-label="Guidance">
-            <div className="db-gh">
-              <div><span className="db-eyebrow">Your guide</span><h2>{g ? g.headline : 'What would you like to do today?'}</h2>
-                {!g && <p>Pick a goal and the dashboard will focus on what matters for it.</p>}</div>
-              {g && <button className="db-reset" onClick={() => { setGoal(null); setFilter('all'); }}><X size={14} />Show everything</button>}
+          <section className="db-launch" aria-label="Get started">
+            <div className="db-lcard db-lmain">
+              <span className="ic"><Target size={18} /></span>
+              <div><span className="db-eyebrow">Your next step</span><strong>2 strong matches need a bid / no-bid decision this week</strong><p>Electrical Works Framework (14 days left) and Pool Bunker Construction (21 days left).</p>
+                <div className="db-lbtns"><button className="pri" onClick={() => { setFilter('ex'); go('matches'); }}>Review matches<ArrowRight size={14} /></button><button onClick={() => go('search')}><Search size={14} />Search tenders</button></div></div>
             </div>
-            <div className="db-goals">
-              {(Object.keys(goals) as GoalKey[]).map((k) => { const I = goalIcons[k]; return (
-                <button key={k} className={`db-goal${goal === k ? ' on' : ''}`} onClick={() => pick(k)} aria-pressed={goal === k}>
-                  <span className="ic"><I size={16} /></span><span><b>{goals[k].label}</b><small>{goals[k].sub}</small></span>
-                </button>); })}
-            </div>
-            {g && <ol className="db-steps">
-              {g.steps.map((s, i) => <li key={s.t}><i>{i + 1}</i><div><strong>{s.t}</strong><p>{s.p}</p><button onClick={() => go(s.to)}>{s.cta}<ArrowRight size={13} /></button></div></li>)}
-            </ol>}
+            <button className="db-lcard db-lprof" onClick={() => setDrawer('profile')}>
+              <span className="db-ring" style={{ ['--p' as string]: `${pct}%` }}><b>{pct}%</b></span>
+              <span><span className="db-eyebrow">Tender profile</span><strong>Tune your profile</strong><small>{profile.cpv.length} CPV codes · {profile.keywords.length} keywords · {profile.regions.length} regions</small><em>Adjust settings<ArrowRight size={13} /></em></span>
+            </button>
+            <button className="db-lcard db-ltour" onClick={() => setDrawer('guide')}>
+              <span className="ic"><BookOpen size={18} /></span>
+              <span><span className="db-eyebrow">Platform tour</span><strong>Preview the platform guide</strong><small>19 pages · step-by-step screens</small><em>Open guide<ArrowRight size={13} /></em></span>
+            </button>
           </section>
 
-          <div className="db-focus">
-            <div className="db-next">
-              <span className="ic"><Target size={18} /></span>
-              <div><span className="db-eyebrow">Next best action</span><strong>2 strong matches need a bid / no-bid decision this week</strong><p>Electrical Works Framework (14 days left) and Pool Bunker Construction (21 days left).</p></div>
-              <button onClick={() => { setFilter('ex'); go('matches'); }}>Review now<ArrowRight size={14} /></button>
-            </div>
-            {!hideSetup && pct < 100 && <div className="db-setup">
-              <div className="db-setup-h"><strong>Get more from Tenderbase</strong><span>{pct}%</span><button aria-label="Hide checklist" onClick={() => setHideSetup(true)}><X size={13} /></button></div>
-              <div className="db-bar"><i style={{ width: `${pct}%` }} /></div>
-              <ul>{setup.map((s) => { const d = done.includes(s.key); return (
-                <li key={s.key}><button className={d ? 'done' : ''} onClick={() => setDone((x) => d ? x.filter((y) => y !== s.key) : [...x, s.key])}>
-                  {d ? <CheckCircle2 size={15} /> : <Circle size={15} />}{s.label}</button></li>); })}</ul>
-            </div>}
-          </div>
+          <section className="db-journey" aria-label="Your Tenderbase journey">
+            <div className="db-gh"><div><h2>Your Tenderbase <span className="tb-accent">journey</span></h2><p>Pick a step and the dashboard highlights what you need for it.</p></div>
+              {step && <button className="db-reset" onClick={() => { setStep(null); setFilter('all'); }}><X size={14} />Show everything</button>}</div>
+            <ol className="db-tl">
+              <span aria-hidden className="db-tl-rail"><i style={{ width: `${(stepOrder.indexOf(step ?? 'discover') / 4) * 100}%` }} /></span>
+              {stepOrder.map((k) => { const j = journey[k]; const I = stepIcons[k]; const idx = stepOrder.indexOf(step ?? 'discover'); const st = step === k ? 'on' : j.n - 1 < idx ? 'past' : '';
+                return <li key={k} className={st}>
+                  <button className="db-node" onClick={() => setStep(k)} aria-pressed={step === k} aria-label={j.title}>{st === 'past' ? <Check size={14} /> : j.n}</button>
+                  <div className="db-tlc" onClick={() => setStep(k)}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
+                    <button onClick={(e) => { e.stopPropagation(); setStep(k); goStep(j.to); }}>{j.cta}<ArrowRight size={12} /></button></div>
+                </li>; })}
+            </ol>
+          </section>
 
           <div className="db-stats">
             {[
@@ -108,9 +116,6 @@ export function Dashboard() {
             ].map(({ n, l, I, tone, to }) => (
               <button key={l} className={`db-st t-${tone}`} onClick={() => go(to)}><span className="ic"><I size={17} /></span><span><strong>{n}</strong><small>{l}</small></span></button>
             ))}
-            <button className="db-st db-alert" onClick={() => setDone((x) => x.includes('alerts') ? x : [...x, 'alerts'])}>
-              <span className="ic"><Bell size={17} /></span><span><strong>{done.includes('alerts') ? 'Alerts on' : 'Set up alerts'}</strong><small>Get new matches by email</small></span>
-            </button>
           </div>
 
           <div className="db-grid">
@@ -134,12 +139,19 @@ export function Dashboard() {
               ))}</div>)}
           </div>
 
+          <div className="db-g2 db-it">
           {panel('intel',
-            <div className="db-tabs">{['All', 'Buyers', 'Competitors', 'PINs', 'Awards'].map((t) => <button key={t} className={intelTab === t ? 'on' : ''} onClick={() => setIntelTab(t)}>{t}</button>)}</div>,
+            <div className="db-tabs">{['All', 'Buyers', 'Suppliers', 'Decision makers', 'PINs'].map((t) => <button key={t} className={intelTab === t ? 'on' : ''} onClick={() => setIntelTab(t)}>{t}</button>)}</div>,
             <div>{intel.filter((i) => intelTab === 'All' || i.kind === intelTab).map((i) => (
-              <div className="db-row top" key={i.title}><span className="db-fi">{i.kind === 'Awards' ? <Award size={15} /> : i.kind === 'Buyers' ? <Building2 size={15} /> : i.kind === 'PINs' ? <Clock size={15} /> : <BarChart3 size={15} />}</span>
+              <div className="db-row top" key={i.title}><span className="db-fi">{i.kind === 'Suppliers' ? <Award size={15} /> : i.kind === 'Buyers' ? <Building2 size={15} /> : i.kind === 'PINs' ? <Clock size={15} /> : <Users size={15} />}</span>
                 <div className="db-ti"><strong>{i.title}</strong><small>{i.sub}</small></div><span className="db-tag">{i.when}</span></div>
-            ))}</div>, 'db-mb')}
+            ))}<div className="db-intel-links">{[['Buyer tracker', '/buyer/tracker'], ['Supplier tracker', '/supplier/tracker'], ['Decision makers', '/services/market-insights/decision-makers-service']].map(([l, h]) => <a key={h} href={h}>{l}<ArrowRight size={12} /></a>)}</div></div>)}
+            <aside className="db-card db-tips" aria-label="Tips for success">
+              <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
+              <ol>{tips.map((t, i) => <li key={t}><i>{i + 1}</i>{t}</li>)}</ol>
+              <button className="db-viewall" onClick={() => setDrawer('guide')}>Read the full platform guide<ArrowRight size={13} /></button>
+            </aside>
+          </div>
 
           <div className="db-g2">
             {panel('pipeline', null,
@@ -151,8 +163,32 @@ export function Dashboard() {
                 <label className="db-tk" key={t.title}><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.pri} priority</small></div><span className={t.due === 'Overdue' ? 'u' : ''}>{t.due}</span></label>
               ))}</div>)}
           </div>
+
+          <section className="db-card db-integ" aria-label="Integrations">
+            <div><span className="db-eyebrow">Integrations</span><h2>Connect Tenderbase to the <span className="tb-accent">tools you use</span></h2><p>Send shortlisted tenders to your CRM, push tasks to project boards and get alerts where your team already talks.</p><a className="db-int-api" href="/api-integration">Explore the API<ArrowRight size={13} /></a></div>
+            <div className="db-int-grid">{integrations.map((x) => { const on = connected.includes(x.name); return (
+              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={30} height={30} loading="lazy" /><span><b>{x.name}</b><small>{x.use}</small></span>
+                <button className={on ? 'on' : ''} onClick={() => setConnected((c) => on ? c.filter((y) => y !== x.name) : [...c, x.name])}>{on ? <><Check size={12} />Connected</> : 'Connect'}</button></div>); })}</div>
+          </section>
         </div>
       </div>
+      {drawer && <div className="db-ov" onClick={() => setDrawer(null)}>
+        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
+          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></button></header>
+          {drawer === 'profile' ? <div className="db-prof">
+            <div className="db-bar"><i style={{ width: `${pct}%` }} /></div><p className="db-muted">Profile {pct}% complete. A fuller profile brings sharper matches.</p>
+            {([['CPV categories', profile.cpv], ['Keywords', profile.keywords], ['Locations', profile.regions]] as const).map(([h, list]) => <div key={h}><h3>{h}</h3><div className="db-chips">{list.map((c) => <span key={c}>{c}</span>)}<button><Plus size={12} />Add</button></div></div>)}
+            <h3>Checklist</h3>
+            <ul className="db-check">{setup.map((s) => { const d = done.includes(s.key); return <li key={s.key}><button className={d ? 'done' : ''} onClick={() => setDone((x) => d ? x.filter((y) => y !== s.key) : [...x, s.key])}>{d ? <CheckCircle2 size={15} /> : <Circle size={15} />}{s.label}</button></li>; })}</ul>
+            <button className="db-pri" onClick={() => setDrawer(null)}>Save changes</button>
+          </div> : <div className="db-gd">
+            <nav>{guideSections.map((g, i) => <button key={g.title} className={guideTab === i ? 'on' : ''} onClick={() => setGuideTab(i)}><small>Section {i + 1} · pages {g.pages}</small><b>{g.title}</b></button>)}
+              <ul>{guideSections[guideTab]?.items.map((t) => <li key={t}><Check size={13} />{t}</li>)}</ul>
+              <a className="db-pri" href={guideAsset.url} target="_blank" rel="noreferrer"><Download size={14} />Download PDF</a></nav>
+            <iframe title="Tenderbase platform guide" src={`${guideAsset.url}#page=${[1, 8, 15][guideTab]}&view=FitH`} key={guideTab} />
+          </div>}
+        </div>
+      </div>}
     </div>
   );
 }

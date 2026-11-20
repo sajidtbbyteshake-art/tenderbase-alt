@@ -1,6 +1,6 @@
 // Illustrative sample data for the dashboard redesign. Not live procurement data.
 export type Match = 'ex' | 'gd' | 'po';
-export type GoalKey = 'find' | 'deadline' | 'intel' | 'bids' | 'improve';
+export type StepKey = 'discover' | 'qualify' | 'organise' | 'pipeline' | 'alerts';
 export type PanelKey = 'matches' | 'closing' | 'intel' | 'pipeline' | 'tasks';
 
 export const matchLabel: Record<Match, string> = { ex: 'Excellent', gd: 'Good', po: 'Potential' };
@@ -23,10 +23,11 @@ export const closing = [
 ];
 
 export const intel = [
-  { kind: 'Awards', title: 'Competitor awarded: Coastal Electrical Ltd won a £1.2m framework', sub: 'City & County of Swansea · M&E maintenance', when: '2h ago' },
+  { kind: 'Decision makers', title: 'New contact: Head of Estates at London Ambulance Service', sub: 'Verified procurement lead · estates and facilities', when: 'Today' },
+  { kind: 'Suppliers', title: 'Competitor awarded: Coastal Electrical Ltd won a £1.2m framework', sub: 'City & County of Swansea · M&E maintenance', when: '2h ago' },
   { kind: 'PINs', title: 'A buyer you follow published a Prior Information Notice', sub: 'London Ambulance Service NHS Trust · Estates works, Q1 2027', when: '5h ago' },
   { kind: 'Buyers', title: 'Spend signal: Cairngorms National Park Authority renewables', sub: '3 related notices in the last 90 days', when: 'Yesterday' },
-  { kind: 'Competitors', title: 'Rival activity: Apex Facilities bid on 4 notices in your regions', sub: 'Facilities management · South West', when: '2 days ago' },
+  { kind: 'Suppliers', title: 'Rival activity: Apex Facilities bid on 4 notices in your regions', sub: 'Facilities management · South West', when: '2 days ago' },
 ];
 
 export const pipeline = [
@@ -46,25 +47,28 @@ export const setup = [
   { key: 'team', label: 'Invite a teammate', done: false },
 ];
 
-export const goals: Record<GoalKey, { label: string; sub: string; headline: string; panels: PanelKey[]; steps: { t: string; p: string; cta: string; to: PanelKey | 'search' }[] }> = {
-  find: { label: 'Find new tenders', sub: 'Discover matches', headline: "Let's find tenders worth bidding on.", panels: ['matches', 'closing'],
-    steps: [ { t: 'Review your best matches', p: 'Excellent matches fit your profile most closely.', cta: 'View matches', to: 'matches' },
-      { t: "Save what's worth a bid", p: 'Saved tenders move straight into your pipeline.', cta: 'Open list', to: 'matches' },
-      { t: 'Narrow it down', p: 'Describe what you want in plain English.', cta: 'Try AI Search', to: 'search' } ] },
-  deadline: { label: 'Hit a deadline', sub: 'Closing and overdue', headline: 'Decide early, while there is still time to bid well.', panels: ['closing', 'tasks'],
-    steps: [ { t: 'Make bid / no-bid calls', p: 'Two good matches have 14–21 days left — enough time to bid well.', cta: 'See deadlines', to: 'closing' },
-      { t: 'Clear overdue tasks', p: 'Two team tasks are overdue.', cta: 'Open tasks', to: 'tasks' },
-      { t: 'Plan the week', p: 'Check where each bid sits.', cta: 'Open pipeline', to: 'pipeline' } ] },
-  intel: { label: 'Research the market', sub: 'Buyers and rivals', headline: 'Know your buyers and competitors.', panels: ['intel'],
-    steps: [ { t: 'See who just won', p: 'Awards show where the work is going.', cta: 'View awards', to: 'intel' },
-      { t: 'Watch buyer PINs', p: 'Early notices give you time to prepare.', cta: 'View PINs', to: 'intel' },
-      { t: 'Look up a buyer', p: 'Search any buyer’s history and spend.', cta: 'Search', to: 'search' } ] },
-  bids: { label: 'Progress my bids', sub: 'Pipeline and tasks', headline: "Let's move your bids forward.", panels: ['pipeline', 'tasks'],
-    steps: [ { t: 'Check your pipeline', p: 'See every bid by stage.', cta: 'Open pipeline', to: 'pipeline' },
-      { t: 'Assign and clear tasks', p: 'Keep your team on track.', cta: 'Open tasks', to: 'tasks' },
-      { t: 'Add more opportunities', p: 'Save fresh matches to the pipeline.', cta: 'Find tenders', to: 'matches' } ] },
-  improve: { label: 'Improve my matches', sub: 'Tune your results', headline: "Let's sharpen what you see.", panels: ['matches'],
-    steps: [ { t: 'Describe your ideal tender', p: 'AI Search learns what you look for.', cta: 'Try AI Search', to: 'search' },
-      { t: 'Look wider', p: 'Potential matches broaden the net.', cta: 'View potential', to: 'matches' },
-      { t: 'Finish your setup', p: 'Alerts and regions sharpen every match.', cta: 'See checklist', to: 'matches' } ] },
+
+// Five-step journey: each step decides which panels are highlighted and where its button leads.
+export const journey: Record<StepKey, { n: number; title: string; desc: string; cta: string; panels: PanelKey[]; to: PanelKey | 'search' | 'profile' }> = {
+  discover: { n: 1, title: 'Discover opportunities', desc: 'Search by sector, region, buyer or CPV code, or simply describe the work.', cta: 'Search tenders', panels: ['matches'], to: 'search' },
+  qualify: { n: 2, title: 'Qualify the right ones', desc: 'Check the buyer, past awards and likely rivals before you commit.', cta: 'Open intelligence', panels: ['intel', 'matches'], to: 'intel' },
+  organise: { n: 3, title: 'Save and organise', desc: 'File tenders in folders and assign each one to a team member.', cta: 'View team tasks', panels: ['tasks'], to: 'tasks' },
+  pipeline: { n: 4, title: 'Track your pipeline', desc: 'Move bids from Tracking to Preparing, Submitted and Awarded.', cta: 'Open pipeline', panels: ['pipeline', 'closing'], to: 'pipeline' },
+  alerts: { n: 5, title: 'Stay informed', desc: 'Get alerts the moment a new match or early notice is published.', cta: 'Set up alerts', panels: ['matches'], to: 'profile' },
 };
+export const stepOrder: StepKey[] = ['discover', 'qualify', 'organise', 'pipeline', 'alerts'];
+
+export const profile = { cpv: ['45000000 Construction work', '45310000 Electrical installation', '09331200 Solar panels'], keywords: ['M&E maintenance', 'solar PV', 'electrical framework'], regions: ['Scotland', 'Wales', 'South West'], buyers: 2 };
+
+export const tips = [
+  'Pair CPV codes with keywords: codes cast a wide net, keywords catch the exact wording buyers use.',
+  'Watch early notices (PINs) 3 to 6 months ahead, so you can prepare before the tender opens.',
+  'Assign every tender you pursue to one owner and set a reminder 7 days before the deadline.',
+  'Check possible bidding competitors on each tender before you make a bid / no-bid call.',
+];
+
+export const guideSections = [
+  { title: 'Getting started', pages: '1–7', items: ['Find your Tender Profile Settings', 'Choose CPV categories, keywords and locations', 'Follow buyers and save your profile', 'See your matching tenders'] },
+  { title: 'Review a tender', pages: '8–14', items: ['Open a tender and read the key facts', 'Get the tender documents', 'Know the buyer and collaborate'] },
+  { title: 'Manage your tenders', pages: '15–19', items: ['Save to folders and assign to teammates', 'Create tasks and set reminders', 'Follow everything in My Tasks'] },
+];

@@ -16,6 +16,9 @@ describe("Header navigation rules", () => {
 
     expect(order[0]).toBe("Search Tenders");
     expect(order.indexOf("Search Tenders")).toBeLessThan(order.indexOf("Platform"));
+
+    const searchTenders = screen.getByRole("link", { name: "Search Tenders" });
+    expect(searchTenders.getAttribute("href")).toBe("/search-tenders");
   });
 
   it("keeps only one Solutions group and never labels it", () => {

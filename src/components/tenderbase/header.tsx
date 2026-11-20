@@ -33,7 +33,7 @@ export function Header() {
     <div className="tb-header-bar">
       <a href="/" aria-label="Tenderbase home" className="tb-header-brand"><img src={logo.url} alt="Tenderbase" width="175" height="48" /></a>
       <nav aria-label="Main navigation" className={`tb-header-nav${mobile ? ' is-mobile-open' : ''}`}>
-        <Button variant="ghost" asChild onMouseEnter={() => setOpen(null)}><a href="https://tenderbase.co.uk/search-tenders">Search Tenders</a></Button>
+        <Button variant="ghost" asChild onMouseEnter={() => setOpen(null)}><a href="/search-tenders">Search Tenders</a></Button>
         {navigationMenus.map((menu, index) => <Button key={menu.label} variant="ghost" id={`tb-nav-${index}`} className="tb-nav-trigger" aria-expanded={open === index} aria-controls="tb-mega-menu" onMouseEnter={() => { if (window.matchMedia('(min-width: 1024px)').matches) show(index); }} onClick={() => open === index ? setOpen(null) : show(index)} onKeyDown={event => { if (event.key === 'ArrowDown') { event.preventDefault(); show(index); requestAnimationFrame(() => root.current?.querySelector<HTMLButtonElement>('.tb-menu-group')?.focus()); } }}>{menu.label}<ChevronDown size={14} /></Button>)}
         <Button variant="ghost" asChild onMouseEnter={() => setOpen(null)}><a href="https://tenderbase.co.uk/pricing">Pricing</a></Button>
       </nav>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart } from 'lucide-react';
+import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { intel, pipeline, tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 import hubspot from '@/assets/int-hubspot.png.asset.json';
@@ -17,7 +17,7 @@ const integrations = [
 ];
 
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
-const panelTitles: Record<PanelKey, string> = { features: 'Explore key features', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Team Tasks' };
+const panelTitles: Record<PanelKey, string> = { features: 'Explore key features', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Tasks' };
 
 const featIcons: Record<string, typeof Search> = { search: Search, buyer: Building2, supplier: Radar, people: UserSearch, alerts: BellRing, pipeline: LineChart };
 
@@ -26,6 +26,7 @@ export function Dashboard() {
   const [drawer, setDrawer] = useState<null | 'profile' | 'guide'>(null);
   const [guideTab, setGuideTab] = useState(0);
   const [connected, setConnected] = useState<string[]>([]);
+  const [tipPage, setTipPage] = useState(0);
   const [intelTab, setIntelTab] = useState('All');
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
@@ -107,7 +108,7 @@ export function Dashboard() {
 
           <div className="db-stats">
             {[
-              { n: '12', l: 'Saved tenders', I: BookmarkIcon, tone: 'teal', to: 'tasks' as PanelKey },
+              { n: '12', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
               { n: '6', l: 'Buyers you follow', I: Building2, tone: 'blue', to: 'intel' as PanelKey },
               { n: '9', l: 'In your pipeline', I: ListChecks, tone: 'amber', to: 'pipeline' as PanelKey },
               { n: '5', l: 'Competitor awards this week', I: Award, tone: 'blue', to: 'intel' as PanelKey },
@@ -122,8 +123,10 @@ export function Dashboard() {
               <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
-              <ul>{tips.slice(0, 3).map((t) => <li key={t.title}><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></li>)}</ul>
-              <button className="db-viewall" onClick={() => setDrawer('guide')}>View all {tips.length} tips<ArrowRight size={13} /></button>
+              <div className="db-tip-vp"><ul style={{ transform: `translateX(-${tipPage * 100}%)` }}>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, pg) => <li key={pg} className="db-tip-slide">{tips.slice(pg * 3, pg * 3 + 3).map((t) => <div key={t.title} className="db-tip"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>)}</li>)}</ul></div>
+              <div className="db-tip-nav"><button aria-label="Previous tips" disabled={tipPage === 0} onClick={() => setTipPage((p) => p - 1)}><ChevronLeft size={15} /></button>
+                <span>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, i) => <i key={i} className={i === tipPage ? 'on' : ''} />)}</span>
+                <button aria-label="Next tips" disabled={tipPage >= Math.ceil(tips.length / 3) - 1} onClick={() => setTipPage((p) => p + 1)}><ChevronRight size={15} /></button></div>
             </aside>
           </div>
 
@@ -134,23 +137,23 @@ export function Dashboard() {
               <div className="db-row top" key={i.title}><span className="db-fi">{i.kind === 'Suppliers' ? <Award size={15} /> : i.kind === 'Buyers' ? <Building2 size={15} /> : i.kind === 'PINs' ? <Clock size={15} /> : <Users size={15} />}</span>
                 <div className="db-ti"><strong>{i.title}</strong><small>{i.sub}</small></div><span className="db-tag">{i.when}</span></div>
             ))}<div className="db-intel-links">{[['Buyer tracker', '/buyer/tracker'], ['Supplier tracker', '/supplier/tracker'], ['Decision makers', '/services/market-insights/decision-makers-service']].map(([l, h]) => <a key={h} href={h}>{l}<ArrowRight size={12} /></a>)}</div></div>)}
-          </div>
-
-          <div className="db-g2">
-            {panel('pipeline', null,
-              <div className="db-pipe">{pipeline.map((p, i) => (
-                <div key={p.stage} className={`s${i}`}><strong>{p.n}</strong><span>{p.stage}</span><i style={{ width: `${(p.n / pipeMax) * 100}%` }} /></div>
-              ))}</div>)}
             {panel('tasks', null,
               <div>{tasks.map((t) => (
                 <label className="db-tk" key={t.title}><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.pri} priority</small></div><span className={t.due === 'Overdue' ? 'u' : ''}>{t.due}</span></label>
               ))}</div>)}
           </div>
 
+          <div className="db-pipe-row">
+            {panel('pipeline', null,
+              <div className="db-pipe">{pipeline.map((p, i) => (
+                <div key={p.stage} className={`s${i}`}><strong>{p.n}</strong><span>{p.stage}</span><i style={{ width: `${(p.n / pipeMax) * 100}%` }} /></div>
+              ))}</div>)}
+          </div>
+
           <section className="db-card db-integ" aria-label="Integrations">
             <div><span className="db-eyebrow">Integrations</span><h2>Connect Tenderbase to the <span className="tb-accent">tools you use</span></h2><p>Send shortlisted tenders to your CRM, push tasks to project boards and get alerts where your team already talks.</p><a className="db-int-api" href="/api-integration">Explore the API<ArrowRight size={13} /></a></div>
             <div className="db-int-grid">{integrations.map((x) => { const on = connected.includes(x.name); return (
-              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={24} height={24} loading="lazy" /><span><b>{x.name}</b><small>{x.use}</small></span>
+              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={24} height={24} loading="lazy" /><span><b>{x.name}</b></span>
                 <button className={on ? 'on' : ''} onClick={() => setConnected((c) => on ? c.filter((y) => y !== x.name) : [...c, x.name])}>{on ? <><Check size={12} />Connected</> : 'Connect'}</button></div>); })}</div>
           </section>
         </div>

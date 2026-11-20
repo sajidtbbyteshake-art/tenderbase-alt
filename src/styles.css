@@ -1795,3 +1795,22 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media(max-width:560px){.db-feat{grid-template-columns:1fr}.db-support{right:12px;bottom:12px;padding:9px 13px;font-size:12px}}
 .db-ft{align-items:start}
 .db-it{grid-template-columns:1fr}
+/* dashboard r4 */
+.db-it{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+@media(max-width:860px){.db-it{grid-template-columns:1fr!important}}
+.db-st.t-star .ic{background:color-mix(in oklab,var(--db-amber) 14%,var(--card));color:var(--db-amber)}
+.db-st.t-star .ic svg{fill:none;stroke:var(--db-amber)}
+.db-tips{display:flex;flex-direction:column}
+.db-tip-vp{overflow:hidden;flex:1}
+.db-tips .db-tip-vp ul{display:flex;padding:0;margin:0;gap:0;transition:transform .35s ease}
+.db-tips li.db-tip-slide{flex:0 0 100%;display:grid;gap:8px;padding:12px 14px;border:0;background:none;border-radius:0}
+.db-tip{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:color-mix(in oklab,var(--db-amber) 4%,var(--card))}
+.db-tip strong{display:block;font-size:13px;margin:6px 0 2px}.db-tip p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground)}
+.db-tip-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 12px;border-top:1px solid var(--border)}
+.db-tip-nav button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;background:var(--card)}
+.db-tip-nav button:disabled{opacity:.35}.db-tip-nav button:not(:disabled):hover{border-color:var(--primary);color:var(--primary)}
+.db-tip-nav span{display:flex;gap:6px}.db-tip-nav i{width:7px;height:7px;border-radius:50%;background:var(--border)}.db-tip-nav i.on{background:var(--db-amber);width:18px;border-radius:4px}
+.db-integ{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 150px!important;align-items:center}
+.db-int-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.db-int{padding:8px 10px}
+@media(max-width:1100px){.db-integ{grid-template-columns:1fr!important;padding-bottom:70px}.db-int-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}}

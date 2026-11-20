@@ -119,12 +119,12 @@ export function Dashboard() {
 
           <div className="db-g2 db-ft">
           {panel('features', null,
-            <div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
+            <><div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
               <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>
             <div className="db-spot"><div className="db-spot-h"><span className="db-eyebrow"><Sparkles size={12} /> Spotlight opportunity</span><span className="db-spot-m">94% match</span></div>
               <strong>Electrical Maintenance Framework 2027–2031</strong><small>Hampshire County Council · Example notice</small>
               <div className="db-spot-f"><span><b>£2.4m</b>Est. value</span><span><b>14 days</b>To deadline</span><span><b>Framework</b>Notice type</span></div>
-              <div className="db-lbtns"><a className="pri" href="/tenders/hounslow-homecare-services">View tender<ArrowRight size={14} /></a><button><Star size={14} className="db-star" />Shortlist</button></div></div>)}
+              <div className="db-lbtns"><a className="pri" href="/tenders/hounslow-homecare-services">View tender<ArrowRight size={14} /></a><button><Star size={14} className="db-star" />Shortlist</button></div></div></>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
               <div className="db-tip-vp"><ul style={{ transform: `translateX(-${tipPage * 100}%)` }}>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, pg) => <li key={pg} className="db-tip-slide">{tips.slice(pg * 3, pg * 3 + 3).map((t) => <div key={t.title} className="db-tip"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>)}</li>)}</ul></div>

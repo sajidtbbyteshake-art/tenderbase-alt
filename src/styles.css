@@ -1751,3 +1751,24 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media (max-width:1100px){.db-launch{grid-template-columns:1fr 1fr}.db-lmain{grid-column:1/-1}.db-tl{grid-template-columns:repeat(3,minmax(0,1fr))}.db-tl-rail{display:none}.db-it,.db-integ{grid-template-columns:1fr}}
 @media (max-width:700px){.db-launch{grid-template-columns:1fr}.db-tl{grid-template-columns:1fr}.db-tl li{grid-template-columns:30px 1fr;justify-items:start;align-items:start}.db-gd{grid-template-columns:1fr;height:auto}.db-gd iframe{min-height:60vh}}
 .db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:860px){.db-stats{grid-template-columns:1fr 1fr}}
+
+/* Dashboard v4: features hub, tips cards, roomier spacing */
+.db-wrap>*{margin-bottom:24px!important}.db-g2{gap:20px}.db-stats{gap:16px}.db-launch{gap:16px}
+.db-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px}
+.db-fc{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:14px;padding:18px;text-decoration:none;color:var(--foreground);transition:border-color .2s,transform .2s;--t:var(--primary)}
+.db-fc:hover{border-color:var(--t);transform:translateY(-2px)}
+.db-fc.t-blue{--t:var(--db-blue)}.db-fc.t-amber{--t:var(--db-amber)}.db-fc.t-red{--t:var(--db-red)}.db-fc.t-green{--t:var(--primary)}
+.db-fc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in oklab,var(--t) 12%,transparent);color:var(--t);margin-bottom:6px}
+.db-fc strong{font-size:14.5px}.db-fc p{margin:0;color:var(--muted-foreground);font-size:12.5px;line-height:1.5;flex:1}
+.db-fc em{font-style:normal;display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;color:var(--t);margin-top:6px}
+.db-it{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.db-tips ul{list-style:none;margin:0;padding:16px;display:grid;gap:10px}
+.db-tips li{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:color-mix(in oklab,var(--db-amber) 4%,var(--card))}
+.db-tips li strong{display:block;font-size:13px;margin:6px 0 2px}.db-tips li p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground)}
+.db-tip-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--db-amber);background:color-mix(in oklab,var(--db-amber) 14%,transparent);border-radius:20px;padding:2px 8px}
+.db-row{padding:14px 18px}.db-ch{padding:15px 18px}
+@media(max-width:1100px){.db-feat{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.db-it{grid-template-columns:1fr}}
+@media(max-width:560px){.db-feat{grid-template-columns:1fr;padding:14px}}
+.db-tips li{display:block}.db-tip-tag{white-space:nowrap}
+.db-intel-links{padding:14px 18px}

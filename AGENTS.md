@@ -25,3 +25,5 @@
 - Sector pages derive title, canonical and breadcrumb JSON-LD from validated region/trade search params via a shared sector-seo module, so every filter combination is an indexable landing page.
 - Platform Tools pages (Search Tenders, Buyer/Supplier Tracker) render from platform-tools-content.ts through one shared ToolPage directory module; API Integration has its own module reusing its CTA — keeps supplied copy intact and the three directories consistent.
 - Platform search directories use an edge-to-edge filter rail and a right-hand heading, search and two-column listing area, followed only by the final CTA and document-derived FAQs; keep FAQ copy in a separate data module so presentation changes preserve the supplied wording.
+
+- The platform dashboard renders from dashboard-data.ts through dashboard.tsx, with a goal map that decides which panels are highlighted and which guided steps show, so goals can change without touching the layout.

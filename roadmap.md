@@ -42,3 +42,4 @@
 - [x] Create a separate reference-inspired dashboard without changing Dashboard or Dashboard 2.
 - [x] Preserve journey and statistics; replace shortcuts beside tasks with illustrated tips, remove integrations and add quick actions below.
 - [x] Verify desktop, mobile and key interactions.
+- [x] Refine Dashboard 3 to Tenderbase teal, connect its layout and verify compact-screen spacing.

@@ -3,9 +3,9 @@ import { Zap, Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, 
 import { tasks, setup, journey, stepOrder, profile, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
-import laptopArt from '@/assets/dashboard3-laptop.png.asset.json';
-import tipsArt from '@/assets/dashboard3-tips.png.asset.json';
-import skylineArt from '@/assets/dashboard3-skyline.png.asset.json';
+import laptopArt from '@/assets/dashboard3-teal-laptop.png.asset.json';
+import tipsArt from '@/assets/dashboard3-teal-tips.png.asset.json';
+import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
 const panelTitles: Record<PanelKey, string> = { features: 'Quick shortcuts', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Tasks' };
@@ -64,17 +64,17 @@ export function Dashboard3() {
 
         <div className="db-wrap">
           <header className="d3-welcome">
-            <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p></div>
+            <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p><div className="db-state d3-profile-state" role="group" aria-label="Preview profile state"><Button className={!configured ? 'on' : ''} onClick={() => setConfigured(false)}>New user</Button><Button className={configured ? 'on' : ''} onClick={() => setConfigured(true)}>Profile set up</Button></div></div>
             <img src={skylineArt.url} alt="" className="d3-skyline" />
           </header>
           <section className="d3-intro" aria-label="Find, manage and win">
             <div className="d3-intro-copy"><h2>Find, manage and win<br />more public sector contracts</h2><p>Discover relevant tenders, organise opportunities<br className="d3-desktop-break" /> and track your bid journey — all in one place.</p>
               <div className="d3-intro-actions"><Button asChild size="sm"><Link to="/search-tenders"><Search size={15} />Search for tenders<ArrowRight size={14} /></Link></Button><Button variant="ghost" size="sm" onClick={() => setDrawer('guide')}><BookOpen size={15} />Take a quick tour</Button></div>
+              <form className="db-search d3-inline-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Sparkles size={16} /><input ref={searchRef} placeholder="Describe the tenders you’re looking for…" aria-label="AI search" /><Button type="submit" size="sm" aria-label="AI Search"><ArrowRight size={16} /></Button></form>
             </div>
             <img src={laptopArt.url} alt="Laptop checklist and target" className="d3-laptop" />
             <ul className="d3-benefits">{['Access UK & Ireland tenders', 'Get real-time alerts', 'Manage your pipeline', 'Collaborate with your team'].map(t => <li key={t}><CheckCircle2 size={16} />{t}</li>)}</ul>
           </section>
-          <div className="db-hello d3-search-row"><form className="db-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Search size={16} /><input ref={searchRef} placeholder="Ask AI to search all notices in your regions…" aria-label="AI search" /><Button type="submit" size="sm"><Sparkles size={14} />AI Search</Button></form></div>
           <section className="d3-next" aria-label="Your next step"><span className="d3-next-icon">{configured ? <Target size={20} /> : <Settings2 size={20} />}</span><div><span className="db-eyebrow">Your next step</span><strong>{configured ? 'Review 14 tenders matched to your profile' : 'Set up your tender profile'}</strong><p>{configured ? 'Your profile is ready. Find the right opportunities to shortlist.' : 'Add CPV codes, keywords and regions to unlock your matching tenders.'}</p></div><Button size="sm" variant="outline" onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button></section>
 
           <section className="db-journey" aria-label="Your Tenderbase journey">

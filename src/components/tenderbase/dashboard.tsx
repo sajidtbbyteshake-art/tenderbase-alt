@@ -28,7 +28,7 @@ function Lock({ tip, onClick, children }: { tip: string; onClick: () => void; ch
 
 export function Dashboard() {
   const [step, setStep] = useState<StepKey | null>(null);
-  const [drawer, setDrawer] = useState<null | 'profile' | 'guide'>(null);
+  const [drawer, setDrawer] = useState<null | 'profile' | 'guide' | 'tasks'>(null);
   const [guideTab, setGuideTab] = useState(0);
   const [connected, setConnected] = useState<string[]>([]);
   const [tipPage, setTipPage] = useState(0);
@@ -46,10 +46,15 @@ export function Dashboard() {
   };
   const goStep = (to: PanelKey | 'search' | 'profile' | 'matches') => { if (to === 'profile') setDrawer('profile'); else if (to === 'matches') window.location.href = '/search-tenders'; else go(to); };
   const pct = Math.round((done.length / setup.length) * 100);
+  const shown = tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab));
+  const taskRow = (t: (typeof tasks)[number]) => (
+    <li key={t.title}><label className="db-tk"><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.tender}</small></div>
+      <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>
+  );
 
   const panel = (k: PanelKey, extra: React.ReactNode, body: React.ReactNode, cls = '') => (
     <section ref={(el) => { refs.current[k] = el; }} className={`db-card${focus(k)} ${cls}`} aria-label={panelTitles[k]}>
-      <header className="db-ch"><h2>{panelTitles[k]}</h2>{extra}{k !== 'features' && <a className="db-va">View all</a>}</header>
+      <header className="db-ch"><h2>{panelTitles[k]}</h2>{extra}{k !== 'features' && k !== 'tasks' && <a className="db-va">View all</a>}</header>
       {body}
     </section>
   );
@@ -127,9 +132,8 @@ export function Dashboard() {
             <div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</button>)}</div>,
             <div className="db-tasks">
               <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
-              <ul>{tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab)).map((t) => (
-                <li key={t.title}><label className="db-tk"><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.tender}</small></div>
-                  <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>))}</ul>
+              <ul>{shown.map(taskRow)}</ul>
+              <button className="db-viewall" onClick={() => setDrawer('tasks')}>View all tasks<ArrowRight size={13} /></button>
               <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><button type="submit">Add task</button></form>
             </div>, 'db-tasks-card')}
           {panel('features', null,
@@ -158,9 +162,13 @@ export function Dashboard() {
         </div>
       </div>
       {drawer && <div className="db-ov" onClick={() => setDrawer(null)}>
-        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
-          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></button></header>
-          {drawer === 'profile' ? <div className="db-prof">
+        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : drawer === 'tasks' ? 'All tasks' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
+          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : drawer === 'tasks' ? <>All <span className="tb-accent">tasks</span></> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></button></header>
+          {drawer === 'tasks' ? <div className="db-tasks db-tasks-all">
+            <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
+            <ul>{tasks.map(taskRow)}</ul>
+            <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><button type="submit">Add task</button></form>
+          </div> : drawer === 'profile' ? <div className="db-prof">
             <div className="db-bar"><i style={{ width: `${pct}%` }} /></div><p className="db-muted">Profile {pct}% complete. A fuller profile brings sharper matches.</p>
             {([['CPV categories', profile.cpv], ['Keywords', profile.keywords], ['Locations', profile.regions]] as const).map(([h, list]) => <div key={h}><h3>{h}</h3><div className="db-chips">{list.map((c) => <span key={c}>{c}</span>)}<button><Plus size={12} />Add</button></div></div>)}
             <h3>Checklist</h3>

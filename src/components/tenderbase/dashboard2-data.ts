@@ -15,7 +15,7 @@ export const focus: Record<Stage, { eyebrow: string; title: string; text: string
 };
 
 // Three-layer guided path. `done` lists the stages at which each step counts as complete.
-export const path = [
+export const path: { phase: string; tone: string; steps: { title: string; done: Stage[] }[] }[] = [
   { phase: 'Get started', tone: 'teal', steps: [
     { title: 'Set CPV codes & keywords', done: ['ready', 'active'] },
     { title: 'Choose regions & follow buyers', done: ['ready', 'active'] },
@@ -28,7 +28,7 @@ export const path = [
     { title: 'Shortlist a tender', done: ['active'] },
     { title: 'Assign a task to your team', done: [] },
   ] },
-] as const;
+];
 
 export const stats: Record<Stage, { label: string; value: string; note: string; locked?: boolean }[]> = {
   new: [

@@ -14,7 +14,7 @@ export function Dashboard2() {
   const [doneTasks, setDoneTasks] = useState<string[]>([]);
   const f = focus[stage];
   const allSteps = path.flatMap((p) => p.steps);
-  const doneCount = allSteps.filter((s) => (s.done as readonly string[]).includes(stage)).length;
+  const doneCount = allSteps.filter((s) => s.done.includes(stage)).length;
   const pct = Math.round((doneCount / allSteps.length) * 100);
   const shown = stage === 'active' ? tasks.filter((t) => filter === 'All' || (filter === 'Overdue' ? t.due === 'Overdue' : t.cat === filter)) : [];
 
@@ -73,7 +73,7 @@ export function Dashboard2() {
                   <li key={p.phase}>
                     <p className={`d2-tone-${p.tone} text-xs font-semibold uppercase tracking-wide`}>{p.phase}</p>
                     <ul className="mt-1 space-y-1">
-                      {p.steps.map((s) => { const d = (s.done as readonly string[]).includes(stage); return (
+                      {p.steps.map((s) => { const d = s.done.includes(stage); return (
                         <li key={s.title} className="flex items-center gap-2 text-sm">
                           <span className={`grid h-5 w-5 place-items-center rounded-full border ${d ? 'border-primary bg-primary text-primary-foreground' : 'border-border'}`}>{d && <Check className="h-3 w-3" />}</span>
                           <span className={d ? 'text-muted-foreground line-through' : ''}>{s.title}</span>

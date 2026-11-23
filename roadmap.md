@@ -43,3 +43,4 @@
 - [x] Preserve journey and statistics; replace shortcuts beside tasks with illustrated tips, remove integrations and add quick actions below.
 - [x] Verify desktop, mobile and key interactions.
 - [x] Refine Dashboard 3 to Tenderbase teal, connect its layout and verify compact-screen spacing.
+- [x] Integrate next-step guidance into the welcome card, centre search above it and compact success tips; verify both profile views and mobile.

@@ -4,7 +4,6 @@ import { tasks, setup, journey, stepOrder, profile, guideSections, type StepKey,
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
 import laptopArt from '@/assets/dashboard3-teal-laptop.png.asset.json';
-import tipsArt from '@/assets/dashboard3-teal-tips.png.asset.json';
 import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
@@ -22,6 +21,7 @@ export function Dashboard3() {
   const [guideTab, setGuideTab] = useState(0);
   const [taskTab, setTaskTab] = useState('All');
   const [configured, setConfigured] = useState(false);
+  const [tipIndex, setTipIndex] = useState(0);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
   const searchRef = useRef<HTMLInputElement>(null);
@@ -35,6 +35,13 @@ export function Dashboard3() {
   const goStep = (to: PanelKey | 'search' | 'profile' | 'matches') => { if (to === 'profile') setDrawer('profile'); else if (to === 'matches') window.location.href = '/search-tenders'; else go(to); };
   const pct = Math.round((done.length / setup.length) * 100);
   const shown = tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab));
+  const tips = [
+    { title: 'Find your best-fit tenders', text: 'Narrow your search by sector, location and contract value.', action: 'Advanced search', to: 'search' },
+    { title: 'Stay ahead of new opportunities', text: 'Save your searches and get alerts for relevant tenders.', action: 'Set up alerts', to: 'profile' },
+    { title: 'Keep your shortlist organised', text: 'Group opportunities into folders for your next bid.', action: 'Create folder', to: 'folder' },
+    { title: 'Keep your bids moving', text: 'Review upcoming deadlines and clear overdue tasks.', action: 'Review tasks', to: 'tasks' },
+  ] as const;
+  const tip = tips[tipIndex] ?? tips[0];
   const taskRow = (t: (typeof tasks)[number]) => (
     <li key={t.title}><label className="db-tk"><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.tender}</small></div>
       <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>
@@ -65,17 +72,16 @@ export function Dashboard3() {
         <div className="db-wrap">
           <header className="d3-welcome">
             <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p><div className="db-state d3-profile-state" role="group" aria-label="Preview profile state"><Button className={!configured ? 'on' : ''} onClick={() => setConfigured(false)}>New user</Button><Button className={configured ? 'on' : ''} onClick={() => setConfigured(true)}>Profile set up</Button></div></div>
+            <form className="db-search d3-top-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Sparkles size={16} /><input ref={searchRef} placeholder="Describe the tenders you’re looking for…" aria-label="AI search" /><Button type="submit" size="sm" aria-label="AI Search"><ArrowRight size={16} /></Button></form>
             <img src={skylineArt.url} alt="" className="d3-skyline" />
           </header>
           <section className="d3-intro" aria-label="Find, manage and win">
             <div className="d3-intro-copy"><h2>Find, manage and win<br />more public sector contracts</h2><p>Discover relevant tenders, organise opportunities<br className="d3-desktop-break" /> and track your bid journey — all in one place.</p>
-              <div className="d3-intro-actions"><Button asChild size="sm"><Link to="/search-tenders"><Search size={15} />Search for tenders<ArrowRight size={14} /></Link></Button><Button variant="ghost" size="sm" onClick={() => setDrawer('guide')}><BookOpen size={15} />Take a quick tour</Button></div>
-              <form className="db-search d3-inline-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Sparkles size={16} /><input ref={searchRef} placeholder="Describe the tenders you’re looking for…" aria-label="AI search" /><Button type="submit" size="sm" aria-label="AI Search"><ArrowRight size={16} /></Button></form>
+              <div className="d3-hero-next" aria-label="Your next step"><span className="db-eyebrow">Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '14 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button size="sm" onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={15} /> : <Settings2 size={15} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={() => setDrawer('guide')}><BookOpen size={15} />Take a quick tour</Button></div></div>
             </div>
             <img src={laptopArt.url} alt="Laptop checklist and target" className="d3-laptop" />
             <ul className="d3-benefits">{['Access UK & Ireland tenders', 'Get real-time alerts', 'Manage your pipeline', 'Collaborate with your team'].map(t => <li key={t}><CheckCircle2 size={16} />{t}</li>)}</ul>
           </section>
-          <section className="d3-next" aria-label="Your next step"><span className="d3-next-icon">{configured ? <Target size={20} /> : <Settings2 size={20} />}</span><div><span className="db-eyebrow">Your next step</span><strong>{configured ? 'Review 14 tenders matched to your profile' : 'Set up your tender profile'}</strong><p>{configured ? 'Your profile is ready. Find the right opportunities to shortlist.' : 'Add CPV codes, keywords and regions to unlock your matching tenders.'}</p></div><Button size="sm" variant="outline" onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button></section>
 
           <section className="db-journey" aria-label="Your Tenderbase journey">
             <div className="db-gh"><div><h2>Your Tenderbase <span className="tb-accent">journey</span></h2><p>Pick a step and the dashboard highlights what you need for it.</p></div>
@@ -111,8 +117,8 @@ export function Dashboard3() {
               <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><Button type="submit">Add task</Button></form>
             </div>, 'db-tasks-card')}
           <aside className="db-card d3-tips" aria-label="Tips for success">
-            <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2></header>
-            <div className="d3-tips-body"><div><ul>{['Use Advanced Search to find the best-fit tenders.', 'Save your searches to get real-time alerts.', 'Organise opportunities with folders and teams.', 'Keep your pipeline up to date.'].map(t => <li key={t}><CheckCircle2 size={15} />{t}</li>)}</ul><Button variant="ghost" size="sm" onClick={() => setDrawer('guide')}>View full success guide<ArrowRight size={14} /></Button></div><img src={tipsArt.url} alt="Checklist and trophy" /></div>
+            <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2><div className="d3-tip-nav"><span>{tipIndex + 1}/{tips.length}</span><Button variant="ghost" size="icon" aria-label="Previous tip" onClick={() => setTipIndex(i => (i + tips.length - 1) % tips.length)}><ChevronLeft size={15} /></Button><Button variant="ghost" size="icon" aria-label="Next tip" onClick={() => setTipIndex(i => (i + 1) % tips.length)}><ChevronRight size={15} /></Button></div></header>
+            <div className="d3-tip-content"><strong>{tip.title}</strong><p>{tip.text}</p><Button variant="ghost" size="sm" onClick={() => tip.to === 'search' ? go('search') : setDrawer(tip.to)}>{tip.action}<ArrowRight size={14} /></Button></div>
           </aside>
           </div>
           <section className="d3-actions" aria-label="Quick actions"><header><Zap size={24} /><div><h2>Quick actions</h2><p>Get started with the most common tasks.</p></div></header><div className="d3-action-grid">

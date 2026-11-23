@@ -2025,3 +2025,6 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media(max-width:1150px){.d3-action-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.d3-welcome .d3-skyline{display:block;width:38%;height:110px;opacity:.45}}
 @media(max-width:850px){.d3-welcome{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.d3-welcome>div,.d3-welcome .d3-top-search{grid-column:1}.d3-welcome .d3-skyline{width:60%;height:80px}.d3-shell .db-top>.db-state{display:none}.d3-tip-list .tb-button{display:none}}
 .d3-shell .db-wrap>.d3-welcome{margin-bottom:0!important}
+.d3-shell .db-tmgmt{margin-left:auto;flex:none;min-height:0;padding:5px 10px;font-size:12px;font-weight:600;color:var(--primary);gap:5px}
+.d3-shell .db-tmgmt:hover{background:var(--accent)}
+.d3-shell .db-split .db-tasks ul{height:150px}

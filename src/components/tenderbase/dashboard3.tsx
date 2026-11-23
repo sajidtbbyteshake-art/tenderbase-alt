@@ -108,12 +108,10 @@ export function Dashboard3() {
 
           <div className="db-split">
           {panel('tasks',
-            <div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <Button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</Button>)}</div>,
+            <><div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <Button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</Button>)}</div><Button variant="ghost" size="sm" className="db-tmgmt" onClick={() => setDrawer('tasks')}>Go to task management<ArrowRight size={13} /></Button></>,
             <div className="db-tasks">
               <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
               <ul>{shown.map(taskRow)}</ul>
-              <Button className="db-viewall" onClick={() => setDrawer('tasks')}>View all tasks<ArrowRight size={13} /></Button>
-              <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><Button type="submit">Add task</Button></form>
             </div>, 'db-tasks-card')}
           <aside className="db-card d3-tips" aria-label="Tips for success">
             <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2></header>
@@ -129,8 +127,8 @@ export function Dashboard3() {
         </div>
       </div>
       {drawer && <div className="db-ov" onClick={() => setDrawer(null)}>
-        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : drawer === 'tasks' ? 'All tasks' : drawer === 'folder' ? 'Create folder' : drawer === 'team' ? 'Invite team' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
-          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : drawer === 'tasks' ? <>All <span className="tb-accent">tasks</span></> : drawer === 'folder' ? <>Create folder</> : drawer === 'team' ? <>Invite team</> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><Button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></Button></header>
+        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : drawer === 'tasks' ? 'Task management' : drawer === 'folder' ? 'Create folder' : drawer === 'team' ? 'Invite team' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
+          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : drawer === 'tasks' ? <>Task <span className="tb-accent">management</span></> : drawer === 'folder' ? <>Create folder</> : drawer === 'team' ? <>Invite team</> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><Button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></Button></header>
           {drawer === 'folder' || drawer === 'team' ? <form className="d3-mini-form" onSubmit={(e) => { e.preventDefault(); setDrawer(null); }}><label>{drawer === 'folder' ? 'Folder name' : 'Email address'}<input required type={drawer === 'team' ? 'email' : 'text'} placeholder={drawer === 'folder' ? 'e.g. Electrical frameworks' : 'colleague@company.com'} /></label><p className="db-muted">{drawer === 'folder' ? 'Preview a folder for organising your shortlisted tenders.' : 'Preview a team invitation for collaborating on your bids.'}</p><Button type="submit">{drawer === 'folder' ? 'Preview folder' : 'Preview invitation'}<ArrowRight size={14} /></Button></form> : drawer === 'tasks' ? <div className="db-tasks db-tasks-all">
             <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
             <ul>{tasks.map(taskRow)}</ul>

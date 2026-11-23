@@ -122,22 +122,7 @@ export function Dashboard() {
             ))}
           </div>
 
-          <div className="db-g2 db-ft">
-          {panel('features', null,
-            <ul className="mt-1 grid gap-1">{shortcuts.map((s) => (
-              <li key={s.title}><a href={s.href} className="group flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-muted">
-                <span><span className="mr-2 inline-block w-20 text-xs text-muted-foreground">{s.group}</span>{s.title}</span>
-                <ArrowRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
-              </a></li>))}</ul>)}
-            <aside className="db-card db-tips" aria-label="Tips for success">
-              <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
-              {(() => { const t = tips[tipPage % tips.length]!; return <div className="db-tip1"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>; })()}
-              <div className="db-tip-nav"><button aria-label="Previous tip" onClick={() => setTipPage((p) => (p - 1 + tips.length) % tips.length)}><ChevronLeft size={14} /></button>
-                <span>{tips.map((_, i) => <i key={i} className={i === tipPage ? 'on' : ''} />)}</span>
-                <button aria-label="Next tip" onClick={() => setTipPage((p) => (p + 1) % tips.length)}><ChevronRight size={14} /></button></div>
-            </aside>
-          </div>
-
+          <div className="db-split">
           {panel('tasks',
             <div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</button>)}</div>,
             <div className="db-tasks">
@@ -147,6 +132,21 @@ export function Dashboard() {
                   <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>))}</ul>
               <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><button type="submit">Add task</button></form>
             </div>, 'db-tasks-card')}
+          {panel('features', null,
+            <ul className="mt-1 grid gap-1">{shortcuts.map((s) => (
+              <li key={s.title}><a href={s.href} className="group flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-muted">
+                <span><span className="mr-2 inline-block w-20 text-xs text-muted-foreground">{s.group}</span>{s.title}</span>
+                <ArrowRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </a></li>))}</ul>)}
+          </div>
+            <aside className="db-card db-tips" aria-label="Tips for success">
+              <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
+              {(() => { const t = tips[tipPage % tips.length]!; return <div className="db-tip1"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>; })()}
+              <div className="db-tip-nav"><button aria-label="Previous tip" onClick={() => setTipPage((p) => (p - 1 + tips.length) % tips.length)}><ChevronLeft size={14} /></button>
+                <span>{tips.map((_, i) => <i key={i} className={i === tipPage ? 'on' : ''} />)}</span>
+                <button aria-label="Next tip" onClick={() => setTipPage((p) => (p + 1) % tips.length)}><ChevronRight size={14} /></button></div>
+            </aside>
+
 
           <section className="db-card db-integ" aria-label="Integrations">
             <div><span className="db-eyebrow">Integrations</span><h2>Connect Tenderbase to the <span className="tb-accent">tools you use</span></h2><p>Send shortlisted tenders to your CRM, push tasks to project boards and get alerts where your team already talks.</p><a className="db-int-api" href="/api-integration">Explore the API<ArrowRight size={13} /></a></div>

@@ -1896,3 +1896,9 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d2-pri-low { background: var(--muted); color: var(--muted-foreground); }
 .d2-overdue { color: oklch(52% .18 25); }
 .d2-tip { background: oklch(98% .025 90); border-color: oklch(90% .06 90); color: oklch(38% .07 70); }
+.db-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.db-split>.db-card{margin:0}
+@media (max-width:900px){.db-split{grid-template-columns:1fr}}
+.db-split .db-tasks ul{grid-template-columns:1fr!important}
+.db-split .db-tasks li{border-right:0!important}
+.db-split .db-card ul.grid{padding:4px 10px 10px}

@@ -1881,3 +1881,18 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media(max-width:1100px){.db-integ{padding-bottom:18px!important}.db-support-tile{aspect-ratio:auto;flex-direction:row;padding:12px;justify-content:flex-start}.db-support-tile small{margin-left:auto}}
 .db-integ{padding:18px 20px!important}
 @media(min-width:1101px){.db-int-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* Dashboard 2 */
+.d2-tone-teal { color: var(--primary); }
+.d2-tone-blue { color: oklch(52% .14 250); }
+.d2-tone-violet { color: oklch(50% .16 295); }
+.d2-badge-0 { background: oklch(96% .05 90); color: oklch(62% .15 80); }
+.d2-badge-1 { background: var(--accent); color: var(--primary); }
+.d2-badge-2 { background: oklch(95% .03 250); color: oklch(52% .14 250); }
+.d2-badge-3 { background: oklch(95% .03 25); color: oklch(55% .18 25); }
+.d2-star { fill: none; stroke: oklch(75% .16 85); }
+.d2-pri-high { background: oklch(95% .03 25); color: oklch(50% .17 25); }
+.d2-pri-medium { background: oklch(96% .05 85); color: oklch(50% .12 70); }
+.d2-pri-low { background: var(--muted); color: var(--muted-foreground); }
+.d2-overdue { color: oklch(52% .18 25); }
+.d2-tip { background: oklch(98% .025 90); border-color: oklch(90% .06 90); color: oklch(38% .07 70); }

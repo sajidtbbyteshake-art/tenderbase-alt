@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Zap, Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
+import { shortcuts } from './dashboard2-data';
 import { tasks, setup, journey, stepOrder, profile, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
@@ -21,7 +22,6 @@ export function Dashboard3() {
   const [guideTab, setGuideTab] = useState(0);
   const [taskTab, setTaskTab] = useState('All');
   const [configured, setConfigured] = useState(false);
-  const [tipIndex, setTipIndex] = useState(0);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
   const searchRef = useRef<HTMLInputElement>(null);
@@ -36,12 +36,11 @@ export function Dashboard3() {
   const pct = Math.round((done.length / setup.length) * 100);
   const shown = tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab));
   const tips = [
-    { title: 'Find your best-fit tenders', text: 'Narrow your search by sector, location and contract value.', action: 'Advanced search', to: 'search' },
-    { title: 'Stay ahead of new opportunities', text: 'Save your searches and get alerts for relevant tenders.', action: 'Set up alerts', to: 'profile' },
-    { title: 'Keep your shortlist organised', text: 'Group opportunities into folders for your next bid.', action: 'Create folder', to: 'folder' },
-    { title: 'Keep your bids moving', text: 'Review upcoming deadlines and clear overdue tasks.', action: 'Review tasks', to: 'tasks' },
+    { title: 'Find your best-fit tenders', text: 'Use Advanced Search to find best-fit tenders.', action: 'Advanced search', to: 'search' },
+    { title: 'Stay ahead of new opportunities', text: 'Save searches to get real-time alerts.', action: 'Set up alerts', to: 'profile' },
+    { title: 'Keep your shortlist organised', text: 'Organise opportunities with folders and teams.', action: 'Create folder', to: 'folder' },
+    { title: 'Keep your bids moving', text: 'Keep your pipeline and tasks up to date.', action: 'Review tasks', to: 'tasks' },
   ] as const;
-  const tip = tips[tipIndex] ?? tips[0];
   const taskRow = (t: (typeof tasks)[number]) => (
     <li key={t.title}><label className="db-tk"><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.tender}</small></div>
       <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>
@@ -71,7 +70,7 @@ export function Dashboard3() {
 
         <div className="db-wrap">
           <header className="d3-welcome">
-            <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p><div className="db-state d3-profile-state" role="group" aria-label="Preview profile state"><Button className={!configured ? 'on' : ''} onClick={() => setConfigured(false)}>New user</Button><Button className={configured ? 'on' : ''} onClick={() => setConfigured(true)}>Profile set up</Button></div></div>
+            <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p></div>
             <form className="db-search d3-top-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Sparkles size={16} /><input ref={searchRef} placeholder="Describe the tenders you’re looking for…" aria-label="AI search" /><Button type="submit" size="sm" aria-label="AI Search"><ArrowRight size={16} /></Button></form>
             <img src={skylineArt.url} alt="" className="d3-skyline" />
           </header>
@@ -117,16 +116,15 @@ export function Dashboard3() {
               <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><Button type="submit">Add task</Button></form>
             </div>, 'db-tasks-card')}
           <aside className="db-card d3-tips" aria-label="Tips for success">
-            <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2><div className="d3-tip-nav"><span>{tipIndex + 1}/{tips.length}</span><Button variant="ghost" size="icon" aria-label="Previous tip" onClick={() => setTipIndex(i => (i + tips.length - 1) % tips.length)}><ChevronLeft size={15} /></Button><Button variant="ghost" size="icon" aria-label="Next tip" onClick={() => setTipIndex(i => (i + 1) % tips.length)}><ChevronRight size={15} /></Button></div></header>
-            <div className="d3-tip-content"><strong>{tip.title}</strong><p>{tip.text}</p><Button variant="ghost" size="sm" onClick={() => tip.to === 'search' ? go('search') : setDrawer(tip.to)}>{tip.action}<ArrowRight size={14} /></Button></div>
+            <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2></header>
+            <ul className="d3-tip-list">{tips.map((t) => <li key={t.title}><CheckCircle2 size={15} /><span>{t.text}</span><Button variant="ghost" size="sm" onClick={() => t.to === 'search' ? go('search') : setDrawer(t.to)}>{t.action}<ArrowRight size={12} /></Button></li>)}</ul>
           </aside>
           </div>
           <section className="d3-actions" aria-label="Quick actions"><header><Zap size={24} /><div><h2>Quick actions</h2><p>Get started with the most common tasks.</p></div></header><div className="d3-action-grid">
-            <Button asChild variant="ghost" className="d3-action a-search"><Link to="/search-tenders"><Search size={26} /><span>Search<br />Tenders</span></Link></Button>
-            <Button variant="ghost" className="d3-action a-alerts" onClick={() => setDrawer('profile')}><Bell size={26} /><span>Set Up<br />Alerts</span></Button>
-            <Button variant="ghost" className="d3-action a-folder" onClick={() => setDrawer('folder')}><FolderOpen size={26} /><span>Create<br />Folder</span></Button>
-            <Button asChild variant="ghost" className="d3-action a-pipeline"><a href="/services/tender-management/track-pin-pipeline"><GitBranch size={26} /><span>Open<br />Pipeline</span></a></Button>
-            <Button variant="ghost" className="d3-action a-team" onClick={() => setDrawer('team')}><Users size={26} /><span>Invite<br />Team</span></Button>
+            {shortcuts.map((sc) => { const I = ({ 'Advanced search': Search, 'Saved searches & alerts': Bell, 'Buyer intelligence': Building2, 'Competitor tracker': Radar, 'PIN & pipeline tracking': GitBranch, 'Bid writing support': Award } as Record<string, typeof Search>)[sc.title] ?? Search;
+              return <Button key={sc.title} asChild variant="ghost" className={`d3-action${sc.group === 'Manage' ? ' a-pipeline' : ''}`}><a href={sc.href}><I size={24} /><span>{sc.title}</span></a></Button>; })}
+            <Button variant="ghost" className="d3-action" onClick={() => setDrawer('folder')}><FolderOpen size={24} /><span>Create folder</span></Button>
+            <Button variant="ghost" className="d3-action" onClick={() => setDrawer('team')}><Users size={24} /><span>Invite team</span></Button>
           </div></section>
         </div>
       </div>

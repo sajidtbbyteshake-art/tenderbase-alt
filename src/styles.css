@@ -2008,3 +2008,20 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-tip-content .tb-button{padding:0;min-height:28px;color:var(--primary);font-size:12px}
 @media(max-width:1150px){.d3-welcome{grid-template-columns:minmax(220px,1fr) minmax(280px,1.4fr)}.d3-welcome .d3-skyline{display:none}.d3-shell .db-split{grid-template-columns:minmax(0,1fr) minmax(260px,.65fr)}.d3-shell .db-tasks-card .db-ch{flex-wrap:wrap}}
 @media(max-width:850px){.d3-shell .db-split{grid-template-columns:minmax(0,1fr)}.d3-tip-content{min-height:0}.d3-welcome{grid-template-columns:minmax(0,1fr);gap:16px;min-height:0;padding-top:0}.d3-welcome .d3-top-search{max-width:none}.d3-hero-next{margin-top:14px;padding-top:14px}}
+/* d3 v3 */
+.d3-shell .db-top>.db-state{display:flex}
+.d3-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr);align-items:center;min-height:150px;position:relative;margin-bottom:0!important;overflow:visible}
+.d3-welcome>div{grid-column:1}
+.d3-welcome .d3-top-search{grid-column:2;justify-self:stretch;max-width:none;position:relative;z-index:2}
+.d3-welcome .d3-skyline{position:absolute;right:16px;bottom:-1px;width:44%;height:150px;object-fit:contain;object-position:right bottom;opacity:.7;z-index:0;pointer-events:none;display:block}
+.d3-welcome+.d3-intro{position:relative;z-index:1;margin-top:0}
+.d3-tip-list{list-style:none;margin:0;padding:12px 16px;display:grid;gap:8px;background:var(--secondary)}
+.d3-tip-list li{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.35}
+.d3-tip-list li>svg{flex:none;color:var(--primary)}
+.d3-tip-list li>span{flex:1;min-width:0}
+.d3-tip-list .tb-button{flex:none;padding:0;min-height:22px;font-size:11px;color:var(--primary)}
+.d3-action-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+.d3-action-grid .d3-action{height:96px;white-space:normal;padding:8px 6px}
+@media(max-width:1150px){.d3-action-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.d3-welcome .d3-skyline{display:block;width:38%;height:110px;opacity:.45}}
+@media(max-width:850px){.d3-welcome{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.d3-welcome>div,.d3-welcome .d3-top-search{grid-column:1}.d3-welcome .d3-skyline{width:60%;height:80px}.d3-shell .db-top>.db-state{display:none}.d3-tip-list .tb-button{display:none}}
+.d3-shell .db-wrap>.d3-welcome{margin-bottom:0!important}

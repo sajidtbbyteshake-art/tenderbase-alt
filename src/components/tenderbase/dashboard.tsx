@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
-import { pipeline, tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
+import { tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 import hubspot from '@/assets/int-hubspot.png.asset.json';
 import salesforce from '@/assets/int-salesforce.png.asset.json';
@@ -45,7 +45,6 @@ export function Dashboard() {
   };
   const goStep = (to: PanelKey | 'search' | 'profile' | 'matches') => { if (to === 'profile') setDrawer('profile'); else if (to === 'matches') window.location.href = '/search-tenders'; else go(to); };
   const pct = Math.round((done.length / setup.length) * 100);
-  const pipeMax = Math.max(...pipeline.map((p) => p.n));
 
   const panel = (k: PanelKey, extra: React.ReactNode, body: React.ReactNode, cls = '') => (
     <section ref={(el) => { refs.current[k] = el; }} className={`db-card${focus(k)} ${cls}`} aria-label={panelTitles[k]}>
@@ -115,7 +114,7 @@ export function Dashboard() {
             {[
               { n: '12', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
               { n: configured ? '34' : '—', l: 'New matches this week', I: Target, tone: 'blue', to: 'tasks' as PanelKey },
-              { n: '4', l: 'Early pipeline (PINs)', I: GitBranch, tone: 'amber', to: 'pipeline' as PanelKey },
+              { n: '4', l: 'Early pipeline (PINs)', I: GitBranch, tone: 'amber', to: 'tasks' as PanelKey },
               { n: '2', l: 'Overdue tasks', I: Clock, tone: 'red', to: 'tasks' as PanelKey },
             ].map(({ n, l, I, tone, to }) => (
               <button key={l} className={`db-st t-${tone}`} onClick={() => go(to)}><span className="ic"><I size={17} /></span><span><strong>{n}</strong><small>{l}</small></span></button>
@@ -128,10 +127,10 @@ export function Dashboard() {
               <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
-              <div className="db-tip-vp"><ul style={{ transform: `translateX(-${tipPage * 100}%)` }}>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, pg) => <li key={pg} className="db-tip-slide">{tips.slice(pg * 3, pg * 3 + 3).map((t) => <div key={t.title} className="db-tip"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>)}</li>)}</ul></div>
-              <div className="db-tip-nav"><button aria-label="Previous tips" disabled={tipPage === 0} onClick={() => setTipPage((p) => p - 1)}><ChevronLeft size={15} /></button>
-                <span>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, i) => <i key={i} className={i === tipPage ? 'on' : ''} />)}</span>
-                <button aria-label="Next tips" disabled={tipPage >= Math.ceil(tips.length / 3) - 1} onClick={() => setTipPage((p) => p + 1)}><ChevronRight size={15} /></button></div>
+              {(() => { const t = tips[tipPage % tips.length]!; return <div className="db-tip1"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>; })()}
+              <div className="db-tip-nav"><button aria-label="Previous tip" onClick={() => setTipPage((p) => (p - 1 + tips.length) % tips.length)}><ChevronLeft size={14} /></button>
+                <span>{tips.map((_, i) => <i key={i} className={i === tipPage ? 'on' : ''} />)}</span>
+                <button aria-label="Next tip" onClick={() => setTipPage((p) => (p + 1) % tips.length)}><ChevronRight size={14} /></button></div>
             </aside>
           </div>
 
@@ -145,18 +144,12 @@ export function Dashboard() {
               <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><button type="submit">Add task</button></form>
             </div>, 'db-tasks-card')}
 
-          <div className="db-pipe-row">
-            {panel('pipeline', null,
-              <div className="db-pipe">{pipeline.map((p, i) => (
-                <div key={p.stage} className={`s${i}`}><strong>{p.n}</strong><span>{p.stage}</span><i style={{ width: `${(p.n / pipeMax) * 100}%` }} /></div>
-              ))}</div>)}
-          </div>
-
           <section className="db-card db-integ" aria-label="Integrations">
             <div><span className="db-eyebrow">Integrations</span><h2>Connect Tenderbase to the <span className="tb-accent">tools you use</span></h2><p>Send shortlisted tenders to your CRM, push tasks to project boards and get alerts where your team already talks.</p><a className="db-int-api" href="/api-integration">Explore the API<ArrowRight size={13} /></a></div>
             <div className="db-int-grid">{integrations.map((x) => { const on = connected.includes(x.name); return (
-              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={24} height={24} loading="lazy" /><span><b>{x.name}</b></span>
+              <div key={x.name} className="db-int"><img src={x.logo} alt="" width={24} height={24} loading="lazy" /><b className="db-int-n">{x.name}</b>
                 <button className={on ? 'on' : ''} onClick={() => setConnected((c) => on ? c.filter((y) => y !== x.name) : [...c, x.name])}>{on ? <><Check size={12} />Connected</> : 'Connect'}</button></div>); })}</div>
+            <a className="db-support-tile" href="mailto:support@tenderbase.co.uk" aria-label="Contact Tenderbase support"><span className="ic"><LifeBuoy size={18} /></span><b>Support</b><small>We reply fast</small></a>
           </section>
         </div>
       </div>
@@ -177,7 +170,6 @@ export function Dashboard() {
           </div>}
         </div>
       </div>}
-      <a className="db-support" href="mailto:support@tenderbase.co.uk" aria-label="Contact Tenderbase support"><LifeBuoy size={15} />Tenderbase Support</a>
     </div>
   );
 }

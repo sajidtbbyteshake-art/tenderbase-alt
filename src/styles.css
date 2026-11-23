@@ -1861,3 +1861,23 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .db-lmerge:hover strong{color:var(--primary)}
 @media (max-width:1100px){.db-launch.is-new{grid-template-columns:1fr}}
 @media (max-width:700px){.db-launch.is-new .db-lmain{flex-wrap:wrap}.db-lmerge{border-left:0;border-top:1px solid var(--border);padding:12px 0 0;margin:0;width:100%}}
+/* dashboard: subtle tips, integrations + support tile */
+.db-tips .db-ch{padding-bottom:6px}
+.db-tip1{margin:4px 14px 0;padding:10px 12px;border-left:3px solid var(--db-amber);background:color-mix(in oklab,var(--db-amber) 5%,var(--card));border-radius:0 10px 10px 0}
+.db-tip1 strong{display:block;font-size:13px;margin:5px 0 2px}.db-tip1 p{margin:0;font-size:12px;line-height:1.5;color:var(--muted-foreground)}
+.db-tips .db-tip-nav{border-top:0;padding:8px 14px 12px}
+.db-tips .db-tip-nav button{width:24px;height:24px}
+.db-tips .db-tip-nav i{width:6px;height:6px}.db-tips .db-tip-nav i.on{width:14px}
+.db-integ{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 112px!important;gap:18px}
+.db-int-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+.db-int{display:grid!important;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 9px;align-items:center;padding:10px 12px!important;background:var(--card)}
+.db-int img{grid-row:1}.db-int-n{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-int button{grid-column:1/-1;justify-content:center;width:100%}
+.db-int button:not(.on):hover{border-color:var(--primary);color:var(--primary)}
+.db-support-tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;background:color-mix(in oklab,var(--primary) 8%,var(--card));border:1px solid color-mix(in oklab,var(--primary) 30%,var(--border));color:var(--primary);text-decoration:none;text-align:center;transition:transform .2s,background .2s}
+.db-support-tile:hover{transform:translateY(-2px);background:color-mix(in oklab,var(--primary) 14%,var(--card))}
+.db-support-tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:var(--primary-foreground)}
+.db-support-tile b{font-size:13px}.db-support-tile small{font-size:11px;color:var(--muted-foreground)}
+@media(max-width:1100px){.db-integ{padding-bottom:18px!important}.db-support-tile{aspect-ratio:auto;flex-direction:row;padding:12px;justify-content:flex-start}.db-support-tile small{margin-left:auto}}
+.db-integ{padding:18px 20px!important}
+@media(min-width:1101px){.db-int-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiIntegrationRouteImport } from './routes/api-integration'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as Dashboard2RouteImport } from './routes/dashboard2'
+import { Route as Dashboard3RouteImport } from './routes/dashboard3'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
 import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
@@ -57,6 +58,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const Dashboard2Route = Dashboard2RouteImport.update({
   id: '/dashboard2',
   path: '/dashboard2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Dashboard3Route = Dashboard3RouteImport.update({
+  id: '/dashboard3',
+  path: '/dashboard3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchTendersRoute = SearchTendersRouteImport.update({
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/api-integration': typeof ApiIntegrationRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
+  '/dashboard3': typeof Dashboard3Route
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -237,6 +244,7 @@ export interface FileRoutesByTo {
   '/api-integration': typeof ApiIntegrationRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
+  '/dashboard3': typeof Dashboard3Route
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -269,6 +277,7 @@ export interface FileRoutesById {
   '/api-integration': typeof ApiIntegrationRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
+  '/dashboard3': typeof Dashboard3Route
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -302,6 +311,7 @@ export interface FileRouteTypes {
     | '/api-integration'
     | '/dashboard'
     | '/dashboard2'
+    | '/dashboard3'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/api-integration'
     | '/dashboard'
     | '/dashboard2'
+    | '/dashboard3'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/api-integration'
     | '/dashboard'
     | '/dashboard2'
+    | '/dashboard3'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -396,6 +408,7 @@ export interface RootRouteChildren {
   ApiIntegrationRoute: typeof ApiIntegrationRoute
   DashboardRoute: typeof DashboardRoute
   Dashboard2Route: typeof Dashboard2Route
+  Dashboard3Route: typeof Dashboard3Route
   SearchTendersRoute: typeof SearchTendersRoute
   BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard2'
       fullPath: '/dashboard2'
       preLoaderRoute: typeof Dashboard2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard3': {
+      id: '/dashboard3'
+      path: '/dashboard3'
+      fullPath: '/dashboard3'
+      preLoaderRoute: typeof Dashboard3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search-tenders': {
@@ -636,6 +656,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiIntegrationRoute: ApiIntegrationRoute,
   DashboardRoute: DashboardRoute,
   Dashboard2Route: Dashboard2Route,
+  Dashboard3Route: Dashboard3Route,
   SearchTendersRoute: SearchTendersRoute,
   BuyerTrackerRoute: BuyerTrackerRoute,
   BuyersHampshireAndIsleOfWightConstabularyRoute:

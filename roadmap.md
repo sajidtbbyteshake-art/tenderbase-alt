@@ -37,3 +37,8 @@
 - [x] Replace added content on the three search directories with supplied FAQs after the final CTA; verify accordion and mobile layouts.
 - [x] Match the three directory FAQ sections to the supplied numbered accordion and meeting-card design; verify desktop and mobile.
 - [x] Move Search Tenders ahead of Platform in the top nav; drop the Solutions "By business goal" group and its lone "By customer type" label; verify desktop and mobile menus.
+
+## Dashboard 3
+- [x] Create a separate reference-inspired dashboard without changing Dashboard or Dashboard 2.
+- [x] Preserve journey and statistics; replace shortcuts beside tasks with illustrated tips, remove integrations and add quick actions below.
+- [x] Verify desktop, mobile and key interactions.

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight } from 'lucide-react';
-import { intel, pipeline, tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
+import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
+import { pipeline, tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 import hubspot from '@/assets/int-hubspot.png.asset.json';
 import salesforce from '@/assets/int-salesforce.png.asset.json';
@@ -21,13 +21,18 @@ const panelTitles: Record<PanelKey, string> = { features: 'Explore key features'
 
 const featIcons: Record<string, typeof Search> = { search: Search, buyer: Building2, supplier: Radar, people: UserSearch, alerts: BellRing, pipeline: LineChart };
 
+function Lock({ tip, onClick, children }: { tip: string; onClick: () => void; children: React.ReactNode }) {
+  return <button type="button" className="db-lock" data-tip={tip} aria-label={`${children} — ${tip}`} onClick={(e) => { e.stopPropagation(); onClick(); }}><LockIcon size={12} />{children}</button>;
+}
+
 export function Dashboard() {
   const [step, setStep] = useState<StepKey | null>(null);
   const [drawer, setDrawer] = useState<null | 'profile' | 'guide'>(null);
   const [guideTab, setGuideTab] = useState(0);
   const [connected, setConnected] = useState<string[]>([]);
   const [tipPage, setTipPage] = useState(0);
-  const [intelTab, setIntelTab] = useState('All');
+  const [taskTab, setTaskTab] = useState('All');
+  const [configured, setConfigured] = useState(false);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
   const searchRef = useRef<HTMLInputElement>(null);
@@ -59,6 +64,7 @@ export function Dashboard() {
         <nav className="db-top">
           {['Dashboard', 'Manage tender', 'Pipeline', 'Buyer', 'My Competitors', 'Team', 'Integration', 'Manage bid'].map((n, i) => <a key={n} className={i === 0 ? 'on' : ''}>{n}</a>)}
           <span className="db-sp" />
+          <div className="db-state" role="group" aria-label="Preview profile state"><button className={!configured ? 'on' : ''} onClick={() => setConfigured(false)}>New user</button><button className={configured ? 'on' : ''} onClick={() => setConfigured(true)}>Profile set up</button></div>
           <button className="db-bell" aria-label="Notifications"><Bell size={17} /><i /></button>
           <span className="db-av">TF</span>
         </nav>
@@ -67,7 +73,7 @@ export function Dashboard() {
           <div className="db-hello">
             <div>
               <h1>Good afternoon, <span className="tb-accent">TF</span></h1>
-              <p>Friday 20 November · <b>14 new tenders</b> match your profile today</p>
+              <p>Friday 20 November · {configured ? <><b>14 new tenders</b> match your profile today</> : <Lock tip="Set up your tender profile to see your matches" onClick={() => setDrawer('profile')}>Your matches appear once your profile is set up</Lock>}</p>
             </div>
             <form className="db-search" onSubmit={(e) => e.preventDefault()}>
               <Search size={16} />
@@ -78,13 +84,16 @@ export function Dashboard() {
 
           <section className="db-launch" aria-label="Get started">
             <div className="db-lcard db-lmain">
-              <span className="ic"><Target size={18} /></span>
-              <div><span className="db-eyebrow">Your next step</span><strong>2 strong matches need a bid / no-bid decision this week</strong><p>Electrical Works Framework (14 days left) and Pool Bunker Construction (21 days left).</p>
-                <div className="db-lbtns"><a className="pri" href="/search-tenders">Review matches<ArrowRight size={14} /></a><button onClick={() => go('search')}><Search size={14} />Search tenders</button></div></div>
+              <span className="ic">{configured ? <Target size={18} /> : <Settings2 size={18} />}</span>
+              {configured
+                ? <div><span className="db-eyebrow">Your next step</span><strong>Review 14 tenders matched to your profile</strong><p>New notices match your CPV codes, keywords and regions. Shortlist the right ones to start your bid / no-bid review.</p>
+                  <div className="db-lbtns"><a className="pri" href="/search-tenders">Review matches<ArrowRight size={14} /></a><button onClick={() => setDrawer('profile')}><BellRing size={14} />Set up alerts</button></div></div>
+                : <div><span className="db-eyebrow">Your next step</span><strong>Set up your tender profile</strong><p>Add your CPV codes, keywords and regions so Tenderbase can find and score the tenders that fit your business.</p>
+                  <div className="db-lbtns"><button className="pri" onClick={() => setDrawer('profile')}>Set up profile<ArrowRight size={14} /></button><button onClick={() => go('search')}><Search size={14} />Search tenders</button></div></div>}
             </div>
             <button className="db-lcard db-lprof" onClick={() => setDrawer('profile')}>
-              <span className="db-ring" style={{ ['--p' as string]: `${pct}%` }}><b>{pct}%</b></span>
-              <span><span className="db-eyebrow">Tender profile</span><strong>Tune your profile</strong><small>{profile.cpv.length} CPV codes · {profile.keywords.length} keywords · {profile.regions.length} regions</small><em>Adjust settings<ArrowRight size={13} /></em></span>
+              <span className="db-ring" style={{ ['--p' as string]: `${configured ? 100 : 25}%` }}><b>{configured ? 100 : 25}%</b></span>
+              <span><span className="db-eyebrow">Tender profile</span><strong>{configured ? 'Tune your profile' : 'Finish your profile'}</strong><small>{configured ? `${profile.cpv.length} CPV codes · ${profile.keywords.length} keywords · ${profile.regions.length} regions` : 'No CPV codes, keywords or regions yet'}</small><em>Adjust settings<ArrowRight size={13} /></em></span>
             </button>
             <button className="db-lcard db-ltour" onClick={() => setDrawer('guide')}>
               <span className="ic"><BookOpen size={18} /></span>
@@ -95,13 +104,12 @@ export function Dashboard() {
           <section className="db-journey" aria-label="Your Tenderbase journey">
             <div className="db-gh"><div><h2>Your Tenderbase <span className="tb-accent">journey</span></h2><p>Pick a step and the dashboard highlights what you need for it.</p></div>
               {step && <button className="db-reset" onClick={() => setStep(null)}><X size={14} />Show everything</button>}</div>
-            <ol className="db-tl">
-              <span aria-hidden className="db-tl-rail"><i style={{ width: `${(stepOrder.indexOf(step ?? 'discover') / 4) * 100}%` }} /></span>
-              {stepOrder.map((k) => { const j = journey[k]; const I = stepIcons[k]; const idx = stepOrder.indexOf(step ?? 'discover'); const st = step === k ? 'on' : j.n - 1 < idx ? 'past' : '';
-                return <li key={k} className={st}>
-                  <button className="db-node" onClick={() => setStep(k)} aria-pressed={step === k} aria-label={j.title}>{st === 'past' ? <Check size={14} /> : j.n}</button>
-                  <div className={`db-tlc s-${k}`} onClick={() => setStep(k)}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
-                    <button onClick={(e) => { e.stopPropagation(); setStep(k); goStep(j.to); }}>{j.cta}<ArrowRight size={12} /></button></div>
+            <ol className="db-tl db-tl4">
+              {stepOrder.map((k) => { const j = journey[k]; const I = stepIcons[k]; const locked = k === 'qualify' && !configured;
+                return <li key={k} className={step === k ? 'on' : ''}>
+                  <div className={`db-tlc s-${k}`} onClick={() => setStep(k)} aria-pressed={step === k} role="button" tabIndex={0}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
+                    {locked ? <Lock tip="Set up your tender profile to see matching tenders" onClick={() => setDrawer('profile')}>{j.cta}</Lock>
+                      : <button onClick={(e) => { e.stopPropagation(); setStep(k); goStep(j.to); }}>{j.cta}<ArrowRight size={12} /></button>}</div>
                 </li>; })}
             </ol>
           </section>
@@ -109,9 +117,9 @@ export function Dashboard() {
           <div className="db-stats">
             {[
               { n: '12', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
-              { n: '6', l: 'Buyers you follow', I: Building2, tone: 'blue', to: 'intel' as PanelKey },
-              { n: '9', l: 'In your pipeline', I: ListChecks, tone: 'amber', to: 'pipeline' as PanelKey },
-              { n: '5', l: 'Competitor awards this week', I: Award, tone: 'blue', to: 'intel' as PanelKey },
+              { n: '4', l: 'Tasks due this week', I: ListChecks, tone: 'blue', to: 'tasks' as PanelKey },
+              { n: '9', l: 'In your pipeline', I: GitBranch, tone: 'amber', to: 'pipeline' as PanelKey },
+              { n: '2', l: 'Overdue tasks', I: Clock, tone: 'red', to: 'tasks' as PanelKey },
             ].map(({ n, l, I, tone, to }) => (
               <button key={l} className={`db-st t-${tone}`} onClick={() => go(to)}><span className="ic"><I size={17} /></span><span><strong>{n}</strong><small>{l}</small></span></button>
             ))}
@@ -119,12 +127,8 @@ export function Dashboard() {
 
           <div className="db-g2 db-ft">
           {panel('features', null,
-            <><div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
-              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>
-            <div className="db-spot"><div className="db-spot-h"><span className="db-eyebrow"><Sparkles size={12} /> Spotlight opportunity</span><span className="tm-match db-spot-m" data-m="Excellent">Excellent match</span></div>
-              <strong>Electrical Maintenance Framework 2027–2031</strong><small>Hampshire County Council · Example notice</small>
-              <div className="db-spot-f"><span><b>£2.4m</b>Est. value</span><span><b>14 days</b>To deadline</span><span><b>Framework</b>Notice type</span></div>
-              <div className="db-lbtns"><a className="pri" href="/tenders/hounslow-homecare-services">View tender<ArrowRight size={14} /></a><button><Star size={14} className="db-star" />Shortlist</button></div></div></>)}
+            <div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
+              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
               <div className="db-tip-vp"><ul style={{ transform: `translateX(-${tipPage * 100}%)` }}>{Array.from({ length: Math.ceil(tips.length / 3) }, (_, pg) => <li key={pg} className="db-tip-slide">{tips.slice(pg * 3, pg * 3 + 3).map((t) => <div key={t.title} className="db-tip"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>)}</li>)}</ul></div>
@@ -134,18 +138,15 @@ export function Dashboard() {
             </aside>
           </div>
 
-          <div className="db-g2 db-it">
-          {panel('intel',
-            <div className="db-tabs">{['All', 'Buyers', 'Suppliers', 'Decision makers', 'PINs'].map((t) => <button key={t} className={intelTab === t ? 'on' : ''} onClick={() => setIntelTab(t)}>{t}</button>)}</div>,
-            <div>{intel.filter((i) => intelTab === 'All' || i.kind === intelTab).map((i) => (
-              <div className="db-row top" key={i.title}><span className="db-fi">{i.kind === 'Suppliers' ? <Award size={15} /> : i.kind === 'Buyers' ? <Building2 size={15} /> : i.kind === 'PINs' ? <Clock size={15} /> : <Users size={15} />}</span>
-                <div className="db-ti"><strong>{i.title}</strong><small>{i.sub}</small></div><span className="db-tag">{i.when}</span></div>
-            ))}<div className="db-intel-links">{[['Buyer tracker', '/buyer/tracker'], ['Supplier tracker', '/supplier/tracker'], ['Decision makers', '/services/market-insights/decision-makers-service']].map(([l, h]) => <a key={h} href={h}>{l}<ArrowRight size={12} /></a>)}</div></div>)}
-            {panel('tasks', null,
-              <div>{tasks.map((t) => (
-                <label className="db-tk" key={t.title}><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.pri} priority</small></div><span className={t.due === 'Overdue' ? 'u' : ''}>{t.due}</span></label>
-              ))}</div>)}
-          </div>
+          {panel('tasks',
+            <div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</button>)}</div>,
+            <div className="db-tasks">
+              <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
+              <ul>{tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab)).map((t) => (
+                <li key={t.title}><label className="db-tk"><input type="checkbox" /><div className="db-ti"><strong>{t.title}</strong><small>{t.tender}</small></div>
+                  <span className={`db-pri-tag p-${t.pri.toLowerCase()}`}>{t.pri}</span><span className={`db-due${t.due === 'Overdue' ? ' u' : ''}`}>{t.due}</span></label></li>))}</ul>
+              <form className="db-tadd" onSubmit={(e) => e.preventDefault()}><Plus size={15} /><input placeholder="Add a task for a tender…" aria-label="New task" /><button type="submit">Add task</button></form>
+            </div>, 'db-tasks-card')}
 
           <div className="db-pipe-row">
             {panel('pipeline', null,

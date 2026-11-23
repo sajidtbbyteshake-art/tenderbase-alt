@@ -1825,3 +1825,32 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .db-spot>strong{display:block;font-size:15px}.db-spot>small{color:var(--muted-foreground);font-size:12px}
 .db-spot-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.db-spot-f span{display:flex;flex-direction:column;font-size:11px;color:var(--muted-foreground);padding:8px 10px;border-radius:10px;background:var(--muted)}.db-spot-f b{font-size:13.5px;color:var(--foreground)}
 .db-star{color:var(--db-amber)}
+
+/* dashboard r5: profile state, 4 journey cards, tasks workspace */
+.db-state{display:inline-flex;border:1px solid var(--border);border-radius:20px;padding:2px;margin-right:8px;background:var(--muted)}
+.db-state button{border:0;background:none;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--muted-foreground);cursor:pointer}
+.db-state button.on{background:var(--card);color:var(--foreground);box-shadow:0 1px 3px color-mix(in oklab,var(--foreground) 12%,transparent)}
+.db-tl4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+.db-tl4 li{display:block!important}
+.db-tl4 .db-tlc{height:100%;padding:16px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column}
+.db-tl4 .db-tlc p{flex:1}
+.db-lock{position:relative;display:inline-flex;gap:5px;align-items:center;border:1px dashed color-mix(in oklab,var(--db-amber) 60%,var(--border));background:color-mix(in oklab,var(--db-amber) 8%,var(--card));color:var(--foreground);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;align-self:flex-start}
+.db-lock svg{color:var(--db-amber)}
+.db-lock::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);width:max-content;max-width:220px;white-space:normal;text-align:center;background:var(--foreground);color:var(--background);font-size:11.5px;font-weight:500;line-height:1.4;padding:7px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.15s;z-index:20}
+.db-lock:hover::after,.db-lock:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.db-tasks-card{margin-bottom:14px}
+.db-tasks-card .db-ch{flex-wrap:wrap;gap:10px}
+.db-tsum{display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--border)}
+.db-tsum span{font-size:12px;color:var(--muted-foreground);background:var(--muted);border-radius:20px;padding:4px 11px}.db-tsum b{color:var(--foreground);margin-right:3px}
+.db-tsum span.u b{color:var(--db-red)}
+.db-tasks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.db-tasks li{border-bottom:1px solid var(--border)}.db-tasks li:nth-child(odd){border-right:1px solid var(--border)}
+.db-tasks .db-tk{border:0;padding:13px 18px}.db-tasks .db-ti{flex:1;min-width:0}.db-tasks .db-ti small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-pri-tag{font-size:10.5px!important;font-weight:700;border-radius:20px;padding:2px 8px;--c:var(--muted-foreground);color:var(--c)!important;background:color-mix(in oklab,var(--c) 12%,transparent)}
+.db-pri-tag.p-high{--c:var(--db-red)}.db-pri-tag.p-medium{--c:var(--db-amber)}.db-pri-tag.p-low{--c:var(--db-blue)}
+.db-due{min-width:64px;text-align:right}
+.db-tadd{display:flex;align-items:center;gap:8px;padding:12px 18px;color:var(--muted-foreground)}
+.db-tadd input{flex:1;border:1px solid var(--border);border-radius:20px;padding:7px 12px;font-size:12.5px;background:var(--card);color:var(--foreground)}
+.db-tadd button{border:0;background:var(--foreground);color:var(--background);border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600}
+@media(max-width:1100px){.db-tl4{grid-template-columns:1fr 1fr!important}}
+@media(max-width:700px){.db-tl4{grid-template-columns:1fr!important}.db-tasks ul{grid-template-columns:1fr}.db-tasks li:nth-child(odd){border-right:0}.db-state{margin-right:4px}.db-state button{padding:4px 8px;font-size:11px}}

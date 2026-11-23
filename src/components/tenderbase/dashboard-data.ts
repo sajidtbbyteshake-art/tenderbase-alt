@@ -16,9 +16,12 @@ export const pipeline = [
 ];
 
 export const tasks = [
-  { title: 'Confirm bid / no-bid for Connolly Station', pri: 'Medium', due: 'Overdue' },
-  { title: 'Review pricing schedule', pri: 'Low', due: 'Overdue' },
-  { title: 'Upload insurance certificates', pri: 'Low', due: 'Tomorrow' },
+  { title: 'Confirm bid / no-bid decision', tender: 'Connolly Station Refurbishment · Iarnród Éireann', pri: 'High', due: 'Overdue', cat: 'Bid prep' },
+  { title: 'Review pricing schedule', tender: 'Electrical Works Framework · Hampshire County Council', pri: 'Medium', due: 'Overdue', cat: 'Bid prep' },
+  { title: 'Upload insurance certificates', tender: 'Pool Bunker Construction · Leeds City Council', pri: 'Low', due: 'Tomorrow', cat: 'Compliance' },
+  { title: 'Draft method statement for Q4', tender: 'Electrical Works Framework · Hampshire County Council', pri: 'High', due: 'In 3 days', cat: 'Bid prep' },
+  { title: 'Request case studies from operations', tender: 'Solar PV Installation · Cairngorms NPA', pri: 'Medium', due: 'In 5 days', cat: 'Compliance' },
+  { title: 'Book clarification call with buyer', tender: 'Pool Bunker Construction · Leeds City Council', pri: 'Low', due: 'Next week', cat: 'Buyer contact' },
 ];
 
 export const setup = [
@@ -29,15 +32,15 @@ export const setup = [
 ];
 
 
-// Five-step journey: each step decides which panels are highlighted and where its button leads.
+// Journey steps (pipeline kept in data but not shown): each step decides which panels are highlighted and where its button leads.
 export const journey: Record<StepKey, { n: number; title: string; desc: string; cta: string; panels: PanelKey[]; to: PanelKey | 'search' | 'profile' | 'matches' }> = {
   discover: { n: 1, title: 'Discover opportunities', desc: 'Search by sector, region, buyer or CPV code, or simply describe the work.', cta: 'Search tenders', panels: ['features'], to: 'search' },
-  qualify: { n: 2, title: 'Review matching tenders', desc: 'See the notices scored against your CPV codes, keywords and regions.', cta: 'View my matches', panels: ['intel'], to: 'matches' },
-  organise: { n: 3, title: 'Save and organise', desc: 'File tenders in folders and assign each one to a team member.', cta: 'View team tasks', panels: ['tasks'], to: 'tasks' },
+  qualify: { n: 2, title: 'Review matching tenders', desc: 'See the notices scored against your CPV codes, keywords and regions.', cta: 'View my matches', panels: ['features'], to: 'matches' },
+  organise: { n: 3, title: 'Save and organise', desc: 'File tenders in folders and assign each one to a team member.', cta: 'View tasks', panels: ['tasks'], to: 'tasks' },
   pipeline: { n: 4, title: 'Track your pipeline', desc: 'Move bids from Tracking to Preparing, Submitted and Awarded.', cta: 'Open pipeline', panels: ['pipeline'], to: 'pipeline' },
   alerts: { n: 5, title: 'Stay informed', desc: 'Get alerts the moment a new match or early notice is published.', cta: 'Set up alerts', panels: ['features'], to: 'profile' },
 };
-export const stepOrder: StepKey[] = ['discover', 'qualify', 'organise', 'pipeline', 'alerts'];
+export const stepOrder: StepKey[] = ['discover', 'qualify', 'organise', 'alerts'];
 
 export const profile = { cpv: ['45000000 Construction work', '45310000 Electrical installation', '09331200 Solar panels'], keywords: ['M&E maintenance', 'solar PV', 'electrical framework'], regions: ['Scotland', 'Wales', 'South West'], buyers: 2 };
 

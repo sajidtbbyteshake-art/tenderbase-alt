@@ -71,10 +71,6 @@ export function Dashboard() {
 
         <div className="db-wrap">
           <div className="db-hello">
-            <div>
-              <h1>Good afternoon, <span className="tb-accent">TF</span></h1>
-              <p>Friday 20 November · {configured ? <><b>14 new tenders</b> match your profile today</> : <Lock tip="Set up your tender profile to see your matches" onClick={() => setDrawer('profile')}>Your matches appear once your profile is set up</Lock>}</p>
-            </div>
             <form className="db-search" onSubmit={(e) => e.preventDefault()}>
               <Search size={16} />
               <input ref={searchRef} placeholder="Ask AI to search all notices in your regions…" aria-label="AI search" />

@@ -78,7 +78,7 @@ export function Dashboard() {
             </form>
           </div>
 
-          <section className="db-launch" aria-label="Get started">
+          <section className={`db-launch${configured ? '' : ' is-new'}`} aria-label="Get started">
             <div className="db-lcard db-lmain">
               <span className="ic">{configured ? <Target size={18} /> : <Settings2 size={18} />}</span>
               {configured
@@ -86,11 +86,12 @@ export function Dashboard() {
                   <div className="db-lbtns"><a className="pri" href="/search-tenders">Review matches<ArrowRight size={14} /></a><button onClick={() => setDrawer('profile')}><BellRing size={14} />Set up alerts</button></div></div>
                 : <div><span className="db-eyebrow">Your next step</span><strong>Set up your tender profile</strong><p>Add your CPV codes, keywords and regions so Tenderbase can find and score the tenders that fit your business.</p>
                   <div className="db-lbtns"><button className="pri" onClick={() => setDrawer('profile')}>Set up profile<ArrowRight size={14} /></button><button onClick={() => go('search')}><Search size={14} />Search tenders</button></div></div>}
+              {!configured && <button className="db-lmerge" onClick={() => setDrawer('profile')}><span className="db-ring" style={{ ['--p' as string]: '25%' }}><b>25%</b></span><span><span className="db-eyebrow">Tender profile</span><strong>Finish your profile</strong><small>No CPV codes, keywords or regions yet</small><em>Adjust settings<ArrowRight size={13} /></em></span></button>}
             </div>
-            <button className="db-lcard db-lprof" onClick={() => setDrawer('profile')}>
+            {configured && <button className="db-lcard db-lprof" onClick={() => setDrawer('profile')}>
               <span className="db-ring" style={{ ['--p' as string]: `${configured ? 100 : 25}%` }}><b>{configured ? 100 : 25}%</b></span>
               <span><span className="db-eyebrow">Tender profile</span><strong>{configured ? 'Tune your profile' : 'Finish your profile'}</strong><small>{configured ? `${profile.cpv.length} CPV codes · ${profile.keywords.length} keywords · ${profile.regions.length} regions` : 'No CPV codes, keywords or regions yet'}</small><em>Adjust settings<ArrowRight size={13} /></em></span>
-            </button>
+            </button>}
             <button className="db-lcard db-ltour" onClick={() => setDrawer('guide')}>
               <span className="ic"><BookOpen size={18} /></span>
               <span><span className="db-eyebrow">Platform tour</span><strong>Preview the platform guide</strong><small>19 pages · step-by-step screens</small><em>Open guide<ArrowRight size={13} /></em></span>
@@ -113,8 +114,8 @@ export function Dashboard() {
           <div className="db-stats">
             {[
               { n: '12', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
-              { n: '4', l: 'Tasks due this week', I: ListChecks, tone: 'blue', to: 'tasks' as PanelKey },
-              { n: '9', l: 'In your pipeline', I: GitBranch, tone: 'amber', to: 'pipeline' as PanelKey },
+              { n: configured ? '34' : '—', l: 'New matches this week', I: Target, tone: 'blue', to: 'tasks' as PanelKey },
+              { n: '4', l: 'Early pipeline (PINs)', I: GitBranch, tone: 'amber', to: 'pipeline' as PanelKey },
               { n: '2', l: 'Overdue tasks', I: Clock, tone: 'red', to: 'tasks' as PanelKey },
             ].map(({ n, l, I, tone, to }) => (
               <button key={l} className={`db-st t-${tone}`} onClick={() => go(to)}><span className="ic"><I size={17} /></span><span><strong>{n}</strong><small>{l}</small></span></button>

@@ -1853,3 +1853,11 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .db-tadd button{border:0;background:var(--foreground);color:var(--background);border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600}
 @media(max-width:1100px){.db-tl4{grid-template-columns:1fr 1fr!important}}
 @media(max-width:700px){.db-tl4{grid-template-columns:1fr!important}.db-tasks ul{grid-template-columns:1fr}.db-tasks li:nth-child(odd){border-right:0}.db-state{margin-right:4px}.db-state button{padding:4px 8px;font-size:11px}}
+
+/* New-user merged launch card */
+.db-launch.is-new{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)}
+.db-launch.is-new .db-lmain{align-items:center}.db-launch.is-new .db-lmain>div{flex:1}
+.db-lmerge{display:flex;gap:14px;align-items:center;text-align:left;flex:none;border-left:1px solid var(--border);padding-left:20px;margin-left:6px}
+.db-lmerge:hover strong{color:var(--primary)}
+@media (max-width:1100px){.db-launch.is-new{grid-template-columns:1fr}}
+@media (max-width:700px){.db-launch.is-new .db-lmain{flex-wrap:wrap}.db-lmerge{border-left:0;border-top:1px solid var(--border);padding:12px 0 0;margin:0;width:100%}}

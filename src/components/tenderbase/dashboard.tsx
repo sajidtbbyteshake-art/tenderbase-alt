@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
 import { tasks, setup, journey, stepOrder, profile, tips, features, guideSections, type StepKey, type PanelKey } from './dashboard-data';
+import { shortcuts } from './dashboard2-data';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 import hubspot from '@/assets/int-hubspot.png.asset.json';
 import salesforce from '@/assets/int-salesforce.png.asset.json';
@@ -17,7 +18,7 @@ const integrations = [
 ];
 
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
-const panelTitles: Record<PanelKey, string> = { features: 'Explore key features', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Tasks' };
+const panelTitles: Record<PanelKey, string> = { features: 'Quick shortcuts', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Tasks' };
 
 const featIcons: Record<string, typeof Search> = { search: Search, buyer: Building2, supplier: Radar, people: UserSearch, alerts: BellRing, pipeline: LineChart };
 
@@ -123,8 +124,11 @@ export function Dashboard() {
 
           <div className="db-g2 db-ft">
           {panel('features', null,
-            <div className="db-feat">{features.map((f) => { const I = featIcons[f.key] ?? Compass; return (
-              <a key={f.key} href={f.href} className={`db-fc t-${f.tone}`}><span className="ic"><I size={16} /></span><strong>{f.title}</strong><ArrowRight size={14} className="db-fc-arrow" /></a>); })}</div>)}
+            <ul className="mt-1 grid gap-1">{shortcuts.map((s) => (
+              <li key={s.title}><a href={s.href} className="group flex items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-muted">
+                <span><span className="mr-2 inline-block w-20 text-xs text-muted-foreground">{s.group}</span>{s.title}</span>
+                <ArrowRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </a></li>))}</ul>)}
             <aside className="db-card db-tips" aria-label="Tips for success">
               <header className="db-ch"><h2><Lightbulb size={16} className="db-amb" /> Tips for success</h2></header>
               {(() => { const t = tips[tipPage % tips.length]!; return <div className="db-tip1"><span className="db-tip-tag">{t.tag}</span><strong>{t.title}</strong><p>{t.text}</p></div>; })()}

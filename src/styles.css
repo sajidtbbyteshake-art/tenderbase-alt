@@ -1933,7 +1933,6 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-welcome>div{position:relative;z-index:1;flex:none}
 .d3-skyline{width:43%;height:108px;object-fit:contain;object-position:right bottom;align-self:end;opacity:.55}
 .d3-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.95fr) minmax(0,.85fr);align-items:center;gap:24px;background:var(--secondary);padding:26px;border:1px solid var(--border);border-radius:8px;min-height:244px}
-.d3-intro h2{font-size:24px;font-weight:750;line-height:1.2;margin:0 0 9px}
 .d3-intro-copy p{font-size:13px;line-height:1.5;color:var(--muted-foreground);margin:0 0 14px}
 .d3-intro-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .d3-intro-actions .tb-button-primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
@@ -1992,10 +1991,10 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-top-search input{min-width:0;font-size:13px}
 .d3-top-search .tb-button{width:32px;min-height:32px;padding:6px;background:var(--primary);color:var(--primary-foreground)}
 .d3-welcome .d3-skyline{width:100%;height:90px;position:static}
-.d3-hero-next{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
-.d3-hero-next .db-eyebrow{display:block;color:var(--primary);font-size:11px;margin-bottom:5px}
-.d3-hero-next strong{display:block;font-size:16px;line-height:1.4}
-.d3-intro-copy .d3-hero-next p{margin:5px 0 12px;font-size:12px}
+.d3-hero-next{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--primary);border-radius:8px;padding:18px 20px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.d3-hero-next .db-eyebrow{display:block;color:var(--primary);font-size:11px;margin-bottom:7px}
+.d3-hero-next strong{display:block;font-size:19px;line-height:1.35}
+.d3-intro-copy .d3-hero-next p{margin:6px 0 14px;font-size:13px;line-height:1.5;color:var(--muted-foreground)}
 .d3-shell .db-split{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
 .d3-shell .d3-tips{align-self:start;overflow:hidden}
 .d3-tips .db-ch{padding:14px 16px;gap:8px;justify-content:space-between}

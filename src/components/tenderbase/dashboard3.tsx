@@ -4,7 +4,7 @@ import { shortcuts } from './dashboard2-data';
 import { tasks, setup, journey, stepOrder, profile, guideSections, type StepKey, type PanelKey } from './dashboard-data';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
-import laptopArt from '@/assets/dashboard3-teal-laptop.png.asset.json';
+import laptopArt from '@/assets/dashboard3-color-laptop.png.asset.json';
 import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
 import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };

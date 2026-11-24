@@ -26,5 +26,5 @@
 - Platform Tools pages (Search Tenders, Buyer/Supplier Tracker) render from platform-tools-content.ts through one shared ToolPage directory module; API Integration has its own module reusing its CTA — keeps supplied copy intact and the three directories consistent.
 - Platform search directories use an edge-to-edge filter rail and a right-hand heading, search and two-column listing area, followed only by the final CTA and document-derived FAQs; keep FAQ copy in a separate data module so presentation changes preserve the supplied wording.
 
-- The platform dashboard renders from dashboard-data.ts through dashboard.tsx, with a five-step journey map that decides which panels are highlighted and where each step leads, so the guidance can change without touching the layout.
+- The platform dashboard renders from dashboard-data.ts through dashboard.tsx, with a four-step journey map (the pipeline step is kept in data but not shown) that decides which panels are highlighted and where each step leads, so the guidance can change without touching the layout.
 - Dashboard 3 uses its own presentation module and scoped styles while reusing dashboard journey and task data, so reference-driven revisions cannot alter the other dashboards.

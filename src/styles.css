@@ -2036,3 +2036,14 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .loc-sector-list{margin-bottom:18px}
 .loc-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;background:var(--muted);color:var(--foreground)}
 .loc-portal{background:color-mix(in oklab,var(--primary) 10%,transparent);color:var(--primary)}
+.d3-tipcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.d3-tipcol>.d3-tips{margin:0}
+.d3-shell .d3-guide-tile{margin:0;display:flex;align-items:center;gap:12px;width:100%;justify-content:flex-start;text-align:left;padding:12px 14px;height:auto;white-space:normal;border:1px solid var(--border)}
+.d3-guide-tile .ic{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:8px;background:color-mix(in oklab,var(--primary) 12%,transparent);color:var(--primary)}
+.d3-guide-tile>span:nth-child(2){flex:1;min-width:0}.d3-guide-tile strong{display:block;font-size:14px}.d3-guide-tile small{display:block;font-size:12px;color:var(--muted-foreground);font-weight:400}
+.d3-guide-tile:hover{border-color:var(--primary)}
+.db-ov.d3-ov-guide{justify-content:center;align-items:center;padding:24px}
+.d3-ov-guide .db-drawer.d3-guide-drawer{width:min(1180px,100%);height:min(92vh,100%);border-radius:12px}
+.d3-howto nav>b{display:block;font-size:16px;margin:4px 0 8px}
+.d3-howto nav .tb-button{width:100%;margin-top:8px}
+.d3-tipcol>*{width:100%;box-sizing:border-box}

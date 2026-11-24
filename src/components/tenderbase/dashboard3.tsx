@@ -1,12 +1,23 @@
 import { useRef, useState } from 'react';
 import { Zap, Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
 import { shortcuts } from './dashboard2-data';
-import { tasks, setup, journey, stepOrder, profile, guideSections, type StepKey, type PanelKey } from './dashboard-data';
+import { setup, journey, stepOrder, profile, type StepKey, type PanelKey } from './dashboard-data';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
 import laptopArt from '@/assets/dashboard3-color-laptop.png.asset.json';
 import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
-import guideAsset from '@/assets/tenderbase-platform-guide.pdf.asset.json';
+import guideAsset from '@/assets/tenderbase-platform-guide-v3.pdf.asset.json';
+import profileGuide from '@/assets/tenderbase-guide-profile-setup.pdf.asset.json';
+import matchingGuide from '@/assets/tenderbase-guide-matching-tenders.pdf.asset.json';
+import { starterTasks, overdueCount } from './dashboard3-tasks';
+const guideSections = [
+  { title: 'Getting started', pages: '2–8', start: 2, items: ['Find your Tender Profile Settings', 'Choose CPV categories, keywords and locations', 'Add buyers, alerts and save your profile', 'See your matching tenders'] },
+  { title: 'Review a tender', pages: '9–10', start: 9, items: ['Open a tender from your list', 'Read the facts, description and timeline'] },
+  { title: 'Search tenders', pages: '11–14', start: 11, items: ['AI Search in plain words', 'Five filter groups', 'Save searches and manage alerts'] },
+  { title: 'Act on a tender', pages: '15–19', start: 15, items: ['Act from the details panel', 'Get the tender documents', 'Know the buyer and collaborate'] },
+  { title: 'Manage your tenders', pages: '20–24', start: 20, items: ['Save to folders and assign', 'Create tasks and set reminders', 'Follow everything in My Tasks'] },
+  { title: 'Research buyers', pages: '25–30', start: 25, items: ['Buyer profiles', 'Decision makers', 'Side-by-side comparisons'] },
+];
 const stepIcons: Record<StepKey, typeof Search> = { discover: Search, qualify: Target, organise: FolderOpen, pipeline: GitBranch, alerts: Bell };
 const panelTitles: Record<PanelKey, string> = { features: 'Quick shortcuts', intel: 'Intelligence', pipeline: 'Tender Pipeline', tasks: 'Tasks' };
 
@@ -20,6 +31,7 @@ export function Dashboard3() {
   const [step, setStep] = useState<StepKey | null>(null);
   const [drawer, setDrawer] = useState<null | 'profile' | 'guide' | 'tasks' | 'folder' | 'team'>(null);
   const [guideTab, setGuideTab] = useState(0);
+  const [guideMode, setGuideMode] = useState<'full' | 'howto'>('full');
   const [taskTab, setTaskTab] = useState('All');
   const [configured, setConfigured] = useState(false);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
@@ -33,6 +45,9 @@ export function Dashboard3() {
     refs.current[to]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   const goStep = (to: PanelKey | 'search' | 'profile' | 'matches') => { if (to === 'profile') setDrawer('profile'); else if (to === 'matches') window.location.href = '/search-tenders'; else go(to); };
+  const tasks = starterTasks(configured);
+  const openHowTo = () => { setGuideMode('howto'); setDrawer('guide'); };
+  const openGuide = () => { setGuideMode('full'); setDrawer('guide'); };
   const pct = Math.round((done.length / setup.length) * 100);
   const shown = tasks.filter((t) => taskTab === 'All' || (taskTab === 'Overdue' ? t.due === 'Overdue' : t.cat === taskTab));
   const tips = [
@@ -76,7 +91,7 @@ export function Dashboard3() {
           </header>
           <section className="d3-intro" aria-label="Your next step">
             <div className="d3-intro-copy">
-              <div className="d3-hero-next"><span className="d3-next-badge"><Compass size={14} />Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '14 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={16} /> : <Settings2 size={16} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={() => setDrawer('guide')}><BookOpen size={15} />Take a quick tour</Button></div></div>
+              <div className="d3-hero-next"><span className="d3-next-badge"><Compass size={14} />Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '14 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={16} /> : <Settings2 size={16} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={openHowTo}><BookOpen size={15} />{configured ? 'How to review matches' : 'How to set up'}</Button></div></div>
             </div>
             <img src={laptopArt.url} alt="Laptop checklist and target" className="d3-laptop" />
             <ul className="d3-benefits">{['Access UK & Ireland tenders', 'Get real-time alerts', 'Manage your pipeline', 'Collaborate with your team'].map(t => <li key={t}><CheckCircle2 size={16} />{t}</li>)}</ul>
@@ -97,10 +112,10 @@ export function Dashboard3() {
 
           <div className="db-stats">
             {[
-              { n: '12', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
+              { n: configured ? '12' : '—', l: 'Shortlisted tenders', I: Star, tone: 'star', to: 'tasks' as PanelKey },
               { n: configured ? '34' : '—', l: 'New matches this week', I: Target, tone: 'blue', to: 'tasks' as PanelKey },
               { n: '4', l: 'Early pipeline (PINs)', I: GitBranch, tone: 'amber', to: 'tasks' as PanelKey },
-              { n: '2', l: 'Overdue tasks', I: Clock, tone: 'red', to: 'tasks' as PanelKey },
+              { n: String(overdueCount(tasks)), l: 'Overdue tasks', I: Clock, tone: 'red', to: 'tasks' as PanelKey },
             ].map(({ n, l, I, tone, to }) => (
               <Button key={l} className={`db-st t-${tone}`} onClick={() => go(to)}><span className="ic"><I size={17} /></span><span><strong>{n}</strong><small>{l}</small></span></Button>
             ))}
@@ -108,15 +123,16 @@ export function Dashboard3() {
 
           <div className="db-split">
           {panel('tasks',
-            <><div className="db-tabs">{['All', 'Overdue', 'Bid prep', 'Compliance', 'Buyer contact'].map((t) => <Button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</Button>)}</div><Button variant="ghost" size="sm" className="db-tmgmt" onClick={() => setDrawer('tasks')}>Go to task management<ArrowRight size={13} /></Button></>,
+            <><div className="db-tabs">{['All', 'Overdue', 'Setup', 'Tenders', 'Alerts'].map((t) => <Button key={t} className={taskTab === t ? 'on' : ''} onClick={() => setTaskTab(t)}>{t}</Button>)}</div><Button variant="ghost" size="sm" className="db-tmgmt" onClick={() => setDrawer('tasks')}>Go to task management<ArrowRight size={13} /></Button></>,
             <div className="db-tasks">
               <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
               <ul>{shown.map(taskRow)}</ul>
             </div>, 'db-tasks-card')}
-          <aside className="db-card d3-tips" aria-label="Tips for success">
+          <div className="d3-tipcol"><aside className="db-card d3-tips" aria-label="Tips for success">
             <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2></header>
             <ul className="d3-tip-list">{tips.map((t) => <li key={t.title}><CheckCircle2 size={15} /><span>{t.text}</span><Button variant="ghost" size="sm" onClick={() => t.to === 'search' ? go('search') : setDrawer(t.to)}>{t.action}<ArrowRight size={12} /></Button></li>)}</ul>
           </aside>
+          <Button variant="ghost" className="db-card d3-guide-tile" onClick={openGuide}><span className="ic"><BookOpen size={20} /></span><span><strong>Full platform guide</strong><small>Step-by-step navigation for every feature · 30 pages</small></span><ArrowRight size={16} /></Button></div>
           </div>
           <section className="d3-actions" aria-label="Quick actions"><header><Zap size={24} /><div><h2>Quick actions</h2><p>Get started with the most common tasks.</p></div></header><div className="d3-action-grid">
             {shortcuts.map((sc) => { const I = ({ 'Advanced search': Search, 'Saved searches & alerts': Bell, 'Buyer intelligence': Building2, 'Competitor tracker': Radar, 'PIN & pipeline tracking': GitBranch, 'Bid writing support': Award } as Record<string, typeof Search>)[sc.title] ?? Search;
@@ -126,9 +142,9 @@ export function Dashboard3() {
           </div></section>
         </div>
       </div>
-      {drawer && <div className="db-ov" onClick={() => setDrawer(null)}>
-        <div className={`db-drawer${drawer === 'guide' ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : drawer === 'tasks' ? 'Task management' : drawer === 'folder' ? 'Create folder' : drawer === 'team' ? 'Invite team' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
-          <header><h2>{drawer === 'guide' ? <>Platform <span className="tb-accent">guide</span></> : drawer === 'tasks' ? <>Task <span className="tb-accent">management</span></> : drawer === 'folder' ? <>Create folder</> : drawer === 'team' ? <>Invite team</> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><Button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></Button></header>
+      {drawer && <div className={`db-ov${drawer === 'guide' ? ' d3-ov-guide' : ''}`} onClick={() => setDrawer(null)}>
+        <div className={`db-drawer${drawer === 'guide' ? ' wide d3-guide-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={drawer === 'guide' ? 'Platform guide' : drawer === 'tasks' ? 'Task management' : drawer === 'folder' ? 'Create folder' : drawer === 'team' ? 'Invite team' : 'Tender profile'} onClick={(e) => e.stopPropagation()}>
+          <header><h2>{drawer === 'guide' ? (guideMode === 'howto' ? <>How to {configured ? 'review ' : 'set up your '}<span className="tb-accent">{configured ? 'matching tenders' : 'tender profile'}</span></> : <>Platform <span className="tb-accent">guide</span></>) : drawer === 'tasks' ? <>Task <span className="tb-accent">management</span></> : drawer === 'folder' ? <>Create folder</> : drawer === 'team' ? <>Invite team</> : <>Tune your <span className="tb-accent">tender profile</span></>}</h2><Button aria-label="Close" onClick={() => setDrawer(null)}><X size={16} /></Button></header>
           {drawer === 'folder' || drawer === 'team' ? <form className="d3-mini-form" onSubmit={(e) => { e.preventDefault(); setDrawer(null); }}><label>{drawer === 'folder' ? 'Folder name' : 'Email address'}<input required type={drawer === 'team' ? 'email' : 'text'} placeholder={drawer === 'folder' ? 'e.g. Electrical frameworks' : 'colleague@company.com'} /></label><p className="db-muted">{drawer === 'folder' ? 'Preview a folder for organising your shortlisted tenders.' : 'Preview a team invitation for collaborating on your bids.'}</p><Button type="submit">{drawer === 'folder' ? 'Preview folder' : 'Preview invitation'}<ArrowRight size={14} /></Button></form> : drawer === 'tasks' ? <div className="db-tasks db-tasks-all">
             <div className="db-tsum"><span className="u"><b>{tasks.filter((t) => t.due === 'Overdue').length}</b> overdue</span><span><b>{tasks.filter((t) => t.due !== 'Overdue' && t.due !== 'Next week').length}</b> due this week</span><span><b>{tasks.length}</b> open in total</span></div>
             <ul>{tasks.map(taskRow)}</ul>
@@ -139,11 +155,17 @@ export function Dashboard3() {
             <h3>Checklist</h3>
             <ul className="db-check">{setup.map((s) => { const d = done.includes(s.key); return <li key={s.key}><Button className={d ? 'done' : ''} onClick={() => setDone((x) => d ? x.filter((y) => y !== s.key) : [...x, s.key])}>{d ? <CheckCircle2 size={15} /> : <Circle size={15} />}{s.label}</Button></li>; })}</ul>
             <Button className="db-pri" onClick={() => setDrawer(null)}>Save changes</Button>
+          </div> : guideMode === 'howto' ? <div className="db-gd d3-howto">
+            <nav><small className="db-muted">{configured ? 'Platform guide · page 8' : 'Platform guide · pages 2–7'}</small><b>{configured ? 'Your matching tenders' : 'Set up your tender profile'}</b>
+              <ul>{(configured ? ['Where your matches are listed', 'How the match quality is shown', 'Open a tender to review it'] : ['Find your Tender Profile Settings', 'Choose CPV categories', 'Add keywords, locations and buyers', 'Set alerts and save your profile']).map((t) => <li key={t}><Check size={13} />{t}</li>)}</ul>
+              {!configured && <Button className="db-pri" onClick={() => setDrawer('profile')}><Settings2 size={14} />Set up profile now</Button>}
+              <Button variant="ghost" size="sm" onClick={() => setGuideMode('full')}><BookOpen size={14} />Open full guide</Button></nav>
+            <iframe title={configured ? 'How to review matching tenders' : 'How to set up your tender profile'} src={`${(configured ? matchingGuide : profileGuide).url}#view=FitH`} key={String(configured)} />
           </div> : <div className="db-gd">
             <nav>{guideSections.map((g, i) => <Button key={g.title} className={guideTab === i ? 'on' : ''} onClick={() => setGuideTab(i)}><small>Section {i + 1} · pages {g.pages}</small><b>{g.title}</b></Button>)}
               <ul>{guideSections[guideTab]?.items.map((t) => <li key={t}><Check size={13} />{t}</li>)}</ul>
               <a className="db-pri" href={guideAsset.url} target="_blank" rel="noreferrer"><Download size={14} />Download PDF</a></nav>
-            <iframe title="Tenderbase platform guide" src={`${guideAsset.url}#page=${[1, 8, 15][guideTab]}&view=FitH`} key={guideTab} />
+            <iframe title="Tenderbase platform guide" src={`${guideAsset.url}#page=${guideSections[guideTab]?.start ?? 1}&view=FitH`} key={guideTab} />
           </div>}
         </div>
       </div>}

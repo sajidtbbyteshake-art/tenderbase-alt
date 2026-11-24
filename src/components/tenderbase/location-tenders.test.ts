@@ -13,3 +13,12 @@ describe('location sector examples', () => {
     expect(sectorExamplesFor(getLocation('scotland')!).every((t) => t.portal === 'Public Contracts Scotland')).toBe(true);
   });
 });
+
+import { filterLocationTenders as flt } from './location-tenders';
+import { locations as locs } from './location-data';
+describe('location tender filters', () => {
+  const rows = sectorExamplesFor(locs.find((l) => l.slug === 'scotland')!);
+  it('filters by notice type', () => { expect(flt(rows, { type: 'Framework' }).every((r) => r.type === 'Framework')).toBe(true); expect(flt(rows, { type: 'Framework' }).length).toBe(3); });
+  it('searches by keyword', () => { expect(flt(rows, { query: 'audit' }).length).toBe(1); });
+  it('sorts by value high to low', () => { expect(flt(rows, { sort: 'value' })[0]!.value).toBe('£6m'); });
+});

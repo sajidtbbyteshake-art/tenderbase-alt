@@ -1,21 +1,23 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Layers, MapPin } from 'lucide-react';
-import { countBy, ukRegions } from './construction-list-data';
-import { dual } from './dual-title';
+import { MapPin, Search } from 'lucide-react';
+import { ukRegions } from './construction-list-data';
 import { relatedSectors, slugify } from './sector-seo';
 
-const regionCounts = countBy('location');
 export function SectorMatrix({ region, trade }: { region?: string | undefined; trade?: string | undefined }) {
   const r = region ? slugify(region) : undefined;
   const t = trade ? slugify(trade) : undefined;
-  return <section className="sb-section sx-matrix" aria-label="Browse construction tenders"><div className="tb-wrap">
-    <div className="tb-section-head"><h2>{dual(`Browse Construction Tenders by Region`)}</h2><p>Every region and work type has its own page, so you can jump straight to the contracts near you.</p></div>
-    <div className="sx-group"><h3><span className="mi-ic"><MapPin size={16} /></span>By region</h3><div className="sx-pills">
-      <Link to="/sectors/construction" search={{ trade: t }} aria-current={!region ? 'page' : undefined}>All UK &amp; Ireland</Link>
-      {ukRegions.map(x => <Link key={x} to="/sectors/construction" search={{ region: slugify(x), trade: t }} aria-current={region === x ? 'page' : undefined}>{x}<b>{regionCounts.get(x) ?? 0}</b></Link>)}
-    </div></div>
-    <div className="sx-group"><h3><span className="mi-ic"><Layers size={16} /></span>Related sectors</h3><div className="sx-pills">
-      {relatedSectors.map(([label, slug]) => <a key={slug} href={`https://tenderbase.co.uk/sectors/${slug}${r ? `?region=${r}` : ''}`}>{label}{region ? ` in ${region}` : ''}<ArrowUpRight size={12} /></a>)}
-    </div></div>
+  const where = region ?? 'the UK';
+  return <section className="sb-section loc-links" aria-label="More construction tenders"><div className="tb-wrap">
+    <div className="loc-links-row">
+      <div className="loc-links-head"><h2>Other locations</h2><p>Browse construction tenders in other UK nations and regions.</p></div>
+      <ul>
+        {region && <li><Link to="/sectors/construction" search={{ trade: t }}><MapPin size={14} />Construction tenders across the UK</Link></li>}
+        {ukRegions.filter(x => x !== region).map(x => <li key={x}><Link to="/sectors/construction" search={{ region: slugify(x), trade: t }}><MapPin size={14} />Construction tenders in {x}</Link></li>)}
+      </ul>
+    </div>
+    <div className="loc-links-row">
+      <div className="loc-links-head"><h2>Related sectors</h2><p>Other sectors with public sector spend in {where}.</p></div>
+      <ul>{relatedSectors.map(([label, slug]) => <li key={slug}><a href={`https://tenderbase.co.uk/sectors/${slug}${r ? `?region=${r}` : ''}`}><Search size={14} />{label} tenders in {where}</a></li>)}</ul>
+    </div>
   </div></section>;
 }

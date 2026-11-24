@@ -55,3 +55,18 @@ export function sectorExamplesFor(place: LocationPlace): LocationTender[] {
 export function filterBySector(rows: LocationTender[], sector: 'All' | LocationSector) {
   return sector === 'All' ? rows : rows.filter((r) => r.sector === sector);
 }
+
+export const locationNoticeTypes = ['Tender', 'Framework', 'DPS', 'PIN'] as const;
+export const locationPageSize = 5;
+export type LocationFilter = { query?: string; sector?: string; type?: string; buyer?: string; sort?: string };
+function parseValue(v: string) { const n = parseFloat(v.replace(/[£,]/g, '')); return v.endsWith('m') ? n * 1e6 : v.endsWith('k') ? n * 1e3 : n; }
+export function filterLocationTenders(rows: LocationTender[], f: LocationFilter) {
+  const q = (f.query ?? '').trim().toLowerCase();
+  const out = rows.filter((r) => (!f.sector || f.sector === 'All' || r.sector === f.sector)
+    && (!f.type || f.type === 'All' || r.type === f.type)
+    && (!f.buyer || f.buyer === 'All' || r.buyer === f.buyer)
+    && (!q || `${r.title} ${r.buyer} ${r.sector}`.toLowerCase().includes(q)));
+  if (f.sort === 'closing') return [...out].sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+  if (f.sort === 'value') return [...out].sort((a, b) => parseValue(b.value) - parseValue(a.value));
+  return out;
+}

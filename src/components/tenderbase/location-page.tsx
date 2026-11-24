@@ -1,17 +1,16 @@
 import { dual } from "./dual-title";
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Bell, CalendarClock, Check, ChevronRight, MapPin, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarDays, Check, ChevronLeft, ChevronRight, Layers, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { NoticeTag } from './notice-tag';
 import { draftContent, portalsFor } from './location-content';
 import { childrenOf, locations, nations, trailOf, type LocationPlace } from './location-data';
 import { locationMaps } from './location-maps';
-import { filterBySector, locationSectors, sectorExamplesFor, type LocationSector } from './location-tenders';
+import { filterBySector, filterLocationTenders, locationNoticeTypes, locationPageSize, locationSectors, sectorExamplesFor, type LocationSector } from './location-tenders';
 
 const trial = 'https://tenderbase.co.uk/register';
 const search = 'https://tenderbase.co.uk/search-tenders';
-const contact = 'https://tenderbase.co.uk/contact';
 const sectors = ['Construction', 'IT & software', 'Healthcare', 'Education', 'Transportation', 'Cleaning', 'Facilities management', 'Security services', 'Consultancy'];
 const levelLabels: Record<LocationPlace['level'], string> = { country: 'Countrywide', nation: 'Nation', region: 'Region' };
 
@@ -119,13 +118,6 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
 
       <SectorTenders place={place} />
 
-      <section className="sb-section"><div className="tb-wrap construction-faq-grid">
-        <aside className="construction-faq-aside"><h2>{place.name} tenders: FAQs</h2>
-          <div className="construction-faq-card"><h3>Still unsure?</h3><p>Talk to us about the sectors and areas you cover, and we will help you set up the right searches and alerts.</p><Button variant="outline" asChild><a href={contact}><CalendarClock size={15} />Book a meeting</a></Button></div>
-        </aside>
-        <div className="solution-faq construction-faq-list">{c.faqs.map((f, i) => <details key={f.q} name="loc-faq"><summary><span className="construction-faq-num">0{i + 1}</span>{f.q}<span aria-hidden="true" /></summary><p>{f.a}</p></details>)}</div>
-      </div></section>
-
       <LocationLinks place={place} />
 
       <FinalBand place={place.name} />
@@ -134,28 +126,38 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
 }
 
 function SectorTenders({ place }: { place: LocationPlace }) {
-  const [sector, setSector] = useState<'All' | LocationSector>('All');
   const all = sectorExamplesFor(place);
-  const rows = filterBySector(all, sector);
-  const kw = sector === 'All' ? place.name : `${sector} ${place.name}`;
+  const [query, setQuery] = useState('');
+  const [sector, setSector] = useState<'All' | LocationSector>('All');
+  const [type, setType] = useState('All');
+  const [buyer, setBuyer] = useState('All');
+  const [sort, setSort] = useState('default');
+  const [page, setPage] = useState(1);
+  const [showFilters, setShowFilters] = useState(false);
+  const buyers = [...new Set(all.map((t) => t.buyer))];
+  const rows = filterLocationTenders(all, { query, sector, type, buyer, sort });
+  const pages = Math.max(1, Math.ceil(rows.length / locationPageSize));
+  const cur = Math.min(page, pages);
+  const start = (cur - 1) * locationPageSize;
+  const filtered = !!query || sector !== 'All' || type !== 'All' || buyer !== 'All';
+  const go = (fn: () => void) => { fn(); setPage(1); };
+  function reset() { setQuery(''); setSector('All'); setType('All'); setBuyer('All'); setPage(1); }
   return (
     <section className="sb-section loc-band"><div className="tb-wrap">
-      <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="tb-section-head"><h2>Latest {place.name} tenders by sector</h2><p>Example notices to show what you can find. Start a free trial to see live {place.name} tenders.</p></div></div>
-      <div className="loc-tabs" role="tablist" aria-label="Filter by sector">
-        {(['All', ...locationSectors] as const).map((s) => (
-          <button key={s} role="tab" aria-selected={sector === s} className={sector === s ? 'is-on' : ''} onClick={() => setSector(s)}>
-            {s === 'All' ? 'All sectors' : s}<span>{filterBySector(all, s).length}</span>
-          </button>
-        ))}
+      <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="tb-section-head"><h2>Latest {place.name} tenders</h2><p>Example notices to show what you can find. Start a free trial to see live {place.name} tenders.</p></div></div>
+      <div className="ct-browser">
+        <div className="ct-search-bar"><label className="ct-search"><Search size={18} /><input aria-label={`Search ${place.name} tenders`} value={query} placeholder="Search by sector, buyer or keyword…" onChange={(e) => go(() => setQuery(e.target.value))} />{query && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => go(() => setQuery(''))}><X size={15} /></Button>}</label><Button className="ct-filter-toggle" variant="outline" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />Filters</Button><Button asChild><a href={trial}><span>Set tender alerts</span><ArrowRight size={15} /></a></Button></div>
+        <div className="ct-trades" role="group" aria-label="Filter by sector"><Button variant={sector === 'All' ? 'default' : 'outline'} size="sm" aria-pressed={sector === 'All'} onClick={() => go(() => setSector('All'))}>All sectors</Button>{locationSectors.map((s) => <Button key={s} variant={sector === s ? 'default' : 'outline'} size="sm" aria-pressed={sector === s} onClick={() => go(() => setSector(sector === s ? 'All' : s))}>{s}<span className="ct-count">{filterBySector(all, s).length}</span></Button>)}</div>
+        <div className="ct-layout"><aside className={`ct-filters ${showFilters ? 'is-open' : ''}`} aria-label="Tender filters"><div className="ct-filter-head"><h3><SlidersHorizontal size={15} />Refine your search</h3>{filtered && <Button variant="ghost" onClick={reset}>Reset</Button>}</div>
+          <div className="ct-types"><span>Notice type</span><div role="group" aria-label="Notice type">{['All', ...locationNoticeTypes].map((nt) => <button type="button" key={nt} className="ct-type-pill" data-tone={nt === 'Tender' ? 'tender' : nt === 'Framework' ? 'blue' : nt === 'DPS' ? 'green' : 'neutral'} aria-pressed={type === nt} onClick={() => go(() => setType(nt))}>{nt !== 'All' && <i aria-hidden="true" />}{nt === 'All' ? 'All types' : nt}<small>{nt === 'All' ? all.length : all.filter((t) => t.type === nt).length}</small></button>)}</div></div>
+          <div className="ct-types"><span>Buyer</span><div role="group" aria-label="Buyer">{['All', ...buyers].map((b) => <button type="button" key={b} className="ct-type-pill" data-tone="neutral" aria-pressed={buyer === b} onClick={() => go(() => setBuyer(b))}>{b === 'All' ? 'All buyers' : b}<small>{b === 'All' ? all.length : all.filter((t) => t.buyer === b).length}</small></button>)}</div></div>
+        </aside><div className="ct-results"><div className="ct-results-head"><div aria-live="polite"><strong>{rows.length} {rows.length === 1 ? 'notice' : 'notices'}</strong><span>{place.name}</span></div><label className="ct-sort">Sort by<select aria-label="Sort tenders" value={sort} onChange={(e) => go(() => setSort(e.target.value))}><option value="default">Featured</option><option value="closing">Closing date</option><option value="value">Value (high to low)</option></select></label></div>
+          {filtered && <div className="ct-active-filters">{[query && `“${query}”`, sector !== 'All' && sector, type !== 'All' && type, buyer !== 'All' && buyer].filter(Boolean).map((x) => <span key={String(x)}>{x}</span>)}<Button variant="ghost" onClick={reset}><X size={12} />Clear filters</Button></div>}
+          <div className="ct-notices">{rows.slice(start, start + locationPageSize).map((row) => <article key={row.id} className="ct-notice"><div className="ct-notice-top"><NoticeTag>{row.type}</NoticeTag><small>Example notice</small></div><h3><a href={trial}>{row.title}</a></h3><div className="ct-buyer"><Building2 size={14} />{row.buyer}<span className="ct-trade"><Layers size={12} />{row.sector}</span></div><div className="ct-notice-bottom"><div className="ct-metadata"><span><MapPin size={13} />{row.location}</span><span><CalendarDays size={13} />{row.deadline}</span><strong>{row.value}</strong></div><Button variant="ghost" asChild><a href={trial}>View details<ArrowUpRight size={14} /></a></Button></div></article>)}</div>
+          {!rows.length && <div className="ct-empty"><Search size={30} /><h3>No matching tenders</h3><p>Try a different sector, buyer or keyword.</p><Button variant="outline" onClick={reset}>Clear filters</Button></div>}
+          <div className="ct-pagination"><span aria-live="polite">{rows.length ? `${start + 1}–${Math.min(start + locationPageSize, rows.length)} of ${rows.length}` : '0 results'}</span><nav aria-label="Tender list pages"><Button variant="outline" size="icon" aria-label="Previous page" disabled={cur === 1} onClick={() => setPage(cur - 1)}><ChevronLeft size={16} /></Button>{Array.from({ length: pages }, (_, i) => <Button key={i} variant={cur === i + 1 ? 'default' : 'outline'} size="icon" aria-label={`Page ${i + 1}`} aria-current={cur === i + 1 ? 'page' : undefined} onClick={() => setPage(i + 1)}>{i + 1}</Button>)}<Button variant="outline" size="icon" aria-label="Next page" disabled={cur === pages} onClick={() => setPage(cur + 1)}><ChevronRight size={16} /></Button></nav></div>
+        </div></div>
       </div>
-      <ul className="loc-tenders loc-sector-list">{rows.map((t) => (
-        <li key={t.id}>
-          <div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><span className="loc-pill">{t.sector}</span></div>
-          <strong>{t.title}</strong>
-          <small>{t.buyer} · {t.location} · {t.value} · Closes {t.deadline}</small>
-        </li>
-      ))}</ul>
-      <Button variant="outline" asChild><a href={`${search}?search_keyword=${encodeURIComponent(kw)}`}>Search all {sector === 'All' ? '' : `${sector} `}{place.name} tenders <ArrowRight size={14} /></a></Button>
     </div></section>
   );
 }

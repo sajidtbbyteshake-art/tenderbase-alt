@@ -2047,3 +2047,14 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-howto nav>b{display:block;font-size:16px;margin:4px 0 8px}
 .d3-howto nav .tb-button{width:100%;margin-top:8px}
 .d3-tipcol>*{width:100%;box-sizing:border-box}
+.loc-links .tb-wrap{border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.loc-links-row{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:32px;padding:28px 32px}
+.loc-links-row+.loc-links-row{border-top:1px solid var(--border)}
+.loc-links-head h2{font-size:22px;font-weight:750;margin:0 0 6px}
+.loc-links-head p{font-size:14px;color:var(--muted-foreground);margin:0}
+.loc-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.loc-links li a{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--foreground);text-decoration:none;min-width:0}
+.loc-links li a:hover{color:var(--primary)}
+.loc-links li svg{flex:none;color:var(--primary)}
+@media(max-width:900px){.loc-links-row{grid-template-columns:1fr;gap:16px;padding:22px}.loc-links ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.loc-links ul{grid-template-columns:1fr}}

@@ -4,9 +4,10 @@ import { ArrowRight, Bell, Building2, CalendarClock, Check, ChevronRight, MapPin
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { NoticeTag } from './notice-tag';
-import { draftContent, examplesFor, portalsFor } from './location-content';
+import { draftContent, portalsFor } from './location-content';
 import { childrenOf, locations, nations, trailOf, type LocationPlace } from './location-data';
 import { locationMaps } from './location-maps';
+import { filterBySector, locationSectors, sectorExamplesFor, type LocationSector } from './location-tenders';
 
 const trial = 'https://tenderbase.co.uk/register';
 const search = 'https://tenderbase.co.uk/search-tenders';
@@ -107,7 +108,6 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
   const kids = childrenOf(place.slug);
   const parent = trail.length > 1 ? trail[trail.length - 2] : undefined;
   const c = draftContent(place);
-  const examples = examplesFor(place);
   const siblings = parent ? childrenOf(parent.slug).filter((s) => s.slug !== place.slug) : nations().filter((s) => s.slug !== place.slug);
   return (
     <div className="tb-middle sb-page solution-page loc-page">
@@ -120,13 +120,7 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
         <ul className="sb-ticks">{[portalsFor(place), 'Local buyer research', 'Email alerts'].map((x) => <li key={x}><Check size={14} />{x}</li>)}</ul>
       </div><MapVisual place={place} eager /></div></section>
 
-      <section className="sb-section loc-band"><div className="tb-wrap">
-        <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="tb-section-head"><h2>Latest {place.name} tenders</h2><p>Start a free trial to see live {place.name} tenders.</p></div></div>
-        {examples.length ? <ul className="loc-tenders">{examples.map((t) => (
-          <li key={t.id}><div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><NoticeTag>Open</NoticeTag></div><strong>{t.title}</strong><small>{t.buyer} · {t.location} · {t.value} · Closes {t.deadline}</small></li>
-        ))}</ul> : <p className="loc-muted">Notices for this area are coming soon.</p>}
-        <Button variant="outline" asChild><a href={search}>Search all {place.name} tenders <ArrowRight size={14} /></a></Button>
-      </div></section>
+      <SectorTenders place={place} />
 
       {kids.length > 0 && (
         <section className="sb-section loc-band"><div className="tb-wrap">
@@ -175,5 +169,32 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
 
       <FinalBand place={place.name} />
     </div>
+  );
+}
+
+function SectorTenders({ place }: { place: LocationPlace }) {
+  const [sector, setSector] = useState<'All' | LocationSector>('All');
+  const all = sectorExamplesFor(place);
+  const rows = filterBySector(all, sector);
+  const kw = sector === 'All' ? place.name : `${sector} ${place.name}`;
+  return (
+    <section className="sb-section loc-band"><div className="tb-wrap">
+      <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="tb-section-head"><h2>Latest {place.name} tenders by sector</h2><p>Example notices to show what you can find. Start a free trial to see live {place.name} tenders.</p></div></div>
+      <div className="loc-tabs" role="tablist" aria-label="Filter by sector">
+        {(['All', ...locationSectors] as const).map((s) => (
+          <button key={s} role="tab" aria-selected={sector === s} className={sector === s ? 'is-on' : ''} onClick={() => setSector(s)}>
+            {s === 'All' ? 'All sectors' : s}<span>{filterBySector(all, s).length}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="loc-tenders loc-sector-list">{rows.map((t) => (
+        <li key={t.id}>
+          <div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><span className="loc-pill">{t.sector}</span><span className="loc-pill loc-portal">{t.portal}</span></div>
+          <strong>{t.title}</strong>
+          <small>{t.buyer} · {t.location} · {t.value} · Closes {t.deadline}</small>
+        </li>
+      ))}</ul>
+      <Button variant="outline" asChild><a href={`${search}?search_keyword=${encodeURIComponent(kw)}`}>Search all {sector === 'All' ? '' : `${sector} `}{place.name} tenders <ArrowRight size={14} /></a></Button>
+    </div></section>
   );
 }

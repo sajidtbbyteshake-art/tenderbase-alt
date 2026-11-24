@@ -902,7 +902,7 @@
 .loc-tenders{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:10px}
 .loc-tenders li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card)}
 .loc-tenders small{color:var(--muted-foreground)}
-.loc-tags{display:flex;gap:6px}
+.loc-tags{display:flex;flex-wrap:wrap;gap:6px}
 .loc-list{margin:8px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--muted-foreground);line-height:1.5}
 .loc-list strong{color:var(--foreground)}
 .loc-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -2028,3 +2028,12 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-shell .db-tmgmt{margin-left:auto;flex:none;min-height:0;padding:5px 10px;font-size:12px;font-weight:600;color:var(--primary);gap:5px}
 .d3-shell .db-tmgmt:hover{background:var(--accent)}
 .d3-shell .db-split .db-tasks ul{height:150px}
+
+.loc-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.loc-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:600;color:var(--muted-foreground);cursor:pointer}
+.loc-tabs button span{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--muted)}
+.loc-tabs button.is-on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.loc-tabs button.is-on span{background:color-mix(in oklab,var(--primary-foreground) 22%,transparent)}
+.loc-sector-list{margin-bottom:18px}
+.loc-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;background:var(--muted);color:var(--foreground)}
+.loc-portal{background:color-mix(in oklab,var(--primary) 10%,transparent);color:var(--primary)}

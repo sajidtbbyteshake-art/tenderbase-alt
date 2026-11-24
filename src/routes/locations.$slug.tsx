@@ -2,7 +2,6 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 import { Header } from '@/components/tenderbase/header';
 import { Preserved } from '@/components/tenderbase/preserved';
 import { LocationDetail } from '@/components/tenderbase/location-page';
-import { draftContent } from '@/components/tenderbase/location-content';
 import { getLocation, siteUrl, trailOf } from '@/components/tenderbase/location-data';
 
 export const Route = createFileRoute('/locations/$slug')({

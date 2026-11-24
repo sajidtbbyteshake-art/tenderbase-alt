@@ -1,6 +1,6 @@
 import { dual } from "./dual-title";
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Bell, Building2, CalendarClock, Check, ChevronRight, MapPin, Search } from 'lucide-react';
+import { ArrowRight, Bell, CalendarClock, Check, ChevronRight, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { NoticeTag } from './notice-tag';
@@ -141,14 +141,6 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
       </div></section>
 
       <section className="sb-section loc-band"><div className="tb-wrap">
-        <div className="construction-heading"><p className="tb-eyebrow"><span />Buyers &amp; insight</p><div className="tb-section-head"><h2>Who buys in {place.name}, and how</h2></div></div>
-        <div className="construction-checks">
-          <article className="construction-check-card"><span className="construction-check-head"><span className="construction-early-icon"><Building2 size={18} /></span><small>Top buyers</small></span><h3>Top buyers in {place.name}</h3><ul>{c.buyers.map((b) => <li key={b}><span><Check size={13} /></span>{b}</li>)}</ul></article>
-          <article className="construction-check-card"><span className="construction-check-head"><span className="construction-early-icon"><Bell size={18} /></span><small>Insight</small></span><h3>Procurement insight</h3><ul>{c.insights.map((i) => <li key={i.label}><span><Check size={13} /></span><div><strong>{i.label}.</strong> {i.text}</div></li>)}</ul></article>
-        </div>
-      </div></section>
-
-      <section className="sb-section loc-band"><div className="tb-wrap">
         <div className="construction-heading"><p className="tb-eyebrow"><span />Win locally</p><div className="tb-section-head"><h2>How to win tenders in {place.name}</h2></div></div>
         <ol className="loc-steps">{c.steps.map((st, i) => <li key={st.title}><span>{i + 1}</span><div><strong>{st.title}</strong><p>{st.text}</p></div></li>)}</ol>
       </div></section>
@@ -189,7 +181,7 @@ function SectorTenders({ place }: { place: LocationPlace }) {
       </div>
       <ul className="loc-tenders loc-sector-list">{rows.map((t) => (
         <li key={t.id}>
-          <div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><span className="loc-pill">{t.sector}</span><span className="loc-pill loc-portal">{t.portal}</span></div>
+          <div className="loc-tags"><NoticeTag>{t.type}</NoticeTag><span className="loc-pill">{t.sector}</span></div>
           <strong>{t.title}</strong>
           <small>{t.buyer} · {t.location} · {t.value} · Closes {t.deadline}</small>
         </li>

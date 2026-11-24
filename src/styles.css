@@ -1983,7 +1983,7 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-shell .db-drawer header .tb-button{padding:6px;min-height:0;background:none;border:0;color:var(--foreground)}
 .d3-shell .db-check .tb-button{background:none;border:0;padding:4px 0;justify-content:flex-start;color:var(--foreground)}
 @media(max-width:1150px){.d3-intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.d3-benefits{grid-column:1/-1;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--border);padding:14px 0 0}.d3-shell .db-split{grid-template-columns:1fr}.d3-tips-body{grid-template-columns:1fr 180px}.d3-tips-body img{height:155px}.d3-shell .db-tasks-card .db-ch{flex-wrap:wrap}}
-@media(max-width:650px){.d3-welcome{min-height:120px;align-items:flex-start;padding-top:12px}.d3-welcome h1{font-size:23px}.d3-skyline{position:absolute;right:0;bottom:0;width:60%;height:65px;opacity:.55}.d3-intro{padding:18px;grid-template-columns:1fr}.d3-intro h2{font-size:23px}.d3-laptop{height:150px;max-width:300px;justify-self:center}.d3-benefits{font-size:11px;gap:12px}.d3-next{flex-wrap:wrap}.d3-next>div{flex-basis:calc(100% - 40px)}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{grid-template-columns:minmax(0,1fr) 110px;padding:16px 12px}.d3-tips-body ul{gap:10px}.d3-action-grid{gap:8px}.d3-action-grid .d3-action{height:92px;padding:8px 4px;font-size:11px}.d3-action-grid .d3-action svg{width:23px;height:23px}.d3-desktop-break{display:none}}
+@media(max-width:650px){.d3-welcome{min-height:120px;align-items:flex-start;padding-top:12px}.d3-welcome h1{font-size:23px}.d3-skyline{position:absolute;right:0;bottom:0;width:60%;height:65px;opacity:.55}.d3-intro{padding:18px;grid-template-columns:1fr}.d3-laptop{height:150px;max-width:300px;justify-self:center}.d3-benefits{font-size:11px;gap:12px}.d3-next{flex-wrap:wrap}.d3-next>div{flex-basis:calc(100% - 40px)}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{grid-template-columns:minmax(0,1fr) 110px;padding:16px 12px}.d3-tips-body ul{gap:10px}.d3-action-grid{gap:8px}.d3-action-grid .d3-action{height:92px;padding:8px 4px;font-size:11px}.d3-action-grid .d3-action svg{width:23px;height:23px}.d3-desktop-break{display:none}}
 @media(prefers-reduced-motion:reduce){.d3-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:650px){.d3-shell .db-wrap{padding:16px 14px 28px}.d3-welcome{min-height:145px}.d3-skyline{width:44%;height:54px}.d3-intro{padding:18px;gap:16px}.d3-next{padding:0 0 18px}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{padding:16px 12px}.d3-shell .db-side{display:none}}
 .d3-welcome{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.5fr) minmax(100px,.7fr);gap:24px;overflow:visible}
@@ -1991,10 +1991,10 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-top-search input{min-width:0;font-size:13px}
 .d3-top-search .tb-button{width:32px;min-height:32px;padding:6px;background:var(--primary);color:var(--primary-foreground)}
 .d3-welcome .d3-skyline{width:100%;height:90px;position:static}
-.d3-hero-next{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--primary);border-radius:8px;padding:18px 20px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
-.d3-hero-next .db-eyebrow{display:block;color:var(--primary);font-size:11px;margin-bottom:7px}
-.d3-hero-next strong{display:block;font-size:19px;line-height:1.35}
-.d3-intro-copy .d3-hero-next p{margin:6px 0 14px;font-size:13px;line-height:1.5;color:var(--muted-foreground)}
+.d3-next-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--primary);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px}
+.d3-next-badge svg{width:15px;height:15px}
+.d3-hero-next strong{display:block;font-size:24px;line-height:1.3;font-weight:750;letter-spacing:0}
+.d3-intro-copy .d3-hero-next p{margin:8px 0 16px;font-size:14px;line-height:1.5;color:var(--muted-foreground)}
 .d3-shell .db-split{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
 .d3-shell .d3-tips{align-self:start;overflow:hidden}
 .d3-tips .db-ch{padding:14px 16px;gap:8px;justify-content:space-between}

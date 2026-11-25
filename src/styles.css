@@ -2062,5 +2062,6 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .loc-list-head{margin-bottom:14px}
 .loc-list-head h2{margin:0}
 .loc-list-head p{margin:6px 0 0;font-size:15px;color:var(--muted-foreground)}
-.loc-stats{margin:0 0 10px;font-size:14px;color:var(--muted-foreground)}
-.loc-stats strong{color:var(--foreground);font-weight:650}
+.loc-list-head .loc-stats{margin:10px 0 0;font-size:15px;color:var(--muted-foreground)}
+.loc-list-head .loc-stats strong{color:var(--foreground);font-weight:650}
+.loc-list-head .loc-stats + p{margin:4px 0 0;font-size:14px}

@@ -106,14 +106,12 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
   const trail = trailOf(place.slug);
   const c = draftContent(place);
   const [sector, setSector] = useState<'All' | LocationSector>('All');
-  const stats = locationStats(place.slug, sector);
   return (
     <div className="tb-middle sb-page solution-page loc-page">
       <section className="sb-hero construction-hero"><div className="tb-wrap sb-hero-grid"><div>
         <Crumbs trail={trail} />
         <p className="tb-eyebrow construction-eyebrow"><MapPin size={14} />{levelLabels[place.level]} tenders</p>
         <h1><span>{place.name}</span> tenders and contracts</h1>
-        <p className="loc-stats" aria-live="polite"><strong>{stats.total.toLocaleString('en-GB')}</strong> matching {sector === 'All' ? '' : `${sector} `}notices from public sector buyers in {place.name}, <strong>{stats.recent}</strong> published in the last 30 days.</p>
         <p>{c.intro}</p>
         <div className="sb-ctas"><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href={search}><Search size={15} />Search {place.name} tenders</a></Button></div>
         <ul className="sb-ticks">{[portalsFor(place), 'Local buyer research', 'Email alerts'].map((x) => <li key={x}><Check size={14} />{x}</li>)}</ul>
@@ -130,6 +128,7 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
 
 function SectorTenders({ place, sector, onSector }: { place: LocationPlace; sector: 'All' | LocationSector; onSector: (s: 'All' | LocationSector) => void }) {
   const all = sectorExamplesFor(place);
+  const stats = locationStats(place.slug, sector);
   const [query, setQuery] = useState('');
   const [type, setType] = useState('All');
   const [buyer, setBuyer] = useState('All');
@@ -146,7 +145,7 @@ function SectorTenders({ place, sector, onSector }: { place: LocationPlace; sect
   function reset() { setQuery(''); onSector('All'); setType('All'); setBuyer('All'); setPage(1); }
   return (
     <section className="sb-section loc-band"><div className="tb-wrap">
-      <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="loc-list-head"><h2>Latest {sector === 'All' ? '' : `${sector} `}{place.name} tenders</h2><p aria-live="polite">Showing {rows.length} example {type === 'All' ? '' : `${type} `}{rows.length === 1 ? 'notice' : 'notices'}{buyer === 'All' ? '' : ` from ${buyer}`}{query ? ` matching “${query}”` : ''}. Start a free trial to see live {sector === 'All' ? '' : `${sector} `}{place.name} tenders.</p></div></div>
+      <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="loc-list-head"><h2>Latest {sector === 'All' ? '' : `${sector} `}{place.name} tenders</h2><p className="loc-stats"><strong>{stats.total.toLocaleString('en-GB')}</strong> matching {sector === 'All' ? '' : `${sector} `}notices from public sector buyers in {place.name}, <strong>{stats.recent}</strong> published in the last 30 days.</p><p aria-live="polite">Showing {rows.length} example {type === 'All' ? '' : `${type} `}{rows.length === 1 ? 'notice' : 'notices'}{buyer === 'All' ? '' : ` from ${buyer}`}{query ? ` matching “${query}”` : ''}. Start a free trial to see live {sector === 'All' ? '' : `${sector} `}{place.name} tenders.</p></div></div>
       <div className="ct-browser">
         <div className="ct-search-bar"><label className="ct-search"><Search size={18} /><input aria-label={`Search ${place.name} tenders`} value={query} placeholder="Search by sector, buyer or keyword…" onChange={(e) => go(() => setQuery(e.target.value))} />{query && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => go(() => setQuery(''))}><X size={15} /></Button>}</label><Button className="ct-filter-toggle" variant="outline" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />Filters</Button><Button asChild><a href={trial}><span>Set tender alerts</span><ArrowRight size={15} /></a></Button></div>
         <div className="ct-trades" role="group" aria-label="Filter by sector"><Button variant={sector === 'All' ? 'default' : 'outline'} size="sm" aria-pressed={sector === 'All'} onClick={() => go(() => onSector('All'))}>All sectors</Button>{locationSectors.map((s) => <Button key={s} variant={sector === s ? 'default' : 'outline'} size="sm" aria-pressed={sector === s} onClick={() => go(() => onSector(sector === s ? 'All' : s))}>{s}<span className="ct-count">{filterBySector(all, s).length}</span></Button>)}</div>

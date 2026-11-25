@@ -29,4 +29,5 @@
 - The platform dashboard renders from dashboard-data.ts through dashboard.tsx, with a four-step journey map (the pipeline step is kept in data but not shown) that decides which panels are highlighted and where each step leads, so the guidance can change without touching the layout.
 - Dashboard 3 uses its own presentation module and scoped styles while reusing dashboard journey and task data, so reference-driven revisions cannot alter the other dashboards.
 - Help and company pages render document-derived JSON through a shared scoped presentation module; omit editorial FAQ notes and unanswered entries so unconfirmed claims never become published answers.
+- Keep About corporate values in source-derived JSON with a separate carousel module; pause automatic movement during interaction and respect reduced motion so values remain readable and accessible.
 - Until a message delivery service is connected, the contact form composes an email rather than claiming to submit a message; this keeps enquiry delivery transparent.

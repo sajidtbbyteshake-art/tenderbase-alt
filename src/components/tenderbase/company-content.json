@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "About Tenderbase | UK & Ireland Public Sector Tender Platform",
-    "description": "Tenderbase has helped UK and Ireland suppliers find, research and bid for public sector tenders since 2018. Meet our founder and see how we support you.",
+    "description": "Tenderbase has helped UK and Ireland suppliers find, research and bid for public sector tenders since 2018. Discover our purpose and corporate values.",
     "h1": "About Tenderbase",
     "tagline": "Bridging the gap between businesses and public contracts.",
     "intro": "Public sector tenders sit across so many portals that the right notice is easy to miss. That's the gap Tenderbase closes for suppliers across the UK and Ireland. It brings tender search, buyer research and expert bid help into one place.",
@@ -9,7 +9,7 @@
       {
         "title": "Our Story",
         "paragraphs": [
-          "Tenderbase began in 2018, founded by Jewel Majumder. It grew from a belief that good businesses shouldn't be shut out of public sector work. Too often, the hard part wasn't the work itself but finding the tender in the first place. That's where we started.",
+          "Tenderbase began in 2018. It grew from a belief that good businesses shouldn't be shut out of public sector work. Too often, the hard part wasn't the work itself but finding the tender in the first place. That's where we started.",
           "You've opened a fifth portal, and you still can't be sure the right notice isn't on a sixth. Notices are spread that widely, so nobody can check them all. One missed notice can mean a contract you never get the chance to bid for.",
           "Even when you do spot a good one, the questions keep coming. Is it worth your time, who is the buyer, and who do they usually award to? And if the answer is yes, the response still has to be written, often alongside your day job. It's a lot to carry on your own.",
           "So we built Tenderbase to take those worries on, one at a time. You search once and save what you'll repeat, and alerts keep watch for you. That frees you up to get on with running your business. When a tender catches your eye, look into the buyer before you give it a single hour. And if the writing is the sticking point, our bid writers can help. They'll draft the response with you, or polish one you've already written.",
@@ -21,14 +21,6 @@
         "paragraphs": [
           "Everything we do rests on one belief. Every business should get a fair shot at public contracts, whatever its size. When more good suppliers can compete, public services have more to choose from. Everyone who relies on them benefits. It's why you can filter for tenders suited to SMEs, and why plans start at £25 a month.",
           "Fair doesn't mean guaranteed, of course, and no one honestly can promise a win. What we can offer is support around it. You get help finding the right tenders and a clear view of who's buying. And you'll have someone beside you when you need us."
-        ]
-      },
-      {
-        "title": "How Tenderbase Helps You Bid",
-        "paragraphs": [
-          "Where you start depends on what's weighing on you most. You don't have to tackle it all at once. If it's finding the right tenders, search open, awarded and expired tenders across the regions on your plan. Shortlist the ones worth your time, and let alerts and deadlines keep them in view. The rest can wait until you're ready.",
-          "When a tender is on your shortlist, the next question is who you're up against. Look at the buyers in your sector and the suppliers they award to. That gives you a clearer picture before you decide where to put your effort.",
-          "Then there's the bid itself, which is often the hard part, and that's where we step in. Ask for a bid/no-bid recommendation, or have our bid writers write or edit the response. Either way, you sign off the bid and submit it yourself, as the tender documents instruct. You stay in charge the whole way."
         ]
       },
       {
@@ -44,12 +36,6 @@
         "paragraphs": [
           "A search is only as good as the data behind it, so here's what sits behind ours. As of November 2026, Tenderbase holds 21K+ buyer profiles and 12K+ open tenders. It also holds 609K+ historical awarded contracts and 3K+ contracts closing soon.",
           "How much of it you see depends on your plan. Local covers up to three regions and Regional Plus up to five, while UK Wide covers the whole UK. UK + Ireland brings both markets together, so you can choose the coverage that fits where you bid."
-        ]
-      },
-      {
-        "title": "Our Founder and Team",
-        "paragraphs": [
-          "Jewel Majumder founded Tenderbase, and you can find Jewel on LinkedIn. Jewel is supported by a team that includes our bid writers. They work with suppliers across the UK and Ireland, drafting and editing tender responses. You can reach them by email, phone or platform messaging. That way, the bid stays a conversation, not a handover."
         ]
       },
       {
@@ -71,6 +57,19 @@
         ]
       }
     ],
+    "culture": {
+      "label": "Corporate Culture",
+      "title": "Our Foundations of Excellence",
+      "values": [
+        { "label": "Excellence", "title": "Excellence as a Standard", "copy": "We hold ourselves to the highest benchmarks, ensuring every tool we build and every insight we provide is accurate and impactful." },
+        { "label": "Collaboration", "title": "Collaborative Growth", "copy": "We win when our clients win. Our culture thrives on the collective success of the businesses we support." },
+        { "label": "Integrity", "title": "Radical Transparency", "copy": "We believe in clear communication and honest data, sharing information openly to empower our users." },
+        { "label": "Customer Centric", "title": "Flexibility Over Formality", "copy": "Just like our monthly subscription model, our culture is built on agility and adapting quickly to the ever-changing procurement landscape." },
+        { "label": "Innovation", "title": "Relentless Innovation", "copy": "We are never settled; we constantly challenge the status quo to find smarter, faster ways to simplify the tendering process." },
+        { "label": "Trust and Confidentiality", "title": "SME-First Mindset", "copy": "We prioritize the needs of small and medium enterprises, ensuring our culture is rooted in making public sector opportunities inclusive for everyone." },
+        { "label": "Professional Mentality", "title": "Focus and Accountability", "copy": "We maintain high professional standards, deliver consistent results and act responsibly in every client engagement." }
+      ]
+    },
     "reviewed": "Last reviewed: November 2026"
   },
   "contact": {

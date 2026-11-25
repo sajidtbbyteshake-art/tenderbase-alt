@@ -1,5 +1,6 @@
 # TenderBase homepage revision
 ## Help and company pages
+- [x] Remove About founder/team content and replace bidding section with reference-inspired corporate-culture cards; verify movement and mobile layout.
 - [x] Simplify contact page wording and remove promotional sections while preserving the live map and Quick Exploration; verify desktop and mobile.
 - [x] Build clean About, Contact and FAQ pages from the three supplied documents.
 - [x] Connect menu/footer links and verify search, accordions, email enquiry and mobile layouts.

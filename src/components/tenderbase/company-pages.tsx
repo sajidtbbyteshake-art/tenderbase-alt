@@ -1,11 +1,12 @@
 import { useEffect, useState, type ReactNode, type FormEvent } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Building2, ChevronRight, CircleHelp, FilePenLine, Link2, Mail, MapPin, Phone, Plus, Search, GraduationCap, BadgePoundSterling, Workflow, ListChecks, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, CircleHelp, FilePenLine, Link2, Mail, MapPin, Phone, Plus, Search, GraduationCap, BadgePoundSterling, Workflow, ListChecks, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Header } from './header';
 import { SiteFooter } from './site-footer';
 import content from './company-content.json';
 import { enquiryEmail, searchFaq } from './company-utils';
+import { CompanyCulture } from './company-culture';
 import './company-pages.css';
 
 const trial = 'https://tenderbase.co.uk/signup';
@@ -23,19 +24,13 @@ function Editorial({ section }: { section: { title: string; paragraphs: string[]
 }
 export function AboutPage() {
   const d = content.about;
-  const [story, purpose, help, assurances, numbers, team, company, final] = d.sections;
+  const [story, purpose, assurances, numbers, company, final] = d.sections;
   return <Shell>
-    <Hero title={d.h1} label="About"><p className="co-lead">{d.tagline}</p><p>{d.intro}</p><div className="co-actions"><TrialButton /><Button variant="outline" asChild><Link to="/contact">Talk to our team<ArrowRight size={16} /></Link></Button></div></Hero>
+    <Hero title={d.h1} label="About"><p className="co-lead">{d.tagline}</p><p>{d.intro}</p><div className="co-actions"><TrialButton /><Button variant="outline" asChild><Link to="/contact">Contact us<ArrowRight size={16} /></Link></Button></div></Hero>
     {numbers && <section className="co-section"><div className="co-wrap"><h2>{numbers.title}</h2><p>{numbers.paragraphs[0]}</p><div className="co-metrics">{[['21K+', 'Buyer profiles'], ['12K+', 'Open tenders'], ['609K+', 'Historical awarded contracts'], ['3K+', 'Contracts closing soon']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div><p>{numbers.paragraphs[1]}</p><p className="co-date">As of November 2026</p></div></section>}
     <Editorial section={story} /><Editorial section={purpose} />
-    {help && <section className="co-section"><div className="co-wrap"><h2>{help.title}</h2><div className="co-help-grid">{help.paragraphs.map((p, index) => {
-      const Icon = [Search, Building2, FilePenLine][index] ?? Search;
-      const item = [{ title: 'Find and shortlist', to: '/services/tender-management' as const }, { title: 'Research buyers and suppliers', to: '/services/market-insights' as const }, { title: 'Get expert bid support', to: '/services/bid-services' as const }][index];
-      if (!item) return null;
-      return <article key={p}><Icon size={26} /><h3>{item.title}</h3><p>{p}</p><Link to={item.to} className="co-text-link">Explore service<ArrowRight size={14} /></Link></article>;
-    })}</div></div></section>}
+    <CompanyCulture />
     <Editorial section={assurances} />
-    {team && <section className="co-section"><div className="co-wrap co-editorial"><div><span className="co-eyebrow"><Users size={18} />Founded in 2018</span><h2>{team.title}</h2></div><div><Paragraphs paragraphs={team.paragraphs} /></div></div></section>}
     {company && <section className="co-section"><div className="co-wrap co-editorial"><h2>{company.title}</h2><div><p>{company.paragraphs[0]}</p><dl className="co-details">{company.paragraphs.slice(1).map(p => {
       const colon = p.indexOf(':'); return <div key={p}><dt>{p.slice(0, colon)}</dt><dd>{p.slice(colon + 1).trim()}</dd></div>;
     })}</dl><div className="co-actions"><a href="https://find-and-update.company-information.service.gov.uk/company/14721045" className="co-text-link" target="_blank" rel="noopener noreferrer">Companies House<ArrowUpRight size={14} /></a><a href="https://tenderbase.co.uk/terms-and-condition" className="co-text-link">Terms and conditions</a><a href="https://tenderbase.co.uk/privacy-policy" className="co-text-link">Privacy policy</a></div></div></div></section>}

@@ -75,9 +75,9 @@ export const navigationMenus: Menu[] = [
       item('Procurement pipelines', 'Prepare for future opportunities.', ChartNoAxesCombined, intelligence, true),
     ] },
     { label: 'Help & company', icon: Headphones, items: [
-      item('Frequently asked questions', 'Answers about our tools and services.', CircleHelp, '#faq-heading'),
-      item('About Tenderbase', 'How we help you win public tenders.', Globe, `${base}/about`, true),
-      item('Contact us', 'Reach our team for help or inquiries.', Phone, `${base}/contact`),
+      item('Frequently asked questions', 'Answers about our tools and services.', CircleHelp, '/faq'),
+      item('About Tenderbase', 'How we help you win public tenders.', Globe, '/about', true),
+      item('Contact us', 'Reach our team for help or inquiries.', Phone, '/contact'),
     ] },
   ] },
 ];

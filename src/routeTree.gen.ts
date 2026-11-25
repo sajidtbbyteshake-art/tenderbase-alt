@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiIntegrationRouteImport } from './routes/api-integration'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as Dashboard2RouteImport } from './routes/dashboard2'
 import { Route as Dashboard3RouteImport } from './routes/dashboard3'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
 import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
@@ -45,9 +48,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiIntegrationRoute = ApiIntegrationRouteImport.update({
   id: '/api-integration',
   path: '/api-integration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -63,6 +76,11 @@ const Dashboard2Route = Dashboard2RouteImport.update({
 const Dashboard3Route = Dashboard3RouteImport.update({
   id: '/dashboard3',
   path: '/dashboard3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchTendersRoute = SearchTendersRouteImport.update({
@@ -209,10 +227,13 @@ const ServicesTenderManagementTrackPinPipelineRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/api-integration': typeof ApiIntegrationRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
+  '/faq': typeof FaqRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -241,10 +262,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/api-integration': typeof ApiIntegrationRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
+  '/faq': typeof FaqRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -274,10 +298,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/api-integration': typeof ApiIntegrationRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
+  '/faq': typeof FaqRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -308,10 +335,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/api-integration'
+    | '/contact'
     | '/dashboard'
     | '/dashboard2'
     | '/dashboard3'
+    | '/faq'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -340,10 +370,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/api-integration'
+    | '/contact'
     | '/dashboard'
     | '/dashboard2'
     | '/dashboard3'
+    | '/faq'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -372,10 +405,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/api-integration'
+    | '/contact'
     | '/dashboard'
     | '/dashboard2'
     | '/dashboard3'
+    | '/faq'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -405,10 +441,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ApiIntegrationRoute: typeof ApiIntegrationRoute
+  ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   Dashboard2Route: typeof Dashboard2Route
   Dashboard3Route: typeof Dashboard3Route
+  FaqRoute: typeof FaqRoute
   SearchTendersRoute: typeof SearchTendersRoute
   BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -445,11 +484,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api-integration': {
       id: '/api-integration'
       path: '/api-integration'
       fullPath: '/api-integration'
       preLoaderRoute: typeof ApiIntegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -471,6 +524,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard3'
       fullPath: '/dashboard3'
       preLoaderRoute: typeof Dashboard3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search-tenders': {
@@ -653,10 +713,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ApiIntegrationRoute: ApiIntegrationRoute,
+  ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   Dashboard2Route: Dashboard2Route,
   Dashboard3Route: Dashboard3Route,
+  FaqRoute: FaqRoute,
   SearchTendersRoute: SearchTendersRoute,
   BuyerTrackerRoute: BuyerTrackerRoute,
   BuyersHampshireAndIsleOfWightConstabularyRoute:

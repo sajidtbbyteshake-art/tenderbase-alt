@@ -1,4 +1,8 @@
 # TenderBase homepage revision
+## Help and company pages
+- [x] Build clean About, Contact and FAQ pages from the three supplied documents.
+- [x] Connect menu/footer links and verify search, accordions, email enquiry and mobile layouts.
+
 - [x] Preserve original homepage above and below the requested middle.
 - [x] Merge the five content groups into three concise interactive sections.
 - [x] Check interaction, appearance and mobile layout.

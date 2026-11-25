@@ -2059,5 +2059,8 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @media(max-width:900px){.loc-links-row{grid-template-columns:1fr;gap:16px;padding:22px}.loc-links ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.loc-links ul{grid-template-columns:1fr}}
 
+.loc-list-head{margin-bottom:14px}
 .loc-list-head h2{margin:0}
 .loc-list-head p{margin:6px 0 0;font-size:15px;color:var(--muted-foreground)}
+.loc-stats{margin:0 0 10px;font-size:14px;color:var(--muted-foreground)}
+.loc-stats strong{color:var(--foreground);font-weight:650}

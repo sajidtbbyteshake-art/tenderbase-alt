@@ -58,6 +58,14 @@ export function filterBySector(rows: LocationTender[], sector: 'All' | LocationS
 
 export const locationNoticeTypes = ['Tender', 'Framework', 'DPS', 'PIN'] as const;
 export const locationPageSize = 5;
+
+// Deterministic dummy volume stats per location + sector (placeholder until live data).
+export function locationStats(slug: string, sector: 'All' | LocationSector) {
+  const key = `${slug}:${sector}`;
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return { total: 240 + (h % 2200), recent: 6 + (h % 40) };
+}
 export type LocationFilter = { query?: string; sector?: string; type?: string; buyer?: string; sort?: string };
 function parseValue(v: string) { const n = parseFloat(v.replace(/[£,]/g, '')); return v.endsWith('m') ? n * 1e6 : v.endsWith('k') ? n * 1e3 : n; }
 export function filterLocationTenders(rows: LocationTender[], f: LocationFilter) {

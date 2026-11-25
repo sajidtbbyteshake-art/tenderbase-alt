@@ -7,7 +7,7 @@ import { NoticeTag } from './notice-tag';
 import { draftContent, portalsFor } from './location-content';
 import { childrenOf, locations, nations, trailOf, type LocationPlace } from './location-data';
 import { locationMaps } from './location-maps';
-import { filterBySector, filterLocationTenders, locationNoticeTypes, locationPageSize, locationSectors, sectorExamplesFor, type LocationSector } from './location-tenders';
+import { filterBySector, filterLocationTenders, locationNoticeTypes, locationPageSize, locationSectors, locationStats, sectorExamplesFor, type LocationSector } from './location-tenders';
 
 const trial = 'https://tenderbase.co.uk/register';
 const search = 'https://tenderbase.co.uk/search-tenders';
@@ -105,18 +105,21 @@ export function LocationHub() {
 export function LocationDetail({ place }: { place: LocationPlace }) {
   const trail = trailOf(place.slug);
   const c = draftContent(place);
+  const [sector, setSector] = useState<'All' | LocationSector>('All');
+  const stats = locationStats(place.slug, sector);
   return (
     <div className="tb-middle sb-page solution-page loc-page">
       <section className="sb-hero construction-hero"><div className="tb-wrap sb-hero-grid"><div>
         <Crumbs trail={trail} />
         <p className="tb-eyebrow construction-eyebrow"><MapPin size={14} />{levelLabels[place.level]} tenders</p>
         <h1><span>{place.name}</span> tenders and contracts</h1>
+        <p className="loc-stats" aria-live="polite"><strong>{stats.total.toLocaleString('en-GB')}</strong> matching {sector === 'All' ? '' : `${sector} `}notices from public sector buyers in {place.name}, <strong>{stats.recent}</strong> published in the last 30 days.</p>
         <p>{c.intro}</p>
         <div className="sb-ctas"><Button asChild><a href={trial}>Start a free 14-day trial<ArrowRight size={16} /></a></Button><Button variant="outline" asChild><a href={search}><Search size={15} />Search {place.name} tenders</a></Button></div>
         <ul className="sb-ticks">{[portalsFor(place), 'Local buyer research', 'Email alerts'].map((x) => <li key={x}><Check size={14} />{x}</li>)}</ul>
       </div><MapVisual place={place} eager /></div></section>
 
-      <SectorTenders place={place} />
+      <SectorTenders place={place} sector={sector} onSector={setSector} />
 
       <LocationLinks place={place} />
 
@@ -125,10 +128,9 @@ export function LocationDetail({ place }: { place: LocationPlace }) {
   );
 }
 
-function SectorTenders({ place }: { place: LocationPlace }) {
+function SectorTenders({ place, sector, onSector }: { place: LocationPlace; sector: 'All' | LocationSector; onSector: (s: 'All' | LocationSector) => void }) {
   const all = sectorExamplesFor(place);
   const [query, setQuery] = useState('');
-  const [sector, setSector] = useState<'All' | LocationSector>('All');
   const [type, setType] = useState('All');
   const [buyer, setBuyer] = useState('All');
   const [sort, setSort] = useState('default');
@@ -141,13 +143,13 @@ function SectorTenders({ place }: { place: LocationPlace }) {
   const start = (cur - 1) * locationPageSize;
   const filtered = !!query || sector !== 'All' || type !== 'All' || buyer !== 'All';
   const go = (fn: () => void) => { fn(); setPage(1); };
-  function reset() { setQuery(''); setSector('All'); setType('All'); setBuyer('All'); setPage(1); }
+  function reset() { setQuery(''); onSector('All'); setType('All'); setBuyer('All'); setPage(1); }
   return (
     <section className="sb-section loc-band"><div className="tb-wrap">
       <div className="construction-heading"><p className="tb-eyebrow"><span />Latest notices</p><div className="loc-list-head"><h2>Latest {sector === 'All' ? '' : `${sector} `}{place.name} tenders</h2><p aria-live="polite">Showing {rows.length} example {type === 'All' ? '' : `${type} `}{rows.length === 1 ? 'notice' : 'notices'}{buyer === 'All' ? '' : ` from ${buyer}`}{query ? ` matching “${query}”` : ''}. Start a free trial to see live {sector === 'All' ? '' : `${sector} `}{place.name} tenders.</p></div></div>
       <div className="ct-browser">
         <div className="ct-search-bar"><label className="ct-search"><Search size={18} /><input aria-label={`Search ${place.name} tenders`} value={query} placeholder="Search by sector, buyer or keyword…" onChange={(e) => go(() => setQuery(e.target.value))} />{query && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => go(() => setQuery(''))}><X size={15} /></Button>}</label><Button className="ct-filter-toggle" variant="outline" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />Filters</Button><Button asChild><a href={trial}><span>Set tender alerts</span><ArrowRight size={15} /></a></Button></div>
-        <div className="ct-trades" role="group" aria-label="Filter by sector"><Button variant={sector === 'All' ? 'default' : 'outline'} size="sm" aria-pressed={sector === 'All'} onClick={() => go(() => setSector('All'))}>All sectors</Button>{locationSectors.map((s) => <Button key={s} variant={sector === s ? 'default' : 'outline'} size="sm" aria-pressed={sector === s} onClick={() => go(() => setSector(sector === s ? 'All' : s))}>{s}<span className="ct-count">{filterBySector(all, s).length}</span></Button>)}</div>
+        <div className="ct-trades" role="group" aria-label="Filter by sector"><Button variant={sector === 'All' ? 'default' : 'outline'} size="sm" aria-pressed={sector === 'All'} onClick={() => go(() => onSector('All'))}>All sectors</Button>{locationSectors.map((s) => <Button key={s} variant={sector === s ? 'default' : 'outline'} size="sm" aria-pressed={sector === s} onClick={() => go(() => onSector(sector === s ? 'All' : s))}>{s}<span className="ct-count">{filterBySector(all, s).length}</span></Button>)}</div>
         <div className="ct-layout"><aside className={`ct-filters ${showFilters ? 'is-open' : ''}`} aria-label="Tender filters"><div className="ct-filter-head"><h3><SlidersHorizontal size={15} />Refine your search</h3>{filtered && <Button variant="ghost" onClick={reset}>Reset</Button>}</div>
           <div className="ct-types"><span>Notice type</span><div role="group" aria-label="Notice type">{['All', ...locationNoticeTypes].map((nt) => <button type="button" key={nt} className="ct-type-pill" data-tone={nt === 'Tender' ? 'tender' : nt === 'Framework' ? 'blue' : nt === 'DPS' ? 'green' : 'neutral'} aria-pressed={type === nt} onClick={() => go(() => setType(nt))}>{nt !== 'All' && <i aria-hidden="true" />}{nt === 'All' ? 'All types' : nt}<small>{nt === 'All' ? all.length : all.filter((t) => t.type === nt).length}</small></button>)}</div></div>
           <div className="ct-types"><span>Buyer</span><div role="group" aria-label="Buyer">{['All', ...buyers].map((b) => <button type="button" key={b} className="ct-type-pill" data-tone="neutral" aria-pressed={buyer === b} onClick={() => go(() => setBuyer(b))}>{b === 'All' ? 'All buyers' : b}<small>{b === 'All' ? all.length : all.filter((t) => t.buyer === b).length}</small></button>)}</div></div>

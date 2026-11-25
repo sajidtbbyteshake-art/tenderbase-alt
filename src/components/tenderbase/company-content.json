@@ -74,33 +74,24 @@
     "reviewed": "Last reviewed: November 2026"
   },
   "contact": {
-    "title": "Contact Tenderbase | Tender Support and Bid Services",
-    "description": "Contact Tenderbase by email, phone or form for help with tender search, buyer research and bid services. Email queries get a reply within 2 hours.",
-    "h1": "Contact Tenderbase for Help With Tenders and Bids",
-    "intro": "A tender deadline doesn't wait for an answer, so you shouldn't have to either. Tenderbase's support team helps with plans, tender search, buyer research and bid services. Email us, call us or send a message through the form below.",
-    "ticks": [
-      "Email replies within 2 hours",
-      "Phone support, Monday to Friday",
-      "A form for any question"
-    ],
+    "title": "Contact Us | Tenderbase",
+    "description": "Contact the Tenderbase team by email or phone. Find our support hours, office address and contact form.",
+    "h1": "Contact us",
+    "intro": "For enquiries or support, email us, call us or use the form below.",
     "channels": [
       {
-        "title": "Email Support for Written Questions",
-        "copy": "Email contact@tenderbase.co.uk and we'll reply within 2 hours. Add the tender's name if your question is about a specific notice, so we can look at it straight away."
+        "title": "Email",
+        "copy": "For enquiries and support. We aim to reply within 2 hours."
       },
       {
-        "title": "Phone Support, Monday to Friday",
-        "copy": "Call 0330 1331 451 between 9am and 5pm, Monday to Friday. Keep your tender or account details to hand, and we can answer faster."
+        "title": "Phone",
+        "copy": "Monday to Friday, 9am–5pm."
       },
       {
-        "title": "Find Tenderbase Ltd in Essex",
-        "copy": "Tenderbase Ltd is based at Charles House, Denbigh Road, Laindon, Basildon, Essex SS15 6PY. For a quicker reply, email or call us."
+        "title": "Office",
+        "copy": "Charles House, Denbigh Road, Laindon, Basildon, Essex SS15 6PY."
       }
-    ],
-    "final": {
-      "title": "Send Us Your Question, and We'll Take It From There",
-      "copy": "Email, call or use the form, whichever suits you best. Prefer to see Tenderbase first? Your 14-day free trial starts today, with no payment needed."
-    }
+    ]
   },
   "faq": {
     "title": "Tenderbase FAQs | Answers to Your Questions",

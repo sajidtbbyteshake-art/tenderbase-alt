@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode, type FormEvent } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Building2, Check, ChevronRight, CircleHelp, FilePenLine, Link2, Mail, MapPin, Phone, Plus, Search, GraduationCap, BadgePoundSterling, Workflow, ListChecks, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, ChevronRight, CircleHelp, FilePenLine, Link2, Mail, MapPin, Phone, Plus, Search, GraduationCap, BadgePoundSterling, Workflow, ListChecks, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Header } from './header';
 import { SiteFooter } from './site-footer';
@@ -9,7 +9,6 @@ import { enquiryEmail, searchFaq } from './company-utils';
 import './company-pages.css';
 
 const trial = 'https://tenderbase.co.uk/signup';
-const demo = 'https://calendly.com/d/cvrs-3g7-trn/tenderbase-presentation';
 function Shell({ children }: { children: ReactNode }) {
   return <><Header /><main className="co-page">{children}</main><SiteFooter /></>;
 }
@@ -59,7 +58,7 @@ function ContactForm() {
     <label className="co-wide">Company name (optional)<input name="company" autoComplete="organization" maxLength={150} /></label>
     <label className="co-wide">What can we help with?<select name="reason" defaultValue="General question"><option>General question</option><option>Plans and pricing</option><option>Tender search</option><option>Buyer research</option><option>Bid services</option><option>Platform support</option></select></label>
     <label className="co-wide">Your message<textarea name="message" required maxLength={4000} /></label>
-  </div><p className="co-form-note">This opens a draft in your email app; send it there to contact our team. <a href="https://tenderbase.co.uk/privacy-policy" className="co-text-link">Privacy policy</a></p><Button type="submit"><Mail size={16} />Prepare email<ArrowRight size={16} /></Button>{opened && <p role="status" className="co-form-status">Your email draft is ready to open. If no email app opens, contact us at <a href="mailto:contact@tenderbase.co.uk">contact@tenderbase.co.uk</a>. Your message has not been sent yet.</p>}</form>;
+  </div><p className="co-form-note">Opens an email draft. Send it from your email app. <a href="https://tenderbase.co.uk/privacy-policy" className="co-text-link">Privacy policy</a></p><Button type="submit"><Mail size={16} />Prepare email<ArrowRight size={16} /></Button>{opened && <p role="status" className="co-form-status">Your email draft is ready to open. If no email app opens, contact us at <a href="mailto:contact@tenderbase.co.uk">contact@tenderbase.co.uk</a>. Your message has not been sent yet.</p>}</form>;
 }
 const explore = [
   { Icon: ListChecks, title: 'Tender Management', copy: 'Manage contracts, deadlines and opportunities in one connected workflow for effective bid management and tender process', href: '/services/tender-management' },
@@ -71,14 +70,13 @@ const explore = [
 ];
 export function ContactPage() {
   const d = content.contact;
-  return <Shell><Hero title={d.h1} label="Contact"><p>{d.intro}</p><ul className="co-ticks">{d.ticks.map(t => <li key={t}><Check size={15} />{t}</li>)}</ul></Hero>
-    <section className="co-section"><div className="co-wrap co-contact-grid"><div><h2>Ways to Reach the Tenderbase Team</h2>{d.channels.map((channel, index) => {
+  return <Shell><Hero title={d.h1} label="Contact"><p>{d.intro}</p></Hero>
+    <section className="co-section"><div className="co-wrap co-contact-grid"><div><h2>Direct contact</h2>{d.channels.map((channel, index) => {
       const Icon = [Mail, Phone, MapPin][index] ?? Mail;
       return <article className="co-channel" key={channel.title}><Icon size={23} /><div><h3>{channel.title}</h3><p>{channel.copy}</p>{index === 0 && <a className="co-text-link" href="mailto:contact@tenderbase.co.uk">contact@tenderbase.co.uk<ArrowUpRight size={14} /></a>}{index === 1 && <a className="co-text-link" href="tel:03301331451">0330 1331 451<ArrowUpRight size={14} /></a>}</div></article>;
     })}</div><ContactForm /></div></section>
     <section className="co-section co-map-section"><div className="co-wrap"><div className="co-map-head"><MapPin size={20} /><div><h2>Our office</h2><a className="co-text-link" href="https://maps.app.goo.gl/6uGcBQLikDtQXhnp7" target="_blank" rel="noreferrer">Tenderbase Ltd., Charles House, Denbigh Road, Essex, SS15 6PY<ArrowUpRight size={14} /></a></div></div><iframe className="co-map" title="Tenderbase office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9919.809627856324!2d0.42096500000000003!3d51.569106!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8c71cf3feaa01%3A0x1496e61ec41f4cd5!2sCharles%20House%2C%20Denbigh%20Rd%2C%20Laindon%2C%20Basildon%20SS15%206PY%2C%20UK!5e0!3m2!1sen!2suk" allowFullScreen /></div></section>
     <section className="co-section"><div className="co-wrap"><span className="co-eyebrow">QUICK EXPLORATION</span><h2>You might want to know</h2><div className="co-explore">{explore.map(({ Icon, title, copy, href }) => <a key={title} href={href} className="co-explore-card"><Icon size={22} /><h3>{title}</h3><p>{copy}</p><span className="co-text-link">Learn more<ArrowRight size={14} /></span></a>)}</div></div></section>
-    <section className="co-final"><div className="co-wrap"><h2>{d.final.title}</h2><p>{d.final.copy}</p><div className="co-actions"><Button variant="outline" asChild><a href="#message-form">Send us a message<Mail size={16} /></a></Button><TrialButton /></div><p className="co-demo">Prefer a walkthrough? <a href={demo} className="co-text-link">Book a demo<ArrowUpRight size={14} /></a>, and we'll show you around.</p></div></section>
   </Shell>;
 }
 

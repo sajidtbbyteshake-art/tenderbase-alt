@@ -55,7 +55,7 @@ function TenderTable({ rows }: { rows: typeof tenders }) {
       <td className="px-3"><NoticeTag>{t.stage}</NoticeTag></td>
       <td className="px-3 whitespace-nowrap text-muted-foreground">{t.published}</td>
       <td className="px-3 whitespace-nowrap text-muted-foreground">{t.deadline}</td>
-      <td className="px-3 text-right font-semibold text-foreground"><Blur>{t.value}</Blur></td>
+      <td className="px-3 text-right font-semibold text-foreground">{t.value}</td>
       <td className="pl-3 text-right"><Button size="sm" variant="ghost" className="text-primary">View <ArrowUpRight size={14} /></Button></td>
     </tr>)}</tbody></table></div>;
 }
@@ -90,7 +90,7 @@ function Summary({ go }: { go: (t: Tab) => void }) {
         <div className="mt-4 border-t border-border pt-4"><p className="mb-3 text-sm font-semibold text-foreground">Budget range</p><dl className="grid gap-3 text-sm"><div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">Overall range</dt><dd className="font-semibold text-foreground"><Blur>£12k – £3.1m</Blur></dd></div><div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">Average range</dt><dd className="font-semibold text-foreground"><Blur>£500k – £900k</Blur></dd></div></dl></div>
       </Card>
       <Card title="Top categories" icon={Layers} action={<Button size="sm" variant="ghost" className="text-primary" onClick={() => go('CPV spend')}>All</Button>}>
-        <ol className="divide-y divide-border">{categories.slice(0, 5).map((c, i) => <li key={c.cpv} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"><span className="w-4 shrink-0 text-xs text-muted-foreground">{i + 1}</span><span className="min-w-0 flex-1 text-sm text-foreground">{c.name}</span><b className="shrink-0 text-sm text-foreground">{i < 2 ? `${c.share}%` : <Blur>{c.share}%</Blur>}</b></li>)}</ol>
+        <ol className="divide-y divide-border">{categories.slice(0, 5).map((c, i) => <li key={c.cpv} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"><span className="w-4 shrink-0 text-xs text-muted-foreground">{i + 1}</span><span className="min-w-0 flex-1 text-sm text-foreground">{c.name}</span><b className="shrink-0 text-sm text-foreground">{c.share}%</b></li>)}</ol>
       </Card>
       <Card title="Buyer information" icon={Building2}>
         <ul className="grid gap-3 text-sm"><li className="flex gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-primary" /><span className="text-muted-foreground">{buyer.address}</span></li><li className="flex gap-2"><Globe size={15} className="mt-0.5 shrink-0 text-primary" /><a href={buyer.website} target="_blank" rel="noreferrer" className="text-primary underline-offset-2 hover:underline">hampshire.police.uk</a></li><li className="flex gap-2"><FileText size={15} className="mt-0.5 shrink-0 text-primary" /><span className="text-muted-foreground">Publishes on {buyer.portal}</span></li></ul>

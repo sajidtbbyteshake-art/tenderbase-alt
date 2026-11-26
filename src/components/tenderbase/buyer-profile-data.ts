@@ -15,8 +15,8 @@ export const buyer = {
 export const kpis = [
   { label: 'Total notices', value: '108', note: '+14% vs last year', tone: 'teal' },
   { label: 'Awarded contracts', value: '79', note: '73% award rate', tone: 'green' },
-  { label: 'Awarded value', value: '£17.4m', note: 'Last 5 years', tone: 'orange' },
-  { label: 'Value awarded to SME', value: '£7.3m', note: 'Last 5 years', tone: 'teal' },
+  { label: 'Awarded value', value: '£17.4m', note: 'Till date', tone: 'orange' },
+  { label: 'Value awarded to SME', value: '£7.3m', note: 'Till date', tone: 'teal' },
 ] as const;
 
 export const monthly = [

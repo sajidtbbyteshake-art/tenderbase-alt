@@ -7,8 +7,8 @@ import { SiteFooter } from './site-footer';
 import { howContent as c, type HowStep } from './how-it-works-content';
 import './how-it-works.css';
 
-const tones = ['teal', 'orange', 'violet', 'blue', 'green'];
-const icons = [Search, FileText, BarChart3, Workflow, Handshake];
+const tones = ['teal', 'orange', 'blue', 'violet', 'green'];
+const icons = [Search, Workflow, FileText, BarChart3, Handshake];
 const pointIcons: Record<string, typeof Search> = { 'Buyer activity': Building2, 'Contract awards': Trophy, 'Competitor intelligence': Users, 'Decision-maker information': UserRound, 'Tender pipeline': Workflow, 'Task management': ListChecks, Folders: Folder, 'Deadline tracking': CalendarClock };
 
 function Visual({ i }: { i: number }) {
@@ -18,7 +18,7 @@ function Visual({ i }: { i: number }) {
     {[['Excellent match', 'exc', 'Grounds Maintenance Services 2026–29'], ['Good match', 'good', 'Parks and Open Spaces Upkeep'], ['Potential match', 'pot', 'Highways Verge Cutting Framework']].map(([m, k, t]) => <div className="hw-row" key={t}><strong>{t}</strong><span className={`hw-match ${k}`}>{m}</span></div>)}
     <div className="hw-alert"><Bell size={14} />Alert saved · new matches sent daily</div>
   </div>;
-  if (i === 1) return <div className="hw-mock" aria-hidden="true">
+  if (i === 2) return <div className="hw-mock" aria-hidden="true">
     <span className="hw-stage">Tender · Open</span><strong className="hw-title">Grounds Maintenance Services 2026–29</strong>
     <dl className="hw-dl"><div><dt>Value</dt><dd>£180,000</dd></div><div><dt>Duration</dt><dd>36 months</dd></div><div><dt>Deadline</dt><dd>14 days left</dd></div></dl>
     {['Specification.pdf', 'Pricing schedule.xlsx'].map(f => <div className="hw-doc" key={f}><FileText size={15} />{f}</div>)}

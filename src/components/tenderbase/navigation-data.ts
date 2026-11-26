@@ -68,7 +68,7 @@ export const navigationMenus: Menu[] = [
   { label: 'Resources', overview: 'Explore resources', href: resources, groups: [
     { label: 'Learning & guides', icon: BookOpen, items: [
       item('Blogs & resources', 'Procurement guides and industry insight.', BookOpen, resources),
-      item('How Tenderbase works', 'Explore your connected tender workflow.', Workflow, '#platform', true),
+      item('How Tenderbase works', 'Explore your connected tender workflow.', Workflow, '/how-tenderbase-works', true),
       item('Tender training', 'Develop your bidding skills.', GraduationCap, resources),
       item('Framework agreements', 'Understand frameworks and how to apply.', Network, resources),
       item('DPS & dynamic markets', 'Understand routes to public procurement.', FileSearch, resources),

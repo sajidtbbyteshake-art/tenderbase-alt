@@ -6,36 +6,14 @@ import { Header } from './header';
 import { SiteFooter } from './site-footer';
 import content from './company-content.json';
 import { enquiryEmail, searchFaq } from './company-utils';
-import { CompanyCulture } from './company-culture';
+export { AboutContent as AboutPage } from './about-page';
 import './company-pages.css';
 
-const trial = 'https://tenderbase.co.uk/signup';
 function Shell({ children }: { children: ReactNode }) {
   return <><Header /><main className="co-page">{children}</main><SiteFooter /></>;
 }
 function Hero({ title, label, children }: { title: string; label: string; children: ReactNode }) {
   return <section className="co-hero"><div className="co-wrap"><nav className="co-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} /><span>{label}</span></nav><span className="co-eyebrow">TENDERBASE · {label.toUpperCase()}</span><h1>{title}</h1>{children}</div></section>;
-}
-function TrialButton() { return <Button asChild><a href={trial}>Start your free trial<ArrowRight size={16} /></a></Button>; }
-function Paragraphs({ paragraphs }: { paragraphs: string[] }) { return <>{paragraphs.map(p => <p key={p}>{p}</p>)}</>; }
-function Editorial({ section }: { section: { title: string; paragraphs: string[] } | undefined }) {
-  if (!section) return null;
-  return <section className="co-section"><div className="co-wrap co-editorial"><h2>{section.title}</h2><div><Paragraphs paragraphs={section.paragraphs} /></div></div></section>;
-}
-export function AboutPage() {
-  const d = content.about;
-  const [story, purpose, assurances, numbers, company, final] = d.sections;
-  return <Shell>
-    <Hero title={d.h1} label="About"><p className="co-lead">{d.tagline}</p><p>{d.intro}</p><div className="co-actions"><TrialButton /><Button variant="outline" asChild><Link to="/contact">Contact us<ArrowRight size={16} /></Link></Button></div></Hero>
-    {numbers && <section className="co-section"><div className="co-wrap"><h2>{numbers.title}</h2><p>{numbers.paragraphs[0]}</p><div className="co-metrics">{[['21K+', 'Buyer profiles'], ['12K+', 'Open tenders'], ['609K+', 'Historical awarded contracts'], ['3K+', 'Contracts closing soon']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div><p>{numbers.paragraphs[1]}</p><p className="co-date">As of November 2026</p></div></section>}
-    <Editorial section={story} /><Editorial section={purpose} />
-    <CompanyCulture />
-    <Editorial section={assurances} />
-    {company && <section className="co-section"><div className="co-wrap co-editorial"><h2>{company.title}</h2><div><p>{company.paragraphs[0]}</p><dl className="co-details">{company.paragraphs.slice(1).map(p => {
-      const colon = p.indexOf(':'); return <div key={p}><dt>{p.slice(0, colon)}</dt><dd>{p.slice(colon + 1).trim()}</dd></div>;
-    })}</dl><div className="co-actions"><a href="https://find-and-update.company-information.service.gov.uk/company/14721045" className="co-text-link" target="_blank" rel="noopener noreferrer">Companies House<ArrowUpRight size={14} /></a><a href="https://tenderbase.co.uk/terms-and-condition" className="co-text-link">Terms and conditions</a><a href="https://tenderbase.co.uk/privacy-policy" className="co-text-link">Privacy policy</a></div></div></div></section>}
-    {final && <section className="co-final"><div className="co-wrap"><h2>{final.title}</h2><Paragraphs paragraphs={final.paragraphs} /><div className="co-actions"><TrialButton /><Button variant="outline" asChild><a href="tel:03301331451"><Phone size={16} />0330 1331 451</a></Button></div><p className="co-demo co-date">{d.reviewed}</p></div></section>}
-  </Shell>;
 }
 
 function ContactForm() {

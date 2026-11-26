@@ -1,47 +1,54 @@
 {
   "about": {
     "title": "About Tenderbase | UK & Ireland Public Sector Tender Platform",
-    "description": "Tenderbase has helped UK and Ireland suppliers find, research and bid for public sector tenders since 2018. Discover our purpose and corporate values.",
+    "description": "Since 2018, Tenderbase has helped UK and Ireland suppliers find, research and bid for public sector tenders. Discover our story, purpose and corporate culture.",
     "h1": "About Tenderbase",
     "tagline": "Bridging the gap between businesses and public contracts.",
-    "intro": "Public sector tenders sit across so many portals that the right notice is easy to miss. That's the gap Tenderbase closes for suppliers across the UK and Ireland. It brings tender search, buyer research and expert bid help into one place.",
+    "intro": "Public sector tenders are published across many portals, which makes relevant notices easy to miss. Tenderbase brings tender search, buyer research and expert bid support together for suppliers across the UK and Ireland.",
     "sections": [
       {
         "title": "Our Story",
         "paragraphs": [
-          "Tenderbase began in 2018. It grew from a belief that good businesses shouldn't be shut out of public sector work. Too often, the hard part wasn't the work itself but finding the tender in the first place. That's where we started.",
-          "You've opened a fifth portal, and you still can't be sure the right notice isn't on a sixth. Notices are spread that widely, so nobody can check them all. One missed notice can mean a contract you never get the chance to bid for.",
-          "Even when you do spot a good one, the questions keep coming. Is it worth your time, who is the buyer, and who do they usually award to? And if the answer is yes, the response still has to be written, often alongside your day job. It's a lot to carry on your own.",
-          "So we built Tenderbase to take those worries on, one at a time. You search once and save what you'll repeat, and alerts keep watch for you. That frees you up to get on with running your business. When a tender catches your eye, look into the buyer before you give it a single hour. And if the writing is the sticking point, our bid writers can help. They'll draft the response with you, or polish one you've already written.",
-          "The work isn't finished, and we don't expect it ever will be. Tenderbase now covers the UK and Ireland, and it's built for suppliers of every size. From small businesses to large bid teams, we keep working to make it easier for you."
+          "Tenderbase was founded in 2018, on the belief that good businesses should not be shut out of public sector work. Too often, the difficulty was not delivering the contract but finding the tender in the first place.",
+          "Tender notices are spread across many portals, and no supplier can realistically check them all. A single missed notice can mean a contract you never had the chance to bid for. Even when a suitable tender is found, further questions follow: whether it is worth pursuing, who the buyer is and which suppliers they usually award to. The response must then be written, often alongside the day-to-day running of the business.",
+          "Tenderbase was built to address each of these in turn. You can search once, save the searches you repeat and let alerts monitor new notices for you. Before committing time to a tender, you can research the buyer. Where the writing is the obstacle, our bid writers can draft a response with you or edit one you have already written.",
+          "Tenderbase now covers the UK and Ireland and is built for suppliers of every size, from small businesses to large bid teams. We continue to develop it with that range in mind."
         ]
       },
       {
         "title": "Our Purpose and What We Believe",
         "paragraphs": [
-          "Everything we do rests on one belief. Every business should get a fair shot at public contracts, whatever its size. When more good suppliers can compete, public services have more to choose from. Everyone who relies on them benefits. It's why you can filter for tenders suited to SMEs, and why plans start at £25 a month.",
-          "Fair doesn't mean guaranteed, of course, and no one honestly can promise a win. What we can offer is support around it. You get help finding the right tenders and a clear view of who's buying. And you'll have someone beside you when you need us."
+          "Tenderbase is guided by one belief: every business should have a fair opportunity to compete for public contracts, whatever its size. When more capable suppliers can compete, public services have a wider choice and the people who rely on them benefit. This is why you can filter for tenders suited to SMEs, and why plans start at £25 a month.",
+          "A fair opportunity is not a guaranteed outcome, and no one can promise a win. What Tenderbase provides is support around the bid: help finding the right tenders, a clear view of who is buying and expert assistance when you need it."
+        ]
+      },
+      {
+        "title": "How Tenderbase Helps You Bid",
+        "paragraphs": [
+          "You can begin at whichever stage matters most to you. To find tenders, search open, awarded and expired tenders across the regions on your plan, shortlist those worth pursuing and use alerts and deadlines to keep them in view.",
+          "Once a tender is shortlisted, look at the buyers in your sector and the suppliers they award to. This gives you a clearer picture of the competition before you decide where to focus your effort.",
+          "For the bid itself, you can request a bid/no-bid recommendation or have our bid writers write or edit the response. You approve the bid and submit it yourself, as the tender documents instruct."
         ]
       },
       {
         "title": "What You Can Count On From Us",
         "paragraphs": [
-          "We'll be honest about what Tenderbase can and can't do. Plans run from £25 to £55 a month, with every plan and add-on listed on the pricing page. Tenderbase works alongside the official notices, not instead of them. So please check the notice on the buyer's portal before you bid.",
-          "If you ever get stuck, you'll want to know who answers. You can phone us on weekdays from 9am to 5pm. Tickets and emails get a reply within 4 hours, or 2 hours on the UK + Ireland plan. UK Wide and UK + Ireland plans add an onboarding session and a dedicated support manager. You won't be starting out alone.",
-          "And if you're not sure yet, you can try it first. The 14-day free trial needs no payment today. If you cancel before your first billing date, you pay nothing, so you can look around at your own pace."
+          "We aim to be clear about what Tenderbase can and cannot do. Plans run from £25 to £55 a month, with every plan and add-on listed on the pricing page. Tenderbase works alongside the official notices, not instead of them, so please check the notice on the buyer's portal before you bid.",
+          "Support is available by phone on weekdays from 9am to 5pm. Tickets and emails receive a reply within 4 hours, or within 2 hours on the UK + Ireland plan. The UK Wide and UK + Ireland plans also include an onboarding session and a dedicated support manager.",
+          "A 14-day free trial is available, and no payment is required today. If you cancel before your first billing date, you pay nothing."
         ]
       },
       {
         "title": "Tenderbase in Numbers",
         "paragraphs": [
-          "A search is only as good as the data behind it, so here's what sits behind ours. As of November 2026, Tenderbase holds 21K+ buyer profiles and 12K+ open tenders. It also holds 609K+ historical awarded contracts and 3K+ contracts closing soon.",
-          "How much of it you see depends on your plan. Local covers up to three regions and Regional Plus up to five, while UK Wide covers the whole UK. UK + Ireland brings both markets together, so you can choose the coverage that fits where you bid."
+          "As of November 2026, Tenderbase holds 21K+ buyer profiles, 12K+ open tenders, 609K+ historical awarded contracts and 3K+ contracts closing soon.",
+          "The data you can see depends on your plan. Local covers up to three regions, Regional Plus up to five and UK Wide the whole UK. UK + Ireland combines both markets, so you can choose the coverage that matches where you bid."
         ]
       },
       {
         "title": "Company Details You Can Check",
         "paragraphs": [
-          "Knowing who you're dealing with matters, so here are the details. Tenderbase Ltd is a private limited company registered in England and Wales. You can look up its record on Companies House whenever you like. Our terms and conditions and privacy policy are also there to read before you subscribe.",
+          "Tenderbase Ltd is a private limited company registered in England and Wales. Its record can be checked on Companies House, and our terms and conditions and privacy policy are available to read before you subscribe.",
           "Legal name: Tenderbase Ltd",
           "Company number: 14721045",
           "Registered office: 41 Long Lynderswood, Basildon, England, SS15 5AY",
@@ -53,7 +60,7 @@
       {
         "title": "Get Started With Tenderbase, or Talk to Us First",
         "paragraphs": [
-          "If you're ready to see what's open for your business, you can try Tenderbase free for 14 days. There's no payment today, and you can set up your first search straight away. Prefer to talk first? Call us on 0330 1331 451 on weekdays, or get in touch, and we'll point you the right way."
+          "You can try Tenderbase free for 14 days, with no payment today, and set up your first search straight away. If you would prefer to speak to us first, call 0330 1331 451 on weekdays or get in touch, and we will advise you on where to begin."
         ]
       }
     ],
@@ -61,13 +68,41 @@
       "label": "Corporate Culture",
       "title": "Our Foundations of Excellence",
       "values": [
-        { "label": "Excellence", "title": "Excellence as a Standard", "copy": "We hold ourselves to the highest benchmarks, ensuring every tool we build and every insight we provide is accurate and impactful." },
-        { "label": "Collaboration", "title": "Collaborative Growth", "copy": "We win when our clients win. Our culture thrives on the collective success of the businesses we support." },
-        { "label": "Integrity", "title": "Radical Transparency", "copy": "We believe in clear communication and honest data, sharing information openly to empower our users." },
-        { "label": "Customer Centric", "title": "Flexibility Over Formality", "copy": "Just like our monthly subscription model, our culture is built on agility and adapting quickly to the ever-changing procurement landscape." },
-        { "label": "Innovation", "title": "Relentless Innovation", "copy": "We are never settled; we constantly challenge the status quo to find smarter, faster ways to simplify the tendering process." },
-        { "label": "Trust and Confidentiality", "title": "SME-First Mindset", "copy": "We prioritize the needs of small and medium enterprises, ensuring our culture is rooted in making public sector opportunities inclusive for everyone." },
-        { "label": "Professional Mentality", "title": "Focus and Accountability", "copy": "We maintain high professional standards, deliver consistent results and act responsibly in every client engagement." }
+        {
+          "label": "Excellence",
+          "title": "Excellence as a Standard",
+          "copy": "We hold ourselves to the highest benchmarks, ensuring every tool we build and every insight we provide is accurate and impactful."
+        },
+        {
+          "label": "Collaboration",
+          "title": "Collaborative Growth",
+          "copy": "We win when our clients win. Our culture thrives on the collective success of the businesses we support."
+        },
+        {
+          "label": "Integrity",
+          "title": "Radical Transparency",
+          "copy": "We believe in clear communication and honest data, sharing information openly to empower our users."
+        },
+        {
+          "label": "Customer Centric",
+          "title": "Flexibility Over Formality",
+          "copy": "Just like our monthly subscription model, our culture is built on agility and adapting quickly to the ever-changing procurement landscape."
+        },
+        {
+          "label": "Innovation",
+          "title": "Relentless Innovation",
+          "copy": "We are never settled; we constantly challenge the status quo to find smarter, faster ways to simplify the tendering process."
+        },
+        {
+          "label": "Trust and Confidentiality",
+          "title": "SME-First Mindset",
+          "copy": "We prioritize the needs of small and medium enterprises, ensuring our culture is rooted in making public sector opportunities inclusive for everyone."
+        },
+        {
+          "label": "Professional Mentality",
+          "title": "Focus and Accountability",
+          "copy": "We maintain high professional standards, deliver consistent results and act responsibly in every client engagement."
+        }
       ]
     },
     "reviewed": "Last reviewed: November 2026"

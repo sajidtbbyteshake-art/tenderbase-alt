@@ -1,4 +1,5 @@
 import content from './company-content.json';
+import aboutPhoto from '@/assets/about-public-contracts.jpg.asset.json';
 
 export type CompanyKind = keyof typeof content;
 export function companyHead(kind: CompanyKind) {
@@ -13,6 +14,10 @@ export function companyHead(kind: CompanyKind) {
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: url },
       { name: 'twitter:card', content: 'summary_large_image' },
+      ...(kind === 'about' ? [
+        { property: 'og:image', content: aboutPhoto.url },
+        { name: 'twitter:image', content: aboutPhoto.url },
+      ] : []),
     ],
     links: [{ rel: 'canonical', href: url }],
   };

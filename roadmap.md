@@ -2,6 +2,7 @@
 ## Buyer profile
 - [x] Replace Notice value with SME awarded value, simplify commercial budget details, and add top-five categories linking to the full CPV chart/list; verify desktop/mobile.
 ## Help and company pages
+- [x] Refresh About with revised document copy, relevant photographs and cleaner section layouts; preserve Corporate Culture and verify desktop/mobile.
 - [x] Remove About founder/team content and replace bidding section with reference-inspired corporate-culture cards; verify movement and mobile layout.
 - [x] Simplify contact page wording and remove promotional sections while preserving the live map and Quick Exploration; verify desktop and mobile.
 - [x] Build clean About, Contact and FAQ pages from the three supplied documents.

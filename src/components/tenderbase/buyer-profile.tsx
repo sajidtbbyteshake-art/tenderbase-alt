@@ -134,10 +134,25 @@ function Cpv() {
 function Cpv0() {
   return <Card title="Spend by CPV category" icon={Layers}><CpvDetails /></Card>;
 }
+function CpvSliceLabel({ cx, cy, midAngle, outerRadius, index }: { cx?: number | string; cy?: number | string; midAngle?: number; outerRadius?: number | string; index?: number }) {
+  if (typeof cx !== 'number' || typeof cy !== 'number' || typeof outerRadius !== 'number' || midAngle === undefined || index === undefined) return null;
+  const category = categories[index];
+  const names = [['IT & software'], ['Police &', 'security'], ['Vehicles & fleet'], ['Facilities &', 'building'], ['Health &', 'forensics']];
+  const lines = names[index];
+  // Small slices stay in the outside legend rather than crowding the chart.
+  if (!category || !lines) return null;
+  const radians = -midAngle * Math.PI / 180;
+  const x = cx + outerRadius * 0.65 * Math.cos(radians);
+  const y = cy + outerRadius * 0.65 * Math.sin(radians);
+  return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="var(--primary-foreground)" className="pointer-events-none text-[11px] font-medium">
+    {lines.map((line, i) => <tspan key={line} x={x} dy={i === 0 ? -(lines.length * 7) : 14}>{line}</tspan>)}
+    <tspan x={x} dy={16} className="text-[13px] font-bold">{category.share}%</tspan>
+  </text>;
+}
 function CpvDetails() {
-  return <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr]">
-    <figure className="min-w-0"><div className="h-64" role="img" aria-label="Pie chart of awarded spend across all nine CPV categories"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} nameKey="name" dataKey="share" outerRadius={105} paddingAngle={1} stroke="var(--card)">{categories.map(c => <Cell key={c.cpv} fill={c.color} />)}</Pie><Tooltip formatter={(value: number) => `${value}%`} /></PieChart></ResponsiveContainer></div><figcaption className="text-center text-xs text-muted-foreground">Share of awarded spend</figcaption></figure>
-    <ul className="divide-y divide-border">{categories.map(c => <li key={c.cpv} className="flex items-center gap-3 py-3 first:pt-0"><span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{c.name}</p><p className="mt-0.5 text-xs text-muted-foreground">CPV {c.cpv}</p></div><span className="shrink-0 text-sm font-semibold text-foreground">{c.share}%</span><Button size="icon" variant="ghost" className="size-8 shrink-0 text-primary" aria-label={`Set alert for ${c.name}`} title={`Set alert for ${c.name}`}><Bell size={14} /></Button></li>)}</ul>
+  return <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <figure className="min-w-0"><div className="mx-auto aspect-square w-full max-w-[560px]" role="img" aria-label="Pie chart of awarded spend across all nine CPV categories"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} nameKey="name" dataKey="share" outerRadius="94%" paddingAngle={1} stroke="var(--card)" strokeWidth={2} isAnimationActive={false} labelLine={false} label={<CpvSliceLabel />}>{categories.map(c => <Cell key={c.cpv} fill={c.color} />)}</Pie><Tooltip formatter={(value: number) => `${value}%`} /></PieChart></ResponsiveContainer></div><figcaption className="mt-2 text-center text-xs text-muted-foreground">Share of awarded spend</figcaption></figure>
+    <div className="min-w-0"><h4 className="mb-4 text-sm font-semibold text-foreground">CPV categories</h4><ul aria-label="CPV category legend" className="divide-y divide-border">{categories.map(c => <li key={c.cpv} className="flex items-center gap-3 py-3 first:pt-0"><span className="size-3 shrink-0 rounded-sm" style={{ background: c.color }} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{c.name}</p><p className="mt-0.5 text-xs text-muted-foreground">CPV {c.cpv}</p></div><span className="shrink-0 text-sm font-semibold text-foreground">{c.share}%</span><Button size="icon" variant="ghost" className="size-8 shrink-0 text-primary" aria-label={`Set alert for ${c.name}`} title={`Set alert for ${c.name}`}><Bell size={14} /></Button></li>)}</ul></div>
   </div>;
 }
 

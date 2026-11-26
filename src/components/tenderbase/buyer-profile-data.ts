@@ -43,14 +43,14 @@ export const categories = [
 
 export type Stage = 'Open' | 'PIN' | 'Awarded' | 'Closed' | 'Framework';
 export const tenders: { id: string; title: string; stage: Stage; cpv: string; published: string; deadline: string; value: string }[] = [
-  { id: 'HC-2026-114', title: 'Supply and installation of custody suite CCTV upgrade', stage: 'Open', cpv: 'Security', published: '9 Nov 2026', deadline: '20 Nov 2026', value: '£640k' },
-  { id: 'HC-2026-112', title: 'Fleet telematics and vehicle tracking services', stage: 'Open', cpv: 'Fleet', published: '4 Nov 2026', deadline: '1 Dec 2026', value: '£1.2m' },
-  { id: 'HC-2026-109', title: 'Digital evidence management platform renewal', stage: 'PIN', cpv: 'IT', published: '28 Oct 2026', deadline: 'Expected Q1 2027', value: '£2.4m' },
-  { id: 'HC-2026-104', title: 'Forensic toxicology and DNA analysis services', stage: 'Framework', cpv: 'Forensics', published: '20 Oct 2026', deadline: '18 Nov 2026', value: '£3.1m' },
-  { id: 'HC-2026-098', title: 'Estate cleaning and hygiene services – Eastleigh HQ', stage: 'Awarded', cpv: 'Facilities', published: '2 Oct 2026', deadline: 'Awarded 30 Oct 2026', value: '£480k' },
-  { id: 'HC-2026-091', title: 'Body-worn video cameras and docking stations', stage: 'Awarded', cpv: 'Security', published: '18 Sep 2026', deadline: 'Awarded 22 Oct 2026', value: '£1.9m' },
-  { id: 'HC-2026-087', title: 'Occupational health and wellbeing provision', stage: 'Closed', cpv: 'Health', published: '9 Sep 2026', deadline: '7 Oct 2026', value: '£750k' },
-  { id: 'HC-2026-080', title: 'Network infrastructure refresh across 23 stations', stage: 'Open', cpv: 'IT', published: '1 Sep 2026', deadline: '25 Nov 2026', value: '£2.8m' },
+  { id: '48271936', title: 'Supply and installation of custody suite CCTV upgrade', stage: 'Open', cpv: 'Security', published: '9 Nov 2026', deadline: '20 Nov 2026', value: '£640k' },
+  { id: '48271912', title: 'Fleet telematics and vehicle tracking services', stage: 'Open', cpv: 'Fleet', published: '4 Nov 2026', deadline: '1 Dec 2026', value: '£1.2m' },
+  { id: '48271875', title: 'Digital evidence management platform renewal', stage: 'PIN', cpv: 'IT', published: '28 Oct 2026', deadline: 'Expected Q1 2027', value: '£2.4m' },
+  { id: '48271830', title: 'Forensic toxicology and DNA analysis services', stage: 'Framework', cpv: 'Forensics', published: '20 Oct 2026', deadline: '18 Nov 2026', value: '£3.1m' },
+  { id: '48271794', title: 'Estate cleaning and hygiene services – Eastleigh HQ', stage: 'Awarded', cpv: 'Facilities', published: '2 Oct 2026', deadline: 'Awarded 30 Oct 2026', value: '£480k' },
+  { id: '48271751', title: 'Body-worn video cameras and docking stations', stage: 'Awarded', cpv: 'Security', published: '18 Sep 2026', deadline: 'Awarded 22 Oct 2026', value: '£1.9m' },
+  { id: '48271708', title: 'Occupational health and wellbeing provision', stage: 'Closed', cpv: 'Health', published: '9 Sep 2026', deadline: '7 Oct 2026', value: '£750k' },
+  { id: '48271662', title: 'Network infrastructure refresh across 23 stations', stage: 'Open', cpv: 'IT', published: '1 Sep 2026', deadline: '25 Nov 2026', value: '£2.8m' },
 ];
 
 export const suppliers = [

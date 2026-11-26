@@ -51,7 +51,7 @@ function TenderTable({ rows }: { rows: typeof tenders }) {
   return <div className="overflow-x-auto"><table className="w-full min-w-[680px] text-sm">
     <thead><tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground"><th className="py-2.5 pr-3 font-medium">Notice</th><th className="px-3 font-medium">Stage</th><th className="px-3 font-medium">Published</th><th className="px-3 font-medium">Deadline</th><th className="px-3 font-medium text-right">Value</th><th /></tr></thead>
     <tbody>{rows.map(t => <tr key={t.id} className="border-b border-border/70 last:border-0 hover:bg-muted/50">
-      <td className="py-3 pr-3"><p className="font-medium text-foreground">{t.title}</p><p className="text-xs text-muted-foreground">{t.id} · {t.cpv}</p></td>
+      <td className="py-3 pr-3"><p className="font-medium text-foreground">{t.title}</p><p className="text-xs text-muted-foreground">Tenderbase ID {t.id} · {t.cpv}</p></td>
       <td className="px-3"><NoticeTag>{t.stage}</NoticeTag></td>
       <td className="px-3 whitespace-nowrap text-muted-foreground">{t.published}</td>
       <td className="px-3 whitespace-nowrap text-muted-foreground">{t.deadline}</td>
@@ -68,7 +68,7 @@ function Summary({ go }: { go: (t: Tab) => void }) {
     <div className="grid gap-5">
       <Card title="Latest opportunity" icon={FileText} action={<NoticeTag>Open</NoticeTag>}>
         <h4 className="text-lg font-semibold leading-snug text-foreground">{latest.title}</h4>
-        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground"><span>Ref {latest.id}</span><span>Published {latest.published}</span><span>Deadline <b className="text-foreground">{latest.deadline}</b></span><span>Est. <b className="text-foreground"><Blur>{latest.value}</Blur></b></span></div>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground"><span>Tenderbase ID {latest.id}</span><span>Published {latest.published}</span><span>Deadline <b className="text-foreground">{latest.deadline}</b></span><span>Est. <b className="text-foreground"><Blur>{latest.value}</Blur></b></span></div>
         <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-[var(--notice-tender-bg)] px-3 py-1 text-xs font-semibold text-[var(--notice-tender)]"><Timer size={12} className="mr-1 inline" />11 days left</span><Button size="sm">View notice <ArrowRight size={14} /></Button><Button size="sm" variant="outline" onClick={guest ? ask : undefined}>{guest ? <Lock size={14} /> : <Plus size={14} />} Add to pipeline</Button></div>
       </Card>
       <Card title="Notices published · last 12 months" icon={TrendingUp}>

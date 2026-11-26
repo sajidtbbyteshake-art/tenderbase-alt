@@ -14,9 +14,9 @@ export const buyer = {
 
 export const kpis = [
   { label: 'Total notices', value: '108', note: '+14% vs last year', tone: 'teal' },
-  { label: 'Notice value', value: '£78.1m', note: 'All published notices', tone: 'blue' },
   { label: 'Awarded contracts', value: '79', note: '73% award rate', tone: 'green' },
   { label: 'Awarded value', value: '£17.4m', note: 'Last 5 years', tone: 'orange' },
+  { label: 'Value awarded to SME', value: '£7.3m', note: 'Last 5 years', tone: 'teal' },
 ] as const;
 
 export const monthly = [
@@ -35,7 +35,10 @@ export const categories = [
   { name: 'Vehicles & fleet', cpv: '34000000', share: 16, color: 'var(--notice-tender)' },
   { name: 'Facilities & building works', cpv: '45000000', share: 13, color: 'var(--notice-violet)' },
   { name: 'Health & forensic services', cpv: '85000000', share: 12, color: 'var(--notice-green)' },
-  { name: 'Other', cpv: '—', share: 10, color: 'var(--notice-neutral)' },
+  { name: 'Business & consultancy services', cpv: '79000000', share: 4, color: 'var(--notice-neutral)' },
+  { name: 'Cleaning services', cpv: '90910000', share: 3, color: 'var(--notice-green)' },
+  { name: 'Training & education services', cpv: '80000000', share: 2, color: 'var(--notice-tender)' },
+  { name: 'Office supplies', cpv: '30192000', share: 1, color: 'var(--notice-blue)' },
 ];
 
 export type Stage = 'Open' | 'PIN' | 'Awarded' | 'Closed' | 'Framework';

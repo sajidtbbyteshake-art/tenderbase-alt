@@ -31,3 +31,4 @@
 - Help and company pages render document-derived JSON through a shared scoped presentation module; omit editorial FAQ notes and unanswered entries so unconfirmed claims never become published answers.
 - Keep About corporate values in source-derived JSON with a separate carousel module; pause automatic movement during interaction and respect reduced motion so values remain readable and accessible.
 - Until a message delivery service is connected, the contact form composes an email rather than claiming to submit a message; this keeps enquiry delivery transparent.
+- Buyer summary and full CPV views use the same category data and shared chart/list body; this keeps percentage totals consistent and avoids nested cards in locked previews.

@@ -61,8 +61,9 @@ function TenderTable({ rows }: { rows: typeof tenders }) {
 }
 
 function Summary({ go }: { go: (t: Tab) => void }) {
-  const latest = tenders[0]!;
+  const latest = tenders[0];
   const { guest, ask } = useGate();
+  if (!latest) return null;
   return <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
     <div className="grid gap-5">
       <Card title="Latest opportunity" icon={FileText} action={<NoticeTag>Open</NoticeTag>}>
@@ -85,12 +86,11 @@ function Summary({ go }: { go: (t: Tab) => void }) {
     </div>
     <aside className="grid content-start gap-5">
       <Card title="Commercial profile" icon={ShieldCheck}>
-        <dl className="grid gap-3 text-sm">{[['Publishing frequency', buyer.frequency], ['Typical contract', '£250k – £1.2m'], ['SME award share', '42%'], ['Via frameworks', '61%']].map(([k, v]) => <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="font-semibold text-foreground">{k === 'Publishing frequency' ? v : <Blur>{v}</Blur>}</dd></div>)}</dl>
-        <div className="mt-4"><p className="mb-1.5 text-xs text-muted-foreground">Budget range</p><Locked title="Budget range locked" text="" cta="Unlock"><div className="relative h-2 rounded-full bg-muted"><div className="absolute inset-y-0 left-[8%] right-[30%] rounded-full bg-primary/70" /></div><div className="mt-1.5 flex justify-between text-xs text-muted-foreground"><span>£12k</span><span>Avg £720k</span><span>£3.1m</span></div></Locked></div>
+        <dl className="grid gap-3 text-sm">{[['Typical contract', '£250k – £1.2m'], ['SME award share', '42%'], ['Via frameworks', '61%']].map(([k, v]) => <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="font-semibold text-foreground"><Blur>{v}</Blur></dd></div>)}</dl>
+        <div className="mt-4 border-t border-border pt-4"><p className="mb-3 text-sm font-semibold text-foreground">Budget range</p><dl className="grid gap-3 text-sm"><div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">Overall range</dt><dd className="font-semibold text-foreground"><Blur>£12k – £3.1m</Blur></dd></div><div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">Average range</dt><dd className="font-semibold text-foreground"><Blur>£500k – £900k</Blur></dd></div></dl></div>
       </Card>
       <Card title="Top categories" icon={Layers} action={<Button size="sm" variant="ghost" className="text-primary" onClick={() => go('CPV spend')}>All</Button>}>
-        <div className="flex items-center gap-4"><div className="size-28 shrink-0"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} dataKey="share" innerRadius={34} outerRadius={54} paddingAngle={2} stroke="none">{categories.map(c => <Cell key={c.name} fill={c.color} />)}</Pie></PieChart></ResponsiveContainer></div>
-          <ul className="grid gap-1.5 text-xs">{categories.slice(0, 4).map((c, i) => <li key={c.name} className="flex items-center gap-2"><i className="size-2 rounded-full" style={{ background: c.color }} /><span className="text-muted-foreground">{c.name}</span><b className="ml-auto text-foreground">{i < 2 ? `${c.share}%` : <Blur>{c.share}%</Blur>}</b></li>)}</ul></div>
+        <ol className="divide-y divide-border">{categories.slice(0, 5).map((c, i) => <li key={c.cpv} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"><span className="w-4 shrink-0 text-xs text-muted-foreground">{i + 1}</span><span className="min-w-0 flex-1 text-sm text-foreground">{c.name}</span><b className="shrink-0 text-sm text-foreground">{i < 2 ? `${c.share}%` : <Blur>{c.share}%</Blur>}</b></li>)}</ol>
       </Card>
       <Card title="Buyer information" icon={Building2}>
         <ul className="grid gap-3 text-sm"><li className="flex gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-primary" /><span className="text-muted-foreground">{buyer.address}</span></li><li className="flex gap-2"><Globe size={15} className="mt-0.5 shrink-0 text-primary" /><a href={buyer.website} target="_blank" rel="noreferrer" className="text-primary underline-offset-2 hover:underline">hampshire.police.uk</a></li><li className="flex gap-2"><FileText size={15} className="mt-0.5 shrink-0 text-primary" /><span className="text-muted-foreground">Publishes on {buyer.portal}</span></li></ul>
@@ -128,11 +128,17 @@ function Suppliers() {
 
 function Cpv() {
   const { guest } = useGate();
-  if (guest) return <Card title="Spend by CPV category" icon={Layers}><p className="mb-4 text-sm"><b className="text-foreground">{categories[0]?.name}</b> <span className="text-muted-foreground">is this buyer's largest category.</span></p><Locked title="Unlock category spend" text="See exact spend share and CPV codes, and set alerts for each category." cta="Unlock categories"><Cpv0 /></Locked></Card>;
+  if (guest) return <Card title="Spend by CPV category" icon={Layers}><p className="mb-4 text-sm"><b className="text-foreground">{categories[0]?.name}</b> <span className="text-muted-foreground">is this buyer's largest category.</span></p><Locked title="Unlock category spend" text="See exact spend share and CPV codes, and set alerts for each category." cta="Unlock categories"><CpvDetails /></Locked></Card>;
   return <Cpv0 />;
 }
 function Cpv0() {
-  return <Card title="Spend by CPV category" icon={Layers}><ul className="grid gap-4">{categories.map(c => <li key={c.name}><div className="mb-1.5 flex items-center gap-3 text-sm"><b className="text-foreground">{c.name}</b><span className="text-xs text-muted-foreground">CPV {c.cpv}</span><span className="ml-auto font-semibold">{c.share}%</span>{c.cpv !== '—' && <Button size="sm" variant="ghost" className="h-7 text-primary"><Bell size={13} /> Alert</Button>}</div><div className="h-2 rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${c.share * 3}%`, background: c.color }} /></div></li>)}</ul></Card>;
+  return <Card title="Spend by CPV category" icon={Layers}><CpvDetails /></Card>;
+}
+function CpvDetails() {
+  return <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr]">
+    <figure className="min-w-0"><div className="h-64" role="img" aria-label="Pie chart of awarded spend across all nine CPV categories"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} nameKey="name" dataKey="share" outerRadius={105} paddingAngle={1} stroke="var(--card)">{categories.map(c => <Cell key={c.cpv} fill={c.color} />)}</Pie><Tooltip formatter={(value: number) => `${value}%`} /></PieChart></ResponsiveContainer></div><figcaption className="text-center text-xs text-muted-foreground">Share of awarded spend</figcaption></figure>
+    <ul className="divide-y divide-border">{categories.map(c => <li key={c.cpv} className="flex items-center gap-3 py-3 first:pt-0"><span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{c.name}</p><p className="mt-0.5 text-xs text-muted-foreground">CPV {c.cpv}</p></div><span className="shrink-0 text-sm font-semibold text-foreground">{c.share}%</span><Button size="icon" variant="ghost" className="size-8 shrink-0 text-primary" aria-label={`Set alert for ${c.name}`} title={`Set alert for ${c.name}`}><Bell size={14} /></Button></li>)}</ul>
+  </div>;
 }
 
 function ContactBtn() {
@@ -163,7 +169,7 @@ export function BuyerProfile() {
             Subscribed user view
           </button></div>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{kpis.map((k, i) => { const Icon = [FileText, Layers, ShieldCheck, TrendingUp][i] ?? FileText; const c = tone[k.tone]; return <div key={k.label} className="rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"><div className="flex items-start justify-between gap-3"><p className="text-xs font-medium text-muted-foreground">{k.label}</p><span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `color-mix(in oklab, ${c} 12%, transparent)`, color: c }}><Icon size={17} /></span></div><p className="mt-1 text-2xl font-bold tracking-tight text-foreground">{i === 1 || i === 3 ? <Blur>{k.value}</Blur> : k.value}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium" style={{ background: `color-mix(in oklab, ${c} 10%, transparent)`, color: c }}>{i === 0 && <ArrowUpRight size={12} />}{k.note}</span></div>; })}</div>
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{kpis.map((k, i) => { const Icon = [FileText, ShieldCheck, TrendingUp, Users][i] ?? FileText; const c = tone[k.tone]; return <div key={k.label} className="rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"><div className="flex items-start justify-between gap-3"><p className="text-xs font-medium text-muted-foreground">{k.label}</p><span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `color-mix(in oklab, ${c} 12%, transparent)`, color: c }}><Icon size={17} /></span></div><p className="mt-1 text-2xl font-bold tracking-tight text-foreground">{i >= 2 ? <Blur>{k.value}</Blur> : k.value}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium" style={{ background: `color-mix(in oklab, ${c} 10%, transparent)`, color: c }}>{i === 0 && <ArrowUpRight size={12} />}{k.note}</span></div>; })}</div>
       <div role="tablist" aria-label="Buyer profile sections" className="mt-6 flex gap-1 overflow-x-auto">{tabs.map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${tab === t ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{t}</button>)}</div>
     </div></div>
     <div className="mx-auto max-w-7xl px-5 pt-6" role="tabpanel">

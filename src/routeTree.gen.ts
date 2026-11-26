@@ -17,6 +17,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as Dashboard2RouteImport } from './routes/dashboard2'
 import { Route as Dashboard3RouteImport } from './routes/dashboard3'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
 import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
@@ -81,6 +82,11 @@ const Dashboard3Route = Dashboard3RouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchTendersRoute = SearchTendersRouteImport.update({
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
+  '/pricing': typeof PricingRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -269,6 +276,7 @@ export interface FileRoutesByTo {
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
+  '/pricing': typeof PricingRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -305,6 +313,7 @@ export interface FileRoutesById {
   '/dashboard2': typeof Dashboard2Route
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
+  '/pricing': typeof PricingRoute
   '/search-tenders': typeof SearchTendersRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -342,6 +351,7 @@ export interface FileRouteTypes {
     | '/dashboard2'
     | '/dashboard3'
     | '/faq'
+    | '/pricing'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -377,6 +387,7 @@ export interface FileRouteTypes {
     | '/dashboard2'
     | '/dashboard3'
     | '/faq'
+    | '/pricing'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
     | '/dashboard2'
     | '/dashboard3'
     | '/faq'
+    | '/pricing'
     | '/search-tenders'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
@@ -448,6 +460,7 @@ export interface RootRouteChildren {
   Dashboard2Route: typeof Dashboard2Route
   Dashboard3Route: typeof Dashboard3Route
   FaqRoute: typeof FaqRoute
+  PricingRoute: typeof PricingRoute
   SearchTendersRoute: typeof SearchTendersRoute
   BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
@@ -531,6 +544,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search-tenders': {
@@ -720,6 +740,7 @@ const rootRouteChildren: RootRouteChildren = {
   Dashboard2Route: Dashboard2Route,
   Dashboard3Route: Dashboard3Route,
   FaqRoute: FaqRoute,
+  PricingRoute: PricingRoute,
   SearchTendersRoute: SearchTendersRoute,
   BuyerTrackerRoute: BuyerTrackerRoute,
   BuyersHampshireAndIsleOfWightConstabularyRoute:

@@ -1,4 +1,7 @@
 # TenderBase homepage revision
+## Pricing
+- [x] Build the staging-style pricing page with corrected additional-user allowances and UK Wide as Most Popular.
+- [x] Verify billing toggle, comparison details and desktop/mobile layout.
 ## Buyer profile
 - [x] Replace Notice value with SME awarded value, simplify commercial budget details, and add top-five categories linking to the full CPV chart/list; verify desktop/mobile.
 ## Help and company pages

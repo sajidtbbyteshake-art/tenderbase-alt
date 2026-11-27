@@ -70,3 +70,20 @@ export const contacts = [
 ];
 
 export const similarBuyers = ['Thames Valley Police', 'Sussex Police', 'Dorset Police', 'Surrey Police'];
+
+/** Example comparison data (illustrative). Relevance = shared buyer type, region and CPV categories. */
+export type ComparedBuyer = { name: string; relevance: number; reasons: string[]; notices: string; awarded: string; sme: string; frameworks: string; topCategory: string };
+export const comparisonMetrics: { key: keyof Omit<ComparedBuyer, 'name' | 'relevance' | 'reasons'>; label: string }[] = [
+  { key: 'notices', label: 'Notices (12 months)' },
+  { key: 'awarded', label: 'Awarded value (till date)' },
+  { key: 'sme', label: 'Awards to SMEs' },
+  { key: 'frameworks', label: 'Via frameworks' },
+  { key: 'topCategory', label: 'Top category' },
+];
+export const thisBuyerComparison = { notices: '96', awarded: '£184m', sme: '42%', frameworks: '61%', topCategory: 'IT services' };
+export const comparedBuyers: ComparedBuyer[] = [
+  { name: 'Thames Valley Police', relevance: 92, reasons: ['Police authority', 'South East', '4 shared categories'], notices: '112', awarded: '£211m', sme: '38%', frameworks: '66%', topCategory: 'IT services' },
+  { name: 'Sussex Police', relevance: 87, reasons: ['Police authority', 'South East', '3 shared categories'], notices: '74', awarded: '£139m', sme: '45%', frameworks: '58%', topCategory: 'Vehicles & fleet' },
+  { name: 'Surrey Police', relevance: 81, reasons: ['Police authority', 'South East', '3 shared categories'], notices: '68', awarded: '£121m', sme: '40%', frameworks: '63%', topCategory: 'IT services' },
+  { name: 'Dorset Police', relevance: 74, reasons: ['Police authority', 'South West', '2 shared categories'], notices: '51', awarded: '£88m', sme: '49%', frameworks: '55%', topCategory: 'Facilities management' },
+];

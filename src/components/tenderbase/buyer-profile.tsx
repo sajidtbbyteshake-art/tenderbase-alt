@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Bell, Eye, Lock, X, Building2, CalendarClock,
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { NoticeTag } from './notice-tag';
-import { buyer, categories, contacts, kpis, monthly, similarBuyers, spend, suppliers, tenders, type Stage } from './buyer-profile-data';
+import { buyer, categories, contacts, kpis, monthly, similarBuyers, spend, comparedBuyers, comparisonMetrics, thisBuyerComparison, suppliers, tenders, type Stage } from './buyer-profile-data';
 
 const tabs = ['Summary', 'Tenders', 'Suppliers', 'CPV spend', 'Decision makers'] as const;
 type Tab = (typeof tabs)[number];
@@ -79,10 +79,7 @@ function Summary({ go }: { go: (t: Tab) => void }) {
         <Locked title="Unlock historical spend" text="Track awarded spend by quarter and spot budget cycles."><div className="h-56"><ResponsiveContainer width="100%" height="100%"><AreaChart data={spend} margin={{ left: -20, right: 4 }}><defs><linearGradient id="bp-spend" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.3} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs><CartesianGrid vertical={false} stroke="var(--border)" /><XAxis dataKey="q" tickLine={false} axisLine={false} fontSize={12} /><YAxis tickLine={false} axisLine={false} fontSize={12} /><Tooltip /><Area dataKey="value" stroke="var(--primary)" strokeWidth={2} fill="url(#bp-spend)" /></AreaChart></ResponsiveContainer></div>
         <p className="mt-2 text-sm text-muted-foreground">Spending rises every <b className="text-foreground">Q4</b> as the financial year closes.</p></Locked>
       </Card>
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-        <div><p className="font-semibold text-foreground">Compare this buyer with the wider market</p><p className="text-sm text-muted-foreground">See industry-wide buyer spend, trends and rankings.</p></div>
-        <Button asChild><a href="https://tenderbase.co.uk/beta/analytics/buyers" target="_blank" rel="noreferrer">Visit advanced buyer analytics <ArrowUpRight size={14} /></a></Button>
-      </div>
+      <BuyerComparison />
     </div>
     <aside className="grid content-start gap-5">
       <Card title="Commercial profile" icon={ShieldCheck}>
@@ -205,4 +202,18 @@ export function BuyerProfile() {
     </div>
     {modal && <SignupModal onClose={() => setModal(false)} />}
   </div></Gate.Provider>;
+}
+
+function BuyerComparison() {
+  const [sel, setSel] = useState(0);
+  const b = comparedBuyers[sel];
+  return <Card title="Buyer comparison" icon={Users}>
+    <p className="-mt-1 mb-4 text-sm text-muted-foreground">Compare with the most relevant buyers, ranked by buyer type, region and shared categories. Example figures.</p>
+    <div role="tablist" aria-label="Compare with" className="mb-4 flex flex-wrap gap-2">{comparedBuyers.map((c, i) => <button key={c.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${i === sel ? 'border-primary bg-accent text-primary' : 'border-border text-foreground hover:bg-muted'}`}>{c.name}<span className="rounded-full bg-background px-1.5 py-0.5 text-[10px] font-semibold text-primary">{c.relevance}%</span></button>)}</div>
+    <div className="mb-4 flex flex-wrap items-center gap-2 text-xs"><span className="font-semibold text-foreground">Why relevant:</span>{b.reasons.map(r => <span key={r} className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{r}</span>)}</div>
+    <div className="overflow-x-auto"><table className="w-full min-w-[420px] text-sm">
+      <thead><tr className="border-b border-border text-left text-xs text-muted-foreground"><th className="py-2 pr-3 font-medium">Metric</th><th className="py-2 pr-3 font-medium">This buyer</th><th className="py-2 font-medium">{b.name}</th></tr></thead>
+      <tbody>{comparisonMetrics.map(m => <tr key={m.key} className="border-b border-border last:border-0"><td className="py-2.5 pr-3 text-muted-foreground">{m.label}</td><td className="py-2.5 pr-3 font-semibold text-foreground">{thisBuyerComparison[m.key]}</td><td className="py-2.5 font-semibold text-foreground"><Blur>{b[m.key]}</Blur></td></tr>)}</tbody>
+    </table></div>
+  </Card>;
 }

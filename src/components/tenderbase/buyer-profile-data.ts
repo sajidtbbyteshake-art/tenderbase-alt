@@ -62,10 +62,11 @@ export const suppliers = [
 ];
 
 export const contacts = [
-  { role: 'Head of Procurement & Commercial', dept: 'Joint Commercial Services', areas: 'All categories' },
-  { role: 'Category Manager – Digital & Technology', dept: 'Joint Commercial Services', areas: 'IT, software, networks' },
-  { role: 'Category Manager – Fleet & Estates', dept: 'Estates & Fleet', areas: 'Vehicles, facilities, works' },
-  { role: 'Contracts Officer', dept: 'Joint Commercial Services', areas: 'Forensics, health, services' },
+  { role: 'Head of Procurement & Commercial', name: 'Alison Kevan', dept: 'Joint Commercial Services', areas: 'All categories', email: 'akevan@hampshire.police.uk', phone: '+44 1962 868200' },
+  { role: 'Category Manager – Digital & Technology', name: 'Marcus Vance', dept: 'Joint Commercial Services', areas: 'IT, software, networks', email: 'mvance@hampshire.police.uk', phone: '+44 7901 008901' },
+  { role: 'Category Manager – Fleet & Estates', name: 'Claire McGraw', dept: 'Estates & Fleet', areas: 'Vehicles, facilities, works', email: 'cmcgraw@hampshire.police.uk', phone: '+44 1962 868215' },
+  { role: 'Contracts Officer', name: 'David Robb', dept: 'Joint Commercial Services', areas: 'Forensics, health, services', email: 'drobb@hampshire.police.uk', phone: '+44 1962 868230' },
+  { role: 'Commercial Director', name: 'John Quinn', dept: 'Joint Commercial Services', areas: 'Strategy & major contracts', email: 'jquinn@hampshire.police.uk', phone: '+44 7901 008945' },
 ];
 
 export const similarBuyers = ['Thames Valley Police', 'Sussex Police', 'Dorset Police', 'Surrey Police'];

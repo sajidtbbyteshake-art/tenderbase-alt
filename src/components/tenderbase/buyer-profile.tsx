@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ArrowRight, ArrowUpRight, Bell, Eye, Lock, X, Building2, CalendarClock, Download, FileText, Globe, Layers, MapPin, Plus, Search, Share2, ShieldCheck, Timer, TrendingUp, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Eye, Lock, X, Building2, CalendarClock, Download, FileText, Globe, Layers, MapPin, Plus, Search, Share2, ShieldCheck, Timer, TrendingUp, Users, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { NoticeTag } from './notice-tag';
@@ -156,12 +156,20 @@ function CpvDetails() {
   </div>;
 }
 
-function ContactBtn() {
-  const { guest, ask } = useGate();
-  return <Button size="sm" variant="outline" className="mt-4" onClick={guest ? ask : undefined}>{guest ? <><Lock size={14} /> Verify to view contact</> : <>Contact via portal <ArrowUpRight size={14} /></>}</Button>;
-}
 function Contacts() {
-  return <div className="grid gap-4 sm:grid-cols-2">{contacts.map(c => <Card key={c.role} title={c.role} icon={Users}><p className="text-sm text-muted-foreground">{c.dept}</p><p className="mt-1 text-sm">Oversees: <b><Blur>{c.areas}</Blur></b></p><ContactBtn /></Card>)}</div>;
+  const { guest, ask } = useGate();
+  const [q, setQ] = useState('');
+  const rows = contacts.filter(c => `${c.name} ${c.role}`.toLowerCase().includes(q.toLowerCase()));
+  return <Card title={`Decision makers (${contacts.length})`} icon={Users} action={guest ? <Button size="sm" onClick={ask}><Lock size={14} /> Sign up to view</Button> : <span className="text-xs text-muted-foreground">Last updated {buyer.updated}</span>}>
+    <label className="mb-4 flex items-center gap-2 rounded-lg border border-border px-3 py-2"><Search size={15} className="text-muted-foreground" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search by decision maker name or role" className="w-full bg-transparent text-sm outline-none" /></label>
+    <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-sm">
+      <thead><tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground"><th className="py-2.5 font-medium">Job title & contact name</th><th className="font-medium">Contact information</th><th className="font-medium">Department</th></tr></thead>
+      <tbody>{rows.map(c => <tr key={c.email} className="border-b border-border/70 align-top last:border-0">
+        <td className="py-3 pr-4"><p className="font-medium text-foreground">{c.role}</p><p className="mt-1 font-semibold text-primary"><Blur>{c.name}</Blur></p></td>
+        <td className="py-3 pr-4"><p className="flex items-center gap-2"><Phone size={13} className="text-muted-foreground" />{guest ? <Blur>{c.phone}</Blur> : <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="text-primary hover:underline">{c.phone}</a>}</p><p className="mt-1 flex items-center gap-2"><Mail size={13} className="text-muted-foreground" />{guest ? <Blur>{c.email}</Blur> : <a href={`mailto:${c.email}`} className="text-primary hover:underline">{c.email}</a>}</p></td>
+        <td className="py-3"><p className="text-foreground">{c.dept}</p><p className="mt-1 text-xs text-muted-foreground">Oversees: {c.areas}</p></td>
+      </tr>)}</tbody></table>{!rows.length && <p className="py-8 text-center text-sm text-muted-foreground">No decision makers match your search.</p>}</div>
+  </Card>;
 }
 
 export function BuyerProfile() {

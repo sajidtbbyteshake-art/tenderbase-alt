@@ -2065,3 +2065,26 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .loc-list-head .loc-stats{margin:10px 0 0;font-size:15px;color:var(--muted-foreground)}
 .loc-list-head .loc-stats strong{color:var(--foreground);font-weight:650}
 .loc-list-head .loc-stats + p{margin:4px 0 0;font-size:14px}
+
+/* Phone footer: compact two-column link groups, no sideways overflow */
+@media(max-width:520px){
+  .sf{padding:44px 18px 0}
+  .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+  .sf-side{grid-column:1/-1;min-width:0}
+  .sf h2{font-size:15px;margin-bottom:14px}
+  .sf ul{gap:9px}.sf ul a{font-size:14px}
+  .sf-essex{margin-top:20px;width:70px}
+  .sf-tabs button{font-size:14px;padding:7px 10px}
+  .sf-logo{margin:36px auto 24px}.sf-logo img{width:180px}
+  .sf-copy{margin:0 -18px}
+}
+
+/* Phone decluttering */
+.tb-header-nav .tb-nav-login{display:none}
+@media(max-width:600px){
+  .tb-header-actions .tb-header-login{display:none}
+  .tb-header-nav .tb-nav-login{display:inline-flex}
+  main h1,.tb-header ~ * h1{font-size:clamp(28px,8.2vw,34px)!important;line-height:1.15!important}
+  main p,main li{overflow-wrap:break-word}
+  img,svg,video,iframe{max-width:100%}
+}

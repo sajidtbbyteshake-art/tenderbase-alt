@@ -100,11 +100,11 @@ export function Dashboard2() {
           </section>
 
           {/* Tasks + rail */}
-          <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-            <div id="tasks" className="rounded-2xl border border-border bg-card p-5">
+          <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[1.6fr_1fr]">
+            <div id="tasks" className="min-w-0 rounded-2xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">Tasks</h2>
-                <div className="flex gap-1 overflow-x-auto text-xs">
+                <div className="flex max-w-full min-w-0 gap-1 overflow-x-auto text-xs">
                   {filters.map((x) => <button key={x} onClick={() => setFilter(x)} className={`whitespace-nowrap rounded-full px-3 py-1 ${filter === x ? 'bg-accent text-primary font-semibold' : 'text-muted-foreground hover:bg-muted'}`}>{x}</button>)}
                 </div>
               </div>

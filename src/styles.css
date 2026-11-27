@@ -2131,3 +2131,8 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 @keyframes tm-float{50%{transform:translateY(-6px)}}
 @media(max-width:1100px){.tm-cta-pings{display:none}}
 @media(prefers-reduced-motion:reduce){.tm-ping,.tm-ping i{animation:none}}
+.tm-ping{border-radius:12px;padding:9px 12px;gap:10px}
+.tm-ping>span{display:grid;gap:2px;text-align:left}
+.tm-ping strong{font-size:12.5px;font-weight:600;color:var(--foreground)}
+.tm-ping small{font-size:11px;color:var(--muted-foreground)}
+.tm-ping .tb-notice-tag{font-size:10.5px}

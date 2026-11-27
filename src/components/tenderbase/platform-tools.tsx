@@ -57,8 +57,8 @@ export function LinkedCopy({ text }: { text: string }) {
 }
 
 export function CtaPings() {
-  const pings = [['l1','£450k · NHS Trust','Open'],['l2','Framework · Scotland','Framework'],['r1','£1.2m · Transport','PIN'],['r2','£280k · Council','Awarded']];
-  return <div className="tm-cta-pings" aria-hidden="true">{pings.map(([pos,label,stage]) => <span key={pos} className="tm-ping" data-pos={pos}><i />{label}<b>{stage}</b></span>)}</div>;
+  const pings = [['l1','Construction','North West','Tender'],['l2','Healthcare','Scotland','Framework'],['r1','Facilities management','London','PIN'],['r2','IT & digital','Wales','Awarded']];
+  return <div className="tm-cta-pings" aria-hidden="true">{pings.map(([pos,sector,region,stage]) => <span key={pos} className="tm-ping" data-pos={pos}><i /><span><strong>{sector}</strong><small>{region}</small></span><NoticeTag>{stage!}</NoticeTag></span>)}</div>;
 }
 
 export function ToolCta({ title, copy, primary = 'Start Your Free Trial', primaryHref = signup }: { title: string; copy: string; primary?: string; primaryHref?: string }) {

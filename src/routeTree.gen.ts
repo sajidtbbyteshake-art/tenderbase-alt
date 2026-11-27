@@ -19,7 +19,10 @@ import { Route as Dashboard3RouteImport } from './routes/dashboard3'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowTenderbaseWorksRouteImport } from './routes/how-tenderbase-works'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
+import { Route as TermsAndConditionRouteImport } from './routes/terms-and-condition'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
@@ -95,9 +98,24 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchTendersRoute = SearchTendersRouteImport.update({
   id: '/search-tenders',
   path: '/search-tenders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionRoute = TermsAndConditionRouteImport.update({
+  id: '/terms-and-condition',
+  path: '/terms-and-condition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuyerTrackerRoute = BuyerTrackerRouteImport.update({
@@ -248,7 +266,10 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/terms-and-condition': typeof TermsAndConditionRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
@@ -285,7 +306,10 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/terms-and-condition': typeof TermsAndConditionRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
@@ -323,7 +347,10 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/terms-and-condition': typeof TermsAndConditionRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
@@ -362,7 +389,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-tenderbase-works'
     | '/pricing'
+    | '/privacy-policy'
     | '/search-tenders'
+    | '/terms-and-condition'
+    | '/terms-and-conditions'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
@@ -399,7 +429,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-tenderbase-works'
     | '/pricing'
+    | '/privacy-policy'
     | '/search-tenders'
+    | '/terms-and-condition'
+    | '/terms-and-conditions'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
@@ -436,7 +469,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-tenderbase-works'
     | '/pricing'
+    | '/privacy-policy'
     | '/search-tenders'
+    | '/terms-and-condition'
+    | '/terms-and-conditions'
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
@@ -474,7 +510,10 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   HowTenderbaseWorksRoute: typeof HowTenderbaseWorksRoute
   PricingRoute: typeof PricingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SearchTendersRoute: typeof SearchTendersRoute
+  TermsAndConditionRoute: typeof TermsAndConditionRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
@@ -573,11 +612,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search-tenders': {
       id: '/search-tenders'
       path: '/search-tenders'
       fullPath: '/search-tenders'
       preLoaderRoute: typeof SearchTendersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-condition': {
+      id: '/terms-and-condition'
+      path: '/terms-and-condition'
+      fullPath: '/terms-and-condition'
+      preLoaderRoute: typeof TermsAndConditionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buyer/tracker': {
@@ -762,7 +822,10 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   HowTenderbaseWorksRoute: HowTenderbaseWorksRoute,
   PricingRoute: PricingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   SearchTendersRoute: SearchTendersRoute,
+  TermsAndConditionRoute: TermsAndConditionRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
   BuyerTrackerRoute: BuyerTrackerRoute,
   BuyersHampshireAndIsleOfWightConstabularyRoute:
     BuyersHampshireAndIsleOfWightConstabularyRoute,

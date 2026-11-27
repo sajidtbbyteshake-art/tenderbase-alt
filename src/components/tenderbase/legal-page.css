@@ -1,0 +1,25 @@
+.lg { background: var(--background); color: var(--foreground); }
+.lg-hero { max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px; border-bottom: 1px solid var(--border); }
+.lg-eyebrow { color: var(--primary); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.lg-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; margin: 0 0 12px; }
+.lg-hero p { color: var(--muted-foreground); max-width: 680px; margin: 0 0 16px; line-height: 1.6; }
+.lg-updated { display: inline-block; font-size: .82rem; background: var(--secondary); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; }
+.lg-body { max-width: 1160px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+.lg-toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--secondary); }
+.lg-toc summary { font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+.lg-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lg-toc a { display: block; font-size: .85rem; color: var(--muted-foreground); text-decoration: none; padding: 5px 8px; border-radius: 6px; line-height: 1.35; }
+.lg-toc a:hover { color: var(--primary); background: var(--accent); }
+.lg-doc { min-width: 0; max-width: 760px; }
+.lg-sec { scroll-margin-top: 96px; padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+.lg-sec:last-child { border-bottom: 0; }
+.lg-sec h2 { font-size: 1.35rem; font-weight: 750; margin: 0 0 14px; }
+.lg-block h3 { font-size: 1rem; font-weight: 700; margin: 18px 0 6px; }
+.lg-block p, .lg-block li { line-height: 1.7; color: var(--foreground); font-size: .97rem; margin: 0 0 10px; overflow-wrap: anywhere; }
+.lg-block ul { padding-left: 20px; margin: 0 0 12px; list-style: disc; }
+.lg-block a { color: var(--primary); text-decoration: underline; }
+@media (max-width: 900px) {
+  .lg-body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+  .lg-toc { position: static; max-height: none; }
+  .lg-hero { padding: 48px 20px 28px; }
+}

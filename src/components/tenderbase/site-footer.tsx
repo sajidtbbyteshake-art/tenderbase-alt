@@ -8,7 +8,7 @@ const cols: [string, [string, string][]][] = [
   ['Quick Links', [['Home', '/'], ['Services', `${B}/services`], ['Book a service', `${B}/book-a-service`], ['Blogs', `${B}/blogs`], ['FAQ', '/faq']]],
   ['Company', [['About Us', '/about'], ['Contact', '/contact'], ['Careers', `${B}/careers`], ['Feedback', `${B}/feedback`]]],
   ['Tender Search', [['Search Tenders', `${B}/search-tenders`], ['Search Buyers', `${B}/search-buyers`], ['Search Suppliers', `${B}/search-suppliers`], ['Browse by Service', `${B}/search-by-service`], ['Browse by Location', '/locations'], ['Personalised Search', `${B}/personalised-search`]]],
-  ['Important Information', [['Terms & Conditions', `${B}/terms-and-condition`], ['Rest API', `${B}/rest-api`], ['Integration', `${B}/integration`], ['Privacy', `${B}/privacy-policy`], ['Sitemap', `${B}/sitemap.xml`]]],
+  ['Important Information', [['Terms & Conditions', '/terms-and-conditions'], ['Rest API', `${B}/rest-api`], ['Integration', `${B}/integration`], ['Privacy Policy', '/privacy-policy'], ['Sitemap', `${B}/sitemap.xml`]]],
 ];
 const contacts = [
   { id: 'mail', label: 'Mail Us', icon: Mail, text: 'contact@tenderbase.co.uk', href: 'mailto:contact@tenderbase.co.uk' },

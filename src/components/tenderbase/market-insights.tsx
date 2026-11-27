@@ -1,3 +1,4 @@
+import { CtaPings } from './platform-tools';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, BadgeCheck, Bell, BellRing, Building2, CalendarClock, CalendarRange, ChartColumn, ChartNoAxesCombined, Check, ChevronDown, ChevronRight, CircleAlert, Clock, Contact, Eye, FileCheck2, FileSearch, Filter, Handshake, History, Inbox, Layers, ListFilter, Mail, MapPin, MessageSquare, Network, PoundSterling, Scale, Search, Send, Swords, Target, TrendingUp, UserCheck, UserRound, Users, Wallet, type LucideIcon } from 'lucide-react';
@@ -132,6 +133,6 @@ export function MarketInsightsPage({ kind }: { kind: MiKind }) {
         </article>; })}</div>}
       </div></section>;
     })}
-    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
+    {cta && <section className="tm-cta"><CtaPings /><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
   </main><Preserved section="bottom" part="footer" /></>;
 }

@@ -1,3 +1,4 @@
+import { CtaPings } from './platform-tools';
 import { dual } from "./dual-title";
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Bell, Bookmark, BookmarkCheck, CalendarClock, Check, ChevronDown, ClipboardCheck, FileSearch, FolderKanban, FolderOpen, GitBranch, ListTodo, Plug, Radar, Search, Send, SlidersHorizontal, Sparkles, Target, Users, Zap, Radio, Gavel, type LucideIcon } from 'lucide-react';
@@ -112,7 +113,7 @@ export function TenderManagement() {
       </div>)}</div>
     </div></section>
 
-    <section className="tm-cta"><div className="tb-wrap">
+    <section className="tm-cta"><CtaPings /><div className="tb-wrap">
       <h2>{dual(tm.cta.title)}</h2><p>{tm.cta.copy}</p>
       <div className="tm-ctas">{tm.cta.actions.map((a, i) => <Button key={a.text} variant={i ? 'outline' : 'secondary'} asChild><a href={a.href}>{a.text}</a></Button>)}</div>
     </div></section>

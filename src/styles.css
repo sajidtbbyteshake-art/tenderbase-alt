@@ -2116,3 +2116,18 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 }
 @keyframes tb-fade{from{opacity:0}to{opacity:1}}
 @media(min-width:1024px){.tb-drawer-head,.tb-drawer-panel,.tb-nav-scrim{display:none}}
+
+/* Final CTA — extended waves, flank glows and opportunity pings */
+.tm-cta::before{mask:radial-gradient(ellipse 75% 120% at 50% 50%,transparent 12%,#000 34%,rgb(0 0 0/.35) 70%,transparent 100%)}
+.tm-cta,.tf .tm-cta{background:radial-gradient(ellipse 32% 70% at 0% 100%,color-mix(in oklab,var(--primary) 9%,transparent),transparent 70%),radial-gradient(ellipse 30% 65% at 100% 0%,color-mix(in oklab,var(--warm) 8%,transparent),transparent 70%),var(--background)}
+.tm-cta-pings{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tm-ping{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:color-mix(in oklab,var(--card) 85%,transparent);backdrop-filter:blur(4px);font-size:12px;color:var(--muted-foreground);box-shadow:0 10px 24px -18px color-mix(in oklab,var(--foreground) 40%,transparent);animation:tm-float 7s ease-in-out infinite}
+.tm-ping i{width:7px;height:7px;border-radius:50%;background:var(--primary);color:var(--primary);box-shadow:0 0 0 0 currentColor;animation:tm-pulse 2.4s ease-out infinite}
+.tm-ping b{font-weight:600;font-size:11px;color:var(--primary)}
+.tm-ping[data-pos=l1]{left:7%;top:24%}.tm-ping[data-pos=l2]{left:12%;bottom:20%;animation-delay:-2s}
+.tm-ping[data-pos=r1]{right:8%;top:30%;animation-delay:-4s}.tm-ping[data-pos=r2]{right:13%;bottom:18%;animation-delay:-1s}
+.tm-ping[data-pos=r1] b{color:var(--warm)}.tm-ping[data-pos=r1] i{background:var(--warm);color:var(--warm)}
+@keyframes tm-pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes tm-float{50%{transform:translateY(-6px)}}
+@media(max-width:1100px){.tm-cta-pings{display:none}}
+@media(prefers-reduced-motion:reduce){.tm-ping,.tm-ping i{animation:none}}

@@ -1,3 +1,4 @@
+import { CtaPings } from './platform-tools';
 import { dual } from "./dual-title";
 import { Fragment } from 'react';
 import { Link } from '@tanstack/react-router';
@@ -70,7 +71,7 @@ export function TmFeaturePage({ kind }: { kind: FeatureKind }) {
         </article>; })}</div>}
       </div></section>;
     })}
-    {cta && <section className="tm-cta"><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
+    {cta && <section className="tm-cta"><CtaPings /><div className="tb-wrap"><h2>{dual(cta.title)}</h2><p>{cta.copy}</p><Actions labels={cta.buttons ?? []} /></div></section>}
     <nav className="tf-suite tb-wrap" aria-label="Tender management tools"><ServiceLink href={basePath}>Tender management overview</ServiceLink>{Object.values(content).map(feature => <ServiceLink key={feature.slug} href={`${basePath}/${feature.slug}`} className={feature.kind === kind ? 'is-current' : undefined}>{feature.label}</ServiceLink>)}</nav>
   </main><Preserved section="bottom" part="footer" /></>;
 }

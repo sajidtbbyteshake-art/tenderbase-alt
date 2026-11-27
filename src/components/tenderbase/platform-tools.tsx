@@ -56,8 +56,13 @@ export function LinkedCopy({ text }: { text: string }) {
   return <>{text.split(re).map((part, i) => toolLinks[part] ? <ToolLink key={i} href={toolLinks[part]!} className="pt-inline">{part}</ToolLink> : <span key={i}>{part}</span>)}</>;
 }
 
+export function CtaPings() {
+  const pings = [['l1','£450k · NHS Trust','Open'],['l2','Framework · Scotland','Framework'],['r1','£1.2m · Transport','PIN'],['r2','£280k · Council','Awarded']];
+  return <div className="tm-cta-pings" aria-hidden="true">{pings.map(([pos,label,stage]) => <span key={pos} className="tm-ping" data-pos={pos}><i />{label}<b>{stage}</b></span>)}</div>;
+}
+
 export function ToolCta({ title, copy, primary = 'Start Your Free Trial', primaryHref = signup }: { title: string; copy: string; primary?: string; primaryHref?: string }) {
-  return <section className="tm-cta"><div className="tb-wrap pt-wide"><h2>{dual(title)}</h2><p>{copy}</p>
+  return <section className="tm-cta"><CtaPings /><div className="tb-wrap pt-wide"><h2>{dual(title)}</h2><p>{copy}</p>
     <div className="tm-ctas"><Button asChild><a href={primaryHref}>{primary}<ArrowRight size={16} /></a></Button><Button asChild variant="outline"><a href={demo}><CalendarClock size={16} />Book a Demo</a></Button></div>
   </div></section>;
 }

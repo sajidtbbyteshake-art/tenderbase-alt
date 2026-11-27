@@ -206,7 +206,7 @@ export function BuyerProfile() {
 
 function BuyerComparison() {
   const [sel, setSel] = useState(0);
-  const b = comparedBuyers[sel];
+  const b = comparedBuyers[sel] ?? comparedBuyers[0]!;
   return <Card title="Buyer comparison" icon={Users}>
     <p className="-mt-1 mb-4 text-sm text-muted-foreground">Compare with the most relevant buyers, ranked by buyer type, region and shared categories. Example figures.</p>
     <div role="tablist" aria-label="Compare with" className="mb-4 flex flex-wrap gap-2">{comparedBuyers.map((c, i) => <button key={c.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${i === sel ? 'border-primary bg-accent text-primary' : 'border-border text-foreground hover:bg-muted'}`}>{c.name}<span className="rounded-full bg-background px-1.5 py-0.5 text-[10px] font-semibold text-primary">{c.relevance}%</span></button>)}</div>

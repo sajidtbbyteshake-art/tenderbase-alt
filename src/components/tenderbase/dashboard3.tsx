@@ -101,7 +101,7 @@ export function Dashboard3() {
             <div className="db-gh"><div><h2>Your Tenderbase <span className="tb-accent">journey</span></h2><p>Pick a step and the dashboard highlights what you need for it.</p></div>
               {step && <Button className="db-reset" onClick={() => setStep(null)}><X size={14} />Show everything</Button>}</div>
             <ol className="db-tl db-tl4">
-              {stepOrder.map((k) => { const j = k === 'organise' ? { ...journey[k], title: 'Organise', desc: 'Save tenders into folders and keep your shortlist tidy by sector, buyer or deadline.', cta: 'Go to folder management' } : journey[k]; const I = stepIcons[k]; const locked = k === 'qualify' && !configured;
+              {stepOrder.map((k) => { const j = k === 'organise' ? { ...journey[k], title: 'Organise', desc: 'File tenders into custom folders to keep your pipeline structured and easy to navigate.', cta: 'Go to folder management' } : journey[k]; const I = stepIcons[k]; const locked = k === 'qualify' && !configured;
                 return <li key={k} className={step === k ? 'on' : ''}>
                   <div className={`db-tlc s-${k}`} onClick={() => setStep(k)} aria-pressed={step === k} role="button" tabIndex={0}><span className="ic"><I size={16} /></span><strong>{j.title}</strong><p>{j.desc}</p>
                     {locked ? <Lock tip="Set up your tender profile to see matching tenders" onClick={() => setDrawer('profile')}>{j.cta}</Lock>

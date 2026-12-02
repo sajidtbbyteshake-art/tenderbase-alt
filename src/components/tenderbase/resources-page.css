@@ -72,10 +72,10 @@
 .rs-takeaways li svg { flex-shrink:0; color:var(--primary); margin-top:3px; }
 .rs-article-section { scroll-margin-top:110px; }
 .rs-right-rail { position:sticky; top:100px; }
+.rs-share { margin-top:24px; padding-top:24px; border-top:1px solid var(--border); }
 .rs-share>p { font-size:12px; font-weight:600; margin-bottom:12px; }
 .rs-share>div { display:flex; gap:8px; }
 .rs-share>span { display:block; min-height:22px; font-size:11px; padding-top:5px; color:var(--primary); }
-.rs-trial { margin-top:20px; padding-top:24px; border-top:1px solid var(--border); }
 .rs-trial .rs-eyebrow { font-size:10px; }
 .rs-trial h2 { font-size:23px; font-weight:650; line-height:1.3; margin:12px 0; }
 .rs-trial p { color:var(--muted-foreground); font-size:13px; line-height:1.75; margin-bottom:20px; }

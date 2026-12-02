@@ -3,6 +3,7 @@ export type Arrangement = {
   kind: 'Framework' | 'DPS'; start: string; expiry: string;
   renewal?: string; applications: 'Open' | 'Closed' | 'Not applicable';
   suppliers: number; match: boolean;
+  supplier?: string; value?: string;
 };
 export const demoToday = '2026-12-02';
 export const arrangements: Arrangement[] = [
@@ -39,3 +40,13 @@ export function visibleBar(start: string, end: string, firstMonth: number, month
   const right = Math.min(monthIndex(end) + 1, firstMonth + months);
   return right > left ? { gridColumn: `${left - firstMonth + 1} / ${right - firstMonth + 1}` } : null;
 }
+export type BarStatus = 'active' | 'approaching' | 'expiring' | 'expired';
+/** Colour meaning: expired, expiring within 90 days, renewal approaching within 180 days, otherwise active. */
+export function barStatus(row: Arrangement, today = demoToday): BarStatus {
+  const days = (Date.parse(row.expiry) - Date.parse(today)) / 86400000;
+  if (days < 0) return 'expired';
+  if (days <= 90) return 'expiring';
+  if (days <= 180) return 'approaching';
+  return 'active';
+}
+export const statusLabel: Record<BarStatus, string> = { active: 'Active', approaching: 'Renewal approaching', expiring: 'Expiring soon', expired: 'Expired' };

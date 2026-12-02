@@ -1,65 +1,123 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { Bell, Bookmark, CalendarDays, ChevronLeft, ChevronRight, Download, FolderOpen, Layers, List, Lock, Search, SlidersHorizontal, Timer, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, Download, FileText, Filter, FolderSearch, Layers, List, RotateCcw, Star, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { arrangements, dateLabel, demoToday, expiringSoon, filterArrangements, monthDate, monthIndex, visibleBar, type Arrangement } from './framework-tracker-data';
+import { arrangements, barStatus, dateLabel, demoToday, filterArrangements, monthDate, monthIndex, statusLabel, visibleBar, type Arrangement } from './framework-tracker-data';
 import './framework-tracker.css';
+
+const ranges = [{ label: '3 Months', months: 3 }, { label: '6 Months', months: 6 }, { label: 'Year', months: 12 }, { label: 'All', months: 0 }];
+const monthName = (m: number, o: Intl.DateTimeFormatOptions) => monthDate(m).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
 
 export function FrameworkTracker() {
   const [kind, setKind] = useState<Arrangement['kind']>('Framework');
+  const [menu, setMenu] = useState(false);
   const [view, setView] = useState<'Timeline' | 'List'>('Timeline');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
-  const [category, setCategory] = useState('');
-  const [quick, setQuick] = useState('All');
-  const [saved, setSaved] = useState(['10028471', '10028477']);
-  const [alerts, setAlerts] = useState(['10028472']);
-  const [configured, setConfigured] = useState(true);
-  const [profilePrompt, setProfilePrompt] = useState(false);
+  const [status, setStatus] = useState('');
+  const [notifiedOnly, setNotifiedOnly] = useState(false);
+  const [starred, setStarred] = useState(['10028471']);
+  const [alerts] = useState(['10028472', '10028477']);
+  const [collapsed, setCollapsed] = useState(false);
+  const [range, setRange] = useState(12);
+  const [first, setFirst] = useState(monthIndex(demoToday) - 1);
   const [selected, setSelected] = useState<Arrangement | null>(null);
-  const [months, setMonths] = useState(12);
-  const [first, setFirst] = useState(monthIndex(demoToday));
-  const [sort, setSort] = useState('expiry');
-  useEffect(() => { if (window.matchMedia('(max-width:700px)').matches) setView('List'); }, []);
-  const filtered = filterArrangements(arrangements, { kind, query, region, category, quick, saved, alerts });
-  const rows = [...filtered].sort((a,b) => sort === 'title' ? a.title.localeCompare(b.title) : a.expiry.localeCompare(b.expiry));
-  const allKind = arrangements.filter(r => r.kind === kind);
-  const timeMonths = Array.from({ length: months }, (_, i) => first + i);
-  const period = `${monthDate(first).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })} – ${monthDate(first + months - 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`;
-  const grid = { gridTemplateColumns: `repeat(${months}, minmax(0, 1fr))` };
-  const toggle = (id: string, type: 'saved' | 'alerts') => { const update = (values: string[]) => values.includes(id) ? values.filter(v => v !== id) : [...values, id]; if (type === 'saved') setSaved(update); else setAlerts(update); };
-  const reset = () => { setQuery(''); setRegion(''); setCategory(''); setQuick('All'); };
-  const status = (r: Arrangement) => r.kind === 'DPS' ? <span className={`ft-status ${r.applications === 'Closed' ? 'closed' : ''}`}>Applications {r.applications.toLowerCase()}</span> : <span className={`ft-status ${expiringSoon(r) ? 'warning' : ''}`}>{expiringSoon(r) ? 'Expiring within 90 days' : 'Active framework'}</span>;
-  const actions = (r: Arrangement) => <div className="ft-row-actions"><Button variant="ghost" title={saved.includes(r.id) ? 'Remove from saved' : 'Save arrangement'} aria-label={`${saved.includes(r.id) ? 'Unsave' : 'Save'} ${r.title}`} aria-pressed={saved.includes(r.id)} className={saved.includes(r.id) ? 'selected' : ''} onClick={() => toggle(r.id, 'saved')}><Bookmark size={15}/></Button><Button variant="ghost" title={alerts.includes(r.id) ? 'Disable notifications (sample)' : 'Enable notifications (sample)'} aria-label={`Notifications for ${r.title}`} aria-pressed={alerts.includes(r.id)} className={alerts.includes(r.id) ? 'selected' : ''} onClick={() => toggle(r.id, 'alerts')}><Bell size={15}/></Button></div>;
-  const title = (r: Arrangement) => <Button variant="ghost" className="ft-title" onClick={() => setSelected(r)}>{r.title}</Button>;
+
+  const all = arrangements.filter(r => r.kind === kind);
+  const rows = filterArrangements(arrangements, { kind, query, region, category: '', quick: notifiedOnly ? 'Notifications enabled' : 'All', saved: [], alerts })
+    .filter(r => !status || barStatus(r) === status).sort((a, b) => a.expiry.localeCompare(b.expiry));
+  const allStart = Math.min(...all.map(r => monthIndex(r.start)));
+  const allEnd = Math.max(...all.map(r => monthIndex(r.expiry)));
+  const months = range || allEnd - allStart + 1;
+  const start = range ? first : allStart;
+  const cols = Array.from({ length: months }, (_, i) => start + i);
+  const years = cols.reduce<{ year: number; span: number }[]>((acc, m) => { const y = monthDate(m).getUTCFullYear(); const last = acc[acc.length - 1]; if (last?.year === y) last.span++; else acc.push({ year: y, span: 1 }); return acc; }, []);
+  const grid = { gridTemplateColumns: `repeat(${months}, minmax(34px, 1fr))` };
+  const todayCol = monthIndex(demoToday) - start;
+  const todayPct = ((todayCol + (new Date(`${demoToday}T00:00:00Z`).getUTCDate() - 1) / 31) / months) * 100;
+  const label = (r: Arrangement) => r.kind === 'DPS' ? 'Applications ' + r.applications.toLowerCase() : statusLabel[barStatus(r)];
+  const renewal = (r: Arrangement) => r.kind === 'DPS' ? dateLabel(r.expiry) : r.renewal ? dateLabel(r.renewal) : 'Not confirmed';
+  const reset = () => { setQuery(''); setRegion(''); setStatus(''); setNotifiedOnly(false); setFirst(monthIndex(demoToday) - 1); setRange(12); };
   const exportRows = () => {
-    const cells = [['Tenderbase ID','Type','Title','Buyer','Region','Expiry','Estimated renewal','Applications'], ...rows.map(r => [r.id,r.kind,r.title,r.buyer,r.region,r.expiry,r.renewal ?? 'Unknown',r.applications])];
-    const csv = cells.map(row => row.map(cell => `"${cell.replaceAll('"','""')}"`).join(',')).join('\r\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'tenderbase-sample-tracker.csv'; anchor.click(); URL.revokeObjectURL(url);
+    const cells = [['Tenderbase ID', 'Title', 'Buyer', 'Start', 'Expiry', 'Estimated renewal', 'Status'], ...rows.map(r => [r.id, r.title, r.buyer, r.start, r.expiry, r.renewal ?? '', label(r)])];
+    const url = URL.createObjectURL(new Blob([cells.map(c => c.map(v => `"${v.replaceAll('"', '""')}"`).join(',')).join('\r\n')], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = `tenderbase-${kind.toLowerCase()}-pipeline.csv`; a.click(); URL.revokeObjectURL(url);
   };
-  return <div className="ft-page">
-    <header className="ft-top"><Link className="ft-brand" to="/dashboard3"><Layers/>tenderbase</Link><nav className="ft-nav" aria-label="Workspace navigation"><Link to="/dashboard3">Dashboard</Link><Link to="/search-tenders">Search tenders</Link><strong>Frameworks & DPS</strong></nav><div className="ft-top-end"><span className="ft-sample">Sample workspace</span><span className="ft-avatar">TF</span></div></header>
-    <main className="ft-main">
-      <div className="ft-heading"><div><h1>Frameworks & DPS</h1><p>Track key dates, follow relevant buyers and plan your next opportunity.</p></div><Button variant="outline" onClick={exportRows} title="Export filtered sample records"><Download size={15}/>Export list</Button></div>
-      <section className="ft-summary" aria-label="Tracker summary"><div><Layers size={22}/><div><strong>{allKind.length}</strong><small>{kind === 'DPS' ? 'DPS arrangements' : 'Frameworks tracked'}</small></div></div><div><Timer size={22}/><div><strong>{allKind.filter(expiringSoon).length}</strong><small>Expiring in 90 days</small></div></div><div><Bookmark size={22}/><div><strong>{allKind.filter(r => saved.includes(r.id)).length}</strong><small>Saved by you</small></div></div></section>
-      <div className="ft-type-tabs" role="group" aria-label="Arrangement type">{(['Framework','DPS'] as const).map(t => <Button key={t} variant="ghost" className={kind === t ? 'on' : ''} aria-pressed={kind === t} onClick={() => { setKind(t); setQuick('All'); }}><Layers size={15}/>{t} tracker<span>{arrangements.filter(r => r.kind === t).length}</span></Button>)}</div>
-      <div className="ft-tools"><label className="ft-search"><Search size={17}/><input aria-label="Search arrangements" placeholder="Search title, buyer or Tenderbase ID…" value={query} onChange={e => setQuery(e.target.value)}/>{query && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => setQuery('')}><X size={14}/></Button>}</label><select aria-label="Region" value={region} onChange={e => setRegion(e.target.value)}><option value="">All regions</option>{[...new Set(arrangements.map(r => r.region))].sort().map(v => <option key={v}>{v}</option>)}</select><select aria-label="Category" value={category} onChange={e => setCategory(e.target.value)}><option value="">All categories</option>{[...new Set(arrangements.map(r => r.category))].sort().map(v => <option key={v}>{v}</option>)}</select><div className="ft-segment" role="group" aria-label="View">{(['Timeline','List'] as const).map(v => <Button key={v} variant="ghost" className={view === v ? 'on' : ''} aria-pressed={view === v} onClick={() => setView(v)}>{v === 'Timeline' ? <CalendarDays size={15}/> : <List size={15}/>} {v}</Button>)}</div></div>
-      <div className="ft-quick">{['All','Matching my profile','Saved','Expiring soon', ...(kind === 'DPS' ? ['Applications open'] : []), 'Notifications enabled'].map(q => <Button variant="ghost" key={q} aria-pressed={quick === q} className={quick === q ? 'on' : ''} title={q === 'Matching my profile' && !configured ? 'Set up your tender profile to see relevant matches' : q} onClick={() => q === 'Matching my profile' && !configured ? setProfilePrompt(true) : setQuick(q)}>{q === 'Matching my profile' && !configured && <Lock size={12}/>} {q}</Button>)}<Button variant="ghost" className="ft-profile-toggle" onClick={() => { setConfigured(!configured); if (quick === 'Matching my profile') setQuick('All'); }}><SlidersHorizontal size={12}/>Preview: {configured ? 'profile set up' : 'new user'}</Button></div>
-      <div className="ft-board-head"><div><h2>{kind} {view.toLowerCase()}</h2><p>{rows.length} {kind === 'DPS' ? 'arrangements' : 'frameworks'} found · Sample data as of {dateLabel(demoToday)}</p></div>{view === 'Timeline' ? <div className="ft-period"><Button variant="outline" onClick={() => setFirst(monthIndex(demoToday))}>Today</Button><Button variant="outline" aria-label="Previous period" onClick={() => setFirst(first - months)}><ChevronLeft size={15}/></Button><strong>{period}</strong><Button variant="outline" aria-label="Next period" onClick={() => setFirst(first + months)}><ChevronRight size={15}/></Button><select aria-label="Timeline range" value={months} onChange={e => setMonths(Number(e.target.value))}>{[6,12,24].map(n => <option value={n} key={n}>{n} months</option>)}</select></div> : <select aria-label="Sort arrangements" value={sort} onChange={e => setSort(e.target.value)}><option value="expiry">Expiry: soonest first</option><option value="title">Title: A–Z</option></select>}</div>
-      {view === 'Timeline' && <div className="ft-legend"><span><i/>Confirmed arrangement period</span><span><b className="expiry">●</b>Expiry</span><span><i className="estimated"/><b>◆</b>Estimated renewal window</span><span>│ Today: {dateLabel(demoToday)}</span></div>}
-      {!rows.length ? <div className="ft-empty"><Search size={28}/><h3>No arrangements found</h3><p>Try another search or clear your filters.</p><Button variant="outline" onClick={reset}>Clear filters</Button></div> : view === 'Timeline' ? <div className="ft-scroll" tabIndex={0} aria-label="Arrangement timeline; scroll for more dates"><div className="ft-timeline"><div className="ft-row ft-timeline-head"><div className="ft-info">ARRANGEMENT / BUYER <span className="ft-top-end">SAVE · ALERT</span></div><div className="ft-months" style={grid}>{timeMonths.map(m => <span key={m} className={m === monthIndex(demoToday) ? 'today' : ''}><small>{monthDate(m).getUTCFullYear()}</small>{monthDate(m).toLocaleDateString('en-GB',{ month:'short', timeZone:'UTC' })}</span>)}</div></div>{rows.map(r => {
-        const confirmed = visibleBar(r.start,r.expiry,first,months);
-        const estimated = r.renewal ? visibleBar(r.renewal, monthDate(monthIndex(r.renewal)+2).toISOString().slice(0,10), first,months) : null;
-        const expiryCol = monthIndex(r.expiry)-first+1;
-        const renewalCol = r.renewal ? monthIndex(r.renewal)-first+1 : 0;
-        const todayCol = monthIndex(demoToday)-first+1;
-        return <div className="ft-row" key={r.id}><div className="ft-info"><div className="ft-info-copy">{title(r)}<small>{r.buyer} · {r.region}</small>{status(r)}</div>{actions(r)}</div><div className="ft-track" style={grid}>{timeMonths.map((m,i) => <span className="ft-gridline" key={m} style={{gridColumn:i+1}}/>)}{confirmed && <Button className="ft-bar" style={confirmed} title={`Confirmed ${kind} period: ${dateLabel(r.start)} – ${dateLabel(r.expiry)}`} aria-label={`View ${r.title} confirmed period`} onClick={() => setSelected(r)}/>} {estimated && <Button className="ft-bar estimated" style={estimated} title={`Illustrative estimated renewal window from ${dateLabel(r.renewal ?? r.expiry)}; not a confirmed tender date`} aria-label={`View ${r.title} estimated renewal`} onClick={() => setSelected(r)}/>} {expiryCol > 0 && expiryCol <= months && <Button variant="ghost" className="ft-marker" style={{gridColumn:expiryCol}} title={`Expiry: ${dateLabel(r.expiry)}`} aria-label={`Expiry for ${r.title}`} onClick={() => setSelected(r)}>●</Button>}{renewalCol > 0 && renewalCol <= months && <Button variant="ghost" className="ft-marker renewal" style={{gridColumn:renewalCol}} title="Estimated renewal; not confirmed" aria-label={`Renewal for ${r.title}`} onClick={() => setSelected(r)}>◆</Button>}{todayCol > 0 && todayCol <= months && <span className="ft-today-line" style={{gridColumn:todayCol}}/>}</div></div>;
-      })}</div></div> : <><div className="ft-table-scroll ft-desktop-list"><table className="ft-table"><thead><tr><th>Arrangement / buyer</th><th>Category / region</th><th>{kind === 'DPS' ? 'Applications' : 'Status'}</th><th>Expiry</th><th>{kind === 'DPS' ? 'Application closing date' : 'Estimated renewal'}</th><th>Save / alert</th></tr></thead><tbody>{rows.map(r => <tr key={r.id}><td>{title(r)}<small>{r.buyer} · {r.id}</small></td><td>{r.category}<small>{r.region}</small></td><td>{status(r)}</td><td>{dateLabel(r.expiry)}</td><td>{kind === 'DPS' ? (r.applications === 'Open' ? dateLabel(r.expiry) : 'Applications closed') : r.renewal ? dateLabel(r.renewal) : 'Not confirmed'}</td><td>{actions(r)}</td></tr>)}</tbody></table></div><div className="ft-phone-list">{rows.map(r => <article className="ft-phone-item" key={r.id}>{title(r)}<small>{r.buyer}</small>{status(r)}<div className="ft-phone-meta"><p>{r.category} · {r.region}<br/>{kind === 'DPS' && r.applications === 'Open' ? 'Applications close' : 'Expires'} <strong>{dateLabel(r.expiry)}</strong>{r.renewal && <><br/>Est. renewal <strong>{dateLabel(r.renewal)}</strong></>}</p>{actions(r)}</div></article>)}</div></>}
-      <footer className="ft-footer"><span>All buyers, dates and arrangements on this page are illustrative. Save and alert changes apply to this preview only.</span><span>Expiry does not guarantee a replacement procurement.</span></footer>
+  const count = (s: string) => all.filter(r => barStatus(r) === s).length;
+
+  return <div className="fp-page">
+    <aside className="fp-rail"><Link to="/dashboard3" aria-label="Dashboard"><Layers size={20} /></Link><span><FolderSearch size={17} /></span><span className="on"><FileText size={17} /></span></aside>
+    <header className="fp-nav">
+      <Link to="/dashboard3">Dashboard</Link><span>Manage tender <ChevronDown size={14} /></span>
+      <div className="fp-menu-wrap"><Button variant="ghost" className="fp-nav-on" aria-expanded={menu} onClick={() => setMenu(!menu)}>Pipeline <ChevronDown size={14} /></Button>
+        {menu && <div className="fp-menu" role="menu">{(['DPS', 'Framework'] as const).map(k => <Button key={k} variant="ghost" role="menuitem" className={kind === k ? 'on' : ''} onClick={() => { setKind(k); setMenu(false); }}>{k === 'DPS' ? <FolderSearch size={15} /> : <FileText size={15} />}{k} Pipeline</Button>)}</div>}</div>
+      <span>Buyer <ChevronDown size={14} /></span><span>My Competitors</span><span>Team</span><span>Manage bid</span>
+      <span className="fp-avatar">TF</span>
+    </header>
+    <main className="fp-main">
+      <div className="fp-title"><div><h1>{kind} Pipeline</h1><p>Monitor {kind === 'DPS' ? 'DPS arrangements and their application windows' : 'framework arrangements and their expected renewal dates'}.</p></div>
+        <div className="fp-stats" aria-label="Pipeline summary"><span><b>{all.length}</b> Total tracked</span><span className="approaching"><b>{count('approaching')}</b> Renewing soon</span><span className="expiring"><b>{count('expiring')}</b> Expiring soon</span></div></div>
+
+      <div className="fp-toolbar">
+        <div className="fp-tl"><Button variant="outline" size="icon" aria-label="Filters" aria-pressed={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}><Filter size={16} /></Button><span>{rows.length} {kind} available</span></div>
+        {view === 'Timeline' && <div className="fp-period">
+          <div className="fp-seg" role="group" aria-label="Timeline range">{ranges.map(r => <Button key={r.label} variant="ghost" aria-pressed={range === r.months} className={range === r.months ? 'on' : ''} onClick={() => setRange(r.months)}>{r.label}</Button>)}</div>
+          {range > 0 && <><Button variant="outline" size="icon" aria-label="Previous period" onClick={() => setFirst(first - range)}><ArrowLeft size={16} /></Button><strong>{monthName(start, { month: 'short', year: 'numeric' })} – {monthName(start + months - 1, { month: 'short', year: 'numeric' })}</strong><Button variant="outline" size="icon" aria-label="Next period" onClick={() => setFirst(first + range)}><ArrowRight size={16} /></Button></>}
+        </div>}
+        <div className="fp-tr">
+          <div className="fp-seg" role="group" aria-label="View">{(['Timeline', 'List'] as const).map(v => <Button key={v} variant="ghost" aria-pressed={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{v === 'Timeline' ? <CalendarDays size={14} /> : <List size={14} />}{v}</Button>)}</div>
+          <label className="fp-switch">Show Notified<input type="checkbox" checked={notifiedOnly} onChange={e => setNotifiedOnly(e.target.checked)} /><i /></label>
+          <Button variant="outline" size="icon" aria-label="Reset" onClick={reset}><RotateCcw size={15} /></Button>
+          <Button variant="outline" size="icon" aria-label="Download list" onClick={exportRows}><Download size={15} /></Button>
+        </div>
+      </div>
+
+      {filtersOpen && <div className="fp-filters">
+        <input aria-label="Search pipeline" placeholder="Search title, buyer or Tenderbase ID" value={query} onChange={e => setQuery(e.target.value)} />
+        <select aria-label="Region" value={region} onChange={e => setRegion(e.target.value)}><option value="">All regions</option>{[...new Set(all.map(r => r.region))].sort().map(v => <option key={v}>{v}</option>)}</select>
+        <select aria-label="Status" value={status} onChange={e => setStatus(e.target.value)}><option value="">All statuses</option>{Object.entries(statusLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <Button variant="ghost" onClick={reset}><X size={14} />Clear</Button>
+      </div>}
+
+      {view === 'Timeline' && <Button variant="outline" className="fp-collapse" onClick={() => setCollapsed(!collapsed)}>{collapsed ? '▸ Expand' : '◂ Collapse'}</Button>}
+
+      {!rows.length ? <div className="fp-empty"><h3>No {kind.toLowerCase()} arrangements found</h3><p>Try another search or clear your filters.</p><Button variant="outline" onClick={reset}>Clear filters</Button></div>
+      : <div className={`fp-board ${view === 'List' ? 'list' : ''} ${collapsed ? 'collapsed' : ''}`}>
+        <div className="fp-scroll" tabIndex={0} aria-label={`${kind} pipeline`}>
+          <div className="fp-row fp-head">
+            <div className="fp-table"><span>Title</span><span>{kind === 'DPS' ? 'Applications close' : 'Estimated renewal date'}</span><span /><span>Buyer name</span><span>Awarded suppliers</span><span>Actions</span></div>
+            {view === 'Timeline' && <div className="fp-chart-head"><div className="fp-years" style={grid}>{years.map(y => <span key={y.year} style={{ gridColumn: `span ${y.span}` }}>{y.year}</span>)}</div><div className="fp-months" style={grid}>{cols.map(m => <span key={m} className={m === monthIndex(demoToday) ? 'today' : ''}>{monthName(m, { month: 'short' })}</span>)}</div></div>}
+          </div>
+          {rows.map(r => { const bar = visibleBar(r.start, r.expiry, start, months); const st = barStatus(r); return <div className="fp-row" key={r.id}>
+            <div className="fp-table">
+              <div className="fp-cell-title"><span className={`fp-match ${r.match ? 'excellent' : ''}`}>{r.match ? 'Excellent Match' : 'Good Match'}</span><Button variant="link" className="fp-link" onClick={() => setSelected(r)} title={r.title}>{r.title}</Button></div>
+              <span>{renewal(r)}</span>
+              <Button variant="ghost" size="icon" aria-label={`Star ${r.title}`} aria-pressed={starred.includes(r.id)} className={`fp-star ${starred.includes(r.id) ? 'on' : ''}`} onClick={() => setStarred(s => s.includes(r.id) ? s.filter(v => v !== r.id) : [...s, r.id])}><Star size={17} /></Button>
+              <span className="fp-buyer">{r.buyer}</span>
+              <span className="fp-sup"><Users size={13} />{r.suppliers}</span>
+              <span className="fp-save"><Button variant="ghost">Save to</Button><Button variant="ghost" size="icon" aria-label="Choose folder"><ChevronDown size={13} /></Button></span>
+            </div>
+            {view === 'Timeline' && <div className="fp-track" style={grid}>
+              {cols.map((m, i) => <span key={m} className="fp-gl" style={{ gridColumn: i + 1 }} />)}
+              {bar && <Button className={`fp-bar h-4 ${st}`} style={bar} onClick={() => setSelected(r)} aria-label={`${r.title}: ${statusLabel[st]}`}>
+                <span className="fp-tip" role="tooltip"><strong>{r.title}</strong><em>{r.buyer}</em><span>Start <b>{dateLabel(r.start)}</b></span><span>Expiry <b>{dateLabel(r.expiry)}</b></span><span>Est. renewal <b>{r.renewal ? dateLabel(r.renewal) : 'Not confirmed'}</b></span><span>Suppliers <b>{r.suppliers}</b></span><span>Status <b>{label(r)}</b></span></span>
+              </Button>}
+            </div>}
+          </div>; })}
+          {view === 'Timeline' && todayCol >= 0 && todayCol < months && <div className="fp-today-layer" aria-hidden="true"><i style={{ left: `${todayPct}%` }}><span>Today</span></i></div>}
+        </div>
+      </div>}
+
+      {view === 'Timeline' && <div className="fp-legend"><span><i className="active" />Active</span><span><i className="approaching" />Renewal approaching</span><span><i className="expiring" />Expiring soon</span><span><i className="expired" />Expired</span><span><b>│</b>Today · {dateLabel(demoToday)}</span><small>Illustrative sample data · Hover a bar for details, click to open</small></div>}
     </main>
-    <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="ft-detail">{selected && <><span className="ft-sample">Sample {selected.kind} · {selected.id}</span><DialogTitle>{selected.title}</DialogTitle><DialogDescription>{selected.buyer}</DialogDescription>{status(selected)}<dl><dt>Category</dt><dd>{selected.category}</dd><dt>Region</dt><dd>{selected.region}</dd><dt>Arrangement starts</dt><dd>{dateLabel(selected.start)}</dd><dt>Confirmed expiry</dt><dd>{dateLabel(selected.expiry)}</dd>{selected.kind === 'Framework' ? <><dt>Estimated renewal</dt><dd>{selected.renewal ? dateLabel(selected.renewal) : 'Not confirmed'}</dd></> : <><dt>Applications</dt><dd>{selected.applications}</dd><dt>Application closing date</dt><dd>{selected.applications === 'Open' ? dateLabel(selected.expiry) : 'Applications closed'}</dd></>}<dt>Suppliers appointed</dt><dd>{selected.suppliers}</dd></dl><p className="ft-note">{selected.kind === 'DPS' ? 'Applications may be accepted while this DPS is open. Admission and eligibility depend on the buyer’s requirements.' : 'Renewal windows are estimates, not confirmed tender publication dates. A framework may expire without being replaced.'}</p><div className="ft-detail-actions"><Button variant="outline" onClick={() => toggle(selected.id,'saved')}><FolderOpen size={15}/>{saved.includes(selected.id) ? 'Saved · remove' : 'Save arrangement'}</Button><Button variant="outline" onClick={() => toggle(selected.id,'alerts')}><Bell size={15}/>{alerts.includes(selected.id) ? 'Notifications on · disable' : 'Enable notifications'}</Button></div></>}</DialogContent></Dialog>
-    <Dialog open={profilePrompt} onOpenChange={setProfilePrompt}><DialogContent className="ft-detail"><DialogTitle>Set up your tender profile</DialogTitle><DialogDescription>Choose your sectors and regions to see matching frameworks and DPS arrangements.</DialogDescription><p className="ft-note">Sample preview: this switches to an example configured profile.</p><Button onClick={() => { setConfigured(true); setQuick('Matching my profile'); setProfilePrompt(false); }}>Preview matching arrangements</Button></DialogContent></Dialog>
+
+    <Dialog open={selected !== null} onOpenChange={o => { if (!o) setSelected(null); }}><DialogContent className="fp-detail">{selected && <>
+      <span className={`fp-pill ${barStatus(selected)}`}>{label(selected)}</span>
+      <DialogTitle>{selected.title}</DialogTitle><DialogDescription>{selected.buyer} · Tenderbase ID {selected.id}</DialogDescription>
+      <dl><dt>Region</dt><dd>{selected.region}</dd><dt>Category</dt><dd>{selected.category}</dd><dt>Start</dt><dd>{dateLabel(selected.start)}</dd><dt>Expiry</dt><dd>{dateLabel(selected.expiry)}</dd><dt>Estimated renewal</dt><dd>{selected.renewal ? dateLabel(selected.renewal) : 'Not confirmed'}</dd><dt>Awarded suppliers</dt><dd>{selected.suppliers}</dd></dl>
+      <p className="fp-note">Renewal dates are estimates. An arrangement may expire without being replaced.</p>
+    </>}</DialogContent></Dialog>
   </div>;
 }

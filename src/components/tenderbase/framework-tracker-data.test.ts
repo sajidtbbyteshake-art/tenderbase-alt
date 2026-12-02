@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrangements, expiringSoon, filterArrangements, monthIndex, visibleBar } from './framework-tracker-data';
+import { arrangements, barStatus, expiringSoon, filterArrangements, monthIndex, visibleBar } from './framework-tracker-data';
 const filters = { kind: 'Framework' as const, query: '', region: '', category: '', quick: 'All', saved: [] as string[], alerts: [] as string[] };
 describe('sample arrangement tracker', () => {
   it('keeps framework and DPS rows separate', () => {
@@ -28,5 +28,14 @@ describe('sample arrangement tracker', () => {
     const start = monthIndex('2026-12-01');
     expect(visibleBar('2024-01-01', '2027-02-28', start, 12)).toEqual({ gridColumn: '1 / 4' });
     expect(visibleBar('2028-01-01', '2028-03-31', start, 12)).toBeNull();
+  });
+});
+describe('barStatus', () => {
+  const base = arrangements[0]!;
+  it('maps expiry distance to colour status', () => {
+    expect(barStatus({ ...base, expiry: '2026-11-01' })).toBe('expired');
+    expect(barStatus({ ...base, expiry: '2027-02-01' })).toBe('expiring');
+    expect(barStatus({ ...base, expiry: '2027-05-01' })).toBe('approaching');
+    expect(barStatus({ ...base, expiry: '2028-01-01' })).toBe('active');
   });
 });

@@ -36,3 +36,4 @@
 - Keep pricing amounts and user allowances in shared browser-safe data used by cards and comparison rows, with source-derived FAQ data and scoped styling; this prevents conflicting plan information.
 - Legal pages (Terms, Privacy) render source-derived JSON through one shared legal-page module with a contents rail, so long legal copy stays intact and both pages look consistent.
 - Resources articles keep source-derived content and asset pointers separate from the shared reading presentation; preserve published wording and metadata and link unported related posts to their existing pages.
+- The feedback form keeps questions, scales and low-score issue options in feedback-data.ts; only the two lowest answers reveal follow-up issues, and it composes an email until a delivery service exists.

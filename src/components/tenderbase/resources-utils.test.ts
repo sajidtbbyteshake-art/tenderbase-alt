@@ -14,9 +14,10 @@ describe('Resources', () => {
   it('keeps one universal CTA description for every blog', () => {
     const cta = content.cta;
     expect(cta.eyebrow).toBe('Get ahead of the tender');
-    expect(cta.title).toBe('Track opportunities earlier.');
-    expect(cta.description).toContain('Follow PINs, pipeline notices and buyer activity with Tenderbase.');
-    expect(cta.description).toContain('Whatever you bid for');
+    expect(cta.title).toBe('Find. Track. Manage. Win.');
+    expect(cta.description).toContain('Follow PINs, pipeline notices and buyer activity in one place');
+    expect(cta.description).toContain('plan the bid ahead');
+    expect(cta.description.length).toBeLessThan(130);
     expect(cta.primaryLabel).toBe('Start free trial');
     expect(cta.primaryHref).toBe('https://tenderbase.co.uk/signup');
     expect(cta.secondaryLabel).toBe('Search tenders');

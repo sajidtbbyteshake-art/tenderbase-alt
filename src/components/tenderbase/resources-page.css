@@ -87,11 +87,13 @@
 .rs-related { padding:48px 0 64px; background:var(--secondary); border-top:1px solid var(--border); }
 .rs-section-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:26px; }
 .rs-section-heading h2 { font-size:28px; margin-top:8px; font-weight:650; }
-.rs-mobile-toc,.rs-mobile-share { display:none; }
+.rs-mobile-toc,.rs-mobile-share,.rs-mobile-cta { display:none; }
 @media (max-width:1199px) {
   .rs-reading-grid { grid-template-columns:185px minmax(0,680px); max-width:950px; }
   .rs-right-rail { display:none; }
   .rs-mobile-share { display:block; margin-top:24px; }
+  .rs-mobile-cta { display:block; margin-top:28px; }
+  .rs-mobile-cta .rs-trial { border:1px solid var(--border); border-radius:8px; background:var(--card); padding:24px; }
   .rs-article-header { max-width:950px; padding-left:241px; }
 }
 @media (max-width:850px) {

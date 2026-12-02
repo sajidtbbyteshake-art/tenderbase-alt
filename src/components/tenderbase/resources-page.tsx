@@ -46,6 +46,11 @@ function ShareArticle() {
   return <div className="rs-share"><p>Share this article</p><div><Button asChild variant="outline" size="icon" aria-label="Share on LinkedIn" title="Share on LinkedIn"><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`} target="_blank" rel="noopener noreferrer"><Linkedin size={17} /></a></Button><Button asChild variant="outline" size="icon" aria-label="Share on X" title="Share on X"><a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(articleUrl)}&text=${encodeURIComponent(content.title)}`} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span></a></Button><Button variant="outline" size="icon" aria-label="Copy article link" title="Copy article link" onClick={copy}>{copied ? <Check size={17} /> : <Copy size={17} />}</Button></div><span role="status">{copied ? 'Link copied' : failed ? 'Copy the address from your browser.' : ''}</span></div>;
 }
 
+function CtaCard() {
+  const cta = content.cta;
+  return <div className="rs-trial"><span className="rs-eyebrow">{cta.eyebrow}</span><h2>{cta.title}</h2><p>{cta.description}</p><Button asChild><a href={cta.primaryHref}>{cta.primaryLabel}<ArrowRight size={16} /></a></Button><Link className="rs-text-link" to="/search-tenders">{cta.secondaryLabel}<ArrowRight size={14} /></Link></div>;
+}
+
 export function ResourceArticle() {
   const [active, setActive] = useState(content.sections[0]?.id ?? '');
   useEffect(() => {
@@ -66,8 +71,8 @@ export function ResourceArticle() {
         <div className="rs-prose rs-intro" dangerouslySetInnerHTML={{ __html: content.intro }} />
         <section className="rs-takeaways"><h2><BookOpen size={20} />Key takeaways</h2><ul>{content.takeaways.map(point => <li key={point}><Check size={16} /><span>{point}</span></li>)}</ul></section>
         {content.sections.map(section => <section key={section.id} id={section.id} className="rs-article-section rs-prose"><h2>{section.title}</h2><div dangerouslySetInnerHTML={{ __html: section.html }} /></section>)}
-        <div className="rs-author-footer"><span className="rs-author-icon"><UserRound size={23} /></span><div><strong>{content.author}</strong><p>Procurement guides and industry news.</p></div></div><div className="rs-mobile-share"><ShareArticle /></div>
-      </article><aside className="rs-right-rail"><div className="rs-aside-sticky"><div className="rs-trial"><span className="rs-eyebrow">Get ahead of the tender</span><h2>Track opportunities earlier.</h2><p>Follow PINs, pipeline notices and buyer activity with Tenderbase.</p><Button asChild><a href="https://tenderbase.co.uk/signup">Start free trial<ArrowRight size={16} /></a></Button><Link className="rs-text-link" to="/search-tenders">Search tenders<ArrowRight size={14} /></Link></div><ShareArticle /></div></aside></div>
+        <div className="rs-author-footer"><span className="rs-author-icon"><UserRound size={23} /></span><div><strong>{content.author}</strong><p>Procurement guides and industry news.</p></div></div><div className="rs-mobile-cta"><CtaCard /></div><div className="rs-mobile-share"><ShareArticle /></div>
+      </article><aside className="rs-right-rail"><div className="rs-aside-sticky"><CtaCard /><ShareArticle /></div></aside></div>
     <section className="rs-related"><div className="rs-wrap"><div className="rs-section-heading"><div><span className="rs-eyebrow">Keep reading</span><h2>Related articles</h2></div><Button asChild variant="ghost"><Link to="/resources">All resources<ArrowRight size={16} /></Link></Button></div><div className="rs-post-grid">{content.posts.filter(post => post.href !== `/resources/${content.slug}`).slice(0, 3).map(post => <PostCard key={post.href} post={post} />)}</div></div></section>
   </main><SiteFooter /></>;
 }

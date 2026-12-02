@@ -37,3 +37,4 @@
 - Legal pages (Terms, Privacy) render source-derived JSON through one shared legal-page module with a contents rail, so long legal copy stays intact and both pages look consistent.
 - Resources articles keep source-derived content and asset pointers separate from the shared reading presentation; preserve published wording and metadata and link unported related posts to their existing pages.
 - The feedback form keeps questions, scales and low-score issue options in feedback-data.ts; only the two lowest answers reveal follow-up issues, and it composes an email until a delivery service exists.
+- Keep the illustrative Frameworks & DPS tracker isolated from dashboards, with browser-safe sample data and tested date/filter helpers; this prevents preview interactions or renewal estimates being mistaken for live procurement records.

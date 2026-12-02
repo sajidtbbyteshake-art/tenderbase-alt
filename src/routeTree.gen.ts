@@ -18,6 +18,7 @@ import { Route as Dashboard2RouteImport } from './routes/dashboard2'
 import { Route as Dashboard3RouteImport } from './routes/dashboard3'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as FrameworksDpsRouteImport } from './routes/frameworks-dps'
 import { Route as HowTenderbaseWorksRouteImport } from './routes/how-tenderbase-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -94,6 +95,11 @@ const FaqRoute = FaqRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrameworksDpsRoute = FrameworksDpsRouteImport.update({
+  id: '/frameworks-dps',
+  path: '/frameworks-dps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowTenderbaseWorksRoute = HowTenderbaseWorksRouteImport.update({
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/frameworks-dps': typeof FrameworksDpsRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/frameworks-dps': typeof FrameworksDpsRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/dashboard3': typeof Dashboard3Route
   '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/frameworks-dps': typeof FrameworksDpsRoute
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -416,6 +425,7 @@ export interface FileRouteTypes {
     | '/dashboard3'
     | '/faq'
     | '/feedback'
+    | '/frameworks-dps'
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/dashboard3'
     | '/faq'
     | '/feedback'
+    | '/frameworks-dps'
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
@@ -502,6 +513,7 @@ export interface FileRouteTypes {
     | '/dashboard3'
     | '/faq'
     | '/feedback'
+    | '/frameworks-dps'
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
@@ -546,6 +558,7 @@ export interface RootRouteChildren {
   Dashboard3Route: typeof Dashboard3Route
   FaqRoute: typeof FaqRoute
   FeedbackRoute: typeof FeedbackRoute
+  FrameworksDpsRoute: typeof FrameworksDpsRoute
   HowTenderbaseWorksRoute: typeof HowTenderbaseWorksRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -643,6 +656,13 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frameworks-dps': {
+      id: '/frameworks-dps'
+      path: '/frameworks-dps'
+      fullPath: '/frameworks-dps'
+      preLoaderRoute: typeof FrameworksDpsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-tenderbase-works': {
@@ -882,6 +902,7 @@ const rootRouteChildren: RootRouteChildren = {
   Dashboard3Route: Dashboard3Route,
   FaqRoute: FaqRoute,
   FeedbackRoute: FeedbackRoute,
+  FrameworksDpsRoute: FrameworksDpsRoute,
   HowTenderbaseWorksRoute: HowTenderbaseWorksRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,

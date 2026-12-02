@@ -1,4 +1,7 @@
 # TenderBase homepage revision
+## Frameworks & DPS sample tracker
+- [x] Build a separate tracker with sample data, timeline/list views, filters, date controls and details.
+- [x] Verify desktop and phone flows without changing existing dashboards.
 ## Resources and blogs
 - [x] Keep only Blogs & Resources and How Tenderbase Works under Learning & Guides.
 - [x] Build the Resources hub and modern reading page using the supplied existing IT tender article, preserving its content and images.

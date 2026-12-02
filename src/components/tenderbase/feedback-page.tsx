@@ -33,7 +33,7 @@ export function FeedbackPage() {
         <label>Contact email<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
         <label>Company name<input name="company" autoComplete="organization" maxLength={150} /></label>
         <label>Occupation<input name="occupation" maxLength={100} /></label>
-        <label className="co-wide">Which service is your feedback about?<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{serviceGroups.map(g => <optgroup key={g.label} label={g.label}>{g.items.map(i => <option key={i}>{i}</option>)}</optgroup>)}</select></label>
+        <label className="co-wide">Please select the service you liked most<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{serviceGroups.map(g => <optgroup key={g.label} label={g.label}>{g.items.map(i => <option key={i}>{i}</option>)}</optgroup>)}</select></label>
       </div>
       <h2 className="fb-step">2. Your ratings</h2>
       {ratings.map(r => {

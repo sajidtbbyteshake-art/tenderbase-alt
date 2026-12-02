@@ -35,3 +35,4 @@
 - Buyer summary and full CPV views use the same category data and shared chart/list body; this keeps percentage totals consistent and avoids nested cards in locked previews.
 - Keep pricing amounts and user allowances in shared browser-safe data used by cards and comparison rows, with source-derived FAQ data and scoped styling; this prevents conflicting plan information.
 - Legal pages (Terms, Privacy) render source-derived JSON through one shared legal-page module with a contents rail, so long legal copy stays intact and both pages look consistent.
+- Resources articles keep source-derived content and asset pointers separate from the shared reading presentation; preserve published wording and metadata and link unported related posts to their existing pages.

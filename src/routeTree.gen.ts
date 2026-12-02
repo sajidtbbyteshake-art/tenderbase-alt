@@ -27,6 +27,8 @@ import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
 import { Route as BuyersHampshireAndIsleOfWightConstabularyRouteImport } from './routes/buyers.hampshire-and-isle-of-wight-constabulary'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
+import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as ResourcesHowToSpotUkItTenderOpportunitiesRouteImport } from './routes/resources.how-to-spot-uk-it-tender-opportunities'
 import { Route as SectorsConstructionRouteImport } from './routes/sectors.construction'
 import { Route as ServicesBidServicesRouteImport } from './routes/services.bid-services'
 import { Route as ServicesMarketInsightsRouteImport } from './routes/services.market-insights'
@@ -139,6 +141,17 @@ const LocationsSlugRoute = LocationsSlugRouteImport.update({
   path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesHowToSpotUkItTenderOpportunitiesRoute =
+  ResourcesHowToSpotUkItTenderOpportunitiesRouteImport.update({
+    id: '/resources/how-to-spot-uk-it-tender-opportunities',
+    path: '/resources/how-to-spot-uk-it-tender-opportunities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SectorsConstructionRoute = SectorsConstructionRouteImport.update({
   id: '/sectors/construction',
   path: '/sectors/construction',
@@ -273,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/resources/how-to-spot-uk-it-tender-opportunities': typeof ResourcesHowToSpotUkItTenderOpportunitiesRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
@@ -283,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
   '/services/bid-services/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
   '/services/bid-services/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
@@ -313,6 +328,7 @@ export interface FileRoutesByTo {
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/resources/how-to-spot-uk-it-tender-opportunities': typeof ResourcesHowToSpotUkItTenderOpportunitiesRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
@@ -323,6 +339,7 @@ export interface FileRoutesByTo {
   '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
+  '/resources': typeof ResourcesIndexRoute
   '/services/bid-services/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
   '/services/bid-services/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
   '/services/bid-services/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
@@ -354,6 +371,7 @@ export interface FileRoutesById {
   '/buyer/tracker': typeof BuyerTrackerRoute
   '/buyers/hampshire-and-isle-of-wight-constabulary': typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/resources/how-to-spot-uk-it-tender-opportunities': typeof ResourcesHowToSpotUkItTenderOpportunitiesRoute
   '/sectors/construction': typeof SectorsConstructionRoute
   '/services/bid-services': typeof ServicesBidServicesRoute
   '/services/market-insights': typeof ServicesMarketInsightsRoute
@@ -364,6 +382,7 @@ export interface FileRoutesById {
   '/supplier/tracker': typeof SupplierTrackerRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/services/bid-services_/bid-editing-polishing': typeof ServicesBidServicesBidEditingPolishingRoute
   '/services/bid-services_/bid-no-bid-decision': typeof ServicesBidServicesBidNoBidDecisionRoute
   '/services/bid-services_/end-to-end-bid-writing': typeof ServicesBidServicesEndToEndBidWritingRoute
@@ -396,6 +415,7 @@ export interface FileRouteTypes {
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
+    | '/resources/how-to-spot-uk-it-tender-opportunities'
     | '/sectors/construction'
     | '/services/bid-services'
     | '/services/market-insights'
@@ -406,6 +426,7 @@ export interface FileRouteTypes {
     | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/resources/'
     | '/services/bid-services/bid-editing-polishing'
     | '/services/bid-services/bid-no-bid-decision'
     | '/services/bid-services/end-to-end-bid-writing'
@@ -436,6 +457,7 @@ export interface FileRouteTypes {
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
+    | '/resources/how-to-spot-uk-it-tender-opportunities'
     | '/sectors/construction'
     | '/services/bid-services'
     | '/services/market-insights'
@@ -446,6 +468,7 @@ export interface FileRouteTypes {
     | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations'
+    | '/resources'
     | '/services/bid-services/bid-editing-polishing'
     | '/services/bid-services/bid-no-bid-decision'
     | '/services/bid-services/end-to-end-bid-writing'
@@ -476,6 +499,7 @@ export interface FileRouteTypes {
     | '/buyer/tracker'
     | '/buyers/hampshire-and-isle-of-wight-constabulary'
     | '/locations/$slug'
+    | '/resources/how-to-spot-uk-it-tender-opportunities'
     | '/sectors/construction'
     | '/services/bid-services'
     | '/services/market-insights'
@@ -486,6 +510,7 @@ export interface FileRouteTypes {
     | '/supplier/tracker'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
+    | '/resources/'
     | '/services/bid-services_/bid-editing-polishing'
     | '/services/bid-services_/bid-no-bid-decision'
     | '/services/bid-services_/end-to-end-bid-writing'
@@ -517,6 +542,7 @@ export interface RootRouteChildren {
   BuyerTrackerRoute: typeof BuyerTrackerRoute
   BuyersHampshireAndIsleOfWightConstabularyRoute: typeof BuyersHampshireAndIsleOfWightConstabularyRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
+  ResourcesHowToSpotUkItTenderOpportunitiesRoute: typeof ResourcesHowToSpotUkItTenderOpportunitiesRoute
   SectorsConstructionRoute: typeof SectorsConstructionRoute
   ServicesBidServicesRoute: typeof ServicesBidServicesRoute
   ServicesMarketInsightsRoute: typeof ServicesMarketInsightsRoute
@@ -527,6 +553,7 @@ export interface RootRouteChildren {
   SupplierTrackerRoute: typeof SupplierTrackerRoute
   TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
   ServicesBidServicesBidEditingPolishingRoute: typeof ServicesBidServicesBidEditingPolishingRoute
   ServicesBidServicesBidNoBidDecisionRoute: typeof ServicesBidServicesBidNoBidDecisionRoute
   ServicesBidServicesEndToEndBidWritingRoute: typeof ServicesBidServicesEndToEndBidWritingRoute
@@ -666,6 +693,20 @@ declare module '@tanstack/react-router' {
       path: '/locations/$slug'
       fullPath: '/locations/$slug'
       preLoaderRoute: typeof LocationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/how-to-spot-uk-it-tender-opportunities': {
+      id: '/resources/how-to-spot-uk-it-tender-opportunities'
+      path: '/resources/how-to-spot-uk-it-tender-opportunities'
+      fullPath: '/resources/how-to-spot-uk-it-tender-opportunities'
+      preLoaderRoute: typeof ResourcesHowToSpotUkItTenderOpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sectors/construction': {
@@ -830,6 +871,8 @@ const rootRouteChildren: RootRouteChildren = {
   BuyersHampshireAndIsleOfWightConstabularyRoute:
     BuyersHampshireAndIsleOfWightConstabularyRoute,
   LocationsSlugRoute: LocationsSlugRoute,
+  ResourcesHowToSpotUkItTenderOpportunitiesRoute:
+    ResourcesHowToSpotUkItTenderOpportunitiesRoute,
   SectorsConstructionRoute: SectorsConstructionRoute,
   ServicesBidServicesRoute: ServicesBidServicesRoute,
   ServicesMarketInsightsRoute: ServicesMarketInsightsRoute,
@@ -841,6 +884,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupplierTrackerRoute: SupplierTrackerRoute,
   TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
   ServicesBidServicesBidEditingPolishingRoute:
     ServicesBidServicesBidEditingPolishingRoute,
   ServicesBidServicesBidNoBidDecisionRoute:

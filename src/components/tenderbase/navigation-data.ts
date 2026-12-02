@@ -7,7 +7,7 @@ const base = 'https://tenderbase.co.uk';
 const management = `${base}/services/tender-management`;
 const intelligence = `${base}/services/market-insights`;
 const bids = `${base}/services/bid-services`;
-const resources = `${base}/resources/`;
+const resources = '/resources';
 const search = (keyword: string) => `${base}/search-tenders?search_keyword=${encodeURIComponent(keyword)}`;
 const item = (title: string, description: string, icon: LucideIcon, href: string, warm = false): MenuItem => ({ title, description, icon, href, warm });
 
@@ -67,12 +67,8 @@ export const navigationMenus: Menu[] = [
   ] },
   { label: 'Resources', overview: 'Explore resources', href: resources, groups: [
     { label: 'Learning & guides', icon: BookOpen, items: [
-      item('Blogs & resources', 'Procurement guides and industry insight.', BookOpen, resources),
-      item('How Tenderbase works', 'Explore your connected tender workflow.', Workflow, '/how-tenderbase-works', true),
-      item('Tender training', 'Develop your bidding skills.', GraduationCap, resources),
-      item('Framework agreements', 'Understand frameworks and how to apply.', Network, resources),
-      item('DPS & dynamic markets', 'Understand routes to public procurement.', FileSearch, resources),
-      item('Procurement pipelines', 'Prepare for future opportunities.', ChartNoAxesCombined, intelligence, true),
+      item('Blogs & Resources', 'Procurement guides and industry news.', BookOpen, resources),
+      item('How Tenderbase Works', 'See our tender platform in action.', Workflow, '/how-tenderbase-works', true),
     ] },
     { label: 'Help & company', icon: Headphones, items: [
       item('Frequently asked questions', 'Answers about our tools and services.', CircleHelp, '/faq'),

@@ -1,4 +1,8 @@
 # TenderBase homepage revision
+## Resources and blogs
+- [x] Keep only Blogs & Resources and How Tenderbase Works under Learning & Guides.
+- [x] Build the Resources hub and modern reading page using the supplied existing IT tender article, preserving its content and images.
+- [x] Verify navigation, article contents, sharing, search and mobile layouts.
 ## Pricing
 - [x] Build the staging-style pricing page with corrected additional-user allowances and UK Wide as Most Popular.
 - [x] Verify billing toggle, comparison details and desktop/mobile layout.

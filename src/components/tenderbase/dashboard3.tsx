@@ -5,6 +5,7 @@ import { shortcuts } from './dashboard2-data';
 import { setup, journey, stepOrder, profile, type StepKey, type PanelKey } from './dashboard-data';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
+import { UpdateModal } from './dashboard3-update-modal';
 import laptopArt from '@/assets/dashboard3-color-laptop.png.asset.json';
 import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
 import guideAsset from '@/assets/tenderbase-platform-guide-v3.pdf.asset.json';
@@ -71,6 +72,7 @@ export function Dashboard3() {
 
   return (
     <div className="db-shell d3-shell">
+      <UpdateModal />
       <aside className="db-side" aria-label="App navigation">
         <span className="db-logo">b</span>
         {[Home, Search, Star, ListChecks, Bookmark, BarChart3, Building2, Award, Folder].map((I, i) => <Button key={i} className={i === 0 ? 'on' : ''} aria-label="Navigate"><I size={17} /></Button>)}

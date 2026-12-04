@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Building2, LayoutDashboard, Radar, X } from 'lucide-react';
+import { Building2, Compass, LayoutDashboard, ScanSearch, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const KEY = 'tb-d3-update-dismissed';
 const points = [
-  { icon: LayoutDashboard, title: 'New Dashboard & Task Hub', text: 'Clearer navigation, effortless pipeline organisation with custom folders, and a central cockpit for all your bidding tasks.' },
-  { icon: BookOpen, title: 'Integrated Navigational Guide', text: 'Step-by-step guidance built directly into your dashboard whenever you need direction or tutorial.' },
-  { icon: Building2, title: 'Buyer Profile View', text: 'Action-oriented side panels paired with deep data views—instant commercial figures, SME award spend till date, full category breakdowns, and direct officer contact details.' },
-  { icon: Radar, title: 'Supplier Profile View', text: 'Structured information panels to track rival award histories, compare contract scales, and monitor incumbent supplier renewals.' },
+  { c: 'var(--primary)', icon: LayoutDashboard, title: 'New Dashboard & Task Hub', text: 'Clearer navigation, effortless pipeline organisation with custom folders, and a central cockpit for all your bidding tasks.' },
+  { c: 'var(--notice-tender)', icon: Compass, title: 'Integrated Navigational Guide', text: 'Step-by-step guidance built directly into your dashboard whenever you need direction or tutorial.' },
+  { c: 'var(--notice-blue)', icon: Building2, title: 'Buyer Profile View', text: 'Action-oriented side panels paired with deep data views—instant commercial figures, SME award spend till date, full category breakdowns, and direct officer contact details.' },
+  { c: 'var(--notice-violet)', icon: ScanSearch, title: 'Supplier Profile View', text: 'Structured information panels to track rival award histories, compare contract scales, and monitor incumbent supplier renewals.' },
 ];
 
 export function UpdateModal() {
@@ -26,8 +26,8 @@ export function UpdateModal() {
       <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 text-muted-foreground hover:text-foreground"><X size={18} /></button>
       <span className="inline-block rounded-md bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wider text-primary">PLATFORM UPDATE</span>
       <h2 id="tb-upd-h" className="mt-3 pr-6 text-xl font-bold text-foreground sm:text-2xl">Your Tenderbase workspace has been updated</h2>
-      <ul className="mt-5 grid gap-4">{points.map(({ icon: I, title, text }) => <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary"><I size={18} /></span>
+      <ul className="mt-5 grid gap-4">{points.map(({ c, icon: I, title, text }) => <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-md" style={{ background: `linear-gradient(135deg, color-mix(in oklch, ${c} 70%, white), ${c})`, boxShadow: `0 6px 14px -6px ${c}` }}><I size={19} strokeWidth={2.2} /></span>
         <div className="min-w-0"><strong className="block text-sm text-foreground">{title}</strong><p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{text}</p></div>
       </li>)}</ul>
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">

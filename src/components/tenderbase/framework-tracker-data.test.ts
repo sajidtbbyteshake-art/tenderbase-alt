@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrangements, barStatus, expiringSoon, filterArrangements, monthIndex, visibleBar } from './framework-tracker-data';
+import { type Arrangement, arrangements, barStatus, canJoin, datePct, nextCutoff, recentCallOffs, expiringSoon, filterArrangements, monthIndex, visibleBar } from './framework-tracker-data';
 const filters = { kind: 'Framework' as const, query: '', region: '', category: '', quick: 'All', saved: [] as string[], alerts: [] as string[] };
 describe('sample arrangement tracker', () => {
   it('keeps framework and DPS rows separate', () => {
@@ -37,5 +37,15 @@ describe('barStatus', () => {
     expect(barStatus({ ...base, expiry: '2027-02-01' })).toBe('expiring');
     expect(barStatus({ ...base, expiry: '2027-05-01' })).toBe('approaching');
     expect(barStatus({ ...base, expiry: '2028-01-01' })).toBe('active');
+  });
+  it('describes DPS joining, cut-offs and call-off activity', () => {
+    const dps = arrangements.filter(r => r.kind === 'DPS') as [Arrangement, Arrangement, Arrangement, Arrangement];
+    expect(dps.filter(canJoin).map(r => r.id)).toEqual(['10028477', '10028478', '10028479']);
+    expect(nextCutoff(dps[0])).toBe('2026-12-18');
+    expect(nextCutoff(dps[3])).toBeUndefined();
+    expect(recentCallOffs(dps[1], '2026-12-02')).toEqual(['2026-03-02', '2026-07-15', '2026-10-28']);
+    expect(recentCallOffs(dps[2], '2026-12-02')).toHaveLength(5);
+    expect(datePct('2027-01-01', monthIndex('2027-01-01'), 12)).toBe(0);
+    expect(datePct('2025-01-01', monthIndex('2027-01-01'), 12)).toBeNull();
   });
 });

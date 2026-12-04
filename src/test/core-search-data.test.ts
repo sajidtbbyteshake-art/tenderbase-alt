@@ -20,3 +20,19 @@ describe('core tender search filters', () => {
     expect(c).toEqual({ all: 3, live: 1, early: 1, awarded: 0, closed: 1 });
   });
 });
+
+import { filterNotices as fn2, sectionCounts, SAMPLE_NOTICES as S2 } from '@/components/tenderbase/core-search-data';
+const base2 = { status: 'all' as const, vehicles: [], location: 'all', value: 'any', query: '' };
+describe('side panel filters', () => {
+  it('deadline preset keeps only notices due within the window', () => {
+    const r = fn2(S2, { ...base2, dateField: 'deadline', datePreset: 'd7' });
+    expect(r.every((n) => n.deadline && n.deadline >= '2026-12-04' && n.deadline <= '2026-12-11')).toBe(true);
+  });
+  it('shortlist and Tenderbase ID narrow results', () => {
+    expect(fn2(S2, { ...base2, shortlist: true }).length).toBe(3);
+    expect(fn2(S2, { ...base2, tbId: '48199870' }).map((n) => n.id)).toEqual(['48199870']);
+  });
+  it('counts active filters per section', () => {
+    expect(sectionCounts({ ...base2, vehicles: ['DPS'], sme: true, cpv: ['Transport'] })).toMatchObject({ core: 1, classification: 2 });
+  });
+});

@@ -2144,3 +2144,11 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .reviews-section .reviews-actions { flex-wrap: wrap; }
 .reviews-section .reviews-actions .text-link { white-space: nowrap; }
 .reviews-section .review-feedback-link { flex-basis: 100%; margin-top: 4px; font-size: 13px; }
+
+.d3-help-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d3-shell .d3-help{margin:0;display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--foreground);border:1px solid var(--border);transition:border-color .15s}
+.d3-help:hover{border-color:var(--primary)}
+.d3-help .ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:color-mix(in oklab,var(--primary) 12%,transparent);color:var(--primary)}
+.d3-help-issue .ic{background:var(--notice-tender-bg);color:var(--db-amber)}
+.d3-help-issue:hover{border-color:var(--db-amber)}
+.d3-help>span:last-child{min-width:0}.d3-help strong{display:block;font-size:13px}.d3-help small{display:block;font-size:11.5px;color:var(--muted-foreground)}

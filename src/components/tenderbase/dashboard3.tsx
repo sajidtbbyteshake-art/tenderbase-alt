@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Flag } from 'lucide-react';
 import { Zap, Search, Clock, BookOpen, LifeBuoy, Check, Lightbulb, Users, Plus, Download, FolderOpen, GitBranch, BarChart3, ListChecks, Sparkles, Target, Award, Bell, Bookmark, Building2, ArrowRight, CheckCircle2, Circle, X, Home, Star, Folder, Bookmark as BookmarkIcon, Compass, Radar, UserSearch, BellRing, LineChart, ChevronLeft, ChevronRight, Lock as LockIcon, Settings2 } from 'lucide-react';
 import { shortcuts } from './dashboard2-data';
 import { setup, journey, stepOrder, profile, type StepKey, type PanelKey } from './dashboard-data';
@@ -132,7 +133,11 @@ export function Dashboard3() {
             <header className="db-ch"><h2><Lightbulb size={18} className="db-amb" />Tips for success</h2></header>
             <ul className="d3-tip-list">{tips.map((t) => <li key={t.title}><CheckCircle2 size={15} /><span>{t.text}</span><Button variant="ghost" size="sm" onClick={() => t.to === 'search' ? go('search') : setDrawer(t.to)}>{t.action}<ArrowRight size={12} /></Button></li>)}</ul>
           </aside>
-          <Button variant="ghost" className="db-card d3-guide-tile" onClick={openGuide}><span className="ic"><BookOpen size={20} /></span><span><strong>Full platform guide</strong><small>Step-by-step navigation for every feature · 30 pages</small></span><ArrowRight size={16} /></Button></div>
+          <Button variant="ghost" className="db-card d3-guide-tile" onClick={openGuide}><span className="ic"><BookOpen size={20} /></span><span><strong>Full platform guide</strong><small>Step-by-step navigation for every feature · 30 pages</small></span><ArrowRight size={16} /></Button>
+          <div className="d3-help-row" aria-label="Help">
+            <a className="db-card d3-help" href="mailto:support@tenderbase.co.uk?subject=Tenderbase%20support%20request"><span className="ic"><LifeBuoy size={18} /></span><span><strong>Support</strong><small>Talk to our team</small></span></a>
+            <a className="db-card d3-help d3-help-issue" href="mailto:support@tenderbase.co.uk?subject=Report%20an%20issue%20-%20Dashboard&body=What%20happened%3A%0A%0AWhere%20on%20the%20page%3A%0A%0AWhat%20you%20expected%3A%0A"><span className="ic"><Flag size={18} /></span><span><strong>Report an issue</strong><small>Something not working?</small></span></a>
+          </div></div>
           </div>
           <section className="d3-actions" aria-label="Quick actions"><header><Zap size={24} /><div><h2>Quick actions</h2><p>Get started with the most common tasks.</p></div></header><div className="d3-action-grid">
             {shortcuts.map((sc) => { const I = ({ 'Advanced search': Search, 'Saved searches & alerts': Bell, 'Buyer intelligence': Building2, 'Competitor tracker': Radar, 'PIN & pipeline tracking': GitBranch, 'Bid writing support': Award } as Record<string, typeof Search>)[sc.title] ?? Search;

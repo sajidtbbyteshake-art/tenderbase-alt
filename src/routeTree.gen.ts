@@ -23,6 +23,7 @@ import { Route as HowTenderbaseWorksRouteImport } from './routes/how-tenderbase-
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
+import { Route as TenderSearchRouteImport } from './routes/tender-search'
 import { Route as TermsAndConditionRouteImport } from './routes/terms-and-condition'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as BuyerTrackerRouteImport } from './routes/buyer.tracker'
@@ -120,6 +121,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const SearchTendersRoute = SearchTendersRouteImport.update({
   id: '/search-tenders',
   path: '/search-tenders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenderSearchRoute = TenderSearchRouteImport.update({
+  id: '/tender-search',
+  path: '/tender-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionRoute = TermsAndConditionRouteImport.update({
@@ -295,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
@@ -339,6 +346,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
@@ -384,6 +392,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/search-tenders': typeof SearchTendersRoute
+  '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/buyer/tracker': typeof BuyerTrackerRoute
@@ -430,6 +439,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy-policy'
     | '/search-tenders'
+    | '/tender-search'
     | '/terms-and-condition'
     | '/terms-and-conditions'
     | '/buyer/tracker'
@@ -474,6 +484,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy-policy'
     | '/search-tenders'
+    | '/tender-search'
     | '/terms-and-condition'
     | '/terms-and-conditions'
     | '/buyer/tracker'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy-policy'
     | '/search-tenders'
+    | '/tender-search'
     | '/terms-and-condition'
     | '/terms-and-conditions'
     | '/buyer/tracker'
@@ -563,6 +575,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SearchTendersRoute: typeof SearchTendersRoute
+  TenderSearchRoute: typeof TenderSearchRoute
   TermsAndConditionRoute: typeof TermsAndConditionRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   BuyerTrackerRoute: typeof BuyerTrackerRoute
@@ -691,6 +704,13 @@ declare module '@tanstack/react-router' {
       path: '/search-tenders'
       fullPath: '/search-tenders'
       preLoaderRoute: typeof SearchTendersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tender-search': {
+      id: '/tender-search'
+      path: '/tender-search'
+      fullPath: '/tender-search'
+      preLoaderRoute: typeof TenderSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-condition': {
@@ -907,6 +927,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SearchTendersRoute: SearchTendersRoute,
+  TenderSearchRoute: TenderSearchRoute,
   TermsAndConditionRoute: TermsAndConditionRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   BuyerTrackerRoute: BuyerTrackerRoute,

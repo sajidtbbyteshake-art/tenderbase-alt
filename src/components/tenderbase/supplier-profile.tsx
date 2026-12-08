@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarClock, Download, Eye
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { Blur, Card, Gate, Locked, useGate } from './buyer-profile';
-import { AS_OF, byYear, contracts, cpvCodes, endingSoon, fmtDate, fmtValue, groupBy, isActive, monthsUntil, similarSuppliers, stats, supplier, type Contract, type Group } from './supplier-profile-data';
+import { AS_OF, bySector, byYear, contracts, cpvCodes, endingSoon, fmtDate, fmtValue, groupBy, isActive, monthsUntil, sectorOf, similarSuppliers, stats, supplier, type Contract, type Group } from './supplier-profile-data';
 
 const tabs = ['Summary', 'Awarded contracts', 'Buyers', 'Categories & regions'] as const;
 type Tab = (typeof tabs)[number];
@@ -121,14 +121,31 @@ function Contracts() {
 function BuyerTable({ rows, head = true }: { rows: Group[]; head?: boolean }) {
   return <div className="overflow-x-auto"><table className="w-full min-w-[640px] table-fixed text-sm">
     {head && <thead><tr className={th}><th className="w-[34%] py-2.5 font-medium">Buyer</th><th className="font-medium">Contracts</th><th className="font-medium">Total value</th><th className="font-medium">Share</th><th className="font-medium">Last award</th><th className="font-medium">Next contract end</th></tr></thead>}
-    <tbody>{rows.map(b => <tr key={b.name} className="border-b border-border/70 last:border-0"><td className="w-[34%] py-3 pr-3 font-medium text-foreground">{b.name}</td><td>{b.count}</td><td className="font-semibold">{fmtValue(b.value)}</td><td>{b.share}%</td><td className="text-muted-foreground">{fmtDate(b.lastAward)}</td><td>{b.nextEnd ? <span className="text-foreground">{fmtDate(b.nextEnd)}</span> : <span className="text-muted-foreground">No active contract</span>}</td></tr>)}</tbody></table></div>;
+    <tbody>{rows.map(b => <tr key={b.name} className="border-b border-border/70 last:border-0"><td className="w-[34%] py-3 pr-3"><p className="font-medium text-foreground">{b.name}</p><p className="text-xs text-muted-foreground">{sectorOf(b.name)}</p></td><td>{b.count}</td><td className="font-semibold">{fmtValue(b.value)}</td><td>{b.share}%</td><td className="text-muted-foreground">{fmtDate(b.lastAward)}</td><td>{b.nextEnd ? <span className="text-foreground">{fmtDate(b.nextEnd)}</span> : <span className="text-muted-foreground">No active contract</span>}</td></tr>)}</tbody></table></div>;
+}
+function SectorMix() {
+  const sectors = bySector();
+  const won = sectors.filter(x => x.value > 0);
+  const gaps = sectors.filter(x => x.value === 0).map(x => x.name);
+  const top = won[0];
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  return <Card title="Buyer sector mix" icon={Building2} action={<span className="text-xs text-muted-foreground">Share of awarded value</span>}>
+    {top && <p className="mb-4 text-sm"><b className="text-foreground">{top.name}</b> <span className="text-muted-foreground">is this supplier's main buyer sector.</span></p>}
+    <Locked title="Unlock buyer sector mix" text="See which parts of the public sector buy from this supplier, and where they have no awards." cta="Unlock sectors">
+      <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">{sectors.map(x => <li key={x.name}>
+        <div className="flex items-baseline justify-between gap-3 text-sm"><span className={`min-w-0 font-medium ${x.value ? 'text-foreground' : 'text-muted-foreground'}`}>{x.name}<span className="ml-2 text-xs font-normal text-muted-foreground">{x.value ? `${plural(x.buyers, 'buyer')} · ${plural(x.count, 'contract')}` : 'No awards recorded'}</span></span><span className="shrink-0 text-muted-foreground">{x.value ? <>{fmtValue(x.value)} · </> : null}<b className={x.value ? 'text-foreground' : ''}>{x.share}%</b></span></div>
+        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${x.share}%` }} /></div>
+      </li>)}</ul>
+      {top && <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">{top.name} accounts for {top.share}% of this supplier's awarded value.{gaps.length > 0 && ` No awards recorded in ${gaps.length > 1 ? `${gaps.slice(0, -1).join(', ')} or ${gaps.at(-1)}` : gaps[0]}.`}</p>}
+    </Locked>
+  </Card>;
 }
 function Buyers() {
   const { guest } = useGate();
   const rows = groupBy('buyer');
-  return <Card title={`Buyers (${rows.length})`} icon={Landmark} action={<span className="text-xs text-muted-foreground">Ranked by awarded value</span>}>
+  return <div className="grid grid-cols-1 gap-5"><SectorMix /><Card title={`Buyers (${rows.length})`} icon={Landmark} action={<span className="text-xs text-muted-foreground">Ranked by awarded value</span>}>
     {guest ? <><BuyerTable rows={rows.slice(0, 1)} /><div className="mt-2"><Locked title={`${rows.length} buyers identified`} text="See every public body that buys from this supplier, how much they spend and when contracts end." cta="Unlock buyers"><BuyerTable rows={rows.slice(1)} head={false} /></Locked></div></> : <BuyerTable rows={rows} />}
-  </Card>;
+  </Card></div>;
 }
 
 function Breakdown() {

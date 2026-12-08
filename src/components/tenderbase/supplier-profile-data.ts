@@ -19,13 +19,13 @@ export const contracts: Contract[] = [
   { id: '48350127', title: 'Void property works and re-let repairs', buyer: 'Slough Borough Council', category: 'Building repair & maintenance', region: 'South East', awarded: '2026-12-01', start: '2026-12-01', end: '2028-11-30', valueK: 300, route: 'Open tender' },
   { id: '48341862', title: 'Planned kitchen and bathroom replacement programme', buyer: 'Reading Borough Council', category: 'Refurbishment works', region: 'South East', awarded: '2026-09-14', start: '2026-10-01', end: '2029-09-30', valueK: 2400, route: 'Framework call-off' },
   { id: '48329540', title: 'Responsive repairs – sheltered housing schemes', buyer: 'Wokingham Borough Council', category: 'Building repair & maintenance', region: 'South East', awarded: '2026-05-20', start: '2026-06-01', end: '2028-05-31', valueK: 860, route: 'Open tender' },
-  { id: '48317209', title: 'Fire door replacement and compartmentation works', buyer: 'London Borough of Hillingdon', category: 'Fire safety works', region: 'London', awarded: '2026-02-09', start: '2026-03-01', end: '2027-02-28', valueK: 1150, route: 'Framework call-off' },
+  { id: '48317209', title: 'Fire door replacement and compartmentation works', buyer: 'The Hillingdon Hospitals NHS Foundation Trust', category: 'Fire safety works', region: 'London', awarded: '2026-02-09', start: '2026-03-01', end: '2027-02-28', valueK: 1150, route: 'Framework call-off' },
   { id: '48298774', title: 'External decoration and roofing repairs – Lot 2', buyer: 'Buckinghamshire Council', category: 'Roofing works', region: 'South East', awarded: '2025-10-06', start: '2025-11-01', end: '2027-04-30', valueK: 720, route: 'Open tender' },
-  { id: '48276315', title: 'School summer refurbishment works', buyer: 'Surrey County Council', category: 'Refurbishment works', region: 'South East', awarded: '2025-05-12', start: '2025-07-01', end: '2025-09-30', valueK: 540, route: 'Framework call-off' },
+  { id: '48276315', title: 'Teaching block summer refurbishment works', buyer: 'University of Surrey', category: 'Refurbishment works', region: 'South East', awarded: '2025-05-12', start: '2025-07-01', end: '2025-09-30', valueK: 540, route: 'Framework call-off' },
   { id: '48251098', title: 'Void property works – term contract', buyer: 'Slough Borough Council', category: 'Building repair & maintenance', region: 'South East', awarded: '2024-11-18', start: '2024-12-01', end: '2026-11-30', valueK: 1300, route: 'Open tender' },
   { id: '48230461', title: 'Communal area refurbishment', buyer: 'London Borough of Hounslow', category: 'Refurbishment works', region: 'London', awarded: '2024-06-03', start: '2024-07-01', end: '2027-06-30', valueK: 980, route: 'Open tender' },
   { id: '48204926', title: 'Damp and mould remediation programme', buyer: 'Reading Borough Council', category: 'Building repair & maintenance', region: 'South East', awarded: '2023-09-25', start: '2023-10-01', end: '2025-09-30', valueK: 640, route: 'Framework call-off' },
-  { id: '48187350', title: 'Minor works and adaptations', buyer: 'Oxfordshire County Council', category: 'Building repair & maintenance', region: 'South East', awarded: '2023-03-13', start: '2023-04-01', end: '2027-03-31', valueK: 450, route: 'Open tender' },
+  { id: '48187350', title: 'Minor works and adaptations', buyer: 'Oxford University Hospitals NHS Foundation Trust', category: 'Building repair & maintenance', region: 'South East', awarded: '2023-03-13', start: '2023-04-01', end: '2027-03-31', valueK: 450, route: 'Open tender' },
 ];
 
 export const cpvCodes: Record<string, string> = {
@@ -34,6 +34,20 @@ export const cpvCodes: Record<string, string> = {
   'Fire safety works': '45343000',
   'Roofing works': '45261000',
 };
+
+/** Every public sector group shown in the buyer sector mix, including those with no awards. */
+export const SECTORS = ['Local government', 'NHS & healthcare', 'Education', 'Blue light & police', 'Central government', 'Housing associations'] as const;
+export const buyerSectors: Record<string, (typeof SECTORS)[number]> = {
+  'Slough Borough Council': 'Local government',
+  'Reading Borough Council': 'Local government',
+  'Wokingham Borough Council': 'Local government',
+  'Buckinghamshire Council': 'Local government',
+  'London Borough of Hounslow': 'Local government',
+  'The Hillingdon Hospitals NHS Foundation Trust': 'NHS & healthcare',
+  'Oxford University Hospitals NHS Foundation Trust': 'NHS & healthcare',
+  'University of Surrey': 'Education',
+};
+export const sectorOf = (buyer: string): string => buyerSectors[buyer] ?? 'Other';
 
 export const similarSuppliers = ['Calder Property Maintenance', 'Thameside Building Contractors', 'Northway Refurbishment', 'Elmbridge Roofing & Repairs'];
 
@@ -92,4 +106,17 @@ export function byYear(rows = contracts) {
   const map = new Map<string, number>();
   for (const c of rows) { const y = c.awarded.slice(0, 4); map.set(y, (map.get(y) ?? 0) + c.valueK); }
   return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([year, value]) => ({ year, value }));
+}
+
+export type SectorShare = { name: string; value: number; count: number; buyers: number; share: number };
+/** Awarded value by buyer sector, largest first. Sectors with no awards stay in the list at 0% so gaps are visible. */
+export function bySector(rows = contracts): SectorShare[] {
+  const total = rows.reduce((s, c) => s + c.valueK, 0);
+  const names: string[] = [...SECTORS];
+  if (rows.some(c => sectorOf(c.buyer) === 'Other')) names.push('Other');
+  return names.map(name => {
+    const list = rows.filter(c => sectorOf(c.buyer) === name);
+    const value = list.reduce((s, c) => s + c.valueK, 0);
+    return { name, value, count: list.length, buyers: new Set(list.map(c => c.buyer)).size, share: total ? Math.round(value / total * 100) : 0 };
+  }).sort((a, b) => b.value - a.value);
 }

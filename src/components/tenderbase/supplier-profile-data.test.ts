@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byYear, contracts, endingSoon, fmtValue, groupBy, isActive, monthsUntil, stats } from './supplier-profile-data';
+import { bySector, byYear, contracts, endingSoon, fmtValue, groupBy, isActive, monthsUntil, sectorOf, stats } from './supplier-profile-data';
 
 describe('supplier profile sample figures', () => {
   it('derives the headline numbers from the contract list', () => {
@@ -36,5 +36,18 @@ describe('supplier profile sample figures', () => {
     }
     expect(groupBy('buyer')[0]?.name).toBe('Reading Borough Council');
     expect(byYear().reduce((sum, y) => sum + y.value, 0)).toBe(total);
+  });
+
+  it('splits awarded value by buyer sector and keeps sectors with no awards', () => {
+    const sectors = bySector();
+    expect(contracts.every(c => sectorOf(c.buyer) !== 'Other')).toBe(true);
+    expect(sectors.reduce((sum, x) => sum + x.value, 0)).toBe(stats().total);
+    expect(sectors.reduce((sum, x) => sum + x.share, 0)).toBe(100);
+    expect(sectors.slice(0, 3).map(x => [x.name, x.share, x.buyers, x.count])).toEqual([
+      ['Local government', 77, 5, 7],
+      ['NHS & healthcare', 17, 2, 2],
+      ['Education', 6, 1, 1],
+    ]);
+    expect(sectors.filter(x => x.value === 0).map(x => x.name)).toEqual(['Blue light & police', 'Central government', 'Housing associations']);
   });
 });

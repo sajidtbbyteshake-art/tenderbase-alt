@@ -40,6 +40,7 @@ import { Route as SolutionsBidManagersRouteImport } from './routes/solutions.bid
 import { Route as SolutionsSalesAndBusinessDevelopmentRouteImport } from './routes/solutions.sales-and-business-development'
 import { Route as SolutionsSmallBusinessesRouteImport } from './routes/solutions.small-businesses'
 import { Route as SupplierTrackerRouteImport } from './routes/supplier.tracker'
+import { Route as SuppliersHarlowReedBuildingServicesRouteImport } from './routes/suppliers.harlow-reed-building-services'
 import { Route as TendersHounslowHomecareServicesRouteImport } from './routes/tenders.hounslow-homecare-services'
 import { Route as ServicesBidServicesBidEditingPolishingRouteImport } from './routes/services.bid-services_.bid-editing-polishing'
 import { Route as ServicesBidServicesBidNoBidDecisionRouteImport } from './routes/services.bid-services_.bid-no-bid-decision'
@@ -213,6 +214,12 @@ const SupplierTrackerRoute = SupplierTrackerRouteImport.update({
   path: '/supplier/tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuppliersHarlowReedBuildingServicesRoute =
+  SuppliersHarlowReedBuildingServicesRouteImport.update({
+    id: '/suppliers/harlow-reed-building-services',
+    path: '/suppliers/harlow-reed-building-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TendersHounslowHomecareServicesRoute =
   TendersHounslowHomecareServicesRouteImport.update({
     id: '/tenders/hounslow-homecare-services',
@@ -316,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/supplier/tracker': typeof SupplierTrackerRoute
+  '/suppliers/harlow-reed-building-services': typeof SuppliersHarlowReedBuildingServicesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
@@ -361,6 +369,7 @@ export interface FileRoutesByTo {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/supplier/tracker': typeof SupplierTrackerRoute
+  '/suppliers/harlow-reed-building-services': typeof SuppliersHarlowReedBuildingServicesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations': typeof LocationsIndexRoute
   '/resources': typeof ResourcesIndexRoute
@@ -407,6 +416,7 @@ export interface FileRoutesById {
   '/solutions/sales-and-business-development': typeof SolutionsSalesAndBusinessDevelopmentRoute
   '/solutions/small-businesses': typeof SolutionsSmallBusinessesRoute
   '/supplier/tracker': typeof SupplierTrackerRoute
+  '/suppliers/harlow-reed-building-services': typeof SuppliersHarlowReedBuildingServicesRoute
   '/tenders/hounslow-homecare-services': typeof TendersHounslowHomecareServicesRoute
   '/locations/': typeof LocationsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/supplier/tracker'
+    | '/suppliers/harlow-reed-building-services'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/resources/'
@@ -499,6 +510,7 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/supplier/tracker'
+    | '/suppliers/harlow-reed-building-services'
     | '/tenders/hounslow-homecare-services'
     | '/locations'
     | '/resources'
@@ -544,6 +556,7 @@ export interface FileRouteTypes {
     | '/solutions/sales-and-business-development'
     | '/solutions/small-businesses'
     | '/supplier/tracker'
+    | '/suppliers/harlow-reed-building-services'
     | '/tenders/hounslow-homecare-services'
     | '/locations/'
     | '/resources/'
@@ -590,6 +603,7 @@ export interface RootRouteChildren {
   SolutionsSalesAndBusinessDevelopmentRoute: typeof SolutionsSalesAndBusinessDevelopmentRoute
   SolutionsSmallBusinessesRoute: typeof SolutionsSmallBusinessesRoute
   SupplierTrackerRoute: typeof SupplierTrackerRoute
+  SuppliersHarlowReedBuildingServicesRoute: typeof SuppliersHarlowReedBuildingServicesRoute
   TendersHounslowHomecareServicesRoute: typeof TendersHounslowHomecareServicesRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
@@ -825,6 +839,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplierTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/suppliers/harlow-reed-building-services': {
+      id: '/suppliers/harlow-reed-building-services'
+      path: '/suppliers/harlow-reed-building-services'
+      fullPath: '/suppliers/harlow-reed-building-services'
+      preLoaderRoute: typeof SuppliersHarlowReedBuildingServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tenders/hounslow-homecare-services': {
       id: '/tenders/hounslow-homecare-services'
       path: '/tenders/hounslow-homecare-services'
@@ -945,6 +966,8 @@ const rootRouteChildren: RootRouteChildren = {
     SolutionsSalesAndBusinessDevelopmentRoute,
   SolutionsSmallBusinessesRoute: SolutionsSmallBusinessesRoute,
   SupplierTrackerRoute: SupplierTrackerRoute,
+  SuppliersHarlowReedBuildingServicesRoute:
+    SuppliersHarlowReedBuildingServicesRoute,
   TendersHounslowHomecareServicesRoute: TendersHounslowHomecareServicesRoute,
   LocationsIndexRoute: LocationsIndexRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,

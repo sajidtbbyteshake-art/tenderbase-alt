@@ -10,14 +10,14 @@ const tabs = ['Summary', 'Tenders', 'Suppliers', 'CPV spend', 'Decision makers']
 type Tab = (typeof tabs)[number];
 const tone: Record<string, string> = { teal: 'var(--primary)', blue: 'var(--notice-blue)', green: 'var(--notice-green)', orange: 'var(--notice-tender)' };
 
-const Gate = createContext({ guest: false, ask: () => {} });
-const useGate = () => useContext(Gate);
-function Blur({ children }: { children: React.ReactNode }) {
+export const Gate = createContext({ guest: false, ask: () => {} });
+export const useGate = () => useContext(Gate);
+export function Blur({ children }: { children: React.ReactNode }) {
   const { guest, ask } = useGate();
   if (!guest) return <>{children}</>;
   return <button type="button" onClick={ask} title="Sign up to unlock" className="inline-flex items-center gap-1 align-middle"><span aria-hidden className="select-none blur-[5px]">{children}</span><Lock size={11} className="text-muted-foreground" /></button>;
 }
-function Locked({ title, text, cta = 'Start free trial', children }: { title: string; text: string; cta?: string; children: React.ReactNode }) {
+export function Locked({ title, text, cta = 'Start free trial', children }: { title: string; text: string; cta?: string; children: React.ReactNode }) {
   const { guest, ask } = useGate();
   if (!guest) return <>{children}</>;
   return <div className="relative overflow-hidden rounded-xl">
@@ -40,7 +40,7 @@ function SignupModal({ onClose }: { onClose: () => void }) {
   </div></div>;
 }
 
-function Card({ title, icon: Icon, action, children, className = '' }: { title: string; icon: typeof Bell; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
+export function Card({ title, icon: Icon, action, children, className = '' }: { title: string; icon: typeof Bell; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return <section className={`rounded-xl border border-border bg-card p-5 ${className}`}>
     <header className="mb-4 flex items-center gap-2.5"><span className="grid size-8 place-items-center rounded-lg bg-accent text-primary"><Icon size={16} /></span><h3 className="text-[15px] font-semibold text-foreground">{title}</h3>{action && <div className="ml-auto">{action}</div>}</header>
     {children}

@@ -17,7 +17,7 @@
 - Keep the interactive header and grouped menu data separate from preserved homepage HTML, so navigation revisions cannot alter the original page sections.
 - Keep Bid Managers and Sales & Business Development copy in document-derived data and render it with a shared solution-page module, so all supplied content survives presentation changes and both pages remain consistent with Small Businesses.
 - Keep sector-page copy in source-derived data with separate presentation modules; label supplied tender rows as examples and never fabricate missing live or awarded records.
-- Keep Construction example filtering and pagination in a dedicated list module with browser-safe data and independently tested filters; never present illustrative notices as live procurement data.
+- Keep Construction example filtering in a dedicated list module with tested browser-safe data; never present illustrative notices as live data.
 - Use the shared NoticeTag for procurement notice types and stages, with global semantic colour tokens; internal workflow and relevance badges remain separate concepts.
 - Keep Tender Management feature copy in document-derived data with a shared page and coded-visual module; use un-nested feature routes so the Overview remains a standalone page and supplied wording survives layout revisions.
 - Render the site footer from the shared SiteFooter component (Preserved part="footer" delegates to it), so every page shares one footer design.
@@ -41,4 +41,4 @@
 - Core tender search preview (/tender-search) splits filters into status tabs (Live, Early stage, Awarded, Closed) and a procurement-type rail, with sample data and tested helpers in core-search-data.ts; this avoids overlapping stage/type filters and is never presented as live data.
 - Supplier profile derives all figures from one contract list in supplier-profile-data.ts via tested helpers and reuses the buyer profile's gate, blur and card pieces, so totals cannot disagree.
 - Sector and location example lists share tender-grid.tsx (checkbox rail, two-column cards) and tested tender-grid-data.ts; countdowns use a fixed sample date so server and browser match.
-- The Construction sector page follows the SME Tenders layout: ConstructionTenderList owns the edge-to-edge filter rail (keywords included) and takes the heading and the explore sections as slots, so filters and search share one state. SectorHero stays available for other sector pages.
+- Construction follows the SME Tenders layout: ConstructionTenderList owns the filter rail (with keywords) and takes heading and explore sections as slots, so search shares one state.

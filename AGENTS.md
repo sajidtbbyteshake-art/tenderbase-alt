@@ -41,4 +41,4 @@
 - Core tender search preview (/tender-search) splits filters into status tabs (Live, Early stage, Awarded, Closed) and a procurement-type rail, with sample data and tested helpers in core-search-data.ts; this avoids overlapping stage/type filters and is never presented as live data.
 - Supplier profile derives all figures from one contract list in supplier-profile-data.ts via tested helpers and reuses the buyer profile's gate, blur and card pieces, so totals cannot disagree.
 - Sector and location example lists share tender-grid.tsx (checkbox rail, two-column cards) and tested tender-grid-data.ts; countdowns use a fixed sample date so server and browser match.
-- Sector pages use SectorHero with per-sector coded artwork; a new sector adds one artwork entry.
+- The Construction sector page follows the SME Tenders layout: ConstructionTenderList owns the edge-to-edge filter rail (keywords included) and takes the heading and the explore sections as slots, so filters and search share one state. SectorHero stays available for other sector pages.

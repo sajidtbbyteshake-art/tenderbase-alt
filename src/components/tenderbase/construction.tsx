@@ -1,9 +1,10 @@
 import { dual } from "./dual-title";
 import { useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Building2, CalendarClock, ClipboardCheck, HardHat, Search } from 'lucide-react';
+import { SectorHero } from './sector-hero';
 import { Button } from '@/components/ui/button';
 import content from './construction-content.json';
-import { ConstructionTenderList, type ListSeed } from './construction-list';
+import { ConstructionTenderList } from './construction-list';
 import { SectorMatrix } from './sector-matrix';
 
 
@@ -41,16 +42,17 @@ const tabCopy = [
 
 export function Construction({ region, trade }: { region?: string | undefined; trade?: string | undefined } = {}) {
   const [list, setList] = useState(0);
-  const [seed, setSeed] = useState<ListSeed & { n: number }>({ n: 0, region, trade });
-  function pick(next: ListSeed) { setList(0); setSeed(prev => ({ ...next, region: next.region ?? region, trade: next.trade ?? trade, n: prev.n + 1 })); document.getElementById('construction-latest')?.scrollIntoView({ behavior: 'smooth' }); }
+  // Only the keyword pick is local; region and trade always come from the page address.
+  const [keyword, setPick] = useState({ n: 0, query: '' });
+  function pick(next: { query: string }) { setList(0); setPick(prev => ({ query: next.query, n: prev.n + 1 })); document.getElementById('construction-latest')?.scrollIntoView({ behavior: 'smooth' }); }
   const [heroLead, heroAccent] = [trade ? `${trade} Tenders in` : region ? 'Construction Tenders and Contracts in' : 'Construction and Infrastructure Tenders in the', region ?? 'UK and Ireland'];
   return <div className="tb-middle sb-page solution-page construction-page construction-lean">
-    <section className="construction-lean-hero"><div className="tb-wrap"><p className="tb-eyebrow construction-eyebrow"><HardHat size={14} />{content.hero.label}</p><h1>{heroLead} <span>{heroAccent}</span></h1><p>{content.hero.copy}</p></div></section>
+    <SectorHero sector="construction" label={content.hero.label} heading={<>{heroLead} <span>{heroAccent}</span></>} copy={content.hero.copy} ticks={content.hero.assurances} crumb={trade && region ? `${trade} in ${region}` : trade ?? region} listId="construction-latest" />
 
     <section className="construction-keywords" aria-labelledby="construction-keywords-title"><div className="tb-wrap"><div className="construction-keywords-box"><h2 id="construction-keywords-title"><Search size={16} />Search keywords</h2><div className="construction-keyword-chips">{keywords.map(k => <button type="button" key={k} onClick={() => pick({ query: k })}>{k}</button>)}</div><Button asChild><a href={trial}>Search all notices<ArrowRight size={15} /></a></Button></div></div></section>
 
     <section className="sb-section construction-latest" id="construction-latest"><div className="tb-wrap"><div className="construction-latest-head"><div><h2>{dual(content.latest.title)}</h2><p>{tabCopy[list] ?? content.latest.copy}</p></div><Button variant="ghost" asChild><a href={trial}>View all tenders<ArrowRight size={15} /></a></Button></div><Tabs labels={['Live Tenders', 'Early Pipeline (PINs)', 'Active Buyers', 'Awarded & Incumbents', 'CPV Codes']} active={list} set={setList} name="list" /><Panel name="list" active={list} className="construction-list-panel">
-      {list === 0 && <ConstructionTenderList key={`${seed.n}-${region}-${trade}`} seed={seed} />}
+      {list === 0 && <ConstructionTenderList key={`${keyword.n}-${region}-${trade}`} seed={{ query: keyword.query, region, trade }} />}
       {list === 1 && <div className="construction-awards"><CalendarClock size={28} /><h3>Early pipeline and prior information notices</h3><p>See planned construction work before the formal tender opens, so you can speak to the buyer and prepare early. Start a free trial to open pipeline notices.</p><Button asChild><a href={trial}>Start a free trial to see pipeline notices<ArrowRight size={16} /></a></Button></div>}
       {list === 2 && <div className="construction-buyers">{content.latest.rows.map(row => <article key={row.buyer}><Building2 size={21} /><h3>{row.buyer}</h3><p>{row.title}</p><Button variant="ghost" asChild><a href="/services/market-insights/complete-buyer-intel">Research the buyer<ArrowUpRight size={14} /></a></Button></article>)}</div>}
       {list === 3 && <div className="construction-awards"><ClipboardCheck size={28} /><h3>Awarded contracts and incumbent suppliers</h3><p>Find out who won recent construction contracts, what they were worth and when they come up for renewal. Start a free trial to open the full details.</p><Button asChild><a href={trial}>Start a free trial to see full details<ArrowRight size={16} /></a></Button></div>}

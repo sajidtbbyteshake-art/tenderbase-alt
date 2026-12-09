@@ -5,6 +5,6 @@ const tones: Record<string, string> = {
   'Pre-Tender': 'violet', Open: 'green', Closed: 'red', Awarded: 'blue', Others: 'neutral',
 };
 
-export function NoticeTag({ children, className }: { children: string; className?: string }) {
-  return <span className={cn('tb-notice-tag', className)} data-tone={tones[children] ?? 'neutral'}>{children}</span>;
+export function NoticeTag({ children, className, tone }: { children: string; className?: string; tone?: 'tender' | 'blue' | 'green' | 'violet' | 'red' | 'neutral' }) {
+  return <span className={cn('tb-notice-tag', className)} data-tone={tone ?? tones[children] ?? 'neutral'}>{children}</span>;
 }

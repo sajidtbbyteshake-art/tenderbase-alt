@@ -39,4 +39,6 @@
 - The feedback form keeps questions, scales and low-score issue options in feedback-data.ts; only the two lowest answers reveal follow-up issues, and it composes an email until a delivery service exists.
 - Keep the illustrative Frameworks & DPS tracker (Framework/DPS Pipeline, original platform table-plus-Gantt layout) isolated from dashboards, with browser-safe sample data and tested date/status helpers; bar colours mean status, so previews are never mistaken for live records.
 - Core tender search preview (/tender-search) splits filters into status tabs (Live, Early stage, Awarded, Closed) and a procurement-type rail, with sample data and tested helpers in core-search-data.ts; this avoids overlapping stage/type filters and is never presented as live data.
-- Supplier profile renders from supplier-profile-data.ts, with headline figures, breakdowns and expiring contracts derived from one contract list by tested helpers; it reuses the buyer profile's gate, blur and card pieces so both profiles stay consistent and totals cannot disagree.
+- Supplier profile derives all figures from one contract list in supplier-profile-data.ts via tested helpers and reuses the buyer profile's gate, blur and card pieces, so totals cannot disagree.
+- Sector and location example lists share tender-grid.tsx (checkbox rail, two-column cards) and tested tender-grid-data.ts; countdowns use a fixed sample date so server and browser match.
+- Sector pages use SectorHero with per-sector coded artwork; a new sector adds one artwork entry.

@@ -1,10 +1,14 @@
 // Illustrative multi-sector example notices for location pages (not live procurement data).
 import type { LocationPlace } from './location-data';
 import { portalsFor } from './location-content';
+import { addDays, bandOf, inDateRange, isSmeFriendly, parseAmount } from './tender-grid-data';
+
+/** Sample date the example countdowns are measured from; these notices are illustrative, not live. */
+export const locationAsOf = '2026-11-24';
 
 export const locationSectors = ['IT & Digital', 'Healthcare', 'Construction', 'Facilities Management', 'Professional Services'] as const;
 export type LocationSector = (typeof locationSectors)[number];
-export type LocationTender = { id: string; title: string; buyer: string; value: string; deadline: string; type: string; sector: LocationSector; portal: string; location: string };
+export type LocationTender = { id: string; title: string; buyer: string; value: string; deadline: string; type: string; sector: LocationSector; portal: string; location: string; date: string; published: string; amount: number; sme: boolean };
 
 const templates: [LocationSector, string, 'council' | 'health' | 'gov' | 'edu', string, string][] = [
   ['IT & Digital', 'Cloud hosting and migration services', 'council', '£1.2m', 'Tender'],
@@ -49,7 +53,11 @@ export function sectorExamplesFor(place: LocationPlace): LocationTender[] {
   return templates.map(([sector, title, kind, value, type], i) => ({
     id: `${place.slug}-${i}`, title: `${place.name} ${title.charAt(0).toLowerCase()}${title.slice(1)}`.replace(/^(\S+( \S+)*?) /, (m) => m),
     buyer: b[kind], value, type, sector, deadline: deadlines[i] ?? '28 Jan 2027', portal: portalOf(place, value), location: place.name,
-  })).map((t) => ({ ...t, title: t.title.charAt(0).toUpperCase() + t.title.slice(1) }));
+  })).map((t, i) => {
+    const date = new Date(Date.parse(`${t.deadline} 12:00 UTC`)).toISOString().slice(0, 10);
+    const amount = parseAmount(t.value);
+    return { ...t, title: t.title.charAt(0).toUpperCase() + t.title.slice(1), date, published: addDays(locationAsOf, -(3 + ((i * 4) % 25))), amount, sme: isSmeFriendly(amount) };
+  });
 }
 
 export function filterBySector(rows: LocationTender[], sector: 'All' | LocationSector) {
@@ -57,7 +65,7 @@ export function filterBySector(rows: LocationTender[], sector: 'All' | LocationS
 }
 
 export const locationNoticeTypes = ['Tender', 'Framework', 'DPS', 'PIN'] as const;
-export const locationPageSize = 5;
+export const locationPageSize = 6;
 
 // Deterministic dummy volume stats per location + sector (placeholder until live data).
 export function locationStats(slug: string, sector: 'All' | LocationSector) {
@@ -66,15 +74,17 @@ export function locationStats(slug: string, sector: 'All' | LocationSector) {
   for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
   return { total: 240 + (h % 2200), recent: 6 + (h % 40) };
 }
-export type LocationFilter = { query?: string; sector?: string; type?: string; buyer?: string; sort?: string };
+export type LocationFilter = { query?: string; sector?: string; type?: string; buyer?: string; sort?: string; sectors?: string[]; types?: string[]; buyers?: string[]; bands?: string[]; sme?: boolean; from?: string; to?: string };
+const anyOf = (list: string[] | undefined, value: string) => !list?.length || list.includes(value);
 function parseValue(v: string) { const n = parseFloat(v.replace(/[£,]/g, '')); return v.endsWith('m') ? n * 1e6 : v.endsWith('k') ? n * 1e3 : n; }
 export function filterLocationTenders(rows: LocationTender[], f: LocationFilter) {
   const q = (f.query ?? '').trim().toLowerCase();
   const out = rows.filter((r) => (!f.sector || f.sector === 'All' || r.sector === f.sector)
     && (!f.type || f.type === 'All' || r.type === f.type)
     && (!f.buyer || f.buyer === 'All' || r.buyer === f.buyer)
+    && anyOf(f.sectors, r.sector) && anyOf(f.types, r.type) && anyOf(f.buyers, r.buyer) && anyOf(f.bands, bandOf(r.amount)) && (!f.sme || r.sme) && inDateRange(r.published, f.from, f.to)
     && (!q || `${r.title} ${r.buyer} ${r.sector}`.toLowerCase().includes(q)));
-  if (f.sort === 'closing') return [...out].sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+  if (f.sort === 'closing') return [...out].sort((a, b) => a.date.localeCompare(b.date));
   if (f.sort === 'value') return [...out].sort((a, b) => parseValue(b.value) - parseValue(a.value));
   return out;
 }

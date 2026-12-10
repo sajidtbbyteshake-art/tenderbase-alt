@@ -26,11 +26,6 @@ export function ConstructionExplore({ region, trade }: { region?: string | undef
   const t = trade ? slugify(trade) : undefined;
   const byCount = [...filterRegions].sort((a, b) => (regionCounts.get(b) ?? 0) - (regionCounts.get(a) ?? 0));
   return <>
-    <section className="sx-card" aria-labelledby="sx-benefits-title">
-      <h2 id="sx-benefits-title">Find UK Construction Tenders That Fit Your Business</h2>
-      <p className="sx-lead">Tenderbase brings together construction and infrastructure opportunities from councils, NHS bodies, central government and other public buyers, so you can focus on the work that matches your trade and region.</p>
-      <ul className="sx-benefits">{benefits.map(([Icon, title, copy]) => <li key={title}><span aria-hidden="true"><Icon size={18} /></span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ul>
-    </section>
     <section className="sx-card" aria-labelledby="sx-trades-title">
       <h2 id="sx-trades-title">Explore construction tenders by work type</h2>
       <p className="sx-lead">Bars show each work type's share of the example notices.</p>
@@ -44,6 +39,11 @@ export function ConstructionExplore({ region, trade }: { region?: string | undef
           return ukRegions.includes(x) ? <Link key={x} to="/sectors/construction" search={{ region: slugify(x), trade: t }} data-level={level(n)} style={style} aria-current={x === region ? 'page' : undefined}>{body}</Link> : <div key={x} data-level={level(n)} style={style}>{body}</div>; })}</div>
         <div className="sx-loc-list"><h3>Example notices by region</h3><ul>{byCount.slice(0, 8).map(x => <li key={x}>{ukRegions.includes(x) ? <Link to="/sectors/construction" search={{ region: slugify(x), trade: t }}>{x}</Link> : <span>{x}</span>}<b>{regionCounts.get(x) ?? 0}</b></li>)}</ul>{region && <Link className="sx-all" to="/sectors/construction" search={{ trade: t }}>Show all locations</Link>}</div>
       </div>
+    </section>
+    <section className="sx-card" aria-labelledby="sx-benefits-title">
+      <h2 id="sx-benefits-title">Find UK Construction Tenders That Fit Your Business</h2>
+      <p className="sx-lead">Tenderbase brings together construction and infrastructure opportunities from councils, NHS bodies, central government and other public buyers, so you can focus on the work that matches your trade and region.</p>
+      <ul className="sx-benefits">{benefits.map(([Icon, title, copy]) => <li key={title}><span aria-hidden="true"><Icon size={18} /></span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ul>
     </section>
     <section className="sx-cta"><Target size={34} aria-hidden="true" /><div><h2>Ready to find your next construction contract?</h2><p>14-day free trial · No payment today · Plans from £25 a month</p></div><a href={trial}>Sign up now!<ArrowRight size={15} /></a></section>
   </>;

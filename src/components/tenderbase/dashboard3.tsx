@@ -97,7 +97,6 @@ export function Dashboard3() {
               <div className="d3-hero-next"><span className="d3-next-badge"><Compass size={14} />Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '14 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={16} /> : <Settings2 size={16} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={openHowTo}><BookOpen size={15} />{configured ? 'How to review matches' : 'How to set up'}</Button></div></div>
             </div>
             <img src={laptopArt.url} alt="Laptop checklist and target" className="d3-laptop" />
-            <ul className="d3-benefits">{['Access UK & Ireland tenders', 'Get real-time alerts', 'Manage your pipeline', 'Collaborate with your team'].map(t => <li key={t}><CheckCircle2 size={16} />{t}</li>)}</ul>
           </section>
 
           <section className="db-journey" aria-label="Your Tenderbase journey">

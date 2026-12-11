@@ -1932,7 +1932,7 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-welcome p{font-size:14px;color:var(--muted-foreground);margin:0}
 .d3-welcome>div{position:relative;z-index:1;flex:none}
 .d3-skyline{width:43%;height:108px;object-fit:contain;object-position:right bottom;align-self:end;opacity:.55}
-.d3-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.95fr) minmax(0,.85fr);align-items:center;gap:24px;background:var(--secondary);padding:26px;border:1px solid var(--border);border-radius:8px;min-height:244px}
+.d3-intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);align-items:center;gap:24px;background:var(--secondary);padding:26px;border:1px solid var(--border);border-radius:8px;min-height:200px}
 .d3-intro-copy p{font-size:13px;line-height:1.5;color:var(--muted-foreground);margin:0 0 14px}
 .d3-intro-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .d3-intro-actions .tb-button-primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
@@ -1940,9 +1940,6 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-laptop{width:100%;height:188px;object-fit:contain}
 .d3-inline-search{margin-top:16px;width:100%;min-width:0;max-width:none;border-radius:6px;font-size:12px;height:42px;color:var(--primary)}
 .d3-inline-search .tb-button{padding:6px;min-height:30px;width:32px;border-radius:4px;background:var(--primary)}
-.d3-benefits{list-style:none;margin:0;padding:10px 0 10px 20px;border-left:1px solid var(--border);display:grid;gap:14px;font-size:12px;font-weight:550}
-.d3-benefits li{display:flex;align-items:center;gap:8px}
-.d3-benefits svg{color:var(--notice-green);flex:none;background:var(--notice-green-bg);border-radius:50%}
 .d3-search-row{margin-top:8px}
 .d3-next{display:flex;align-items:center;gap:14px;padding:14px 0 18px;background:none;border-bottom:1px solid var(--border);border-radius:0}
 .d3-next>div{flex:1;min-width:0}.d3-next strong{display:block;font-size:14px}.d3-next p{margin:4px 0 0;color:var(--muted-foreground);font-size:12px}.d3-next-icon{color:var(--primary)}
@@ -1982,8 +1979,8 @@ button.db-lcard:hover{border-color:var(--primary);transform:translateY(-1px)}
 .d3-mini-form{display:grid;gap:16px}.d3-mini-form label{display:grid;gap:8px;font-weight:600}.d3-mini-form input{border:1px solid var(--border);background:var(--card);padding:10px;border-radius:6px}.d3-mini-form p{font-size:13px}
 .d3-shell .db-drawer header .tb-button{padding:6px;min-height:0;background:none;border:0;color:var(--foreground)}
 .d3-shell .db-check .tb-button{background:none;border:0;padding:4px 0;justify-content:flex-start;color:var(--foreground)}
-@media(max-width:1150px){.d3-intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.d3-benefits{grid-column:1/-1;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--border);padding:14px 0 0}.d3-shell .db-split{grid-template-columns:1fr}.d3-tips-body{grid-template-columns:1fr 180px}.d3-tips-body img{height:155px}.d3-shell .db-tasks-card .db-ch{flex-wrap:wrap}}
-@media(max-width:650px){.d3-welcome{min-height:120px;align-items:flex-start;padding-top:12px}.d3-welcome h1{font-size:23px}.d3-skyline{position:absolute;right:0;bottom:0;width:60%;height:65px;opacity:.55}.d3-intro{padding:18px;grid-template-columns:1fr}.d3-laptop{height:150px;max-width:300px;justify-self:center}.d3-benefits{font-size:11px;gap:12px}.d3-next{flex-wrap:wrap}.d3-next>div{flex-basis:calc(100% - 40px)}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{grid-template-columns:minmax(0,1fr) 110px;padding:16px 12px}.d3-tips-body ul{gap:10px}.d3-action-grid{gap:8px}.d3-action-grid .d3-action{height:92px;padding:8px 4px;font-size:11px}.d3-action-grid .d3-action svg{width:23px;height:23px}.d3-desktop-break{display:none}}
+@media(max-width:1150px){.d3-intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.d3-shell .db-split{grid-template-columns:1fr}.d3-tips-body{grid-template-columns:1fr 180px}.d3-tips-body img{height:155px}.d3-shell .db-tasks-card .db-ch{flex-wrap:wrap}}
+@media(max-width:650px){.d3-welcome{min-height:120px;align-items:flex-start;padding-top:12px}.d3-welcome h1{font-size:23px}.d3-skyline{position:absolute;right:0;bottom:0;width:60%;height:65px;opacity:.55}.d3-intro{padding:18px;grid-template-columns:1fr}.d3-laptop{height:150px;max-width:300px;justify-self:center}.d3-next{flex-wrap:wrap}.d3-next>div{flex-basis:calc(100% - 40px)}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{grid-template-columns:minmax(0,1fr) 110px;padding:16px 12px}.d3-tips-body ul{gap:10px}.d3-action-grid{gap:8px}.d3-action-grid .d3-action{height:92px;padding:8px 4px;font-size:11px}.d3-action-grid .d3-action svg{width:23px;height:23px}.d3-desktop-break{display:none}}
 @media(prefers-reduced-motion:reduce){.d3-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:650px){.d3-shell .db-wrap{padding:16px 14px 28px}.d3-welcome{min-height:145px}.d3-skyline{width:44%;height:54px}.d3-intro{padding:18px;gap:16px}.d3-next{padding:0 0 18px}.d3-next>.tb-button{margin-left:34px}.d3-tips-body{padding:16px 12px}.d3-shell .db-side{display:none}}
 .d3-welcome{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.5fr) minmax(100px,.7fr);gap:24px;overflow:visible}

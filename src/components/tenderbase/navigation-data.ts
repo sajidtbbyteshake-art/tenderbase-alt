@@ -48,14 +48,14 @@ export const navigationMenus: Menu[] = [
       item('Solutions for sales & BD teams', 'Spot target buyers and pipeline deals.', ChartNoAxesCombined, '/solutions/sales-and-business-development'),
     ] },
   ] },
-  { label: 'Sectors', overview: 'Browse all sectors', href: `${base}/search-by-service/`, groups: [
+  { label: 'Sectors', overview: 'Browse all sectors', href: '/search-by-service', groups: [
     { label: 'Browse by industry', icon: BriefcaseBusiness, items: [
       item('Construction tenders', 'Building, infrastructure and maintenance.', HardHat, '/sectors/construction'),
       item('IT & software tenders', 'Technology and digital services.', Monitor, search('IT')),
       item('Security services tenders', 'Public safety and security contracts.', ShieldCheck, search('Security')),
       item('Healthcare tenders', 'Health, care and medical services.', HeartPulse, search('Healthcare'), true),
       item('Consultancy tenders', 'Professional and advisory services.', BriefcaseBusiness, search('Consultancy')),
-      item('View all sectors', 'Find contracts in your industry.', Search, `${base}/search-by-service/`),
+      item('View all sectors', 'Find contracts in your industry.', Search, '/search-by-service'),
     ] },
     { label: 'Browse by location', icon: MapPin, items: [
       item('United Kingdom tenders', 'Find public contracts across the UK.', Globe, '/locations/united-kingdom'),

@@ -1,0 +1,1 @@
+- Browse by Service: sample categories in browse-services-data.ts (tested sort/search helpers), rendered by browse-services.tsx with scoped bs- styles; counts are illustrative, never live.

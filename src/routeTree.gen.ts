@@ -22,6 +22,7 @@ import { Route as FrameworksDpsRouteImport } from './routes/frameworks-dps'
 import { Route as HowTenderbaseWorksRouteImport } from './routes/how-tenderbase-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as SearchByServiceRouteImport } from './routes/search-by-service'
 import { Route as SearchTendersRouteImport } from './routes/search-tenders'
 import { Route as TenderSearchRouteImport } from './routes/tender-search'
 import { Route as TermsAndConditionRouteImport } from './routes/terms-and-condition'
@@ -117,6 +118,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchByServiceRoute = SearchByServiceRouteImport.update({
+  id: '/search-by-service',
+  path: '/search-by-service',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchTendersRoute = SearchTendersRouteImport.update({
@@ -307,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/search-by-service': typeof SearchByServiceRoute
   '/search-tenders': typeof SearchTendersRoute
   '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
@@ -353,6 +360,7 @@ export interface FileRoutesByTo {
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/search-by-service': typeof SearchByServiceRoute
   '/search-tenders': typeof SearchTendersRoute
   '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
@@ -400,6 +408,7 @@ export interface FileRoutesById {
   '/how-tenderbase-works': typeof HowTenderbaseWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/search-by-service': typeof SearchByServiceRoute
   '/search-tenders': typeof SearchTendersRoute
   '/tender-search': typeof TenderSearchRoute
   '/terms-and-condition': typeof TermsAndConditionRoute
@@ -448,6 +457,7 @@ export interface FileRouteTypes {
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
+    | '/search-by-service'
     | '/search-tenders'
     | '/tender-search'
     | '/terms-and-condition'
@@ -494,6 +504,7 @@ export interface FileRouteTypes {
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
+    | '/search-by-service'
     | '/search-tenders'
     | '/tender-search'
     | '/terms-and-condition'
@@ -540,6 +551,7 @@ export interface FileRouteTypes {
     | '/how-tenderbase-works'
     | '/pricing'
     | '/privacy-policy'
+    | '/search-by-service'
     | '/search-tenders'
     | '/tender-search'
     | '/terms-and-condition'
@@ -587,6 +599,7 @@ export interface RootRouteChildren {
   HowTenderbaseWorksRoute: typeof HowTenderbaseWorksRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  SearchByServiceRoute: typeof SearchByServiceRoute
   SearchTendersRoute: typeof SearchTendersRoute
   TenderSearchRoute: typeof TenderSearchRoute
   TermsAndConditionRoute: typeof TermsAndConditionRoute
@@ -711,6 +724,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search-by-service': {
+      id: '/search-by-service'
+      path: '/search-by-service'
+      fullPath: '/search-by-service'
+      preLoaderRoute: typeof SearchByServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search-tenders': {
@@ -947,6 +967,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowTenderbaseWorksRoute: HowTenderbaseWorksRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  SearchByServiceRoute: SearchByServiceRoute,
   SearchTendersRoute: SearchTendersRoute,
   TenderSearchRoute: TenderSearchRoute,
   TermsAndConditionRoute: TermsAndConditionRoute,

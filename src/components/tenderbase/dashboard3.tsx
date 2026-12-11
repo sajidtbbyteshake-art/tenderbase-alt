@@ -6,8 +6,6 @@ import { setup, journey, stepOrder, profile, type StepKey, type PanelKey } from 
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
 import { UpdateModal } from './dashboard3-update-modal';
-import laptopArt from '@/assets/dashboard3-color-laptop.png.asset.json';
-import skylineArt from '@/assets/dashboard3-teal-skyline.png.asset.json';
 import guideAsset from '@/assets/tenderbase-platform-guide-v3.pdf.asset.json';
 import profileGuide from '@/assets/tenderbase-guide-profile-setup.pdf.asset.json';
 import matchingGuide from '@/assets/tenderbase-guide-matching-tenders.pdf.asset.json';
@@ -35,7 +33,7 @@ export function Dashboard3() {
   const [guideTab, setGuideTab] = useState(0);
   const [guideMode, setGuideMode] = useState<'full' | 'howto'>('full');
   const [taskTab, setTaskTab] = useState('All');
-  const [configured, setConfigured] = useState(false);
+  const [configured, setConfigured] = useState(true);
   const [done, setDone] = useState<string[]>(setup.filter((s) => s.done).map((s) => s.key));
   const refs = useRef<Partial<Record<PanelKey, HTMLElement | null>>>({});
   const searchRef = useRef<HTMLInputElement>(null);
@@ -88,15 +86,13 @@ export function Dashboard3() {
 
         <div className="db-wrap">
           <header className="d3-welcome">
-            <div><h1>Welcome back, TF!</h1><p>Your public sector tendering workspace.</p></div>
+            <div><h1>Welcome back, Oliver!</h1><p>Your public sector tendering workspace.</p></div>
             <form className="db-search d3-top-search" onSubmit={(e) => { e.preventDefault(); window.location.href = '/search-tenders'; }}><Sparkles size={16} /><input ref={searchRef} placeholder="Describe the tenders you’re looking for…" aria-label="AI search" /><Button type="submit" size="sm" aria-label="AI Search"><ArrowRight size={16} /></Button></form>
-            <img src={skylineArt.url} alt="" className="d3-skyline" />
           </header>
           <section className="d3-intro" aria-label="Your next step">
             <div className="d3-intro-copy">
-              <div className="d3-hero-next"><span className="d3-next-badge"><Compass size={14} />Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '14 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={16} /> : <Settings2 size={16} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={openHowTo}><BookOpen size={15} />{configured ? 'How to review matches' : 'How to set up'}</Button></div></div>
+              <div className="d3-hero-next"><span className="d3-next-badge"><Compass size={14} />Your next step</span><strong>{configured ? 'Review your matching tenders' : 'Set up your tender profile'}</strong><p>{configured ? '10033 matched opportunities are ready to explore.' : 'Add your sectors and regions to unlock relevant matches.'}</p><div className="d3-intro-actions"><Button onClick={() => configured ? goStep('matches') : setDrawer('profile')}>{configured ? <Target size={16} /> : <Settings2 size={16} />}{configured ? 'Review matches' : 'Set up profile'}<ArrowRight size={14} /></Button><Button variant="ghost" size="sm" onClick={openHowTo}><BookOpen size={15} />{configured ? 'How to review matches' : 'How to set up'}</Button></div></div>
             </div>
-            <img src={laptopArt.url} alt="Laptop checklist and target" className="d3-laptop" />
           </section>
 
           <section className="db-journey" aria-label="Your Tenderbase journey">

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from './header';
 import { SiteFooter } from './site-footer';
 import content from './resources-content.json';
+import teamsThumbnail from '@/assets/featured-teams.jpg.asset.json';
 import { filterResourcePosts, type ResourcePost } from './resources-utils';
 import './resources-page.css';
 
@@ -51,6 +52,16 @@ function CtaCard() {
   return <div className="rs-trial"><span className="rs-eyebrow">{cta.eyebrow}</span><h2>{cta.title}</h2><p>{cta.description}</p><Button asChild><a href={cta.primaryHref}>{cta.primaryLabel}<ArrowRight size={16} /></a></Button><Link className="rs-text-link" to="/search-tenders">{cta.secondaryLabel}<ArrowRight size={14} /></Link></div>;
 }
 
+function FeaturedPosts() {
+  const posts = [...content.posts.filter(post => post.href !== `/resources/${content.slug}`), {
+    title: 'Tenderbase now integrates with Microsoft Teams!',
+    href: 'https://tenderbase.co.uk/resources/tenderbase-now-integrates-with-microsoft-teams/',
+    image: teamsThumbnail.url,
+    category: 'Technical',
+  }];
+  return <section className="rs-featured" aria-label="Featured Posts"><h2>Featured Posts</h2><div className="rs-featured-list">{posts.map(post => <a className="rs-featured-post" href={post.href} key={post.href}><img src={post.image} alt="" width={78} height={58} loading="lazy" /><div><span>{post.category}</span><h3>{post.title}</h3></div></a>)}</div></section>;
+}
+
 export function ResourceArticle() {
   const [active, setActive] = useState(content.sections[0]?.id ?? '');
   useEffect(() => {
@@ -71,8 +82,8 @@ export function ResourceArticle() {
         <div className="rs-prose rs-intro" dangerouslySetInnerHTML={{ __html: content.intro }} />
         <section className="rs-takeaways"><h2><BookOpen size={20} />Key takeaways</h2><ul>{content.takeaways.map(point => <li key={point}><Check size={16} /><span>{point}</span></li>)}</ul></section>
         {content.sections.map(section => <section key={section.id} id={section.id} className="rs-article-section rs-prose"><h2>{section.title}</h2><div dangerouslySetInnerHTML={{ __html: section.html }} /></section>)}
-        <div className="rs-author-footer"><span className="rs-author-icon"><UserRound size={23} /></span><div><strong>{content.author}</strong><p>Procurement guides and industry news.</p></div></div><div className="rs-mobile-cta"><CtaCard /></div><div className="rs-mobile-share"><ShareArticle /></div>
-      </article><aside className="rs-right-rail"><div className="rs-aside-sticky"><CtaCard /><ShareArticle /></div></aside></div>
+        <div className="rs-author-footer"><span className="rs-author-icon"><UserRound size={23} /></span><div><strong>{content.author}</strong><p>Procurement guides and industry news.</p></div></div><div className="rs-mobile-cta"><CtaCard /></div><div className="rs-mobile-share"><ShareArticle /><FeaturedPosts /></div>
+      </article><aside className="rs-right-rail"><div className="rs-aside-sticky"><CtaCard /><ShareArticle /><FeaturedPosts /></div></aside></div>
     <section className="rs-related"><div className="rs-wrap"><div className="rs-section-heading"><div><span className="rs-eyebrow">Keep reading</span><h2>Related articles</h2></div><Button asChild variant="ghost"><Link to="/resources">All resources<ArrowRight size={16} /></Link></Button></div><div className="rs-post-grid">{content.posts.filter(post => post.href !== `/resources/${content.slug}`).slice(0, 3).map(post => <PostCard key={post.href} post={post} />)}</div></div></section>
   </main><SiteFooter /></>;
 }

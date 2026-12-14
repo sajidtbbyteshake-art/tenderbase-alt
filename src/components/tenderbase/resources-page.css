@@ -71,7 +71,7 @@
 .rs-takeaways li { display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.6; }
 .rs-takeaways li svg { flex-shrink:0; color:var(--primary); margin-top:3px; }
 .rs-article-section { scroll-margin-top:110px; }
-.rs-right-rail { position:sticky; top:100px; }
+.rs-right-rail { position:static; }
 .rs-share { margin-top:24px; padding-top:24px; border-top:1px solid var(--border); }
 .rs-share>p { font-size:12px; font-weight:600; margin-bottom:12px; }
 .rs-share>div { display:flex; gap:8px; }

@@ -1,1 +1,2 @@
 - Browse by Service: sample categories in browse-services-data.ts (tested sort/search helpers), rendered by browse-services.tsx with scoped bs- styles; counts are illustrative, never live.
+- Browse by Location: browse-locations.tsx reuses bs- directory styles and keeps URL sorting and illustrative counts in browse-locations-data.ts, isolating directory changes from location detail pages.

@@ -1,12 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Header } from '@/components/tenderbase/header';
 import { Preserved } from '@/components/tenderbase/preserved';
-import { LocationHub } from '@/components/tenderbase/location-page';
+import { BrowseLocations } from '@/components/tenderbase/browse-locations';
 import { nations, siteUrl } from '@/components/tenderbase/location-data';
 
 const url = `${siteUrl}/locations`;
 export const Route = createFileRoute('/locations/')({
-  component: () => <><Header /><main><LocationHub /></main><Preserved section="bottom" part="footer" /></>,
+  validateSearch: (search: Record<string, unknown>): { sort?: string } => typeof search['sort'] === 'string' ? { sort: search['sort'] } : {},
+  component: () => <><Header /><main><BrowseLocations /></main><Preserved section="bottom" part="footer" /></>,
   head: () => ({
     meta: [
       { title: 'Browse Public Sector Tenders by Location | UK & Ireland | Tenderbase' },

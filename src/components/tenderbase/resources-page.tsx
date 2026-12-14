@@ -59,7 +59,7 @@ function FeaturedPosts() {
     image: teamsThumbnail.url,
     category: 'Technical',
   }];
-  return <section className="rs-featured" aria-label="Featured Posts"><h2>Featured Posts</h2><div className="rs-featured-list">{posts.map(post => <a className="rs-featured-post" href={post.href} key={post.href}><img src={post.image} alt="" width={78} height={58} loading="lazy" /><div><span>{post.category}</span><h3>{post.title}</h3></div></a>)}</div></section>;
+  return <section className="rs-featured" aria-label="Featured Posts"><h2>Featured Posts</h2><div className="rs-featured-list">{posts.map(post => <a className="rs-featured-post" href={post.href} key={post.href} title={post.title}><img src={post.image} alt="" width={78} height={58} loading="lazy" /><div><span>{post.category}</span><h3>{post.title}</h3></div></a>)}</div></section>;
 }
 
 export function ResourceArticle() {

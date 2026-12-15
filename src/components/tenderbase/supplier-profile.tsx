@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarClock, Download, Eye, FileText, Hammer, Landmark, Layers, Lock, MapPin, Plus, Search, Share2, ShieldCheck, Timer, TrendingUp, Trophy, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Building2, CalendarClock, Download, Eye, FileText, Hammer, Landmark, Layers, Lock, MapPin, Plus, Search, Share2, ShieldAlert, ShieldCheck, Timer, TrendingUp, Trophy, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { Blur, Card, Gate, Locked, useGate } from './buyer-profile';
-import { AS_OF, bySector, byYear, contracts, cpvCodes, endingSoon, fmtDate, fmtValue, groupBy, isActive, monthsUntil, sectorOf, similarSuppliers, stats, supplier, type Contract, type Group } from './supplier-profile-data';
+import { AS_OF, buyerConcentration, byYear, contracts, cpvCodes, endingSoon, fmtDate, fmtValue, groupBy, isActive, monthsUntil, sectorOf, similarSuppliers, stats, supplier, type Contract, type Group } from './supplier-profile-data';
 
 const tabs = ['Summary', 'Awarded contracts', 'Buyers', 'Categories & regions'] as const;
 type Tab = (typeof tabs)[number];
@@ -123,27 +123,40 @@ function BuyerTable({ rows, head = true }: { rows: Group[]; head?: boolean }) {
     {head && <thead><tr className={th}><th className="w-[34%] py-2.5 font-medium">Buyer</th><th className="font-medium">Contracts</th><th className="font-medium">Total value</th><th className="font-medium">Share</th><th className="font-medium">Last award</th><th className="font-medium">Next contract end</th></tr></thead>}
     <tbody>{rows.map(b => <tr key={b.name} className="border-b border-border/70 last:border-0"><td className="w-[34%] py-3 pr-3"><p className="font-medium text-foreground">{b.name}</p><p className="text-xs text-muted-foreground">{sectorOf(b.name)}</p></td><td>{b.count}</td><td className="font-semibold">{fmtValue(b.value)}</td><td>{b.share}%</td><td className="text-muted-foreground">{fmtDate(b.lastAward)}</td><td>{b.nextEnd ? <span className="text-foreground">{fmtDate(b.nextEnd)}</span> : <span className="text-muted-foreground">No active contract</span>}</td></tr>)}</tbody></table></div>;
 }
-function SectorMix() {
-  const sectors = bySector();
-  const won = sectors.filter(x => x.value > 0);
-  const gaps = sectors.filter(x => x.value === 0).map(x => x.name);
-  const top = won[0];
-  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  return <Card title="Buyer sector mix" icon={Building2} action={<span className="text-xs text-muted-foreground">Share of awarded value</span>}>
-    {top && <p className="mb-4 text-sm"><b className="text-foreground">{top.name}</b> <span className="text-muted-foreground">is this supplier's main buyer sector.</span></p>}
-    <Locked title="Unlock buyer sector mix" text="See which parts of the public sector buy from this supplier, and where they have no awards." cta="Unlock sectors">
-      <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">{sectors.map(x => <li key={x.name}>
-        <div className="flex items-baseline justify-between gap-3 text-sm"><span className={`min-w-0 font-medium ${x.value ? 'text-foreground' : 'text-muted-foreground'}`}>{x.name}<span className="ml-2 text-xs font-normal text-muted-foreground">{x.value ? `${plural(x.buyers, 'buyer')} · ${plural(x.count, 'contract')}` : 'No awards recorded'}</span></span><span className="shrink-0 text-muted-foreground">{x.value ? <>{fmtValue(x.value)} · </> : null}<b className={x.value ? 'text-foreground' : ''}>{x.share}%</b></span></div>
-        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${x.share}%` }} /></div>
-      </li>)}</ul>
-      {top && <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">{top.name} accounts for {top.share}% of this supplier's awarded value.{gaps.length > 0 && ` No awards recorded in ${gaps.length > 1 ? `${gaps.slice(0, -1).join(', ')} or ${gaps.at(-1)}` : gaps[0]}.`}</p>}
+function BuyerConcentration() {
+  const c = buyerConcentration();
+  const top = c.topBuyer;
+  const badgeColor = c.risk === 'Low' ? 'var(--notice-green)' : 'var(--notice-tender)';
+  const metrics = [
+    { label: 'Top buyer dependency', value: `${top?.share ?? 0}%`, sub: top ? `${top.name} · ${fmtValue(top.value)}` : 'No awards' },
+    { label: `Top ${c.top3Count} concentration`, value: `${c.top3Share}%`, sub: `${fmtValue(c.top3Value)} tied to top ${c.top3Count} accounts` },
+    { label: 'Repeat buyer rate', value: `${c.repeatRate}%`, sub: `${c.repeatBuyers} of ${c.buyerCount} buyers awarded repeat work` },
+  ];
+  const segments = [
+    { label: 'Top buyer', share: top?.share ?? 0, value: top?.value ?? 0, cls: 'bg-primary' },
+    { label: `Next ${c.next2Count} buyers`, share: c.next2Share, value: c.next2Value, cls: 'bg-primary/45' },
+    { label: `Remaining ${c.restCount} buyers`, share: c.restShare, value: c.restValue, cls: 'bg-muted-foreground/25' },
+  ].filter(s => s.share > 0);
+  return <Card title="Buyer concentration & account risk" icon={ShieldAlert} action={<span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: `color-mix(in oklab, ${badgeColor} 12%, transparent)`, color: badgeColor }}>{c.risk} dependency</span>}>
+    {top && <p className="mb-4 text-sm text-muted-foreground"><b className="text-foreground">{top.name}</b> accounts for <b className="text-foreground">{top.share}%</b> of awarded value, with <b className="text-foreground">{c.top3Share}%</b> held by the top {c.top3Count} accounts.</p>}
+    <Locked title="Unlock buyer concentration & risk" text="See how dependent this supplier is on its top clients and how often buyers award repeat contracts." cta="Unlock analysis">
+      <div className="grid gap-3 sm:grid-cols-3">{metrics.map(m => <div key={m.label} className="rounded-xl border border-border bg-muted/40 p-3.5">
+        <p className="text-xs font-medium text-muted-foreground">{m.label}</p>
+        <p className="mt-1 text-2xl font-bold tracking-tight text-foreground">{m.value}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{m.sub}</p>
+      </div>)}</div>
+      <div className="mt-4">
+        <div className="flex h-2.5 overflow-hidden rounded-full bg-muted gap-0.5">{segments.map(s => <div key={s.label} className={`h-full first:rounded-l-full last:rounded-r-full ${s.cls}`} style={{ width: `${s.share}%` }} title={`${s.label}: ${s.share}% (${fmtValue(s.value)})`} />)}</div>
+        <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted-foreground">{segments.map(s => <li key={s.label} className="flex items-center gap-1.5"><span className={`size-2.5 rounded-full ${s.cls}`} /><span>{s.label}: <b className="text-foreground">{s.share}%</b> ({fmtValue(s.value)})</span></li>)}</ul>
+      </div>
+      <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground"><b className="text-foreground">{c.risk} revenue dependency</b> — {c.top2Share}% of awarded value sits with just two buyers ({c.top2Names.join(' & ')}), while {c.singleBuyers} of {c.buyerCount} buyers have awarded a single contract.</p>
     </Locked>
   </Card>;
 }
 function Buyers() {
   const { guest } = useGate();
   const rows = groupBy('buyer');
-  return <div className="grid grid-cols-1 gap-5"><SectorMix /><Card title={`Buyers (${rows.length})`} icon={Landmark} action={<span className="text-xs text-muted-foreground">Ranked by awarded value</span>}>
+  return <div className="grid grid-cols-1 gap-5"><BuyerConcentration /><Card title={`Buyers (${rows.length})`} icon={Landmark} action={<span className="text-xs text-muted-foreground">Ranked by awarded value</span>}>
     {guest ? <><BuyerTable rows={rows.slice(0, 1)} /><div className="mt-2"><Locked title={`${rows.length} buyers identified`} text="See every public body that buys from this supplier, how much they spend and when contracts end." cta="Unlock buyers"><BuyerTable rows={rows.slice(1)} head={false} /></Locked></div></> : <BuyerTable rows={rows} />}
   </Card></div>;
 }

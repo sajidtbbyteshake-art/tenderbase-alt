@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bySector, byYear, contracts, endingSoon, fmtValue, groupBy, isActive, monthsUntil, sectorOf, stats } from './supplier-profile-data';
+import { buyerConcentration, bySector, byYear, contracts, endingSoon, fmtValue, groupBy, isActive, monthsUntil, sectorOf, stats } from './supplier-profile-data';
 
 describe('supplier profile sample figures', () => {
   it('derives the headline numbers from the contract list', () => {
@@ -49,5 +49,18 @@ describe('supplier profile sample figures', () => {
       ['Education', 6, 1, 1],
     ]);
     expect(sectors.filter(x => x.value === 0).map(x => x.name)).toEqual(['Blue light & police', 'Central government', 'Housing associations']);
+  });
+
+  it('calculates buyer concentration, repeat rate and dependency risk', () => {
+    const c = buyerConcentration();
+    expect(c.topBuyer?.name).toBe('Reading Borough Council');
+    expect(c.topBuyer?.share).toBe(33);
+    expect(c.top2Share).toBe(50);
+    expect(c.top3Share).toBe(62);
+    expect(c.next2Share + (c.topBuyer?.share ?? 0) + c.restShare).toBe(100);
+    expect(c.repeatBuyers).toBe(2);
+    expect(c.repeatRate).toBe(25);
+    expect(c.singleBuyers).toBe(6);
+    expect(c.risk).toBe('Moderate-to-high');
   });
 });

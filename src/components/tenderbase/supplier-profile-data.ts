@@ -120,3 +120,43 @@ export function bySector(rows = contracts): SectorShare[] {
     return { name, value, count: list.length, buyers: new Set(list.map(c => c.buyer)).size, share: total ? Math.round(value / total * 100) : 0 };
   }).sort((a, b) => b.value - a.value);
 }
+
+export type RiskLevel = 'High' | 'Moderate-to-high' | 'Low';
+export function buyerConcentration(rows = contracts, asOf = AS_OF) {
+  const buyers = groupBy('buyer', rows, asOf);
+  const total = rows.reduce((s, c) => s + c.valueK, 0);
+  const top = buyers[0] ?? null;
+  const top2 = buyers.slice(0, 2);
+  const top3 = buyers.slice(0, 3);
+  const top2Value = top2.reduce((s, b) => s + b.value, 0);
+  const top3Value = top3.reduce((s, b) => s + b.value, 0);
+  const topBuyerShare = top?.share ?? 0;
+  const top2Share = total ? Math.round(top2Value / total * 100) : 0;
+  const top3Share = total ? Math.round(top3Value / total * 100) : 0;
+  const next2Value = top3Value - (top?.value ?? 0);
+  const next2Share = Math.max(0, top3Share - topBuyerShare);
+  const restValue = Math.max(0, total - top3Value);
+  const restShare = Math.max(0, 100 - top3Share);
+  const repeatBuyers = buyers.filter(b => b.count > 1).length;
+  const repeatRate = buyers.length ? Math.round(repeatBuyers / buyers.length * 100) : 0;
+  const risk: RiskLevel = topBuyerShare >= 40 || top3Share >= 75 ? 'High' : topBuyerShare >= 25 || top3Share >= 55 ? 'Moderate-to-high' : 'Low';
+  return {
+    buyerCount: buyers.length,
+    topBuyer: top,
+    top2Names: top2.map(b => b.name),
+    top2Share,
+    top3Count: top3.length,
+    top3Value,
+    top3Share,
+    next2Count: Math.max(0, top3.length - 1),
+    next2Value,
+    next2Share,
+    restCount: Math.max(0, buyers.length - 3),
+    restValue,
+    restShare,
+    repeatBuyers,
+    singleBuyers: buyers.length - repeatBuyers,
+    repeatRate,
+    risk,
+  };
+}

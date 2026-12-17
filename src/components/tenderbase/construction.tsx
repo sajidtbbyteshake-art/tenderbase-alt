@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import content from './construction-content.json';
 import { ConstructionTenderList } from './construction-list';
 import { ConstructionExplore } from './construction-explore';
+import { SectorGuide } from './construction-insights.tsx';
 import './construction-sme.css';
 
 
@@ -19,7 +20,7 @@ export function Construction({ region, trade }: { region?: string | undefined; t
   const crumb = trade && region ? `${trade} in ${region}` : trade ?? region;
   return <div className="tb-middle sb-page solution-page construction-page construction-lean">
     <div className="sx-top"><nav aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} />{crumb ? <><Link to="/sectors/construction">Construction Tenders</Link><ChevronRight size={13} /><span aria-current="page">{crumb}</span></> : <span aria-current="page">Construction Tenders</span>}</nav><p><a href={trial}>Start 14 days free trial</a> and explore beyond tenders &amp; contracts</p><span /></div>
-    <ConstructionTenderList key={`${region}-${trade}`} seed={{ region, trade }} header={<header className="sx-hero"><h1>{title}</h1><p>{content.hero.copy}</p></header>}>
+    <ConstructionTenderList key={`${region}-${trade}`} seed={{ region, trade }} header={<header className="sx-hero"><h1>{title}</h1><p>{content.hero.copy}</p></header>} guide={<SectorGuide subject={(trade ?? 'construction').toLowerCase()} place={place} />}>
       <ConstructionExplore region={region} trade={trade} />
     </ConstructionTenderList>
 

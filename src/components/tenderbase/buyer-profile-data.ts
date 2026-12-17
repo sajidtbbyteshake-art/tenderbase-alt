@@ -12,10 +12,14 @@ export const buyer = {
   updated: '9 Nov 2026',
 };
 
+export const totalAwardedSpend = 17_400_000;
+export const formatSpend = (value: number) => `£${(value / 1_000_000).toFixed(1)}m`;
+export const categorySpend = (share: number) => totalAwardedSpend * share / 100;
+
 export const kpis = [
   { label: 'Total notices', value: '108', note: '+14% vs last year', tone: 'teal' },
   { label: 'Awarded contracts', value: '79', note: '73% award rate', tone: 'green' },
-  { label: 'Awarded value', value: '£17.4m', note: 'Till date', tone: 'orange' },
+  { label: 'Awarded value', value: formatSpend(totalAwardedSpend), note: 'Till date', tone: 'orange' },
   { label: 'Value awarded to SME', value: '£7.3m', note: 'Till date', tone: 'teal' },
 ] as const;
 

@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Bell, Eye, Lock, X, Building2, CalendarClock,
 import { Button } from '@/components/ui/button';
 import { dual } from './dual-title';
 import { NoticeTag } from './notice-tag';
-import { buyer, categories, contacts, kpis, monthly, similarBuyers, spend, suppliers, tenders, type Stage } from './buyer-profile-data';
+import { buyer, categories, categorySpend, contacts, formatSpend, kpis, monthly, similarBuyers, spend, suppliers, tenders, totalAwardedSpend, type Stage } from './buyer-profile-data';
 
 const tabs = ['Summary', 'Tenders', 'Suppliers', 'CPV spend', 'Decision makers'] as const;
 type Tab = (typeof tabs)[number];
@@ -150,10 +150,10 @@ function CpvSliceLabel({ cx, cy, midAngle, outerRadius, index }: { cx?: number |
   </text>;
 }
 function CpvDetails() {
-  return <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
-    <figure className="min-w-0"><div className="mx-auto aspect-square w-full max-w-[560px]" role="img" aria-label="Pie chart of awarded spend across all nine CPV categories"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} nameKey="name" dataKey="share" outerRadius="94%" paddingAngle={1} stroke="var(--card)" strokeWidth={2} isAnimationActive={false} labelLine={false} label={<CpvSliceLabel />}>{categories.map(c => <Cell key={c.cpv} fill={c.color} />)}</Pie><Tooltip formatter={(value: number) => `${value}%`} /></PieChart></ResponsiveContainer></div><figcaption className="mt-2 text-center text-xs text-muted-foreground">Share of awarded spend</figcaption></figure>
-    <div className="min-w-0"><h4 className="mb-4 text-sm font-semibold text-foreground">CPV categories</h4><ul aria-label="CPV category legend" className="divide-y divide-border">{categories.map(c => <li key={c.cpv} className="flex items-center gap-3 py-3 first:pt-0"><span className="size-3 shrink-0 rounded-sm" style={{ background: c.color }} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{c.name}</p><p className="mt-0.5 text-xs text-muted-foreground">CPV {c.cpv}</p></div><span className="shrink-0 text-sm font-semibold text-foreground">{c.share}%</span><Button size="icon" variant="ghost" className="size-8 shrink-0 text-primary" aria-label={`Set alert for ${c.name}`} title={`Set alert for ${c.name}`}><Bell size={14} /></Button></li>)}</ul></div>
-  </div>;
+  return <><p className="mb-5 text-sm text-muted-foreground"><b className="text-foreground">{formatSpend(totalAwardedSpend)}</b> total awarded spend across {categories.length} categories</p><div className="grid items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <figure className="min-w-0"><div className="mx-auto aspect-square w-full max-w-[560px]" role="img" aria-label="Pie chart of awarded spend across all nine CPV categories"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={categories} nameKey="name" dataKey="share" outerRadius="94%" paddingAngle={1} stroke="var(--card)" strokeWidth={2} isAnimationActive={false} labelLine={false} label={<CpvSliceLabel />}>{categories.map(c => <Cell key={c.cpv} fill={c.color} />)}</Pie><Tooltip formatter={(value: number) => `${formatSpend(categorySpend(value))} (${value}%)`} /></PieChart></ResponsiveContainer></div><figcaption className="mt-2 text-center text-xs text-muted-foreground">Share of awarded spend</figcaption></figure>
+    <div className="min-w-0"><h4 className="mb-4 text-sm font-semibold text-foreground">CPV categories</h4><ul aria-label="CPV category legend" className="divide-y divide-border">{categories.map(c => <li key={c.cpv} className="flex items-center gap-3 py-3 first:pt-0"><span className="size-3 shrink-0 rounded-sm" style={{ background: c.color }} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-foreground">{c.name}</p><p className="mt-0.5 text-xs text-muted-foreground">CPV {c.cpv}</p></div><div className="shrink-0 text-right"><p className="text-sm font-semibold text-foreground">{formatSpend(categorySpend(c.share))}</p><p className="mt-0.5 text-xs text-muted-foreground">{c.share}% of spend</p></div><Button size="icon" variant="ghost" className="size-8 shrink-0 text-primary" aria-label={`Set alert for ${c.name}`} title={`Set alert for ${c.name}`}><Bell size={14} /></Button></li>)}</ul></div>
+  </div></>;
 }
 
 function Contacts() {

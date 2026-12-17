@@ -71,7 +71,7 @@
 .rs-takeaways li { display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.6; }
 .rs-takeaways li svg { flex-shrink:0; color:var(--primary); margin-top:3px; }
 .rs-article-section { scroll-margin-top:110px; }
-.rs-right-rail { position:sticky; top:100px; }
+.rs-right-rail { position:sticky; top:100px; max-height:calc(100dvh - 120px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; padding-bottom:8px; }
 .rs-right-rail .rs-share { margin-top:14px; padding-top:14px; }
 .rs-right-rail .rs-featured { margin-top:12px; padding:12px 10px; }
 .rs-right-rail .rs-featured>h2 { margin-bottom:10px; padding-bottom:8px; font-size:14px; }

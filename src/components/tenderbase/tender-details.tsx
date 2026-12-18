@@ -96,15 +96,35 @@ export function TenderDetails() {
         </button>
       </div>
       <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">{dual(t.title)}</h1>
-      <Link to="/buyers/hampshire-and-isle-of-wight-constabulary" className="mt-1 inline-block font-medium text-primary underline underline-offset-2">{t.buyer}</Link>
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs">
-        <Meta icon={PoundSterling} label="Contract value"><Blur>{t.value}</Blur></Meta>
+      <div className="mt-4 flex items-center gap-3">
+        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg border border-primary/15 bg-accent text-primary"><Building2 size={19} /></span>
+        <div className="min-w-0">
+          <Link to="/buyers/hampshire-and-isle-of-wight-constabulary" className="font-semibold text-primary underline-offset-4 hover:underline">{t.buyer}</Link>
+          <p className="mt-0.5 text-xs text-muted-foreground">Contracting authority</p>
+        </div>
+      </div>
+      <dl aria-label="Key tender details" className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
+          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><PoundSterling size={15} className="shrink-0 text-primary" />Contract value</dt>
+          <dd className="mt-2 text-lg font-semibold text-foreground"><Blur>{t.value}</Blur></dd>
+        </div>
+        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
+          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><AlarmClock size={15} className="shrink-0 text-primary" />Deadline</dt>
+          <dd className="mt-2 text-sm font-semibold text-foreground">{t.deadline}<span className="mt-1 block text-xs font-medium text-destructive">{t.daysLeft} days left</span></dd>
+        </div>
+        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
+          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><Scale size={15} className="shrink-0 text-primary" />Procedure</dt>
+          <dd className="mt-2 text-lg font-semibold text-foreground">{t.procedure}</dd>
+        </div>
+        <div className="min-w-0 rounded-xl border border-border bg-accent/50 p-3.5">
+          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><Users size={15} className="shrink-0 text-primary" />SME suitability</dt>
+          <dd className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-primary"><BadgeCheck size={16} className="mt-0.5 shrink-0" />Suitable for SMEs</dd>
+        </div>
+      </dl>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-3 text-xs">
         <Meta icon={CalendarDays} label="Published">{t.published}</Meta>
-        <Meta icon={AlarmClock} label="Deadline">{t.deadline} <span className="text-destructive">in {t.daysLeft} days</span></Meta>
-        <Meta icon={Scale} label="Procedure">{t.procedure}</Meta>
         <Meta icon={Hash} label="Tender identifier">{t.identifier}</Meta>
         <Meta icon={Copy} label="Tenderbase ID">{t.tbId}</Meta>
-        <span className="inline-flex items-center gap-1.5 font-medium text-foreground"><Users size={14} className="text-primary" />Suitable for SME</span>
         <Meta icon={FileText} label="Notice type">{t.noticeType}</Meta>
       </div>
     </div></div>

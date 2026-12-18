@@ -109,13 +109,13 @@ export function TenderDetails() {
       </div>
     </div></div>
 
-    <div className="mx-auto grid max-w-7xl gap-5 px-5 pt-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
-      <nav aria-label="On this page" className="order-first min-w-0 lg:order-none lg:col-span-2 xl:sticky xl:top-[100px] xl:col-span-1 xl:self-start">
-        <p className="mb-3 hidden text-xs font-semibold uppercase tracking-wide text-muted-foreground xl:block">On this page</p>
-        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] xl:grid xl:gap-0 xl:overflow-visible xl:border-l xl:border-border xl:pb-0">{sections.map(([id, label]) => <li key={id} className="shrink-0">
-          <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`block whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors xl:-ml-px xl:whitespace-normal xl:rounded-none xl:border-0 xl:border-l-2 xl:bg-transparent xl:py-2 xl:text-sm ${active === id ? 'border-primary bg-accent text-primary' : 'border-border bg-card text-muted-foreground hover:text-foreground xl:border-transparent'}`}>{label}</a>
+    <div className="mx-auto grid max-w-7xl grid-cols-[112px_minmax(0,1fr)] gap-3 px-3 pt-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5 sm:px-5 lg:grid-cols-[170px_minmax(0,1fr)_280px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
+      <nav aria-label="On this page" className="sticky top-[100px] max-h-[calc(100dvh-120px)] min-w-0 self-start overflow-y-auto pr-1 [scrollbar-width:thin]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">On this page</p>
+        <ul className="grid border-l border-border">{sections.map(([id, label]) => <li key={id}>
+          <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`-ml-px block border-l-2 py-2 pl-2 text-xs font-medium transition-colors sm:pl-3 sm:text-sm ${active === id ? 'border-primary bg-accent text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{label}</a>
         </li>)}</ul>
-        <a href="#top" className="mt-4 hidden text-xs font-medium text-primary xl:inline-block">↑ Back to top</a>
+        <a href="#top" className="mt-4 inline-block text-xs font-medium text-primary">↑ Back to top</a>
       </nav>
 
       <div className="grid min-w-0 content-start gap-5">
@@ -183,7 +183,7 @@ export function TenderDetails() {
         <Activity />
       </div>
 
-      <aside className="order-first grid content-start gap-5 lg:sticky lg:top-[100px] lg:order-none lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
+      <aside className="col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
         <div className="grid grid-cols-4 overflow-hidden rounded-xl border border-border bg-card">{[
           { l: 'Report', i: Flag, on: g() },
           { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)) },

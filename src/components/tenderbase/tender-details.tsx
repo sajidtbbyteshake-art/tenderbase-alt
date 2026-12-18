@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,7 @@ const t = {
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
+const sections = [['brief', 'Tender brief'], ['description', 'Description'], ['timeline', 'Timeline'], ['classification', 'Classification'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['market', 'Competitors & similar'], ['activity', 'Team activity']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -30,8 +31,8 @@ function Blur({ children }: { children: React.ReactNode }) {
   if (!guest) return <>{children}</>;
   return <button type="button" onClick={ask} title="Sign up to unlock" className="inline-flex items-center gap-1 align-middle"><span aria-hidden className="select-none blur-[5px]">{children}</span><Lock size={11} className="text-muted-foreground" /></button>;
 }
-function Panel({ title, icon: Icon, children, className = '' }: { title?: string; icon?: typeof Bell; children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-border bg-card p-5 ${className}`}>
+function Panel({ id, title, icon: Icon, children, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; className?: string }) {
+  return <section id={id} className={`scroll-mt-28 rounded-xl border border-border bg-card p-5 ${className}`}>
     {title && <header className="mb-3 flex items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-accent text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2></header>}
     {children}
   </section>;
@@ -58,7 +59,7 @@ function Activity() {
   const [tab, setTab] = useState('Comments');
   const [text, setText] = useState('');
   const [items, setItems] = useState<string[]>([]);
-  return <Panel>
+  return <Panel id="activity">
     <div role="tablist" className="flex gap-1 border-b border-border">{['Comments', 'Tasks', 'Support'].map(x => <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)} className={`border-b-2 px-3 py-2 text-sm font-medium ${tab === x ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{x} ({x === 'Comments' ? items.length : 0})</button>)}</div>
     {tab === 'Comments' && items.length ? <ul className="grid gap-2 py-4">{items.map((c, i) => <li key={i} className="rounded-lg bg-muted/50 px-3 py-2 text-sm text-foreground">{c}</li>)}</ul> : <p className="py-5 text-center text-sm text-muted-foreground">No {tab.toLowerCase()} yet</p>}
     <div className="relative"><textarea value={text} onChange={e => setText(e.target.value)} onFocus={guest ? ask : undefined} placeholder={guest ? 'Sign in to comment and collaborate with your team' : 'Write comments'} rows={3} className="w-full resize-none rounded-lg border border-border bg-background p-3 pr-9 text-sm outline-none focus:border-primary" /><Paperclip size={15} className="absolute right-3 top-3 text-muted-foreground" /></div>
@@ -73,11 +74,17 @@ export function TenderDetails() {
   const [allRegions, setAllRegions] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
   const [starred, setStarred] = useState(false);
+  const [active, setActive] = useState<string>('brief');
+  useEffect(() => {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) setActive(e.target.id); }, { rootMargin: '-110px 0px -60% 0px' });
+    for (const [id] of sections) { const el = document.getElementById(id); if (el) io.observe(el); }
+    return () => io.disconnect();
+  }, []);
   const ask = () => setModal(true);
   const g = (fn?: () => void) => () => (guest ? ask() : fn?.());
   const regions = allRegions ? t.regions : t.regions.slice(0, 5);
 
-  return <Gate.Provider value={{ guest, ask }}><div className="bg-muted/40 pb-20">
+  return <Gate.Provider value={{ guest, ask }}><div id="top" className="bg-muted/40 pb-20">
     {guest && <div className="border-b border-border bg-accent"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-2.5 text-sm"><Eye size={15} className="text-primary" /><span className="text-foreground">You're previewing a public tender — values, contacts and bid tools are locked.</span><div className="ml-auto flex gap-2"><Button size="sm" variant="outline" onClick={ask}>Sign in</Button><Button size="sm" onClick={ask}>Get full access</Button></div></div></div>}
 
     <div className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-5 py-6">
@@ -102,25 +109,32 @@ export function TenderDetails() {
       </div>
     </div></div>
 
-    <div className="mx-auto grid max-w-7xl gap-5 px-5 pt-6 lg:grid-cols-[1fr_320px]">
-      <div className="grid content-start gap-5">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} /> Request tender documents</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will send you the additional documents to third parties for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will arrange under unlimited available documents to bid writer for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-        </div>
+    <div className="mx-auto grid max-w-7xl gap-5 px-5 pt-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
+      <nav aria-label="On this page" className="order-first min-w-0 lg:order-none lg:col-span-2 xl:sticky xl:top-[100px] xl:col-span-1 xl:self-start">
+        <p className="mb-3 hidden text-xs font-semibold uppercase tracking-wide text-muted-foreground xl:block">On this page</p>
+        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] xl:grid xl:gap-0 xl:overflow-visible xl:border-l xl:border-border xl:pb-0">{sections.map(([id, label]) => <li key={id} className="shrink-0">
+          <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`block whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors xl:-ml-px xl:whitespace-normal xl:rounded-none xl:border-0 xl:border-l-2 xl:bg-transparent xl:py-2 xl:text-sm ${active === id ? 'border-primary bg-accent text-primary' : 'border-border bg-card text-muted-foreground hover:text-foreground xl:border-transparent'}`}>{label}</a>
+        </li>)}</ul>
+        <a href="#top" className="mt-4 hidden text-xs font-medium text-primary xl:inline-block">↑ Back to top</a>
+      </nav>
 
-        <Panel title="Description" icon={FileText}>
+      <div className="grid min-w-0 content-start gap-5">
+        <Panel id="brief" title="Tender brief" icon={BadgeCheck}>
+          <p className="text-sm leading-relaxed text-foreground">{t.buyer} is inviting bids for home care services and carers' short breaks. Bids close on {t.deadline}, and the contract is due to run from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}.</p>
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Contract value</dt><dd className="mt-1 text-sm font-semibold text-foreground"><Blur>{t.value}</Blur></dd></div>
+            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Deadline</dt><dd className="mt-1 text-sm font-semibold text-destructive">in {t.daysLeft} days</dd></div>
+            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Procedure</dt><dd className="mt-1 text-sm font-semibold text-foreground">{t.procedure}</dd></div>
+            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Suitable for</dt><dd className="mt-1 text-sm font-semibold text-foreground">SMEs</dd></div>
+          </dl>
+        </Panel>
+
+        <Panel id="description" title="Description" icon={FileText}>
           <p className="text-sm leading-relaxed text-foreground">{t.description}{more && <> {t.more}</>}</p>
           <button onClick={() => setMore(v => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">{more ? 'Show less' : 'Show more'} {more ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
         </Panel>
 
-        <Panel title="Procurement timeline" icon={CalendarDays}>
+        <Panel id="timeline" title="Procurement timeline" icon={CalendarDays}>
           <ol className="relative grid grid-cols-4 pt-2 text-center">
             <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[15px] h-0.5 bg-border" />
             <span aria-hidden className="absolute left-[12.5%] top-[15px] h-0.5 w-[25%] bg-primary" />
@@ -133,7 +147,7 @@ export function TenderDetails() {
           </ol>
         </Panel>
 
-        <Panel title="Classification" icon={Tag}>
+        <Panel id="classification" title="Classification" icon={Tag}>
           <p className="mb-2 text-xs font-medium text-muted-foreground">Regions</p>
           <div className="flex flex-wrap gap-2">{regions.map(r => <Pill key={r}>{r}</Pill>)}<button onClick={() => setAllRegions(v => !v)} className="text-xs font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></div>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">CPV codes</p>
@@ -142,13 +156,13 @@ export function TenderDetails() {
           <div className="flex flex-wrap gap-2">{t.keywords.map(k => <Pill key={k}>{k}</Pill>)}</div>
         </Panel>
 
-        <Panel title="Tender attachments" icon={Paperclip}>
+        <Panel id="documents" title="Tender documents" icon={Paperclip}>
           <p className="text-sm text-foreground">No tender documents are available yet.</p>
           <p className="text-sm text-muted-foreground">Want to add your own files to this tender?</p>
           <button onClick={g()} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}Click here to add attachments</button>
         </Panel>
 
-        <Panel title="Buyer intelligence" icon={Building2}>
+        <Panel id="buyer" title="Buyer intelligence" icon={Building2}>
           <div className="grid gap-5 sm:grid-cols-2">
             <div><p className="font-semibold text-foreground">Buyer information</p><p className="mt-1 text-sm text-foreground">{t.buyer}</p><p className="text-sm text-muted-foreground">{t.address}</p></div>
             <div><p className="font-semibold text-foreground">Procurement contact</p>
@@ -158,10 +172,18 @@ export function TenderDetails() {
           <div className="mt-4 flex flex-wrap justify-end gap-2"><Button size="sm" variant="outline" className="text-primary" asChild><a href="https://tenderbase.co.uk/beta/analytics/buyers" target="_blank" rel="noreferrer">Explore buyer intelligence <ArrowUpRight size={14} /></a></Button><Button size="sm" variant="outline" className="text-primary" asChild><Link to="/buyers/hampshire-and-isle-of-wight-constabulary">View buyer profile <ArrowUpRight size={14} /></Link></Button></div>
         </Panel>
 
+        <Panel id="market" title="Competitors & similar tenders" icon={Swords}>
+          <div className="grid gap-3 sm:grid-cols-2">{[{ k: 'Possible bidding competitors', d: 'Explore potential competitors who may bid on this tender.', l: 'View competitors', i: Swords }, { k: 'Similar tenders', d: 'Explore similar tenders that match your business profile.', l: 'View similar tenders', i: MessageSquare }].map(({ k, d, l, i: I }) => <div key={k} className="rounded-lg bg-muted/50 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><I size={15} className="text-primary" />{k}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{d}</p>
+            <button type="button" onClick={g()} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}{l} <ArrowRight size={14} /></button>
+          </div>)}</div>
+        </Panel>
+
         <Activity />
       </div>
 
-      <aside className="order-first grid content-start gap-5 lg:order-none">
+      <aside className="order-first grid content-start gap-5 lg:sticky lg:top-[100px] lg:order-none lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
         <div className="grid grid-cols-4 overflow-hidden rounded-xl border border-border bg-card">{[
           { l: 'Report', i: Flag, on: g() },
           { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)) },
@@ -180,11 +202,16 @@ export function TenderDetails() {
           </div>
         </section>
 
-        {[{ k: 'Possible bidding competitors', d: 'Explore potential competitors who may bid on this tender.', l: 'View competitors', i: Swords }, { k: 'Similar tenders', d: 'Explore similar tenders that match your business profile.', l: 'View similar tenders', i: MessageSquare }].map(({ k, d, l, i: I }) => <section key={k} className="rounded-xl border border-border bg-card p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><span className="grid size-7 place-items-center rounded-lg bg-accent text-primary"><I size={15} /></span>{k}</p>
-          <p className="mt-2 text-xs text-muted-foreground">{d}</p>
-          <button type="button" onClick={g()} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}{l} <ArrowRight size={14} /></button>
-        </section>)}
+        <div id="support" className="grid gap-3">
+          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} /> Request tender documents</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will send you the additional documents to third parties for the best possible quote.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will arrange under unlimited available documents to bid writer for the best possible quote.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+        </div>
       </aside>
     </div>
     <p className="mx-auto mt-6 max-w-7xl px-5 text-xs text-muted-foreground">Sample tender for design review — replace with live notice data before launch.</p>

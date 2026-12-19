@@ -68,3 +68,8 @@
 - [x] Restore document and bid requests above the tender brief, add the Add-On chip and remove the review sentence.
 - [x] Show confirmed £10 per bundle with five requests in the document-card dialog and Pricing page.
 - [x] Check the request-card dialog and capture review screenshots.
+
+## Tender details reading flow
+- [ ] Restore the compact header and full-width request cards above the three-column layout.
+- [ ] Add qualification checks, clearer timeline, related hubs and compact similar-notice rows.
+- [ ] Verify navigation, pricing and desktop/mobile layout.

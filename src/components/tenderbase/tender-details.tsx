@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NoticeTag } from './notice-tag';
 import { dual } from './dual-title';
+import { annualisedValue, deadlinePosition, qualificationChecks, similarTenderExamples } from './tender-story-data';
 
 // Illustrative sample notice for design review — replace with live notice data before launch.
 const t = {
@@ -21,7 +22,7 @@ const t = {
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
-const sections = [['brief', 'Tender brief'], ['description', 'Description'], ['timeline', 'Timeline'], ['classification', 'Classification'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['market', 'Competitors & similar'], ['activity', 'Team activity']] as const;
+const sections = [['brief', 'Tender brief'], ['qualification', 'Qualification hurdles'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs'], ['similar', 'Similar tenders'], ['activity', 'Team activity'], ['workspace', 'Workspace']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -86,6 +87,8 @@ export function TenderDetails() {
   const ask = () => setModal(true);
   const g = (fn?: () => void) => () => (guest ? ask() : fn?.());
   const regions = allRegions ? t.regions : t.regions.slice(0, 5);
+  const estimatedAnnualValue = annualisedValue(1_000_000, null);
+  const review = deadlinePosition('2026-11-02', '2026-11-30', '2026-12-19');
 
   return <Gate.Provider value={{ guest, ask }}><div id="top" className="bg-muted/40 pb-20">
     {guest && <div className="border-b border-border bg-accent"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-2.5 text-sm"><Eye size={15} className="text-primary" /><span className="text-foreground">You're previewing a public tender — values, contacts and bid tools are locked.</span><div className="ml-auto flex gap-2"><Button size="sm" variant="outline" onClick={ask}>Sign in</Button><Button size="sm" onClick={ask}>Get full access</Button></div></div></div>}
@@ -99,38 +102,32 @@ export function TenderDetails() {
         </button>
       </div>
       <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">{dual(t.title)}</h1>
-      <div className="mt-4 flex items-center gap-3">
-        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg border border-primary/15 bg-accent text-primary"><Building2 size={19} /></span>
-        <div className="min-w-0">
-          <Link to="/buyers/hampshire-and-isle-of-wight-constabulary" className="font-semibold text-primary underline-offset-4 hover:underline">{t.buyer}</Link>
-          <p className="mt-0.5 text-xs text-muted-foreground">Contracting authority</p>
-        </div>
+      <div className="mt-2 flex items-center gap-2">
+        <Building2 size={18} className="shrink-0 text-primary" aria-hidden="true" />
+        <span className="font-medium text-primary underline underline-offset-2">{t.buyer}</span>
       </div>
-      <dl aria-label="Key tender details" className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
-          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><PoundSterling size={15} className="shrink-0 text-primary" />Contract value</dt>
-          <dd className="mt-2 text-lg font-semibold text-foreground"><Blur>{t.value}</Blur></dd>
-        </div>
-        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
-          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><AlarmClock size={15} className="shrink-0 text-primary" />Deadline</dt>
-          <dd className="mt-2 text-sm font-semibold text-foreground">{t.deadline}<span className="mt-1 block text-xs font-medium text-destructive">{t.daysLeft} days left</span></dd>
-        </div>
-        <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-3.5">
-          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><Scale size={15} className="shrink-0 text-primary" />Procedure</dt>
-          <dd className="mt-2 text-lg font-semibold text-foreground">{t.procedure}</dd>
-        </div>
-        <div className="min-w-0 rounded-xl border border-border bg-accent/50 p-3.5">
-          <dt className="flex items-center gap-2 text-xs text-muted-foreground"><Users size={15} className="shrink-0 text-primary" />SME suitability</dt>
-          <dd className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-primary"><BadgeCheck size={16} className="mt-0.5 shrink-0" />Suitable for SMEs</dd>
-        </div>
-      </dl>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-3 text-xs">
+      <div aria-label="Key tender details" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+        <Meta icon={PoundSterling} label="Contract value"><Blur>{t.value}</Blur></Meta>
         <Meta icon={CalendarDays} label="Published">{t.published}</Meta>
+        <Meta icon={AlarmClock} label="Deadline">{t.deadline} <span className="text-destructive">in {t.daysLeft} days</span></Meta>
+        <Meta icon={Scale} label="Procedure">{t.procedure}</Meta>
         <Meta icon={Hash} label="Tender identifier">{t.identifier}</Meta>
         <Meta icon={Copy} label="Tenderbase ID">{t.tbId}</Meta>
+        <span className="inline-flex items-center gap-1.5 font-medium text-foreground"><Users size={14} className="text-primary" />Suitable for SME</span>
         <Meta icon={FileText} label="Notice type">{t.noticeType}</Meta>
       </div>
     </div></div>
+
+        <div id="support" className="mx-auto grid max-w-7xl gap-3 px-5 pt-5 sm:grid-cols-2">
+          <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="mt-2 inline-flex rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span><p className="mt-1 text-xs text-muted-foreground">Need the supporting documents? Request help sourcing the available tender pack.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Need support with your response? Request a quote for bid-writing assistance.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+        </div>
 
     <div className="mx-auto grid max-w-7xl grid-cols-[112px_minmax(0,1fr)] gap-3 px-3 pt-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5 sm:px-5 lg:grid-cols-[170px_minmax(0,1fr)_280px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
       <nav aria-label="On this page" className="sticky top-[100px] max-h-[calc(100dvh-120px)] min-w-0 self-start overflow-y-auto pr-1 [scrollbar-width:thin]">
@@ -142,18 +139,8 @@ export function TenderDetails() {
       </nav>
 
       <div className="grid min-w-0 content-start gap-5">
-        <div id="support" className="grid gap-3 xl:grid-cols-2">
-          <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="mt-2 inline-flex rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will send you the additional documents to third parties for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will arrange under unlimited available documents to bid writer for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-        </div>
         <Panel id="brief" title="Tender brief" icon={BadgeCheck}>
-          <p className="text-sm leading-relaxed text-foreground">{t.buyer} is inviting bids for home care services and carers' short breaks. Bids close on {t.deadline}, and the contract is due to run from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}.</p>
+          <p className="text-sm leading-relaxed text-foreground">{t.buyer} is procuring home care services and carers’ short breaks to help residents live independently and support unpaid carers. This UK4 notice lists a submission deadline of {t.deadline}, with service delivery scheduled from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}. Start with service fit, check the qualification requirements, then review the documents before making your bid / no-bid decision.</p>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Contract value</dt><dd className="mt-1 text-sm font-semibold text-foreground"><Blur>{t.value}</Blur></dd></div>
             <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Deadline</dt><dd className="mt-1 text-sm font-semibold text-destructive">in {t.daysLeft} days</dd></div>
@@ -162,25 +149,36 @@ export function TenderDetails() {
           </dl>
         </Panel>
 
-        <Panel id="description" title="Description" icon={FileText}>
-          <p className="text-sm leading-relaxed text-foreground">{t.description}{more && <> {t.more}</>}</p>
-          <button onClick={() => setMore(v => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">{more ? 'Show less' : 'Show more'} {more ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
+        <Panel id="qualification" title="Key qualification hurdles" icon={ListChecks}>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Four checks to make before committing bid resources. The current notice summary does not specify these requirements.</p>
+          <dl className="grid gap-3 sm:grid-cols-2">{qualificationChecks.map(check => <div key={check.title} className="min-w-0 rounded-lg border border-border p-3">
+            <dt className="text-xs font-medium text-muted-foreground">{check.title}</dt>
+            <dd className="mt-1 font-semibold text-foreground">{check.value}</dd>
+            <dd className="mt-2 text-xs leading-relaxed text-muted-foreground">{check.note}</dd>
+          </div>)}</dl>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+            <span className="text-muted-foreground">Estimated annualised value</span>
+            <span className="font-medium text-foreground">{estimatedAnnualValue === null ? 'Unavailable — confirmed duration needed' : `£${estimatedAnnualValue.toLocaleString('en-GB')} / year`}</span>
+          </div>
+        </Panel>
+
+        <Panel id="description" title="Tender description" icon={FileText}>
+          <p className="text-sm leading-relaxed text-foreground">{t.description}<span id="extended-description" hidden={!more}> {t.more}</span></p>
+          <button aria-expanded={more} aria-controls="extended-description" onClick={() => setMore(v => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">{more ? 'Show less' : 'Show more'} {more ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
         </Panel>
 
         <Panel id="timeline" title="Procurement timeline" icon={CalendarDays}>
-          <ol className="relative grid grid-cols-4 pt-2 text-center">
-            <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[15px] h-0.5 bg-border" />
-            <span aria-hidden className="absolute left-[12.5%] top-[15px] h-0.5 w-[25%] bg-primary" />
-            {t.timeline.map(([k, v], i) => <li key={k} className="relative grid justify-items-center gap-1">
-              <span className={`relative size-3.5 rounded-full border-2 ${i === 0 ? 'border-primary bg-primary ring-4 ring-primary/20' : i === 1 ? 'border-primary bg-card' : 'border-border bg-card'}`} />
-              <span className="mt-1 text-xs font-semibold text-foreground sm:text-sm">{k}</span>
-              <span className="text-xs text-muted-foreground">{v}</span>
-              {i === 1 && <span className="text-xs font-medium text-destructive">in {t.daysLeft} days</span>}
-            </li>)}
-          </ol>
+          <p className="mb-4 text-sm text-muted-foreground">Use the submission date to plan your response, then check the expected delivery window.</p>
+          <ol className="grid gap-0">{t.timeline.map(([label, date], i) => <li key={label} className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-3 pb-4 last:pb-0">
+            {i < t.timeline.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-3 w-px bg-border" />}
+            <span aria-hidden="true" className={`relative mt-1 size-3.5 rounded-full border-2 ${i < 2 ? 'border-primary bg-primary' : 'border-border bg-card'}`} />
+            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><span className="text-sm font-semibold text-foreground">{label === 'Deadline' ? 'Submission closes' : label}</span><span className="text-xs text-muted-foreground">{date}</span></div>
+            {i === 1 && <div className="col-start-2 mt-1 rounded-lg bg-accent px-3 py-2 text-xs text-primary"><strong>Today · 19 Dec 2026</strong><span className="mt-1 block">{review && review.daysRemaining > 0 ? `${review.daysRemaining} days remaining` : 'The listed submission deadline has passed.'}</span></div>}
+          </li>)}</ol>
+          <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">Clarification deadline and award date are not stated. Check the procurement documents for updates. Today is shown at the design review date.</p>
         </Panel>
 
-        <Panel id="classification" title="Classification" icon={Tag}>
+        <Panel id="classification" title="Classification & CPV" icon={Tag}>
           <p className="mb-2 text-xs font-medium text-muted-foreground">Regions</p>
           <div className="flex flex-wrap gap-2">{regions.map(r => <Pill key={r}>{r}</Pill>)}<button onClick={() => setAllRegions(v => !v)} className="text-xs font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></div>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">CPV codes</p>
@@ -191,7 +189,9 @@ export function TenderDetails() {
 
         <Panel id="documents" title="Tender documents" icon={Paperclip}>
           <p className="text-sm text-foreground">No tender documents are available yet.</p>
-          <p className="text-sm text-muted-foreground">Want to add your own files to this tender?</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Review the specification, selection questionnaire, evaluation criteria and pricing schedule before preparing your response.</p>
+          <button type="button" onClick={() => setDocumentPricing(true)} className="mt-3 text-sm font-semibold text-primary">Request the tender pack · Add-On <ArrowRight size={14} className="inline" /></button>
+          <p className="mt-3 text-sm text-muted-foreground">Want to add your own files to this tender?</p>
           <button onClick={g()} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}Click here to add attachments</button>
         </Panel>
 
@@ -199,24 +199,35 @@ export function TenderDetails() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div><p className="font-semibold text-foreground">Buyer information</p><p className="mt-1 text-sm text-foreground">{t.buyer}</p><p className="text-sm text-muted-foreground">{t.address}</p></div>
             <div><p className="font-semibold text-foreground">Procurement contact</p>
-              <dl className="mt-1 grid grid-cols-[64px_1fr] gap-y-1 text-sm"><dt className="text-muted-foreground">Name</dt><dd className="text-foreground">{t.contact.name}</dd><dt className="text-muted-foreground">Phone</dt><dd className="text-foreground"><Blur>{t.contact.phone}</Blur></dd><dt className="text-muted-foreground">Email</dt><dd className="break-all text-foreground"><Blur>{t.contact.email}</Blur></dd></dl></div>
+              <dl className="mt-1 grid grid-cols-[64px_minmax(0,1fr)] gap-y-1 text-sm"><dt className="text-muted-foreground">Name</dt><dd className="text-foreground">{t.contact.name}<span className="block text-xs text-muted-foreground">Named notice contact</span></dd><dt className="text-muted-foreground">Phone</dt><dd className="text-foreground"><Blur>{t.contact.phone}</Blur></dd><dt className="text-muted-foreground">Email</dt><dd className="break-all text-foreground"><Blur>{t.contact.email}</Blur></dd></dl></div>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[['Previous contracts', 'Similar contracts awarded by this buyer'], ['Buyer behaviour', 'Understand their procurement patterns'], ['Upcoming pipeline', 'See future opportunities'], ['Decision makers', 'Identify key decision makers']].map(([k, v]) => <button key={k} type="button" onClick={g()} className="self-start rounded-lg p-2 text-left hover:bg-muted/60"><p className="flex items-center gap-1 text-sm font-semibold text-foreground">{k}{guest && <Lock size={11} className="text-muted-foreground" />}</p><p className="mt-0.5 text-xs text-muted-foreground">{v}</p></button>)}</div>
-          <div className="mt-4 flex flex-wrap justify-end gap-2"><Button size="sm" variant="outline" className="text-primary" asChild><a href="https://tenderbase.co.uk/beta/analytics/buyers" target="_blank" rel="noreferrer">Explore buyer intelligence <ArrowUpRight size={14} /></a></Button><Button size="sm" variant="outline" className="text-primary" asChild><Link to="/buyers/hampshire-and-isle-of-wight-constabulary">View buyer profile <ArrowUpRight size={14} /></Link></Button></div>
+          <div className="mt-4 flex flex-wrap justify-end gap-2"><Button size="sm" variant="outline" className="text-primary" asChild><a href="https://tenderbase.co.uk/beta/analytics/buyers" target="_blank" rel="noreferrer">Explore buyer intelligence <ArrowUpRight size={14} /></a></Button><Button size="sm" variant="outline" className="text-primary" asChild><Link to="/buyer/tracker">Browse buyer profiles <ArrowUpRight size={14} /></Link></Button></div>
         </Panel>
 
-        <Panel id="market" title="Competitors & similar tenders" icon={Swords}>
-          <div className="grid gap-3 sm:grid-cols-2">{[{ k: 'Possible bidding competitors', d: 'Explore potential competitors who may bid on this tender.', l: 'View competitors', i: Swords }, { k: 'Similar tenders', d: 'Explore similar tenders that match your business profile.', l: 'View similar tenders', i: MessageSquare }].map(({ k, d, l, i: I }) => <div key={k} className="rounded-lg bg-muted/50 p-4">
-            <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><I size={15} className="text-primary" />{k}</p>
-            <p className="mt-2 text-xs text-muted-foreground">{d}</p>
-            <button type="button" onClick={g()} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}{l} <ArrowRight size={14} /></button>
-          </div>)}</div>
+        <Panel id="related" title="Explore related procurement" icon={Tag}>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Continue your research by service, location or contracting authority.</p>
+          <div className="grid gap-3">
+            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Service & classification</h3><Link to="/search-by-service" className="inline-flex rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">Browse health & social care categories <ArrowUpRight size={12} className="ml-2" /></Link></div>
+            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Location</h3><div className="flex flex-wrap gap-2"><Link to="/locations/$slug" params={{ slug: 'london' }} className="rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">London tenders</Link><Link to="/locations/$slug" params={{ slug: 'england' }} className="rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">England tenders</Link></div></div>
+            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Buyer research</h3><Link to="/buyer/tracker" className="inline-flex rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">Find contracting authorities <ArrowUpRight size={12} className="ml-2" /></Link></div>
+          </div>
+        </Panel>
+
+        <Panel id="similar" title="Similar tenders" icon={FileText}>
+          <p className="mb-3 text-xs leading-relaxed text-muted-foreground">Illustrative examples from the directories, not live matches. Compare service scope and buyer before exploring further.</p>
+          <ul aria-label="Similar tender examples" className="divide-y divide-border">{similarTenderExamples.map(row => <li key={row.title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
+            <div className="min-w-0"><h3 className="text-sm font-semibold leading-snug text-foreground">{row.title}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{row.buyer}</p><p className="mt-1 text-[11px] text-muted-foreground">{row.note}</p></div>
+            <div className="grid content-start justify-items-end gap-2"><NoticeTag>{row.type}</NoticeTag><span className="text-xs font-semibold text-foreground">{row.value}</span></div>
+          </li>)}</ul>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><Link to="/search-tenders" className="text-sm font-medium text-primary">Explore more tenders <ArrowRight size={14} className="inline" /></Link><button type="button" onClick={g()} className="inline-flex items-center gap-1 text-xs font-medium text-primary"><Swords size={14} />Possible bidding competitors {guest && <Lock size={12} />}</button></div>
         </Panel>
 
         <Activity />
       </div>
 
-      <aside className="col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
+      <aside id="workspace" aria-label="Tender workspace" className="scroll-mt-28 col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
+        <h2 className="text-sm font-semibold text-foreground">Tender workspace</h2>
         <div className="grid grid-cols-4 overflow-hidden rounded-xl border border-border bg-card">{[
           { l: 'Report', i: Flag, on: g() },
           { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)) },
@@ -229,13 +240,21 @@ export function TenderDetails() {
           <div className="p-4">
             <p className="flex items-center gap-3 text-sm font-medium text-foreground"><ClipboardList size={16} className="text-primary" /> Set tender lifecycle</p>
             <div className="mt-3 flex justify-between text-xs"><span className="text-muted-foreground">{stage === null ? 'No stage set' : stages[stage]}</span><span className="font-medium text-foreground">{stage === null ? 'Not started' : `Step ${stage + 1} of ${stages.length}`}</span></div>
+            <ol aria-label="Pipeline stages" className="mt-3 grid gap-2">{stages.map((label, i) => <li key={label} className={`flex items-center gap-2 text-xs ${stage !== null && i <= stage ? 'font-semibold text-primary' : 'text-muted-foreground'}`}><span className={`grid size-5 shrink-0 place-items-center rounded-full border ${stage === i ? 'border-primary bg-accent' : 'border-border'}`}>{i + 1}</span>{label}</li>)}</ol>
             <div className="mt-2 h-1.5 rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${stage === null ? 0 : ((stage + 1) / stages.length) * 100}%` }} /></div>
             <Button className="mt-3 w-full rounded-full" onClick={g(() => setStage(s => (s === null ? 0 : Math.min(s + 1, stages.length - 1))))}>{guest && <Lock size={14} />}{stage === null ? 'Start at Market scan' : stage < stages.length - 1 ? `Move to ${stages[stage + 1]}` : 'Lifecycle complete'} <ArrowRight size={14} /></Button>
             <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-primary">View all stages</summary><ol className="mt-2 grid gap-1 text-xs text-muted-foreground">{stages.map((s, i) => <li key={s} className={stage !== null && i <= stage ? 'font-semibold text-primary' : ''}>{i + 1}. {s}</li>)}</ol></details>
           </div>
         </section>
-
-
+        <section className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-sm font-semibold text-foreground">Quick task / reminder</h3>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Set an internal review deadline before preparing your response.</p>
+          <label className="mt-3 block text-xs font-medium text-muted-foreground" htmlFor="tender-task">Task</label>
+          <input id="tender-task" placeholder="e.g. Review the specification" readOnly={guest} onClick={guest ? ask : undefined} className="mt-1 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm" />
+          <label className="mt-3 block text-xs font-medium text-muted-foreground" htmlFor="tender-task-date">Team deadline</label>
+          <input id="tender-task-date" type="date" readOnly={guest} onClick={guest ? ask : undefined} className="mt-1 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm" />
+          <Button variant="outline" className="mt-3 w-full" onClick={ask}><Lock size={13} />Sign in to save a task</Button>
+        </section>
       </aside>
     </div>
     <Dialog open={documentPricing} onOpenChange={setDocumentPricing}>

@@ -63,3 +63,8 @@
 - [x] Verify desktop, mobile and key interactions.
 - [x] Refine Dashboard 3 to Tenderbase teal, connect its layout and verify compact-screen spacing.
 - [x] Integrate next-step guidance into the welcome card, centre search above it and compact success tips; verify both profile views and mobile.
+
+## Tender details request cards
+- [x] Restore document and bid requests above the tender brief, add the Add-On chip and remove the review sentence.
+- [x] Show confirmed £10 per bundle with five requests in the document-card dialog and Pricing page.
+- [x] Check the request-card dialog and capture review screenshots.

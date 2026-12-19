@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NoticeTag } from './notice-tag';
 import { dual } from './dual-title';
 
@@ -70,6 +71,8 @@ function Activity() {
 export function TenderDetails() {
   const [guest, setGuest] = useState(true);
   const [modal, setModal] = useState(false);
+  const [documentPricing, setDocumentPricing] = useState(false);
+  const documentRequestRef = useRef<HTMLButtonElement>(null);
   const [more, setMore] = useState(false);
   const [allRegions, setAllRegions] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
@@ -139,6 +142,16 @@ export function TenderDetails() {
       </nav>
 
       <div className="grid min-w-0 content-start gap-5">
+        <div id="support" className="grid gap-3 xl:grid-cols-2">
+          <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="mt-2 inline-flex rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will send you the additional documents to third parties for the best possible quote.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will arrange under unlimited available documents to bid writer for the best possible quote.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+        </div>
         <Panel id="brief" title="Tender brief" icon={BadgeCheck}>
           <p className="text-sm leading-relaxed text-foreground">{t.buyer} is inviting bids for home care services and carers' short breaks. Bids close on {t.deadline}, and the contract is due to run from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}.</p>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -222,19 +235,26 @@ export function TenderDetails() {
           </div>
         </section>
 
-        <div id="support" className="grid gap-3">
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} /> Request tender documents</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will send you the additional documents to third parties for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Save your time. Just request and we will arrange under unlimited available documents to bid writer for the best possible quote.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-        </div>
+
       </aside>
     </div>
-    <p className="mx-auto mt-6 max-w-7xl px-5 text-xs text-muted-foreground">Sample tender for design review — replace with live notice data before launch.</p>
+    <Dialog open={documentPricing} onOpenChange={setDocumentPricing}>
+      <DialogContent onCloseAutoFocus={event => { event.preventDefault(); documentRequestRef.current?.focus(); }} className="max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto rounded-2xl border-border bg-card">
+        <DialogHeader>
+          <span className="mb-2 grid size-11 place-items-center rounded-xl bg-accent text-primary"><FileText size={21} /></span>
+          <DialogTitle>Document request bundle</DialogTitle>
+          <DialogDescription>Extra support to source available documents for your selected tenders.</DialogDescription>
+        </DialogHeader>
+        <div className="rounded-xl border border-primary/20 bg-accent/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">Add-On service</p>
+          <p className="mt-2 text-3xl font-bold text-foreground">£10<span className="ml-1 text-sm font-normal text-muted-foreground">per bundle</span></p>
+          <p className="mt-2 text-sm font-semibold text-foreground">1 bundle includes 5 document requests.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We source the available ITT, RFP, RFQ, PQQ and SQ documents for your selected tenders.</p>
+        </div>
+        <p className="text-xs text-muted-foreground">Document availability depends on the notice. Bid writing is a separate service.</p>
+        <Button variant="outline" asChild><Link to="/pricing">View plans and add-ons <ArrowRight size={15} /></Link></Button>
+      </DialogContent>
+    </Dialog>
     {modal && <SignupModal onClose={() => setModal(false)} />}
   </div></Gate.Provider>;
 }

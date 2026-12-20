@@ -17,7 +17,12 @@ const t = {
   more: 'The service will support residents to live independently at home, give unpaid carers regular planned breaks and work closely with health partners across the borough. Providers will be expected to deliver person-centred, outcome-focused care.',
   timeline: [['Published', '2nd Nov 2026'], ['Deadline', '30th Nov 2026'], ['Contract Start', '19th Mar 2027'], ['Contract End', '6th Oct 2027']],
   regions: ['North West', 'South West', 'North East', 'East of England', 'Yorkshire and The Humber', 'London', 'South East', 'West Midlands', 'East Midlands', 'Wales', 'Scotland', 'Northern Ireland', 'Isle of Man', 'Channel Islands'],
-  cpv: [['93000000', 'Other community, social and personal services']],
+  // Illustrative scope split for visual review, not buyer-supplied allocations.
+  cpv: [
+    { code: '93000000', name: 'Other community, social and personal services', share: 60 },
+    { code: '85312000', name: 'Social work services without accommodation', share: 25 },
+    { code: '98513310', name: 'Home-help services', share: 15 },
+  ],
   keywords: ['community support services', 'social welfare provision', 'personal care services', 'public engagement programs'],
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
@@ -180,11 +185,14 @@ export function TenderDetails() {
           <p className="mb-2 text-xs font-medium text-muted-foreground">Regions</p>
           <div className="flex flex-wrap gap-2">{regions.map(r => <Pill key={r}>{r}</Pill>)}<button onClick={() => setAllRegions(v => !v)} className="text-xs font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></div>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">CPV codes</p>
-          {t.cpv.map(([c, n]) => <div key={c} className="rounded-lg border border-border p-3">
-            <div className="flex flex-wrap items-center gap-2 text-sm"><span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-primary">{c}</span><span className="text-foreground">{n}</span></div>
-            <p className="mt-2 text-xs text-muted-foreground">Tender scope coverage: <span className="font-medium">Not available</span></p>
-          </div>)}
-          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">CPV codes classify the service; they do not specify percentage allocations. Coverage percentages need a verified breakdown.</p>
+          <div className="grid gap-3">{t.cpv.map(({ code, name, share }) => <div key={code} className="rounded-lg border border-border p-3">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+              <div className="min-w-0"><span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-primary">{code}</span><p className="mt-2 text-sm leading-snug text-foreground">{name}</p></div>
+              <span className="text-sm font-semibold tabular-nums text-primary">{share}%</span>
+            </div>
+            <div aria-hidden="true" className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${share}%` }} /></div>
+          </div>)}</div>
+          <p className="mt-2 text-[11px] text-muted-foreground">Illustrative CPV split for visual review.</p>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">Keywords</p>
           <div className="flex flex-wrap gap-2">{t.keywords.map(k => <Pill key={k}>{k}</Pill>)}</div>
         </Panel>

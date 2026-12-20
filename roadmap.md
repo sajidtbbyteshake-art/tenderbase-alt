@@ -70,6 +70,8 @@
 - [x] Check the request-card dialog and capture review screenshots.
 
 ## Tender details reading flow
-- [ ] Restore the compact header and full-width request cards above the three-column layout.
-- [ ] Add qualification checks, clearer timeline, related hubs and compact similar-notice rows.
-- [ ] Verify navigation, pricing and desktop/mobile layout.
+- [x] Restore the compact header and full-width request cards above the three-column layout.
+- [x] Add qualification checks, clearer timeline, related hubs and compact similar-notice rows.
+- [x] Verify navigation, pricing and desktop/mobile layout.
+
+- [x] Explain which tender-page additions came from the competitor comparison and distinguish preserved content and unavailable data.

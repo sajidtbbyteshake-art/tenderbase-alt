@@ -34,7 +34,7 @@ function Blur({ children }: { children: React.ReactNode }) {
   return <button type="button" onClick={ask} title="Sign up to unlock" className="inline-flex items-center gap-1 align-middle"><span aria-hidden className="select-none blur-[5px]">{children}</span><Lock size={11} className="text-muted-foreground" /></button>;
 }
 function Panel({ id, title, icon: Icon, children, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; className?: string }) {
-  return <section id={id} className={`scroll-mt-28 rounded-xl border border-border bg-card p-5 ${className}`}>
+  return <section id={id} className={`min-w-0 scroll-mt-28 rounded-xl border border-border bg-card p-3 break-words sm:p-5 ${className}`}>
     {title && <header className="mb-3 flex items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-accent text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2></header>}
     {children}
   </section>;
@@ -62,7 +62,7 @@ function Activity() {
   const [text, setText] = useState('');
   const [items, setItems] = useState<string[]>([]);
   return <Panel id="activity">
-    <div role="tablist" className="flex gap-1 border-b border-border">{['Comments', 'Tasks', 'Support'].map(x => <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)} className={`border-b-2 px-3 py-2 text-sm font-medium ${tab === x ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{x} ({x === 'Comments' ? items.length : 0})</button>)}</div>
+    <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-border">{['Comments', 'Tasks', 'Support'].map(x => <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)} className={`shrink-0 border-b-2 px-3 py-2 text-sm font-medium ${tab === x ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{x} ({x === 'Comments' ? items.length : 0})</button>)}</div>
     {tab === 'Comments' && items.length ? <ul className="grid gap-2 py-4">{items.map((c, i) => <li key={i} className="rounded-lg bg-muted/50 px-3 py-2 text-sm text-foreground">{c}</li>)}</ul> : <p className="py-5 text-center text-sm text-muted-foreground">No {tab.toLowerCase()} yet</p>}
     <div className="relative"><textarea value={text} onChange={e => setText(e.target.value)} onFocus={guest ? ask : undefined} placeholder={guest ? 'Sign in to comment and collaborate with your team' : 'Write comments'} rows={3} className="w-full resize-none rounded-lg border border-border bg-background p-3 pr-9 text-sm outline-none focus:border-primary" /><Paperclip size={15} className="absolute right-3 top-3 text-muted-foreground" /></div>
     <div className="mt-3 flex justify-end gap-2"><Button size="sm" onClick={() => { if (guest) return ask(); if (text.trim()) { setItems([...items, text.trim()]); setText(''); } }}>Comment</Button><Button size="sm" variant="outline" onClick={() => setText('')}>Reset</Button></div>
@@ -138,7 +138,7 @@ export function TenderDetails() {
         <a href="#top" className="mt-4 inline-block text-xs font-medium text-primary">↑ Back to top</a>
       </nav>
 
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-5">
         <Panel id="brief" title="Tender brief" icon={BadgeCheck}>
           <p className="text-sm leading-relaxed text-foreground">{t.buyer} is procuring home care services and carers’ short breaks to help residents live independently and support unpaid carers. This UK4 notice lists a submission deadline of {t.deadline}, with service delivery scheduled from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}. Start with service fit, check the qualification requirements, then review the documents before making your bid / no-bid decision.</p>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

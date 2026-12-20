@@ -75,3 +75,9 @@
 - [x] Verify navigation, pricing and desktop/mobile layout.
 
 - [x] Explain which tender-page additions came from the competitor comparison and distinguish preserved content and unavailable data.
+
+## Tender reference refinements
+- [x] Restore horizontal timeline and reference attachment content; remove repeated brief metrics and add a reversible hurdles toggle.
+- [x] Confirm CPV percentages represent tender scope; show unavailable until verified allocations exist.
+- [ ] Populate CPV scope percentages when verified buyer allocations are supplied.
+- [x] Check the revised sections and document-bundle interaction.

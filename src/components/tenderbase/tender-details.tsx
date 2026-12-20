@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight } from 'lucide-react';
+import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NoticeTag } from './notice-tag';
 import { dual } from './dual-title';
-import { annualisedValue, deadlinePosition, qualificationChecks, similarTenderExamples } from './tender-story-data';
+import { annualisedValue, qualificationChecks, similarTenderExamples } from './tender-story-data';
 
 // Illustrative sample notice for design review — replace with live notice data before launch.
 const t = {
@@ -33,9 +33,9 @@ function Blur({ children }: { children: React.ReactNode }) {
   if (!guest) return <>{children}</>;
   return <button type="button" onClick={ask} title="Sign up to unlock" className="inline-flex items-center gap-1 align-middle"><span aria-hidden className="select-none blur-[5px]">{children}</span><Lock size={11} className="text-muted-foreground" /></button>;
 }
-function Panel({ id, title, icon: Icon, children, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; className?: string }) {
+function Panel({ id, title, icon: Icon, children, action, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return <section id={id} className={`min-w-0 scroll-mt-28 rounded-xl border border-border bg-card p-3 break-words sm:p-5 ${className}`}>
-    {title && <header className="mb-3 flex items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-accent text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2></header>}
+    {title && <header className="mb-3 flex flex-wrap items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-accent text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2>{action && <div className="ml-auto">{action}</div>}</header>}
     {children}
   </section>;
 }
@@ -75,6 +75,7 @@ export function TenderDetails() {
   const [documentPricing, setDocumentPricing] = useState(false);
   const documentRequestRef = useRef<HTMLButtonElement>(null);
   const [more, setMore] = useState(false);
+  const [showQualification, setShowQualification] = useState(true);
   const [allRegions, setAllRegions] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
   const [starred, setStarred] = useState(false);
@@ -88,7 +89,6 @@ export function TenderDetails() {
   const g = (fn?: () => void) => () => (guest ? ask() : fn?.());
   const regions = allRegions ? t.regions : t.regions.slice(0, 5);
   const estimatedAnnualValue = annualisedValue(1_000_000, null);
-  const review = deadlinePosition('2026-11-02', '2026-11-30', '2026-12-19');
 
   return <Gate.Provider value={{ guest, ask }}><div id="top" className="bg-muted/40 pb-20">
     {guest && <div className="border-b border-border bg-accent"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-2.5 text-sm"><Eye size={15} className="text-primary" /><span className="text-foreground">You're previewing a public tender — values, contacts and bid tools are locked.</span><div className="ml-auto flex gap-2"><Button size="sm" variant="outline" onClick={ask}>Sign in</Button><Button size="sm" onClick={ask}>Get full access</Button></div></div></div>}
@@ -141,15 +141,11 @@ export function TenderDetails() {
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-5">
         <Panel id="brief" title="Tender brief" icon={BadgeCheck}>
           <p className="text-sm leading-relaxed text-foreground">{t.buyer} is procuring home care services and carers’ short breaks to help residents live independently and support unpaid carers. This UK4 notice lists a submission deadline of {t.deadline}, with service delivery scheduled from {t.timeline[2]?.[1]} to {t.timeline[3]?.[1]}. Start with service fit, check the qualification requirements, then review the documents before making your bid / no-bid decision.</p>
-          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Contract value</dt><dd className="mt-1 text-sm font-semibold text-foreground"><Blur>{t.value}</Blur></dd></div>
-            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Deadline</dt><dd className="mt-1 text-sm font-semibold text-destructive">in {t.daysLeft} days</dd></div>
-            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Procedure</dt><dd className="mt-1 text-sm font-semibold text-foreground">{t.procedure}</dd></div>
-            <div className="rounded-lg bg-muted/50 p-3"><dt className="text-xs text-muted-foreground">Suitable for</dt><dd className="mt-1 text-sm font-semibold text-foreground">SMEs</dd></div>
-          </dl>
+
         </Panel>
 
-        <Panel id="qualification" title="Key qualification hurdles" icon={ListChecks}>
+        <Panel id="qualification" title="Key qualification hurdles" icon={ListChecks} action={<button type="button" aria-expanded={showQualification} aria-controls="qualification-content" onClick={() => setShowQualification(v => !v)} className="text-[11px] font-medium text-muted-foreground underline underline-offset-2 hover:text-primary">{showQualification ? 'Hide section' : 'Show section'}</button>}>
+          <div id="qualification-content" hidden={!showQualification}>
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Four checks to make before committing bid resources. The current notice summary does not specify these requirements.</p>
           <dl className="grid gap-3 sm:grid-cols-2">{qualificationChecks.map(check => <div key={check.title} className="min-w-0 rounded-lg border border-border p-3">
             <dt className="text-xs font-medium text-muted-foreground">{check.title}</dt>
@@ -160,6 +156,7 @@ export function TenderDetails() {
             <span className="text-muted-foreground">Estimated annualised value</span>
             <span className="font-medium text-foreground">{estimatedAnnualValue === null ? 'Unavailable — confirmed duration needed' : `£${estimatedAnnualValue.toLocaleString('en-GB')} / year`}</span>
           </div>
+          </div>
         </Panel>
 
         <Panel id="description" title="Tender description" icon={FileText}>
@@ -167,33 +164,55 @@ export function TenderDetails() {
           <button aria-expanded={more} aria-controls="extended-description" onClick={() => setMore(v => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">{more ? 'Show less' : 'Show more'} {more ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
         </Panel>
 
-        <Panel id="timeline" title="Procurement timeline" icon={CalendarDays}>
-          <p className="mb-4 text-sm text-muted-foreground">Use the submission date to plan your response, then check the expected delivery window.</p>
-          <ol className="grid gap-0">{t.timeline.map(([label, date], i) => <li key={label} className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-3 pb-4 last:pb-0">
-            {i < t.timeline.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-3 w-px bg-border" />}
-            <span aria-hidden="true" className={`relative mt-1 size-3.5 rounded-full border-2 ${i < 2 ? 'border-primary bg-primary' : 'border-border bg-card'}`} />
-            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><span className="text-sm font-semibold text-foreground">{label === 'Deadline' ? 'Submission closes' : label}</span><span className="text-xs text-muted-foreground">{date}</span></div>
-            {i === 1 && <div className="col-start-2 mt-1 rounded-lg bg-accent px-3 py-2 text-xs text-primary"><strong>Today · 19 Dec 2026</strong><span className="mt-1 block">{review && review.daysRemaining > 0 ? `${review.daysRemaining} days remaining` : 'The listed submission deadline has passed.'}</span></div>}
-          </li>)}</ol>
-          <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">Clarification deadline and award date are not stated. Check the procurement documents for updates. Today is shown at the design review date.</p>
+        <Panel id="timeline" title="Procurement Timeline" icon={CalendarDays}>
+          <div className="overflow-x-auto pb-2 [scrollbar-width:thin]" role="region" aria-label="Procurement milestones" tabIndex={0}>
+            <ol className="grid min-w-[520px] grid-cols-5 pt-3">{[...t.timeline, ['Extended Date', 'Not stated']].map(([label, date], i) => <li key={label} className="relative min-w-0 px-1 text-center">
+              {i < 4 && <span aria-hidden="true" className={`absolute left-1/2 top-[11px] h-px w-full ${i === 0 ? 'bg-primary' : 'bg-border'}`} />}
+              <span aria-hidden="true" className={`relative mx-auto mb-2 block size-6 rounded-full border-2 ${i === 0 ? 'border-primary bg-primary' : i === 1 ? 'border-primary bg-card ring-3 ring-primary/15' : 'border-border bg-card'}`} />
+              <p className="text-xs font-semibold text-foreground">{label}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{date}</p>
+              {i === 1 && <p className="mt-2 text-xs text-destructive">in {t.daysLeft} days</p>}
+            </li>)}</ol>
+          </div>
         </Panel>
 
         <Panel id="classification" title="Classification & CPV" icon={Tag}>
           <p className="mb-2 text-xs font-medium text-muted-foreground">Regions</p>
           <div className="flex flex-wrap gap-2">{regions.map(r => <Pill key={r}>{r}</Pill>)}<button onClick={() => setAllRegions(v => !v)} className="text-xs font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></div>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">CPV codes</p>
-          {t.cpv.map(([c, n]) => <div key={c} className="flex flex-wrap items-center gap-3 text-sm"><span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-primary">{c}</span><span className="text-foreground">{n}</span></div>)}
+          {t.cpv.map(([c, n]) => <div key={c} className="rounded-lg border border-border p-3">
+            <div className="flex flex-wrap items-center gap-2 text-sm"><span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-primary">{c}</span><span className="text-foreground">{n}</span></div>
+            <p className="mt-2 text-xs text-muted-foreground">Tender scope coverage: <span className="font-medium">Not available</span></p>
+          </div>)}
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">CPV codes classify the service; they do not specify percentage allocations. Coverage percentages need a verified breakdown.</p>
           <p className="mb-2 mt-4 text-xs font-medium text-muted-foreground">Keywords</p>
           <div className="flex flex-wrap gap-2">{t.keywords.map(k => <Pill key={k}>{k}</Pill>)}</div>
         </Panel>
 
-        <Panel id="documents" title="Tender documents" icon={Paperclip}>
-          <p className="text-sm text-foreground">No tender documents are available yet.</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Review the specification, selection questionnaire, evaluation criteria and pricing schedule before preparing your response.</p>
-          <button type="button" onClick={() => setDocumentPricing(true)} className="mt-3 text-sm font-semibold text-primary">Request the tender pack · Add-On <ArrowRight size={14} className="inline" /></button>
-          <p className="mt-3 text-sm text-muted-foreground">Want to add your own files to this tender?</p>
-          <button onClick={g()} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">{guest && <Lock size={12} />}Click here to add attachments</button>
-        </Panel>
+        <section id="documents" className="@container min-w-0 scroll-mt-28 overflow-hidden rounded-xl border border-border bg-card">
+          <div className="grid @md:grid-cols-[1.1fr_1fr]">
+            <div className="min-w-0 p-3 sm:p-5">
+              <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent text-primary"><Paperclip size={15} /></span><h2 className="text-[15px] font-semibold text-foreground">Tender attachments</h2></div>
+                <Button type="button" size="sm" variant="outline" onClick={ask}><Plus size={14} />Add attachment</Button>
+              </header>
+              <div className="flex items-start gap-3">
+                <ClipboardList size={30} aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                <div className="min-w-0 text-sm text-foreground">
+                  <p className="font-semibold">No tender documents are available yet</p>
+                  <p className="mt-2">Want to add your own files to this tender?</p>
+                  <button type="button" onClick={ask} className="mt-3 text-left font-medium text-primary underline underline-offset-4">Click here to add attachments</button>
+                </div>
+              </div>
+            </div>
+            <div className="min-w-0 border-t border-border bg-accent/60 p-3 @md:border-l @md:border-t-0 sm:p-5">
+              <h3 className="text-[15px] font-semibold text-foreground">Save time. We can get the documents for you.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Request them and we will send you the additional documents for this tender, where the buyer has published them.</p>
+              <div className="mt-3 flex flex-wrap gap-1.5">{['ITT', 'RFP', 'RFQ', 'PQQ', 'SQ'].map(tag => <span key={tag} className="rounded-md border border-border bg-card px-2 py-0.5 text-[11px] text-foreground">{tag}</span>)}</div>
+              <Button type="button" onClick={() => setDocumentPricing(true)} className="mt-4 h-auto whitespace-normal text-left">Request tender documents <ArrowRight size={15} /></Button>
+            </div>
+          </div>
+        </section>
 
         <Panel id="buyer" title="Buyer intelligence" icon={Building2}>
           <div className="grid gap-5 sm:grid-cols-2">

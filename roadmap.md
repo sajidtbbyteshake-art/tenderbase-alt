@@ -81,3 +81,8 @@
 - [x] Confirm CPV percentages represent tender scope; show unavailable until verified allocations exist.
 - [ ] Populate CPV scope percentages when verified buyer allocations are supplied.
 - [x] Check the revised sections and document-bundle interaction.
+
+## Tender page: first set of refinements
+- [x] Feature list for signed-out visitors, templated Tender summary with key points, About buyer block with SME awards and more buyer tenders.
+- [x] Slim classification with sector, remove preview banner, related terms, slim lifecycle, email-alert prompt, Today step in timeline.
+- [ ] Point "Show all tenders from buyer" at a Hounslow buyer profile once one exists (currently the buyer directory).

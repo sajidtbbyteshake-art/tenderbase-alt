@@ -18,3 +18,21 @@ describe('notice review marker', () => {
     expect(deadlinePosition('2026-11-02', '2026-11-30', '2026-12-19')).toEqual({ progress: 100, daysRemaining: -19 });
   });
 });
+import { awardShare, fillTemplate } from './tender-story-data';
+describe('tender summary template', () => {
+  it('keeps fixed wording apart from notice variables', () => {
+    expect(fillTemplate('{buyer} is inviting bids for {subject}.', { buyer: 'Hounslow', subject: 'home care' })).toEqual([
+      { text: 'Hounslow', variable: true, key: 'buyer' },
+      { text: ' is inviting bids for ', variable: false },
+      { text: 'home care', variable: true, key: 'subject' },
+      { text: '.', variable: false },
+    ]);
+  });
+  it('shows a missing variable as not stated rather than inventing it', () => {
+    expect(fillTemplate('Lots: {lots}', {})[1]).toEqual({ text: 'Not stated', variable: true, key: 'lots' });
+  });
+});
+describe('SME award share', () => {
+  it('reports 16 of 38 awards as 42%', () => { expect(awardShare(16, 38)).toBe(42); });
+  it('gives no share without awards', () => { expect(awardShare(0, 0)).toBeNull(); });
+});

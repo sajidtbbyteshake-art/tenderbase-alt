@@ -26,3 +26,42 @@ export function deadlinePosition(published: string, deadline: string, asOf: stri
     daysRemaining: Math.ceil((end - today) / 86400000),
   };
 }
+
+// AI summary templates: fixed wording with {variables} filled from each notice.
+export type Segment = { text: string; variable: boolean; key?: string };
+export function fillTemplate(template: string, vars: Record<string, string>): Segment[] {
+  return template.split(/(\{[a-zA-Z]+\})/).filter(Boolean).map(part => {
+    const key = /^\{([a-zA-Z]+)\}$/.exec(part)?.[1];
+    return key ? { text: vars[key] ?? 'Not stated', variable: true, key } : { text: part, variable: false };
+  });
+}
+export const summaryTemplate = '{buyer} is inviting bids for {subject} in {location}. The contract has an estimated value of {value} and is expected to run from {start} to {end}. It is published as a {noticeType} under the {procedure} procedure, with bids due by {deadline}. The opportunity is {sme} and sits in the {sector} sector under CPV {cpv}.';
+export const keyPointTemplates = [
+  'Lots: this tender is {lots}.',
+  'Contract period: {start} to {end} ({duration}); extension options are {extension}.',
+  'How to bid: submit your response through {portal} before {deadline}.',
+  'Award criteria: {criteria}; weightings are {weighting}.',
+  'Who can bid: {sme}; VCSE suitability is {vcse}.',
+  'Place of delivery: {location}.',
+  'Legal basis: {noticeType} published under {regime}.',
+] as const;
+export const buyerAboutTemplates = [
+  'We hold {notices} notices from {buyer}, including {recent} tenders from the last 12 months and {open} open now.',
+  'It most often buys {categories}.',
+  'Its awarded contracts are usually worth {low} to {high} (median {median}, from {awards} awards).',
+] as const;
+
+export function awardShare(part: number, total: number): number | null {
+  if (!Number.isFinite(part) || !Number.isFinite(total) || total <= 0 || part < 0 || part > total) return null;
+  return Math.round(part / total * 100);
+}
+
+// Illustrative buyer figures and notices for design review, not live records.
+export const buyerSample = { notices: '214', recent: '96', open: '7', categories: 'Health & Social Care, Construction & Works and IT & Software', low: '£68k', high: '£1.2m', median: '£420k', awards: 38, smeAwards: 16 };
+export const moreBuyerTenders = [
+  { title: 'Supported living and extra care framework', type: 'Framework', when: 'Closes 14th Dec 2026', value: '£4.2M' },
+  { title: 'Community equipment and telecare service', type: 'Tender', when: 'Closes 18th Dec 2026', value: '£1.5M' },
+  { title: 'Children’s centres cleaning and caretaking', type: 'Tender', when: 'Closes 9th Dec 2026', value: '£380K' },
+  { title: 'Highways reactive maintenance term contract', type: 'PIN', when: 'Expected Feb 2027', value: '£6M' },
+] as const;
+export const relatedTerms = ['homecare services', 'domiciliary care', 'carers short breaks', 'respite care', 'adult social care', 'supported living', 'personal care services', 'community support services', 'social care london', 'hounslow council tenders'] as const;

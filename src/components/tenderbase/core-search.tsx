@@ -20,8 +20,9 @@ function relative(d: string) {
 const LOCATIONS = ['all', ...Array.from(new Set(SAMPLE_NOTICES.map((n) => n.location))).sort()];
 const empty: SearchFilters = { status: 'all', vehicles: [], location: 'all', value: 'any', query: '' };
 
-export function CoreSearch() {
-  const [f, setF] = useState<SearchFilters>({ ...empty, status: 'live' });
+export function CoreSearch({ initialQuery = '' }: { initialQuery?: string }) {
+  // A term arriving from another page searches every status, so the visitor is not left with an empty Live tab.
+  const [f, setF] = useState<SearchFilters>(initialQuery ? { ...empty, query: initialQuery } : { ...empty, status: 'live' });
   const [d, setD] = useState<SearchFilters>(f); // draft, applied with the button
   const [open, setOpen] = useState<string | null>('core');
   const rows = useMemo(() => filterNotices(SAMPLE_NOTICES, f), [f]);

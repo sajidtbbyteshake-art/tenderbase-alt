@@ -1,3 +1,4 @@
+import { getLocation } from './location-data';
 // Supplemental design-review content. Never infer missing procurement requirements.
 export const qualificationChecks = [
   { title: 'Minimum turnover', value: 'Not stated', note: 'Check the selection questionnaire for financial thresholds.' },
@@ -65,3 +66,35 @@ export const moreBuyerTenders = [
   { title: 'Highways reactive maintenance term contract', type: 'PIN', when: 'Expected Feb 2027', value: '£6M' },
 ] as const;
 export const relatedTerms = ['homecare services', 'domiciliary care', 'carers short breaks', 'respite care', 'adult social care', 'supported living', 'personal care services', 'community support services', 'social care london', 'hounslow council tenders'] as const;
+
+// Illustrative predecessor-contract figures for design review, not verified award records.
+export const contractHistory = [
+  { label: 'Predecessor contract', value: 'Hounslow Domiciliary Care Framework (2021–2026)' },
+  { label: 'Previous value', value: '£14.2M awarded' },
+  { label: 'Known incumbent providers', value: '3 prime care providers on current roster' },
+  { label: 'Re-tender indicator', value: 'Scheduled expiry re-procurement' },
+] as const;
+
+// Region names on a notice link to a location page only where one exists.
+export function locationSlug(region: string): string | null {
+  const slug = region.trim().toLowerCase().replace(/\s+/g, '-');
+  return getLocation(slug) ? slug : null;
+}
+
+// FAQ templates: fixed wording with {variables} filled from each notice, same as the summary.
+export const faqTemplates = [
+  { q: 'When is the deadline for this {buyer} tender?', a: 'Bids are due by {deadline}. The notice was published on {published}.' },
+  { q: 'What is {buyer} buying?', a: '{buyer} is buying {subject} in {location}. It is classified in the {sector} sector under CPV {cpv}.' },
+  { q: 'Can small businesses bid for this tender?', a: 'The opportunity is {sme}. VCSE suitability is {vcse}.' },
+  { q: 'Is this tender divided into lots?', a: 'This tender is {lots}.' },
+  { q: 'When does the contract start and end?', a: 'The contract is expected to run from {start} to {end} ({duration}). Extension options are {extension}.' },
+  { q: 'Which procurement procedure is used?', a: 'It is a {noticeType} run under the {procedure} procedure and published under {regime}.' },
+  { q: 'How do I get the tender documents?', a: 'Responses are submitted through {portal}. Tenderbase can also request the published documents for you.' },
+] as const;
+const plain = (template: string, vars: Record<string, string>) => fillTemplate(template, vars).map(s => s.text).join('');
+export function faqJsonLd(vars: Record<string, string>) {
+  return {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqTemplates.map(f => ({ '@type': 'Question', name: plain(f.q, vars), acceptedAnswer: { '@type': 'Answer', text: plain(f.a, vars) } })),
+  };
+}

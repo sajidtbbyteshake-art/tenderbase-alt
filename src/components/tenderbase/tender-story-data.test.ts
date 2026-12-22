@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { annualisedValue, deadlinePosition } from './tender-story-data';
+import { annualisedValue, deadlinePosition, faqJsonLd, locationSlug } from './tender-story-data';
 describe('annualised tender value', () => {
   it('calculates the supplied £20m over 84 months example', () => {
     expect(annualisedValue(20_000_000, 84)).toBe(2_857_143);
@@ -35,4 +35,17 @@ describe('tender summary template', () => {
 describe('SME award share', () => {
   it('reports 16 of 38 awards as 42%', () => { expect(awardShare(16, 38)).toBe(42); });
   it('gives no share without awards', () => { expect(awardShare(0, 0)).toBeNull(); });
+});
+
+describe('tender interlinks and FAQ', () => {
+  it('links a region only when a location page exists', () => {
+    expect(locationSlug('Yorkshire and The Humber')).toBe('yorkshire-and-the-humber');
+    expect(locationSlug('London')).toBe('london');
+    expect(locationSlug('Isle of Man')).toBeNull();
+  });
+  it('fills FAQ answers from notice variables and marks missing ones as not stated', () => {
+    const first = faqJsonLd({ buyer: 'Test Council', deadline: '1st Jan 2027' }).mainEntity[0]!;
+    expect(first.name).toBe('When is the deadline for this Test Council tender?');
+    expect(first.acceptedAnswer.text).toBe('Bids are due by 1st Jan 2027. The notice was published on Not stated.');
+  });
 });

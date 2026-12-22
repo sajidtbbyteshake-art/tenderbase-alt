@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus, Mail, Sparkles } from 'lucide-react';
+import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus, Mail, Sparkles, History, HelpCircle } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NoticeTag } from './notice-tag';
 import { dual } from './dual-title';
-import { annualisedValue, awardShare, buyerAboutTemplates, buyerSample, fillTemplate, keyPointTemplates, moreBuyerTenders, qualificationChecks, relatedTerms, similarTenderExamples, summaryTemplate } from './tender-story-data';
+import { annualisedValue, awardShare, buyerAboutTemplates, buyerSample, contractHistory, faqJsonLd, faqTemplates, fillTemplate, locationSlug, keyPointTemplates, moreBuyerTenders, qualificationChecks, relatedTerms, similarTenderExamples, summaryTemplate } from './tender-story-data';
 
 // Illustrative sample notice for design review — replace with live notice data before launch.
 const t = {
@@ -27,7 +27,7 @@ const t = {
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
-const sections = [['brief', 'Tender summary'], ['qualification', 'Qualification hurdles'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs & terms'], ['similar', 'Similar tenders'], ['activity', 'Team activity'], ['workspace', 'Workspace']] as const;
+const sections = [['brief', 'Tender summary'], ['qualification', 'Qualification hurdles'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs & terms'], ['similar', 'Similar tenders'], ['faq', 'Tender FAQs'], ['activity', 'Team activity'], ['workspace', 'Workspace']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -47,6 +47,7 @@ function Panel({ id, title, icon: Icon, children, action, className = '' }: { id
 function Pill({ children }: { children: React.ReactNode }) {
   return <span className="rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-foreground">{children}</span>;
 }
+const pillLink = 'rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-medium text-primary underline-offset-2 hover:bg-accent hover:underline';
 function Meta({ icon: Icon, label, children }: { icon: typeof Bell; label: string; children: React.ReactNode }) {
   return <span className="inline-flex items-center gap-1.5"><Icon size={14} className="text-primary" /><span className="text-muted-foreground">{label}:</span><span className="font-medium text-foreground">{children}</span></span>;
 }
@@ -109,7 +110,7 @@ export function TenderDetails() {
     start: t.timeline[2]?.[1] ?? 'Not stated', end: t.timeline[3]?.[1] ?? 'Not stated', noticeType: t.noticeType, procedure: t.procedure, deadline: t.deadline,
     sme: 'marked suitable for SMEs', sector: t.sector, cpv: mainCpv ? `${mainCpv.code} (${mainCpv.name})` : 'Not stated',
     lots: 'not divided into lots', duration: 'about 7 months', extension: 'not stated', portal: 'the buyer’s e-tendering portal',
-    criteria: 'quality and price', weighting: 'not stated in the notice', vcse: 'not stated', regime: 'the Procurement Act 2023',
+    published: t.published, criteria: 'quality and price', weighting: 'not stated in the notice', vcse: 'not stated', regime: 'the Procurement Act 2023',
   };
   const buyerVars: Record<string, string> = { ...buyerSample, buyer: t.buyer, awards: String(buyerSample.awards), smeAwards: String(buyerSample.smeAwards) };
   const smeShare = awardShare(buyerSample.smeAwards, buyerSample.awards);
@@ -156,7 +157,7 @@ export function TenderDetails() {
     <div className="mx-auto grid max-w-7xl grid-cols-[112px_minmax(0,1fr)] gap-3 px-3 pt-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5 sm:px-5 lg:grid-cols-[170px_minmax(0,1fr)_280px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
       <nav aria-label="On this page" className="sticky top-[100px] max-h-[calc(100dvh-120px)] min-w-0 self-start overflow-y-auto pr-1 [scrollbar-width:thin]">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">On this page</p>
-        <ul className="grid border-l border-border">{sections.map(([id, label]) => <li key={id}>
+        <ul className="grid border-l border-border">{sections.filter(([id]) => id !== 'activity' || !guest).map(([id, label]) => <li key={id}>
           <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`-ml-px block border-l-2 py-2 pl-2 text-xs font-medium transition-colors sm:pl-3 sm:text-sm ${active === id ? 'border-primary bg-accent text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{label}</a>
         </li>)}</ul>
         <a href="#top" className="mt-4 inline-block text-xs font-medium text-primary">↑ Back to top</a>
@@ -207,8 +208,8 @@ export function TenderDetails() {
 
         <Panel id="classification" title="Classification & CPV" icon={Tag}>
           <dl className="grid gap-3 text-xs">
-            <div><dt className="mb-1.5 font-medium text-muted-foreground">Sector</dt><dd><Pill>{t.sector}</Pill></dd></div>
-            <div><dt className="mb-1.5 font-medium text-muted-foreground">Regions</dt><dd className="flex flex-wrap items-center gap-1.5">{regions.map(r => <Pill key={r}>{r}</Pill>)}<button type="button" onClick={() => setAllRegions(v => !v)} className="font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></dd></div>
+            <div><dt className="mb-1.5 font-medium text-muted-foreground">Sector</dt><dd><Link to="/search-by-service" className={pillLink}>{t.sector}</Link></dd></div>
+            <div><dt className="mb-1.5 font-medium text-muted-foreground">Regions</dt><dd className="flex flex-wrap items-center gap-1.5">{regions.map(r => { const slug = locationSlug(r); return slug ? <Link key={r} to="/locations/$slug" params={{ slug }} className={pillLink}>{r}</Link> : <Pill key={r}>{r}</Pill>; })}<button type="button" onClick={() => setAllRegions(v => !v)} className="font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></dd></div>
             <div><dt className="mb-1.5 font-medium text-muted-foreground">CPV codes <span className="font-normal">· share of tender scope (illustrative)</span></dt><dd className="flex flex-wrap gap-1.5">{t.cpv.map(({ code, name, share }) => <Pill key={code}>{code} - {name} <strong className="ml-1 font-semibold tabular-nums text-primary">{share}%</strong></Pill>)}</dd></div>
             <div><dt className="mb-1.5 font-medium text-muted-foreground">Keywords</dt><dd className="flex flex-wrap gap-1.5">{t.keywords.map(k => <Pill key={k}>{k}</Pill>)}</dd></div>
           </dl>
@@ -288,7 +289,16 @@ export function TenderDetails() {
           </div>
         </Panel>
 
-        <Activity />
+        <Panel id="faq" title="Tender FAQs" icon={HelpCircle}>
+          <div className="divide-y divide-border">{faqTemplates.map((f, i) => <details key={f.q} open={i === 0} className="group py-3 first:pt-0 last:pb-0">
+            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden"><h3 className="min-w-0">{fillTemplate(f.q, vars).map(seg => seg.text).join('')}</h3><ChevronDown size={16} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" /></summary>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><Templated template={f.a} vars={vars} /></p>
+          </details>)}</div>
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs"><span className="text-muted-foreground">Keep exploring:</span><Link to="/locations/$slug" params={{ slug: 'london' }} className="font-medium text-primary hover:underline">London tenders</Link><Link to="/locations/$slug" params={{ slug: 'england' }} className="font-medium text-primary hover:underline">England tenders</Link><Link to="/search-by-service" className="font-medium text-primary hover:underline">{t.sector} categories</Link><Link to="/locations" className="font-medium text-primary hover:underline">All locations</Link></p>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(vars)).replace(/</g, '\\u003c') }} />
+        </Panel>
+
+        {!guest && <Activity />}
       </div>
 
       <aside id="workspace" aria-label="Tender workspace" className="scroll-mt-28 col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
@@ -323,16 +333,13 @@ export function TenderDetails() {
             </div>
           </div>
         </section>
-        <section className="rounded-xl border border-border bg-card p-4">
-          <h3 className="text-sm font-semibold text-foreground">Quick task / reminder</h3>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Set an internal review deadline before preparing your response.</p>
-          <label className="mt-3 block text-xs font-medium text-muted-foreground" htmlFor="tender-task">Task</label>
-          <input id="tender-task" placeholder="e.g. Review the specification" className="mt-1 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm" />
-          <label className="mt-3 block text-xs font-medium text-muted-foreground" htmlFor="tender-task-date">Team deadline</label>
-          <input id="tender-task-date" type="date" className="mt-1 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm" />
-          <Button variant="outline" className="mt-3 w-full" onClick={ask}><Lock size={13} />Sign in to save a task</Button>
-        </section>
         </>}
+        <section aria-labelledby="contract-history" className="rounded-xl border border-border bg-card p-4">
+          <h3 id="contract-history" className="flex items-center gap-2 text-sm font-semibold text-foreground"><History size={16} className="text-primary" />Incumbent & contract history</h3>
+          <dl className="mt-3 grid gap-2.5 text-sm">{contractHistory.map(row => <div key={row.label} className="border-b border-border pb-2.5 last:border-0 last:pb-0"><dt className="text-xs text-muted-foreground">{row.label}</dt><dd className="mt-0.5 font-medium text-foreground">{row.value}</dd></div>)}</dl>
+          <Link to="/locations/$slug" params={{ slug: 'london' }} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">More London care contracts <ArrowRight size={12} /></Link>
+          <p className="mt-2 text-[11px] text-muted-foreground">Sample figures for design review.</p>
+        </section>
       </aside>
     </div>
     <Dialog open={documentPricing} onOpenChange={setDocumentPricing}>

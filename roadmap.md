@@ -86,3 +86,8 @@
 - [x] Feature list for signed-out visitors, templated Tender summary with key points, About buyer block with SME awards and more buyer tenders.
 - [x] Slim classification with sector, remove preview banner, related terms, slim lifecycle, email-alert prompt, Today step in timeline.
 - [ ] Point "Show all tenders from buyer" at a Hounslow buyer profile once one exists (currently the buyer directory).
+
+## Possible bidding competitors
+- [x] Replace tender FAQs with compact competitor overviews and expandable awarding buyers.
+- [x] Keep guest details locked and preserve subscribed workspace actions.
+- [x] Verify expansion, guest lock prompt and subscribed details on desktop and phone.

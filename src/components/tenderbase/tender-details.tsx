@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus, Mail, Sparkles, History, HelpCircle } from 'lucide-react';
+import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus, Mail, Sparkles, History } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NoticeTag } from './notice-tag';
+import { TenderCompetitors } from './tender-competitors';
 import { dual } from './dual-title';
-import { annualisedValue, awardShare, buyerAboutTemplates, buyerSample, contractHistory, faqJsonLd, faqTemplates, fillTemplate, locationSlug, keyPointTemplates, moreBuyerTenders, qualificationChecks, relatedTerms, similarTenderExamples, summaryTemplate } from './tender-story-data';
+import { annualisedValue, awardShare, buyerAboutTemplates, buyerSample, contractHistory, fillTemplate, locationSlug, keyPointTemplates, moreBuyerTenders, qualificationChecks, relatedTerms, similarTenderExamples, summaryTemplate } from './tender-story-data';
 
 // Illustrative sample notice for design review — replace with live notice data before launch.
 const t = {
@@ -27,7 +28,7 @@ const t = {
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
-const sections = [['brief', 'Tender summary'], ['qualification', 'Qualification hurdles'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs & terms'], ['similar', 'Similar tenders'], ['faq', 'Tender FAQs'], ['activity', 'Team activity'], ['workspace', 'Workspace']] as const;
+const sections = [['brief', 'Tender summary'], ['qualification', 'Qualification hurdles'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs & terms'], ['similar', 'Similar tenders'], ['competitors', 'Possible competitors'], ['activity', 'Team activity'], ['workspace', 'Workspace']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -281,7 +282,7 @@ export function TenderDetails() {
             <div className="min-w-0"><h3 className="text-sm font-semibold leading-snug text-foreground">{row.title}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{row.buyer}</p><p className="mt-1 text-[11px] text-muted-foreground">{row.note}</p></div>
             <div className="grid content-start justify-items-end gap-2"><NoticeTag>{row.type}</NoticeTag><span className="text-xs font-semibold text-foreground">{row.value}</span></div>
           </li>)}</ul>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><Link to="/search-tenders" className="text-sm font-medium text-primary">Explore more tenders <ArrowRight size={14} className="inline" /></Link><button type="button" onClick={g()} className="inline-flex items-center gap-1 text-xs font-medium text-primary"><Swords size={14} />Possible bidding competitors {guest && <Lock size={12} />}</button></div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><Link to="/search-tenders" className="text-sm font-medium text-primary">Explore more tenders <ArrowRight size={14} className="inline" /></Link><a href="#competitors" className="inline-flex items-center gap-1 text-xs font-medium text-primary"><Swords size={14} />Possible bidding competitors</a></div>
           <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg bg-accent/60 p-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><Mail size={15} /></span>
             <div className="min-w-0"><p className="text-sm font-semibold text-foreground">Get tenders like these by email</p><p className="mt-0.5 text-xs text-muted-foreground">Tell us what you do and where you work, and we’ll send new matching tenders to your inbox.</p></div>
@@ -289,14 +290,7 @@ export function TenderDetails() {
           </div>
         </Panel>
 
-        <Panel id="faq" title="Tender FAQs" icon={HelpCircle}>
-          <div className="divide-y divide-border">{faqTemplates.map((f, i) => <details key={f.q} open={i === 0} className="group py-3 first:pt-0 last:pb-0">
-            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden"><h3 className="min-w-0">{fillTemplate(f.q, vars).map(seg => seg.text).join('')}</h3><ChevronDown size={16} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" /></summary>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><Templated template={f.a} vars={vars} /></p>
-          </details>)}</div>
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs"><span className="text-muted-foreground">Keep exploring:</span><Link to="/locations/$slug" params={{ slug: 'london' }} className="font-medium text-primary hover:underline">London tenders</Link><Link to="/locations/$slug" params={{ slug: 'england' }} className="font-medium text-primary hover:underline">England tenders</Link><Link to="/search-by-service" className="font-medium text-primary hover:underline">{t.sector} categories</Link><Link to="/locations" className="font-medium text-primary hover:underline">All locations</Link></p>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(vars)).replace(/</g, '\\u003c') }} />
-        </Panel>
+        <TenderCompetitors guest={guest} onUnlock={ask} />
 
         {!guest && <Activity />}
       </div>

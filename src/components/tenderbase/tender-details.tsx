@@ -193,14 +193,14 @@ export function TenderDetails() {
         </Panel>
 
         <Panel id="scoring" title="Price & quality scoring" icon={Scale}>
-          <p className="mb-3 text-xs text-muted-foreground">Illustrative evaluation split for design review — not the buyer’s published award criteria.</p>
-          <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-border bg-[var(--td-soft)] p-3"><dt className="text-xs text-muted-foreground">Price</dt><dd className="mt-1 text-xl font-semibold tabular-nums text-foreground">40%</dd></div>
-            <div className="rounded-lg border border-border bg-[var(--td-soft)] p-3"><dt className="text-xs text-muted-foreground">Quality</dt><dd className="mt-1 text-xl font-semibold tabular-nums text-foreground">60%</dd></div>
+          <p className="mb-2 text-xs text-muted-foreground">Illustrative evaluation split for design review — not the buyer’s published award criteria.</p>
+          <dl className="grid w-fit grid-cols-2 gap-2">
+            <div className="flex items-center gap-3 rounded-md border border-border bg-[var(--td-soft)] px-3 py-1.5"><dt className="text-xs text-muted-foreground">Price</dt><dd className="text-sm font-semibold tabular-nums text-foreground">40%</dd></div>
+            <div className="flex items-center gap-3 rounded-md border border-border bg-[var(--td-soft)] px-3 py-1.5"><dt className="text-xs text-muted-foreground">Quality</dt><dd className="text-sm font-semibold tabular-nums text-foreground">60%</dd></div>
           </dl>
-          <div aria-hidden="true" className="mt-3 flex h-2 overflow-hidden rounded-full"><span className="w-2/5 bg-[var(--notice-neutral)]" /><span className="w-3/5 bg-primary/50" /></div>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Check the published notice and tender documents for confirmed weightings, sub-criteria and minimum scores.</p>
-          <Link to="/services/tender-management/tender-scoring-system" className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">Explore Tenderbase opportunity scoring <ArrowRight size={12} /></Link>
+          <div aria-hidden="true" className="mt-2 flex h-1 overflow-hidden rounded-full"><span className="w-2/5 bg-[var(--notice-neutral)]" /><span className="w-3/5 bg-primary/50" /></div>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Check the published notice and tender documents for confirmed weightings, sub-criteria and minimum scores.</p>
+          <Link to="/services/tender-management/tender-scoring-system" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary">Explore Tenderbase opportunity scoring <ArrowRight size={12} /></Link>
           <p className="mt-1 text-[11px] text-muted-foreground">Opportunity scoring is separate from the buyer’s award evaluation.</p>
         </Panel>
 

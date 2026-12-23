@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { annualisedValue, deadlinePosition, faqJsonLd, locationSlug } from './tender-story-data';
+import { annualisedValue, deadlinePosition, faqJsonLd, locationSlug, showTenderSection } from './tender-story-data';
+describe('tender contents access', () => {
+  it('omits bid actions and team activity for signed-out visitors', () => {
+    expect(showTenderSection('workspace', true)).toBe(false);
+    expect(showTenderSection('activity', true)).toBe(false);
+    expect(showTenderSection('scoring', true)).toBe(true);
+  });
+  it('keeps bid actions and team activity for subscribed visitors', () => {
+    expect(showTenderSection('workspace', false)).toBe(true);
+    expect(showTenderSection('activity', false)).toBe(true);
+  });
+});
 describe('annualised tender value', () => {
   it('calculates the supplied £20m over 84 months example', () => {
     expect(annualisedValue(20_000_000, 84)).toBe(2_857_143);

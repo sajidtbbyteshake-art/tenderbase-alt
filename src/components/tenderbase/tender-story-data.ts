@@ -1,4 +1,7 @@
 import { getLocation } from './location-data';
+export function showTenderSection(id: string, guest: boolean): boolean {
+  return !guest || (id !== 'activity' && id !== 'workspace');
+}
 // Supplemental design-review content. Never infer missing procurement requirements.
 export const qualificationChecks = [
   { title: 'Minimum turnover', value: 'Not stated', note: 'Check the selection questionnaire for financial thresholds.' },

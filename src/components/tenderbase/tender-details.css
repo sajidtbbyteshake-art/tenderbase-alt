@@ -1,0 +1,22 @@
+.td-page, .td-document-pricing {
+  --td-soft: oklch(97.5% 0 0);
+}
+.td-page {
+  background: oklch(98.2% 0 0);
+}
+.td-page .td-active {
+  border-color: var(--warm);
+  background: var(--td-soft);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.td-page .td-orange.tb-button,
+.td-orange.tb-button {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--foreground);
+}
+.td-orange.tb-button:hover {
+  background: color-mix(in oklab, var(--warm) 90%, var(--foreground));
+  border-color: color-mix(in oklab, var(--warm) 90%, var(--foreground));
+}

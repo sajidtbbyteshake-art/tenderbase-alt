@@ -91,3 +91,9 @@
 - [x] Replace tender FAQs with compact competitor overviews and expandable awarding buyers.
 - [x] Keep guest details locked and preserve subscribed workspace actions.
 - [x] Verify expansion, guest lock prompt and subscribed details on desktop and phone.
+
+## Tender page clarity refinements
+- [x] Soften green panels, use orange trial/navigation accents and rename subscribed actions; hide guest actions anchor.
+- [x] Add labelled illustrative Price 40% / Quality 60% evaluation scoring.
+- [x] Clarify paid-plan-only document bundles and slim similar tenders.
+- [x] Add relevant existing-page links and verify tender-page interactions.

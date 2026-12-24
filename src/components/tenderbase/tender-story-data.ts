@@ -40,6 +40,20 @@ export function fillTemplate(template: string, vars: Record<string, string>): Se
   });
 }
 export const summaryTemplate = '{buyer} is inviting bids for {subject} in {location}. The contract has an estimated value of {value} and is expected to run from {start} to {end}. It is published as a {noticeType} under the {procedure} procedure, with bids due by {deadline}. The opportunity is {sme} and sits in the {sector} sector under CPV {cpv}.';
+export const summaryStages = ['PIN', 'Pipeline', 'Pre-Tender', 'Open', 'Closed', 'Awarded'] as const;
+export type SummaryStage = typeof summaryStages[number];
+export const summaryTemplates: Record<SummaryStage, string> = {
+  PIN: '{buyer} has published early information about {subject} in {location}. This notice helps suppliers understand planned requirements in the {sector} sector under CPV {cpv}. The anticipated contract period is {start} to {end}, with an estimated value of {value}. Check the notice for engagement instructions and any future competition dates.',
+  Pipeline: '{buyer} has identified {subject} in {location} as a planned procurement opportunity in the {sector} sector under CPV {cpv}. The anticipated value is {value}, with a planned contract period of {start} to {end}. This pipeline entry is not an invitation to bid; check subsequent notices for confirmed requirements and dates.',
+  'Pre-Tender': '{buyer} is preparing procurement for {subject} in {location}, in the {sector} sector under CPV {cpv}. The anticipated contract value is {value} and the planned period is {start} to {end}. Check the notice for market-engagement or participation instructions; the bidding arrangements will be confirmed in the tender notice.',
+  Open: summaryTemplate,
+  Closed: 'The bidding deadline of {deadline} has passed for {buyer}’s procurement of {subject} in {location}. The opportunity falls within the {sector} sector under CPV {cpv}, with an estimated value of {value} and an expected contract period of {start} to {end}. Check subsequent notices for an award decision or changes; a closed tender does not by itself confirm an award.',
+  Awarded: '{buyer} has published an award for {subject} in {location}, in the {sector} sector under CPV {cpv}. The recorded awarded value is {awardedValue}, with {supplierCount} suppliers named in the award notice. The contract period is {start} to {end}. Check the award notice for supplier names, lot allocations and the final contract terms.',
+};
+export function supplierHistoryText(count: number | null): string {
+  if (count === null || !Number.isInteger(count) || count < 0) return 'Supplier count not stated in the available contract records.';
+  return `${count} ${count === 1 ? 'supplier is' : 'suppliers are'} recorded for the previous contract or arrangement. Check the relevant award records for their roles and scope.`;
+}
 export const keyPointTemplates = [
   'Lots: this tender is {lots}.',
   'Contract period: {start} to {end} ({duration}); extension options are {extension}.',
@@ -74,8 +88,7 @@ export const relatedTerms = ['homecare services', 'domiciliary care', 'carers sh
 export const contractHistory = [
   { label: 'Predecessor contract', value: 'Hounslow Domiciliary Care Framework (2021–2026)' },
   { label: 'Previous value', value: '£14.2M awarded' },
-  { label: 'Known incumbent providers', value: '3 prime care providers on current roster' },
-  { label: 'Re-tender indicator', value: 'Scheduled expiry re-procurement' },
+  { label: 'Recorded suppliers', value: supplierHistoryText(3) },
 ] as const;
 
 // Region names on a notice link to a location page only where one exists.

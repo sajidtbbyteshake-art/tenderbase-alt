@@ -29,8 +29,15 @@ describe('notice review marker', () => {
     expect(deadlinePosition('2026-11-02', '2026-11-30', '2026-12-19')).toEqual({ progress: 100, daysRemaining: -19 });
   });
 });
-import { awardShare, fillTemplate } from './tender-story-data';
+import { awardShare, fillTemplate, supplierHistoryText, summaryStages, summaryTemplates } from './tender-story-data';
 describe('tender summary template', () => {
+  it('provides a distinct template for each requested notice stage', () => {
+    expect(summaryStages).toEqual(['PIN', 'Pipeline', 'Pre-Tender', 'Open', 'Closed', 'Awarded']);
+    expect(new Set(summaryStages.map(stage => summaryTemplates[stage])).size).toBe(6);
+    expect(summaryTemplates.Pipeline).toContain('not an invitation to bid');
+    expect(summaryTemplates.Closed).toContain('does not by itself confirm an award');
+    expect(fillTemplate(summaryTemplates.Awarded, {}).filter(s => s.variable && ['awardedValue', 'supplierCount'].includes(s.key ?? '')).map(s => s.text)).toEqual(['Not stated', 'Not stated']);
+  });
   it('keeps fixed wording apart from notice variables', () => {
     expect(fillTemplate('{buyer} is inviting bids for {subject}.', { buyer: 'Hounslow', subject: 'home care' })).toEqual([
       { text: 'Hounslow', variable: true, key: 'buyer' },
@@ -41,6 +48,15 @@ describe('tender summary template', () => {
   });
   it('shows a missing variable as not stated rather than inventing it', () => {
     expect(fillTemplate('Lots: {lots}', {})[1]).toEqual({ text: 'Not stated', variable: true, key: 'lots' });
+  });
+});
+describe('generic supplier history', () => {
+  it('uses the supplied count without care-specific wording', () => {
+    expect(supplierHistoryText(3)).toBe('3 suppliers are recorded for the previous contract or arrangement. Check the relevant award records for their roles and scope.');
+    expect(supplierHistoryText(1)).toContain('1 supplier is recorded');
+  });
+  it('does not invent a missing supplier count', () => {
+    expect(supplierHistoryText(null)).toBe('Supplier count not stated in the available contract records.');
   });
 });
 describe('SME award share', () => {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, X, Copy, BadgeCheck, ListChecks, ArrowUpRight, Plus, Mail, Sparkles, History } from 'lucide-react';
+import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, ChevronDown, ChevronUp, ClipboardList, Eye, FileText, Flag, Hash, Lock, MessageSquare, Paperclip, PoundSterling, Scale, Share2, Star, Swords, Tag, UserPlus, Users, Copy, ListChecks, ArrowUpRight, Plus, Mail, Sparkles, History } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -7,7 +7,7 @@ import { NoticeTag } from './notice-tag';
 import './tender-details.css';
 import { TenderCompetitors } from './tender-competitors';
 import { dual } from './dual-title';
-import { annualisedValue, awardShare, buyerAboutTemplates, buyerSample, contractHistory, fillTemplate, locationSlug, keyPointTemplates, moreBuyerTenders, qualificationChecks, relatedTerms, showTenderSection, similarTenderExamples, summaryTemplate } from './tender-story-data';
+import { awardShare, buyerAboutTemplates, buyerSample, contractHistory, fillTemplate, locationSlug, keyPointTemplates, moreBuyerTenders, relatedTerms, showTenderSection, similarTenderExamples, summaryStages, summaryTemplates, type SummaryStage } from './tender-story-data';
 
 // Illustrative sample notice for design review — replace with live notice data before launch.
 const t = {
@@ -29,7 +29,7 @@ const t = {
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
-const sections = [['brief', 'Tender summary'], ['qualification', 'Qualification hurdles'], ['scoring', 'Price & quality scoring'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['related', 'Related hubs & terms'], ['similar', 'Similar tenders'], ['competitors', 'Possible competitors'], ['activity', 'Team activity'], ['workspace', 'Bid Tracker & Actions']] as const;
+const sections = [['brief', 'Tender summary'], ['scoring', 'Price & quality scoring'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['similar', 'Similar tenders'], ['competitors', 'Possible competitors'], ['activity', 'Team activity'], ['workspace', 'Bid Tracker & Actions']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -60,15 +60,25 @@ function Templated({ template, vars }: { template: string; vars: Record<string, 
 function TemplateKey() {
   return <p className="mt-3 text-[11px] text-muted-foreground">Internal key: plain text = fixed template · <strong className="font-semibold text-primary">bold teal</strong> = variable filled from the notice.</p>;
 }
+const planFeatures = [
+  { i: Bell, l: 'Save to a pipeline or shortlist' }, { i: UserPlus, l: 'Assign it to a colleague' }, { i: AlarmClock, l: 'Set reminders before the deadline' },
+  { i: ListChecks, l: 'Create tasks for your bid team' }, { i: ClipboardList, l: 'Track every lifecycle stage' }, { i: Eye, l: 'See values and buyer contacts' },
+  { i: FileText, l: 'Document requests · paid add-on' },
+];
+function PlanBenefits() {
+  return <>
+    <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary"><Lock size={12} />Included with a plan</p>
+    <h3 className="mt-2 text-[15px] font-semibold leading-snug text-foreground">Work this tender with your team</h3>
+    <ul className="mt-3 grid gap-2.5 text-sm text-foreground">{planFeatures.map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5"><I size={15} className="text-primary" />{l}</li>)}</ul>
+    <Button className="td-orange mt-4 w-full" asChild><Link to="/pricing">Start 14-day free trial</Link></Button>
+    <Link to="/pricing" className="mt-2 block text-center text-xs font-medium text-primary underline underline-offset-2">View plans</Link>
+  </>;
+}
 function SignupModal({ onClose }: { onClose: () => void }) {
-  return <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/40 p-4" onClick={onClose}><div role="dialog" aria-modal="true" aria-label="Unlock full tender details" className="relative w-full max-w-md rounded-2xl bg-card p-6 shadow-xl" onClick={e => e.stopPropagation()}>
-    <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 text-muted-foreground hover:text-foreground"><X size={18} /></button>
-    <span className="grid size-11 place-items-center rounded-xl bg-[var(--td-soft)] text-muted-foreground"><Lock size={20} /></span>
-    <h2 className="mt-4 text-xl font-bold text-foreground">{dual('Unlock the full tender details')}</h2>
-    <p className="mt-2 text-sm text-muted-foreground">Get contract values, buyer contacts, documents, competitors and pipeline tools for every UK tender.</p>
-    <ul className="mt-4 grid gap-2 text-sm text-foreground">{['Full values and procurement contacts', 'Document request add-on · active paid plan required', 'Likely competitors and similar tenders', 'Save, assign, reminders and lifecycle tracking'].map(f => <li key={f} className="flex gap-2"><BadgeCheck size={16} className="text-primary" />{f}</li>)}</ul>
-    <div className="mt-6 grid gap-2"><Button className="td-orange">Start 14-day free trial</Button><Button variant="outline">Sign in</Button></div>
-  </div></div>;
+  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="max-h-[calc(100dvh-32px)] overflow-y-auto rounded-2xl border-border bg-card">
+    <DialogHeader className="sr-only"><DialogTitle>Included with a plan</DialogTitle><DialogDescription>Plan benefits for working this tender with your team.</DialogDescription></DialogHeader>
+    <PlanBenefits />
+  </DialogContent></Dialog>;
 }
 
 function Activity() {
@@ -89,8 +99,8 @@ export function TenderDetails() {
   const [modal, setModal] = useState(false);
   const [documentPricing, setDocumentPricing] = useState(false);
   const documentRequestRef = useRef<HTMLButtonElement>(null);
-  const [more, setMore] = useState(false);
-  const [showQualification, setShowQualification] = useState(true);
+  const [more, setMore] = useState(true);
+  const [summaryStage, setSummaryStage] = useState<SummaryStage>('Open');
   const [allRegions, setAllRegions] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
   const [notPursuing, setNotPursuing] = useState(false);
@@ -105,7 +115,6 @@ export function TenderDetails() {
   const ask = () => setModal(true);
   const g = (fn?: () => void) => () => (guest ? ask() : fn?.());
   const regions = allRegions ? t.regions : t.regions.slice(0, 5);
-  const estimatedAnnualValue = annualisedValue(1_000_000, null);
   const mainCpv = t.cpv[0];
   const vars: Record<string, string> = {
     buyer: t.buyer, subject: 'home care services and carers’ short breaks', location: 'Hounslow, London', value: t.value,
@@ -167,29 +176,15 @@ export function TenderDetails() {
 
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-5">
         <Panel id="brief" title="Tender summary" icon={Sparkles}>
-          <p className="text-sm leading-relaxed text-foreground"><Templated template={summaryTemplate} vars={vars} /></p>
+          <div role="group" aria-label="Summary stage templates" className="mb-3 flex flex-wrap gap-1.5">{summaryStages.map(stage => <button key={stage} type="button" aria-pressed={summaryStage === stage} onClick={() => setSummaryStage(stage)} className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${summaryStage === stage ? 'td-active border-[var(--notice-tender)]' : 'border-border bg-muted/50 text-muted-foreground hover:text-foreground'}`}>{stage}</button>)}</div>
+          <p className="mb-2 text-[11px] text-muted-foreground">Template preview · actual notice stage: Open</p>
+          <p className="text-sm leading-relaxed text-foreground"><Templated template={summaryTemplates[summaryStage]} vars={vars} /></p>
           <button type="button" aria-expanded={keyPoints} aria-controls="summary-key-points" onClick={() => setKeyPoints(v => !v)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">{keyPoints ? 'Hide key points' : 'Show key points'} {keyPoints ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
           <div id="summary-key-points" hidden={!keyPoints} className="mt-3 border-t border-border pt-3">
             <h3 className="text-sm font-semibold text-foreground">Key points</h3>
             <ul className="mt-2 grid gap-2 text-sm leading-relaxed text-foreground">{keyPointTemplates.map(tpl => <li key={tpl} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"><span aria-hidden="true" className="mt-2 size-1.5 rounded-full bg-primary" /><span><Templated template={tpl} vars={vars} /></span></li>)}</ul>
           </div>
           <TemplateKey />
-        </Panel>
-
-        <Panel id="qualification" title="Key qualification hurdles" icon={ListChecks} action={<button type="button" aria-expanded={showQualification} aria-controls="qualification-content" onClick={() => setShowQualification(v => !v)} className="text-[11px] font-medium text-muted-foreground underline underline-offset-2 hover:text-primary">{showQualification ? 'Hide section' : 'Show section'}</button>}>
-          <div id="qualification-content" hidden={!showQualification}>
-          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Four checks to make before committing bid resources. The current notice summary does not specify these requirements.</p>
-          <dl className="grid gap-3 sm:grid-cols-2">{qualificationChecks.map(check => <div key={check.title} className="min-w-0 rounded-lg border border-border p-3">
-            <dt className="text-xs font-medium text-muted-foreground">{check.title}</dt>
-            <dd className="mt-1 font-semibold text-foreground">{check.value}</dd>
-            <dd className="mt-2 text-xs leading-relaxed text-muted-foreground">{check.note}</dd>
-          </div>)}</dl>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
-            <span className="text-muted-foreground">Estimated annualised value</span>
-            <span className="font-medium text-foreground">{estimatedAnnualValue === null ? 'Unavailable — confirmed duration needed' : `£${estimatedAnnualValue.toLocaleString('en-GB')} / year`}</span>
-          </div>
-          </div>
-          <Link to="/services/bid-services/bid-no-bid-decision" className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">Get help with your bid / no-bid decision <ArrowRight size={12} /></Link>
         </Panel>
 
         <Panel id="scoring" title="Price & quality scoring" icon={Scale}>
@@ -227,6 +222,7 @@ export function TenderDetails() {
             <div><dt className="mb-1.5 font-medium text-muted-foreground">Regions</dt><dd className="flex flex-wrap items-center gap-1.5">{regions.map(r => { const slug = locationSlug(r); return slug ? <Link key={r} to="/locations/$slug" params={{ slug }} className={pillLink}>{r}</Link> : <Pill key={r}>{r}</Pill>; })}<button type="button" onClick={() => setAllRegions(v => !v)} className="font-medium text-primary">{allRegions ? 'Show less' : `+${t.regions.length - 5} more`}</button></dd></div>
             <div><dt className="mb-1.5 font-medium text-muted-foreground">CPV codes <span className="font-normal">· share of tender scope (illustrative)</span></dt><dd className="flex flex-wrap gap-1.5">{t.cpv.map(({ code, name, share }) => <Pill key={code}>{code} - {name} <strong className="ml-1 font-semibold tabular-nums text-primary">{share}%</strong></Pill>)}</dd></div>
             <div><dt className="mb-1.5 font-medium text-muted-foreground">Keywords</dt><dd className="flex flex-wrap gap-1.5">{t.keywords.map(k => <Pill key={k}>{k}</Pill>)}</dd></div>
+            <div><dt className="mb-1.5 font-medium text-muted-foreground">Related terms <span className="font-normal">· opens tender search in a new window</span></dt><dd><ul className="flex flex-wrap gap-1.5">{relatedTerms.map(term => <li key={term}><Link to="/tender-search" search={{ q: term }} target="_blank" rel="noopener" className={pillLink}>{term}</Link></li>)}</ul></dd></div>
           </dl>
         </Panel>
 
@@ -281,16 +277,6 @@ export function TenderDetails() {
           </div>
         </Panel>
 
-        <Panel id="related" title="Explore related procurement" icon={Tag}>
-          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Continue your research by service, location or contracting authority.</p>
-          <div className="grid gap-3">
-            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Service & classification</h3><Link to="/search-by-service" className="inline-flex rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">Browse health & social care categories <ArrowUpRight size={12} className="ml-2" /></Link></div>
-            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Location</h3><div className="flex flex-wrap gap-2"><Link to="/locations/$slug" params={{ slug: 'london' }} className="rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">London tenders</Link><Link to="/locations/$slug" params={{ slug: 'england' }} className="rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">England tenders</Link></div></div>
-            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Buyer research</h3><Link to="/buyer/tracker" className="inline-flex rounded-md border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-accent">Find contracting authorities <ArrowUpRight size={12} className="ml-2" /></Link></div>
-            <div><h3 className="mb-2 text-xs font-semibold text-muted-foreground">Related terms <span className="font-normal">· opens tender search in a new window</span></h3><ul className="flex flex-wrap gap-2">{relatedTerms.map(term => <li key={term}><Link to="/tender-search" search={{ q: term }} target="_blank" rel="noopener" className="inline-flex rounded-full border border-border px-3 py-1 text-xs font-medium text-primary underline-offset-2 hover:bg-accent hover:underline">{term}</Link></li>)}</ul></div>
-          </div>
-        </Panel>
-
         <Panel id="similar" title="Similar tenders" icon={FileText}>
           <p className="mb-3 text-xs leading-relaxed text-muted-foreground">Illustrative examples from the directories, not live matches. Compare service scope and buyer before exploring further.</p>
           <ul aria-label="Similar tender examples" className="grid gap-2">{similarTenderExamples.map(row => <li key={row.title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border px-3 py-2">
@@ -320,15 +306,7 @@ export function TenderDetails() {
         ].map(({ l, i: I, on }) => <button key={l} type="button" onClick={on} className="grid justify-items-center gap-1.5 border-r border-border px-1 py-3 text-center text-xs font-medium text-foreground last:border-0 hover:bg-muted/60"><I size={18} className={l === 'Shortlisted' ? 'fill-[var(--notice-tender)] text-[var(--notice-tender)]' : l.startsWith('Short') ? 'text-[var(--notice-tender)]' : 'text-primary'} />{l}</button>)}</div>
 
         {guest ? <section aria-label="Workspace features" className="rounded-xl border border-border bg-[var(--td-soft)] p-4">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary"><Lock size={12} />Included with a plan</p>
-          <h3 className="mt-2 text-[15px] font-semibold leading-snug text-foreground">Work this tender with your team</h3>
-          <ul className="mt-3 grid gap-2.5 text-sm text-foreground">{[
-            { i: Bell, l: 'Save to a pipeline or shortlist' }, { i: UserPlus, l: 'Assign it to a colleague' }, { i: AlarmClock, l: 'Set reminders before the deadline' },
-            { i: ListChecks, l: 'Create tasks for your bid team' }, { i: ClipboardList, l: 'Track every lifecycle stage' }, { i: Eye, l: 'See values and buyer contacts' },
-            { i: FileText, l: 'Document request add-on · active paid plan required' },
-          ].map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5"><I size={15} className="text-primary" />{l}</li>)}</ul>
-          <Button className="td-orange mt-4 w-full" onClick={ask}>Start 14-day free trial</Button>
-          <Link to="/pricing" className="mt-2 block text-center text-xs font-medium text-primary underline underline-offset-2">View plans</Link>
+          <PlanBenefits />
         </section> : <>
         <section className="rounded-xl border border-border bg-card">
           {[{ l: 'Save to', i: Bell, chev: true }, { l: 'Assign to', i: UserPlus }, { l: 'Set reminder', i: AlarmClock }, { l: 'Create task', i: ListChecks }].map(({ l, i: I, chev }) => <button key={l} type="button" className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left text-sm font-medium text-foreground hover:bg-muted/60"><I size={16} className="text-primary" />{l}<span className="ml-auto text-muted-foreground">{chev ? <ChevronDown size={15} /> : null}</span></button>)}

@@ -97,3 +97,8 @@
 - [x] Add labelled illustrative Price 40% / Quality 60% evaluation scoring.
 - [x] Clarify paid-plan-only document bundles and slim similar tenders.
 - [x] Add relevant existing-page links and verify tender-page interactions.
+
+## Tender page template and access refinements
+- [x] Add six stage summary previews and remove qualification / redundant procurement sections.
+- [x] Use generic supplier-count history and identical Included with a plan content in guest prompts.
+- [x] Verify template switching, removed sections and guest/subscribed views.

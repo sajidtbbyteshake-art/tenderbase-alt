@@ -54,6 +54,7 @@ import { Route as ServicesTenderManagementSavedSearchTendersAlertRouteImport } f
 import { Route as ServicesTenderManagementTenderAlertsServiceRouteImport } from './routes/services.tender-management_.tender-alerts-service'
 import { Route as ServicesTenderManagementTenderScoringSystemRouteImport } from './routes/services.tender-management_.tender-scoring-system'
 import { Route as ServicesTenderManagementTrackPinPipelineRouteImport } from './routes/services.tender-management_.track-pin-pipeline'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -298,6 +299,12 @@ const ServicesTenderManagementTrackPinPipelineRoute =
     path: '/services/tender-management/track-pin-pipeline',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -345,6 +352,7 @@ export interface FileRoutesByFullPath {
   '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
   '/services/tender-management/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
   '/services/tender-management/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -392,6 +400,7 @@ export interface FileRoutesByTo {
   '/services/tender-management/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
   '/services/tender-management/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
   '/services/tender-management/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -440,6 +449,7 @@ export interface FileRoutesById {
   '/services/tender-management_/tender-alerts-service': typeof ServicesTenderManagementTenderAlertsServiceRoute
   '/services/tender-management_/tender-scoring-system': typeof ServicesTenderManagementTenderScoringSystemRoute
   '/services/tender-management_/track-pin-pipeline': typeof ServicesTenderManagementTrackPinPipelineRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -489,6 +499,7 @@ export interface FileRouteTypes {
     | '/services/tender-management/tender-alerts-service'
     | '/services/tender-management/tender-scoring-system'
     | '/services/tender-management/track-pin-pipeline'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -536,6 +547,7 @@ export interface FileRouteTypes {
     | '/services/tender-management/tender-alerts-service'
     | '/services/tender-management/tender-scoring-system'
     | '/services/tender-management/track-pin-pipeline'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -583,6 +595,7 @@ export interface FileRouteTypes {
     | '/services/tender-management_/tender-alerts-service'
     | '/services/tender-management_/tender-scoring-system'
     | '/services/tender-management_/track-pin-pipeline'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -631,6 +644,7 @@ export interface RootRouteChildren {
   ServicesTenderManagementTenderAlertsServiceRoute: typeof ServicesTenderManagementTenderAlertsServiceRoute
   ServicesTenderManagementTenderScoringSystemRoute: typeof ServicesTenderManagementTenderScoringSystemRoute
   ServicesTenderManagementTrackPinPipelineRoute: typeof ServicesTenderManagementTrackPinPipelineRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -950,6 +964,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesTenderManagementTrackPinPipelineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1014,6 +1035,7 @@ const rootRouteChildren: RootRouteChildren = {
     ServicesTenderManagementTenderScoringSystemRoute,
   ServicesTenderManagementTrackPinPipelineRoute:
     ServicesTenderManagementTrackPinPipelineRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

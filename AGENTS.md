@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Homepage architecture
+- App emails use the managed template registry and server-only send helper; keep /lovable/ email routes self-authenticating and free of app redirects so managed previews remain reachable.
 - Keep preserved original homepage sections separate from the redesigned React middle, so revisions cannot accidentally change the requested original sections.
 - Use semantic global CSS tokens and the shared Button for the redesigned middle, so its controls remain consistent and themeable.
 - Keep service overview cards and purpose-made visual storytelling in a separate middle-section visuals module, so slide state can update illustrations without touching preserved content.

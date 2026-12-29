@@ -79,19 +79,23 @@ const planFeatures = [
   { i: ListChecks, l: 'Create tasks for your bid team' }, { i: ClipboardList, l: 'Track every lifecycle stage' }, { i: Eye, l: 'See values and buyer contacts' },
   { i: FileText, l: 'Document requests · paid add-on' },
 ];
-function PlanBenefits() {
+function PlanBenefits({ modal = false }: { modal?: boolean }) {
   return <>
-    <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary"><Lock size={12} />Included with a plan</p>
-    <h3 className="mt-2 text-[15px] font-semibold leading-snug text-foreground">Work this tender with your team</h3>
-    <ul className="mt-3 grid gap-2.5 text-sm text-foreground">{planFeatures.map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5"><I size={15} className="text-primary" />{l}</li>)}</ul>
-    <Button className="td-orange mt-4 w-full" asChild><Link to="/pricing">Start 14-day free trial</Link></Button>
-    <Link to="/pricing" className="mt-2 block text-center text-xs font-medium text-primary underline underline-offset-2">View plans</Link>
+    <div className={modal ? 'px-6 pb-5 pt-7 sm:px-7' : ''}>
+      <p className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${modal ? 'rounded-full bg-muted px-2.5 py-1 text-muted-foreground' : 'text-primary'}`}><Lock size={12} />Included with a plan</p>
+      <h3 className={modal ? 'mt-3 max-w-96 text-2xl font-semibold leading-tight tracking-tight text-foreground' : 'mt-2 text-[15px] font-semibold leading-snug text-foreground'}>Work this tender with your team</h3>
+    </div>
+    <ul className={modal ? 'mx-6 mb-6 grid gap-x-5 gap-y-4 border-t border-border pt-5 text-[13px] leading-relaxed text-foreground sm:mx-7 sm:grid-cols-2' : 'mt-3 grid gap-2.5 text-sm text-foreground'}>{planFeatures.map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5">{modal ? <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-muted/50 text-primary"><I size={15} /></span> : <I size={15} className="mt-0.5 text-primary" />}<span className={modal ? 'self-center' : ''}>{l}</span></li>)}</ul>
+    <div className={modal ? 'flex flex-col gap-3 border-t border-border bg-muted/40 px-6 py-5 sm:flex-row sm:items-center sm:px-7' : ''}>
+      <Button className={`td-orange ${modal ? 'h-11 flex-1 gap-2' : 'mt-4 w-full'}`} asChild><Link to="/pricing">Start 14-day free trial{modal && <ArrowRight size={16} />}</Link></Button>
+      <Link to="/pricing" className={modal ? 'rounded-lg border border-border bg-card px-5 py-3 text-center text-xs font-semibold text-foreground transition-colors hover:bg-accent' : 'mt-2 block text-center text-xs font-medium text-primary underline underline-offset-2'}>View plans</Link>
+    </div>
   </>;
 }
 function SignupModal({ onClose }: { onClose: () => void }) {
-  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="max-h-[calc(100dvh-32px)] overflow-y-auto rounded-2xl border-border bg-card">
+  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="max-h-[calc(100dvh-32px)] gap-0 overflow-y-auto rounded-2xl border-border bg-card p-0 sm:max-w-[560px]">
     <DialogHeader className="sr-only"><DialogTitle>Included with a plan</DialogTitle><DialogDescription>Plan benefits for working this tender with your team.</DialogDescription></DialogHeader>
-    <PlanBenefits />
+    <PlanBenefits modal />
   </DialogContent></Dialog>;
 }
 

@@ -26,10 +26,20 @@ const t = {
     { code: '98513310', name: 'Home-help services', share: 15 },
   ],
   keywords: ['community support services', 'social welfare provision', 'personal care services', 'public engagement programs'],
+  // Visual-reference examples only; live notices supply their own criteria and wording.
+  evaluation: {
+    criteria: [
+      { name: 'Price', type: 'Price', weight: 40, colour: 'var(--notice-tender)' },
+      { name: 'Service quality', type: 'Quality', weight: 40, colour: 'var(--primary)' },
+      { name: 'Social value', type: 'Quality', weight: 20, colour: 'var(--notice-violet)' },
+    ],
+    heading: 'Price Per Quality Point (PPQP)',
+    description: 'Tenders will be evaluated using Price Per Quality Point (PPQP) to identify the Most Advantageous Tender. Technical quality accounts for 90% and social value for 10% of the total quality score. Each tender’s total evaluated contract price is divided by its total weighted quality score. The compliant tender with the lowest PPQP ranks highest, subject to the published minimum quality thresholds and maximum price limits. Price and quality are assessed together rather than through a conventional percentage-based price/quality split.',
+  },
   address: 'Hounslow House, Bath Road, Hounslow, London, TW3 3EB',
   contact: { name: 'Suzie Shardlow', phone: '0208 583 2000', email: 'suzie.shardlow@hounslow.gov.uk' },
 };
-const sections = [['brief', 'Tender summary'], ['scoring', 'Price & quality scoring'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['similar', 'Similar tenders'], ['competitors', 'Possible competitors'], ['activity', 'Team activity'], ['workspace', 'Bid Tracker & Actions']] as const;
+const sections = [['brief', 'Tender summary'], ['scoring', 'Award/Evaluation criteria'], ['description', 'Description'], ['timeline', 'Procurement timeline'], ['classification', 'Classification & CPV'], ['documents', 'Documents'], ['buyer', 'Buyer intelligence'], ['similar', 'Similar tenders'], ['competitors', 'Possible competitors'], ['activity', 'Team activity'], ['workspace', 'Bid Tracker & Actions']] as const;
 const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted', 'Outcome'];
 
 const Gate = createContext({ guest: true, ask: () => {} });
@@ -101,6 +111,7 @@ export function TenderDetails() {
   const documentRequestRef = useRef<HTMLButtonElement>(null);
   const [more, setMore] = useState(true);
   const [summaryStage, setSummaryStage] = useState<SummaryStage>('Open');
+  const [criteriaStated, setCriteriaStated] = useState(true);
   const [allRegions, setAllRegions] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
   const [notPursuing, setNotPursuing] = useState(false);
@@ -187,16 +198,20 @@ export function TenderDetails() {
           <TemplateKey />
         </Panel>
 
-        <Panel id="scoring" title="Price & quality scoring" icon={Scale}>
-          <p className="mb-2 text-xs text-muted-foreground">Illustrative evaluation split for design review — not the buyer’s published award criteria.</p>
-          <dl className="grid w-fit grid-cols-2 gap-2">
-            <div className="flex items-center gap-3 rounded-md border border-border bg-[var(--td-soft)] px-3 py-1.5"><dt className="text-xs text-muted-foreground">Price</dt><dd className="text-sm font-semibold tabular-nums text-foreground">40%</dd></div>
-            <div className="flex items-center gap-3 rounded-md border border-border bg-[var(--td-soft)] px-3 py-1.5"><dt className="text-xs text-muted-foreground">Quality</dt><dd className="text-sm font-semibold tabular-nums text-foreground">60%</dd></div>
-          </dl>
-          <div aria-hidden="true" className="mt-2 flex h-1 overflow-hidden rounded-full"><span className="w-2/5 bg-[var(--notice-neutral)]" /><span className="w-3/5 bg-primary/50" /></div>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Check the published notice and tender documents for confirmed weightings, sub-criteria and minimum scores.</p>
-          <Link to="/services/tender-management/tender-scoring-system" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary">Explore Tenderbase opportunity scoring <ArrowRight size={12} /></Link>
-          <p className="mt-1 text-[11px] text-muted-foreground">Opportunity scoring is separate from the buyer’s award evaluation.</p>
+        <Panel id="scoring" title="Award/Evaluation criteria" icon={Scale} action={<button type="button" aria-pressed={criteriaStated} onClick={() => setCriteriaStated(v => !v)} className="rounded-full border border-border bg-muted/50 px-2 py-1 text-[10px] font-medium text-muted-foreground">Criteria stated · {criteriaStated ? 'On' : 'Off'}</button>}>
+          {criteriaStated ? <>
+            <div aria-label="Evaluation weighting" className="flex h-7 overflow-hidden rounded-md gap-px">{t.evaluation.criteria.map(criterion => <span key={criterion.name} style={{ flex: criterion.weight, background: criterion.colour }} className="grid min-w-0 place-items-center text-[11px] font-semibold tabular-nums text-primary-foreground">{criterion.weight}%</span>)}</div>
+            <dl className="mt-2 divide-y divide-border">{t.evaluation.criteria.map(criterion => <div key={criterion.name} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 py-1.5 text-xs">
+              <dt className="flex min-w-0 items-center gap-2 text-foreground"><span aria-hidden="true" style={{ background: criterion.colour }} className="size-2 shrink-0 rounded-sm" />{criterion.name}</dt>
+              <dd className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium" style={{ color: criterion.colour }}>{criterion.type}</dd>
+              <dd className="w-8 text-right font-semibold tabular-nums text-foreground">{criterion.weight}%</dd>
+            </div>)}</dl>
+          </> : <div className="rounded-lg border border-border bg-[var(--td-soft)] p-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-primary" />{t.evaluation.heading}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-foreground">{t.evaluation.description}</p>
+            <p className="mt-2 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-medium text-primary">PPQP = Evaluated contract price ÷ Weighted quality score</p>
+          </div>}
+          <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Internal reference · illustrative {criteriaStated ? 'weightings' : 'notice wording'}, not published Hounslow criteria. Turn “Criteria stated” off to preview descriptive evaluation text without a percentage split.</p>
         </Panel>
 
         <Panel id="description" title="Tender description" icon={FileText}>
@@ -325,8 +340,8 @@ export function TenderDetails() {
         <section aria-labelledby="contract-history" className="rounded-xl border border-border bg-card p-4">
           <h3 id="contract-history" className="flex items-center gap-2 text-sm font-semibold text-foreground"><History size={16} className="text-primary" />Incumbent & contract history</h3>
           <dl className="mt-3 grid gap-2.5 text-sm">{contractHistory.map(row => <div key={row.label} className="border-b border-border pb-2.5 last:border-0 last:pb-0"><dt className="text-xs text-muted-foreground">{row.label}</dt><dd className="mt-0.5 font-medium text-foreground">{row.value}</dd></div>)}</dl>
-          <Link to="/locations/$slug" params={{ slug: 'london' }} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">More London care contracts <ArrowRight size={12} /></Link>
-          <Link to="/frameworks-dps" className="mt-2 block text-xs font-medium text-primary hover:underline">Explore the Frameworks &amp; DPS tracker preview</Link>
+          <Link to="/locations/$slug" params={{ slug: 'london' }} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">Similar awarded contracts <ArrowRight size={12} /></Link>
+          <Link to="/frameworks-dps" className="mt-2 block text-xs font-medium text-primary hover:underline">Explore the Frameworks &amp; DPS tracker</Link>
           <p className="mt-2 text-[11px] text-muted-foreground">Sample figures for design review.</p>
         </section>
       </aside>

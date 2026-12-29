@@ -42,6 +42,13 @@ export function fillTemplate(template: string, vars: Record<string, string>): Se
 export const summaryTemplate = '{buyer} is inviting bids for {subject} in {location}. The contract has an estimated value of {value} and is expected to run from {start} to {end}. It is published as a {noticeType} under the {procedure} procedure, with bids due by {deadline}. The opportunity is {sme} and sits in the {sector} sector under CPV {cpv}.';
 export const summaryStages = ['PIN', 'Pipeline', 'Pre-Tender', 'Open', 'Closed', 'Awarded'] as const;
 export type SummaryStage = typeof summaryStages[number];
+export function isAwardedStage(stage: SummaryStage): boolean {
+  return stage === 'Awarded';
+}
+// Fictional award for visual reference only, not a published Hounslow award.
+export const tenderAwardExamples = [
+  { supplier: 'Westbrook Care Services', date: '18th Dec 2026', value: '£1M', scope: 'Home care services and carers’ short breaks', lots: 'Single contract · no separate lots' },
+] as const;
 export const summaryTemplates: Record<SummaryStage, string> = {
   PIN: '{buyer} has published early information about {subject} in {location}. This notice helps suppliers understand planned requirements in the {sector} sector under CPV {cpv}. The anticipated contract period is {start} to {end}, with an estimated value of {value}. Check the notice for engagement instructions and any future competition dates.',
   Pipeline: '{buyer} has identified {subject} in {location} as a planned procurement opportunity in the {sector} sector under CPV {cpv}. The anticipated value is {value}, with a planned contract period of {start} to {end}. This pipeline entry is not an invitation to bid; check subsequent notices for confirmed requirements and dates.',

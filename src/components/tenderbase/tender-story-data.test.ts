@@ -29,7 +29,12 @@ describe('notice review marker', () => {
     expect(deadlinePosition('2026-11-02', '2026-11-30', '2026-12-19')).toEqual({ progress: 100, daysRemaining: -19 });
   });
 });
-import { awardShare, fillTemplate, supplierHistoryText, summaryStages, summaryTemplates } from './tender-story-data';
+import { awardShare, fillTemplate, isAwardedStage, supplierHistoryText, summaryStages, summaryTemplates } from './tender-story-data';
+describe('awarded tender view', () => {
+  it('shows award information only for the Awarded chip', () => {
+    expect(summaryStages.filter(isAwardedStage)).toEqual(['Awarded']);
+  });
+});
 describe('tender summary template', () => {
   it('provides a distinct template for each requested notice stage', () => {
     expect(summaryStages).toEqual(['PIN', 'Pipeline', 'Pre-Tender', 'Open', 'Closed', 'Awarded']);

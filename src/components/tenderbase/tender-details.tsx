@@ -3,6 +3,7 @@ import { AlarmClock, ArrowRight, Bell, Building2, CalendarDays, CalendarPlus, Ch
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { NoticeTag } from './notice-tag';
 import './tender-details.css';
 import { TenderCompetitors } from './tender-competitors';
@@ -44,6 +45,9 @@ const stages = ['Market scan', 'Qualify', 'Bid / no bid', 'Writing', 'Submitted'
 
 const Gate = createContext({ guest: true, ask: () => {} });
 const useGate = () => useContext(Gate);
+function Hint({ text, children }: { text: string; children: React.ReactNode }) {
+  return <TooltipProvider delayDuration={200}><Tooltip><TooltipTrigger asChild>{children}</TooltipTrigger><TooltipContent className="max-w-60 border border-border bg-popover text-popover-foreground">{text}</TooltipContent></Tooltip></TooltipProvider>;
+}
 
 function Blur({ children }: { children: React.ReactNode }) {
   const { guest, ask } = useGate();
@@ -198,20 +202,25 @@ export function TenderDetails() {
           <TemplateKey />
         </Panel>
 
-        <Panel id="scoring" title="Award/Evaluation criteria" icon={Scale} action={<button type="button" aria-pressed={criteriaStated} onClick={() => setCriteriaStated(v => !v)} className="rounded-full border border-border bg-muted/50 px-2 py-1 text-[10px] font-medium text-muted-foreground">Criteria stated · {criteriaStated ? 'On' : 'Off'}</button>}>
+        <Panel id="scoring" title="Award/Evaluation criteria" icon={Scale} action={<Hint text="Switch between weighted criteria and descriptive evaluation text."><button type="button" aria-pressed={criteriaStated} onClick={() => setCriteriaStated(v => !v)} className="rounded-full border border-border bg-muted/50 px-2 py-1 text-[10px] font-medium text-muted-foreground">Criteria stated · {criteriaStated ? 'On' : 'Off'}</button></Hint>}>
           {criteriaStated ? <>
-            <div aria-label="Evaluation weighting" className="flex h-7 overflow-hidden rounded-md gap-px">{t.evaluation.criteria.map(criterion => <span key={criterion.name} style={{ flex: criterion.weight, background: criterion.colour }} className="grid min-w-0 place-items-center text-[11px] font-semibold tabular-nums text-primary-foreground">{criterion.weight}%</span>)}</div>
-            <dl className="mt-2 divide-y divide-border">{t.evaluation.criteria.map(criterion => <div key={criterion.name} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 py-1.5 text-xs">
-              <dt className="flex min-w-0 items-center gap-2 text-foreground"><span aria-hidden="true" style={{ background: criterion.colour }} className="size-2 shrink-0 rounded-sm" />{criterion.name}</dt>
-              <dd className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium" style={{ color: criterion.colour }}>{criterion.type}</dd>
-              <dd className="w-8 text-right font-semibold tabular-nums text-foreground">{criterion.weight}%</dd>
-            </div>)}</dl>
+            <div aria-label="Evaluation weighting" className="mb-3 flex h-2 overflow-hidden rounded-full gap-px">{t.evaluation.criteria.map(criterion => <span key={criterion.name} title={`${criterion.name}: ${criterion.weight}%`} style={{ flex: criterion.weight, background: criterion.colour }} />)}</div>
+            <div className="grid gap-2 sm:grid-cols-2">{[...new Set(t.evaluation.criteria.map(criterion => criterion.type))].map(type => {
+              const criteria = t.evaluation.criteria.filter(criterion => criterion.type === type);
+              const colour = criteria[0]?.colour ?? 'var(--primary)';
+              return <div key={type} className="rounded-lg border border-border bg-[var(--td-soft)] p-3">
+                <div className="mb-2 flex items-center justify-between gap-2 border-b border-border pb-2"><h3 className="flex items-center gap-1.5 text-xs font-semibold text-foreground"><span aria-hidden="true" className="h-3 w-0.5 rounded-full" style={{ background: colour }} />{type === 'Price' ? 'Price / Cost' : type}</h3><span className="text-base font-semibold tabular-nums" style={{ color: colour }}>{criteria.reduce((total, criterion) => total + criterion.weight, 0)}%</span></div>
+                <dl className="grid gap-2">{criteria.map(criterion => <div key={criterion.name}>
+                  <div className="flex items-center justify-between gap-2 text-xs"><dt className="text-foreground">{criterion.name}</dt><dd className="font-semibold tabular-nums text-foreground">{criterion.weight}%</dd></div>
+                  <div aria-hidden="true" className="mt-1 h-1 overflow-hidden rounded-full bg-border"><div className="h-full rounded-full" style={{ width: `${criterion.weight}%`, background: criterion.colour }} /></div>
+                </div>)}</dl>
+              </div>;
+            })}</div>
           </> : <div className="rounded-lg border border-border bg-[var(--td-soft)] p-3">
             <h3 className="flex items-center gap-2 text-xs font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-primary" />{t.evaluation.heading}</h3>
             <p className="mt-2 text-xs leading-relaxed text-foreground">{t.evaluation.description}</p>
             <p className="mt-2 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-medium text-primary">PPQP = Evaluated contract price ÷ Weighted quality score</p>
           </div>}
-          <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Internal reference · illustrative {criteriaStated ? 'weightings' : 'notice wording'}, not published Hounslow criteria. Turn “Criteria stated” off to preview descriptive evaluation text without a percentage split.</p>
         </Panel>
 
         <Panel id="description" title="Tender description" icon={FileText}>
@@ -314,17 +323,17 @@ export function TenderDetails() {
       <aside id="workspace" aria-label="Bid Tracker & Actions" className="scroll-mt-28 col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
         {!guest && <h2 className="text-sm font-semibold text-foreground">Bid Tracker &amp; Actions</h2>}
         <div className="grid grid-cols-4 overflow-hidden rounded-xl border border-border bg-card">{[
-          { l: 'Report', i: Flag, on: g() },
-          { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)) },
-          { l: 'Add to calendar', i: CalendarPlus, on: g() },
-          { l: 'Share', i: Share2, on: () => navigator.clipboard?.writeText(location.href) },
-        ].map(({ l, i: I, on }) => <button key={l} type="button" onClick={on} className="grid justify-items-center gap-1.5 border-r border-border px-1 py-3 text-center text-xs font-medium text-foreground last:border-0 hover:bg-muted/60"><I size={18} className={l === 'Shortlisted' ? 'fill-[var(--notice-tender)] text-[var(--notice-tender)]' : l.startsWith('Short') ? 'text-[var(--notice-tender)]' : 'text-primary'} />{l}</button>)}</div>
+          { l: 'Report', i: Flag, on: g(), hint: 'Report an issue with this notice.' },
+          { l: starred ? 'Shortlisted' : 'Shortlist', i: Star, on: g(() => setStarred(v => !v)), hint: starred ? 'Remove this tender from your shortlist.' : 'Save this tender to your shortlist.' },
+          { l: 'Add to calendar', i: CalendarPlus, on: g(), hint: 'Add the submission deadline to your calendar.' },
+          { l: 'Share', i: Share2, on: () => navigator.clipboard?.writeText(location.href), hint: 'Copy this tender’s link to share.' },
+        ].map(({ l, i: I, on, hint }) => <Hint key={l} text={hint}><button type="button" onClick={on} className="grid justify-items-center gap-1.5 border-r border-border px-1 py-3 text-center text-xs font-medium text-foreground last:border-0 hover:bg-muted/60"><I size={18} className={l === 'Shortlisted' ? 'fill-[var(--notice-tender)] text-[var(--notice-tender)]' : l.startsWith('Short') ? 'text-[var(--notice-tender)]' : 'text-primary'} />{l}</button></Hint>)}</div>
 
         {guest ? <section aria-label="Workspace features" className="rounded-xl border border-border bg-[var(--td-soft)] p-4">
           <PlanBenefits />
         </section> : <>
         <section className="rounded-xl border border-border bg-card">
-          {[{ l: 'Save to', i: Bell, chev: true }, { l: 'Assign to', i: UserPlus }, { l: 'Set reminder', i: AlarmClock }, { l: 'Create task', i: ListChecks }].map(({ l, i: I, chev }) => <button key={l} type="button" className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left text-sm font-medium text-foreground hover:bg-muted/60"><I size={16} className="text-primary" />{l}<span className="ml-auto text-muted-foreground">{chev ? <ChevronDown size={15} /> : null}</span></button>)}
+          {[{ l: 'Save to', i: Bell, chev: true, hint: 'Choose a pipeline or shortlist.' }, { l: 'Assign to', i: UserPlus, hint: 'Assign this tender to a colleague.' }, { l: 'Set reminder', i: AlarmClock, hint: 'Set a reminder before the deadline.' }, { l: 'Create task', i: ListChecks, hint: 'Add a task for your bid team.' }].map(({ l, i: I, chev, hint }) => <Hint key={l} text={hint}><button type="button" className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left text-sm font-medium text-foreground hover:bg-muted/60"><I size={16} className="text-primary" />{l}<span className="ml-auto text-muted-foreground">{chev ? <ChevronDown size={15} /> : null}</span></button></Hint>)}
           <div className="p-4">
             <p className="flex items-center gap-3 text-sm font-medium text-foreground"><ClipboardList size={16} className="text-primary" /> Set tender lifecycle</p>
             <div className="mt-3 flex items-center justify-between gap-2 text-xs"><span className="rounded-md bg-muted px-2 py-1 font-semibold text-foreground">{notPursuing ? 'Not pursuing' : stage === null ? 'Not started' : stages[stage]}</span><span className="text-muted-foreground">Stage <strong className="text-foreground">{stage === null ? 0 : stage + 1}</strong> of {stages.length}</span></div>

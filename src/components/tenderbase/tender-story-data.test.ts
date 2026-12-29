@@ -52,8 +52,8 @@ describe('tender summary template', () => {
 });
 describe('generic supplier history', () => {
   it('uses the supplied count without care-specific wording', () => {
-    expect(supplierHistoryText(3)).toBe('3 suppliers are recorded for the previous contract or arrangement. Check the relevant award records for their roles and scope.');
-    expect(supplierHistoryText(1)).toContain('1 supplier is recorded');
+    expect(supplierHistoryText(3)).toBe('3 suppliers');
+    expect(supplierHistoryText(1)).toBe('1 supplier');
   });
   it('does not invent a missing supplier count', () => {
     expect(supplierHistoryText(null)).toBe('Supplier count not stated in the available contract records.');

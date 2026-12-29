@@ -52,7 +52,7 @@ export const summaryTemplates: Record<SummaryStage, string> = {
 };
 export function supplierHistoryText(count: number | null): string {
   if (count === null || !Number.isInteger(count) || count < 0) return 'Supplier count not stated in the available contract records.';
-  return `${count} ${count === 1 ? 'supplier is' : 'suppliers are'} recorded for the previous contract or arrangement. Check the relevant award records for their roles and scope.`;
+  return `${count} ${count === 1 ? 'supplier' : 'suppliers'}`;
 }
 export const keyPointTemplates = [
   'Lots: this tender is {lots}.',

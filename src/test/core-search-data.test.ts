@@ -36,3 +36,34 @@ describe('side panel filters', () => {
     expect(sectionCounts({ ...base2, vehicles: ['DPS'], sme: true, cpv: ['Transport'] })).toMatchObject({ core: 1, classification: 2 });
   });
 });
+
+import { addKeyword, deadlineTone, groupLabel, matchCounts, sortNotices, statedValue, type KeywordMode } from '@/components/tenderbase/core-search-data';
+describe('keyword, relevance and display rules', () => {
+  const ids = (term: string, mode: KeywordMode) => fn2(S2, addKeyword(base2, term, mode)).map((n) => n.id);
+  it('keywords search title, description and buyer', () => {
+    expect(ids('hot meals', 'contains')).toEqual(['48213307']);
+    expect(ids('drainage', 'contains')).toEqual(['48190014']);
+    expect(ids('kent county', 'contains')).toEqual(['48199870']);
+  });
+  it('exact needs the phrase, exclude hides matches', () => {
+    expect(ids('meals hot', 'contains')).toEqual(['48213307']);
+    expect(ids('meals hot', 'exact')).toEqual([]);
+    expect(ids('hot meals', 'exclude')).toHaveLength(S2.length - 1);
+  });
+  it('relevance filters rows while its counts stay available', () => {
+    const f = { ...base2, relevance: ['Excellent' as const] };
+    expect(fn2(S2, f)).toHaveLength(3);
+    expect(matchCounts(S2, f)).toEqual({ Excellent: 3, Good: 5, Potential: 4 });
+  });
+  it('deadline is red up to 7 days, amber up to 30, then neutral', () => {
+    expect(['2026-12-11', '2026-12-12', '2027-01-03', '2027-01-04', '2026-12-03'].map((x) => deadlineTone(x, '2026-12-04'))).toEqual(['urgent', 'soon', 'soon', 'later', 'past']);
+  });
+  it('token values are not stated, stay out of value bands and sort last', () => {
+    expect([statedValue(1), statedValue(null), statedValue(130000)]).toEqual([null, null, 130000]);
+    expect(fn2(S2, { ...base2, value: 'u250' }).map((n) => n.id)).toEqual(['48213412']);
+    expect(sortNotices(S2, 'value', false).slice(-2).every((n) => statedValue(n.value) === null)).toBe(true);
+  });
+  it('applied filters show the first value and how many more', () => {
+    expect(groupLabel('Type', ['Tender', 'Framework', 'DPS'])).toBe('Type: Tender +2');
+  });
+});

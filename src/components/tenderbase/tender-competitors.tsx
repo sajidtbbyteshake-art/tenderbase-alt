@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Building2, ChevronDown, Lock, Swords } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import { Button } from '@/components/ui/button';
 
 // Fictional design-review records. Never treat these as actual bidders or award history.
 export const competitorExamples = [
@@ -21,24 +20,27 @@ export function TenderCompetitors({ guest, onUnlock }: { guest: boolean; onUnloc
     <header className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Swords size={15} /></span><h2 id="competitors-heading" className="text-[15px] font-semibold text-foreground">Possible bidding competitors</h2><span className="ml-auto rounded-md bg-[var(--td-soft)] px-2 py-1 text-[10px] font-semibold text-primary">Pro</span></header>
     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Compare suppliers with relevant award history—not confirmed bidders. Fictional examples below illustrate the layout.</p>
     <ul className="mt-3 divide-y divide-border" aria-label="Possible competitor examples">{competitorExamples.map((row, index) => {
-      if (!competitorAccess(guest, index).overview) return null;
+      if (!competitorAccess(guest, index).overview) return <li key={row.name} className="py-3 first:pt-0">
+        <div className="rounded-lg bg-[var(--td-soft)] px-3 py-2.5" aria-label="Locked supplier overview">
+          <div aria-hidden="true" className="pointer-events-none select-none blur-[3px]"><h3 className="text-sm font-semibold text-muted-foreground">Supplier name hidden</h3><p className="mt-1 text-xs text-muted-foreground">Relevant awards · Awarded value</p></div>
+        </div>
+      </li>;
       const open = expanded.includes(row.name);
       const id = `competitor-buyers-${index}`;
       return <li key={row.name} className="py-3 first:pt-0">
         <div className="flex items-start gap-2"><Building2 size={15} className="mt-0.5 shrink-0 text-primary" /><div className="min-w-0"><h3 className="text-sm font-semibold text-foreground">{row.name}</h3><p className="mt-0.5 text-[11px] text-muted-foreground">{row.region}</p></div></div>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span><strong className="font-semibold text-foreground">{row.contracts}</strong> awards</span><span><strong className="font-semibold text-primary">{row.value}</strong> awarded value</span></p>
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Latest award: <span className="text-foreground">{row.latest}</span></p>
-        <button type="button" aria-expanded={guest ? undefined : open} aria-controls={guest ? undefined : id} aria-haspopup={guest ? 'dialog' : undefined} onClick={() => {
-          if (guest) { onUnlock(); return; }
+        {!guest && <button type="button" aria-expanded={open} aria-controls={id} onClick={() => {
           setExpanded(current => open ? current.filter(name => name !== row.name) : [...current, row.name]);
-        }} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">{open && !guest ? 'Less details' : 'More details'}<ChevronDown size={13} className={open && !guest ? 'rotate-180' : ''} /></button>
+        }} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">{open ? 'Less details' : 'More details'}<ChevronDown size={13} className={open ? 'rotate-180' : ''} /></button>}
         {open && !guest && <div id={id} className="mt-3 rounded-lg border border-border bg-muted/30 p-3">
           <h4 className="text-xs font-semibold text-foreground">Awarding buyers</h4>
           <ul className="mt-2 divide-y divide-border">{row.buyers.map(buyer => <li key={buyer.name} className="grid gap-1 py-2 text-xs sm:grid-cols-[minmax(0,1fr)_auto]"><span className="font-medium text-foreground">{buyer.name}</span><span className="text-muted-foreground">{buyer.contracts} awards · <strong className="font-semibold text-primary">{buyer.value}</strong></span></li>)}</ul>
         </div>}
       </li>;
     })}</ul>
+    {guest && <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-3"><p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Lock size={13} /><span>Competitor overview locked</span></p><button type="button" aria-haspopup="dialog" onClick={onUnlock} className="inline-flex items-center gap-1 text-xs font-semibold text-primary">More details<ChevronDown size={13} /><Lock size={12} /></button></div>}
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs font-medium text-primary"><Link to="/supplier/tracker">Browse suppliers</Link><Link to="/services/market-insights/complete-supplier-intel">Explore supplier intelligence</Link></div>
-    {guest && <div className="mt-3 rounded-lg border border-border bg-[var(--td-soft)] p-3"><p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><Lock size={13} className="mt-0.5 shrink-0 text-primary" /><span>More competitor overviews and awarding-buyer details are included with a plan.</span></p><Button size="sm" className="td-orange mt-3" onClick={onUnlock}>View plan benefits</Button></div>}
   </section>;
 }

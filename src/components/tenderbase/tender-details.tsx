@@ -65,7 +65,7 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 const pillLink = 'rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-medium text-primary underline-offset-2 hover:bg-accent hover:underline';
 function Meta({ icon: Icon, label, children }: { icon: typeof Bell; label: string; children: React.ReactNode }) {
-  return <span className="inline-flex items-center gap-1.5"><Icon size={14} className="text-primary" /><span className="text-muted-foreground">{label}:</span><span className="font-medium text-foreground">{children}</span></span>;
+  return <span className="inline-flex items-center gap-1.5"><Icon size={14} className="text-primary" /><span className="font-semibold text-foreground">{label}:</span><span className="text-muted-foreground">{children}</span></span>;
 }
 // Internal review styling: plain text is the fixed template, bold teal marks a notice variable.
 function Templated({ template, vars }: { template: string; vars: Record<string, string> }) {

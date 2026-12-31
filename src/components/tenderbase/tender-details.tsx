@@ -56,7 +56,7 @@ function Blur({ children }: { children: React.ReactNode }) {
 }
 function Panel({ id, title, icon: Icon, children, action, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return <section id={id} className={`min-w-0 scroll-mt-28 rounded-xl border border-border bg-card p-3 break-words sm:p-5 ${className}`}>
-    {title && <header className="mb-3 flex flex-wrap items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-[var(--td-soft)] text-muted-foreground">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2>{action && <div className="ml-auto">{action}</div>}</header>}
+    {title && <header className="mb-3 flex flex-wrap items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-primary/10 text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2>{action && <div className="ml-auto">{action}</div>}</header>}
     {children}
   </section>;
 }
@@ -175,17 +175,6 @@ export function TenderDetails() {
       </div>
     </div></div>
 
-        <div id="support" className="mx-auto grid max-w-7xl gap-3 px-5 pt-5 sm:grid-cols-2">
-          <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="mt-2 inline-flex rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span><p className="mt-1 text-xs text-muted-foreground">Need the supporting documents? Request help sourcing the available tender pack.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
-            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Need support with your response? Request a quote for bid-writing assistance.</p></div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
-          </button>
-        </div>
-
     <div className="mx-auto grid max-w-7xl grid-cols-[112px_minmax(0,1fr)] gap-3 px-3 pt-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5 sm:px-5 lg:grid-cols-[170px_minmax(0,1fr)_280px] xl:grid-cols-[190px_minmax(0,1fr)_290px]">
       <nav aria-label="On this page" className="sticky top-[100px] max-h-[calc(100dvh-120px)] min-w-0 self-start overflow-y-auto pr-1 [scrollbar-width:thin]">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">On this page</p>
@@ -260,7 +249,7 @@ export function TenderDetails() {
           <div className="grid @md:grid-cols-[1.1fr_1fr]">
             <div className="min-w-0 p-3 sm:p-5">
               <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--td-soft)] text-muted-foreground"><Paperclip size={15} /></span><h2 className="text-[15px] font-semibold text-foreground">Tender attachments</h2></div>
+                <div className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Paperclip size={15} /></span><h2 className="text-[15px] font-semibold text-foreground">Tender attachments</h2></div>
                 <Button type="button" size="sm" variant="outline" onClick={ask}><Plus size={14} />Add attachment</Button>
               </header>
               <div className="flex items-start gap-3">
@@ -330,6 +319,17 @@ export function TenderDetails() {
         </Panel> : <TenderCompetitors guest={guest} onUnlock={ask} />}
 
         {!guest && <Activity />}
+
+        <div id="support" className="grid gap-3 sm:grid-cols-2">
+          <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-4 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="mt-2 inline-flex rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span><p className="mt-1 text-xs text-muted-foreground">Need the supporting documents? Request help sourcing the available tender pack.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-blue)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+          <button type="button" onClick={ask} className="flex items-center gap-4 rounded-xl border border-[var(--notice-tender)]/30 bg-[color-mix(in_oklab,var(--notice-tender)_8%,var(--card))] p-4 text-left transition-shadow hover:shadow-md">
+            <div className="flex-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-tender)]"><ClipboardList size={16} /> Request for bid service</p><p className="mt-1 text-xs text-muted-foreground">Need support with your response? Request a quote for bid-writing assistance.</p></div>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
+          </button>
+        </div>
       </div>
 
       <aside id="workspace" aria-label="Bid Tracker & Actions" className="scroll-mt-28 col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
@@ -370,7 +370,7 @@ export function TenderDetails() {
     <Dialog open={documentPricing} onOpenChange={setDocumentPricing}>
       <DialogContent onCloseAutoFocus={event => { event.preventDefault(); documentRequestRef.current?.focus(); }} className="td-document-pricing max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto rounded-2xl border-border bg-card">
         <DialogHeader>
-          <span className="mb-2 grid size-11 place-items-center rounded-xl bg-[var(--td-soft)] text-muted-foreground"><FileText size={21} /></span>
+          <span className="mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><FileText size={21} /></span>
           <DialogTitle>Document request bundle</DialogTitle>
           <DialogDescription>Extra support to source available documents for your selected tenders.</DialogDescription>
         </DialogHeader>

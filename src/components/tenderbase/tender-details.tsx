@@ -325,8 +325,6 @@ export function TenderDetails() {
           </li>)}</ul>
         </Panel> : <TenderCompetitors guest={guest} onUnlock={ask} />}
 
-        {!guest && <Activity />}
-
         <div id="support" className="grid gap-3 sm:grid-cols-2">
           <button ref={documentRequestRef} type="button" onClick={() => setDocumentPricing(true)} className="flex items-center gap-3 rounded-xl border border-[var(--notice-blue)]/30 bg-[color-mix(in_oklab,var(--notice-blue)_8%,var(--card))] px-4 py-3 text-left transition-shadow hover:shadow-md">
             <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-x-2 gap-y-1"><p className="flex items-center gap-2 font-semibold text-[var(--notice-blue)]"><FileText size={16} className="shrink-0" /> Request tender documents</p><span className="inline-flex shrink-0 rounded-full border border-[var(--notice-blue)]/25 bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--notice-blue)]">Add-On</span></div><p className="mt-1 text-xs text-muted-foreground">Need the supporting documents? Request help sourcing the available tender pack.</p></div>
@@ -337,6 +335,7 @@ export function TenderDetails() {
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--notice-tender)] text-primary-foreground"><ArrowRight size={15} /></span>
           </button>
         </div>
+        {!guest && <Activity />}
       </div>
 
       <aside id="workspace" aria-label="Bid Tracker & Actions" className="scroll-mt-28 col-span-2 grid content-start gap-5 lg:sticky lg:top-[100px] lg:col-span-1 lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">

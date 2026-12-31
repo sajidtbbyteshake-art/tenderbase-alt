@@ -54,9 +54,16 @@ function Blur({ children }: { children: React.ReactNode }) {
   if (!guest) return <>{children}</>;
   return <button type="button" onClick={ask} title="Sign up to unlock" className="inline-flex items-center gap-1 align-middle"><span aria-hidden className="select-none blur-[5px]">{children}</span><Lock size={11} className="text-muted-foreground" /></button>;
 }
+function iconTone(icon?: typeof Bell) {
+  if (icon === Sparkles || icon === UserPlus || icon === ClipboardList || icon === Tag) return 'violet';
+  if (icon === Scale || icon === AlarmClock || icon === ListChecks) return 'tender';
+  if (icon === CalendarDays || icon === CalendarPlus || icon === Bell || icon === FileText) return 'blue';
+  if (icon === Paperclip || icon === Eye || icon === Swords) return 'red';
+  return 'teal';
+}
 function Panel({ id, title, icon: Icon, children, action, className = '' }: { id: string; title?: string; icon?: typeof Bell; children: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return <section id={id} className={`min-w-0 scroll-mt-28 rounded-xl border border-border bg-card p-3 break-words sm:p-5 ${className}`}>
-    {title && <header className="mb-3 flex flex-wrap items-center gap-2"><span className="grid size-7 place-items-center rounded-lg bg-primary/10 text-primary">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2>{action && <div className="ml-auto">{action}</div>}</header>}
+    {title && <header className="mb-3 flex flex-wrap items-center gap-2"><span data-tone={iconTone(Icon)} className="td-icon-tile grid size-7 place-items-center rounded-lg">{Icon && <Icon size={15} />}</span><h2 className="text-[15px] font-semibold text-foreground">{title}</h2>{action && <div className="ml-auto">{action}</div>}</header>}
     {children}
   </section>;
 }
@@ -85,7 +92,7 @@ function PlanBenefits({ modal = false }: { modal?: boolean }) {
       <p className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${modal ? 'rounded-full bg-muted px-2.5 py-1 text-muted-foreground' : 'text-primary'}`}><Lock size={12} />Included with a plan</p>
       <h3 className={modal ? 'mt-3 max-w-96 text-2xl font-semibold leading-tight tracking-tight text-foreground' : 'mt-2 text-[15px] font-semibold leading-snug text-foreground'}>Work this tender with your team</h3>
     </div>
-    <ul className={modal ? 'mx-6 mb-6 grid gap-x-5 gap-y-4 border-t border-border pt-5 text-[13px] leading-relaxed text-foreground sm:mx-7 sm:grid-cols-2' : 'mt-3 grid gap-2.5 text-sm text-foreground'}>{planFeatures.map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5">{modal ? <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-muted/50 text-primary"><I size={15} /></span> : <I size={15} className="mt-0.5 text-primary" />}<span className={modal ? 'self-center' : ''}>{l}</span></li>)}</ul>
+    <ul className={modal ? 'mx-6 mb-6 grid gap-x-5 gap-y-4 border-t border-border pt-5 text-[13px] leading-relaxed text-foreground sm:mx-7 sm:grid-cols-2' : 'mt-3 grid gap-2.5 text-sm text-foreground'}>{planFeatures.map(({ i: I, l }) => <li key={l} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5">{modal ? <span data-tone={iconTone(I)} className="td-icon-tile grid size-8 shrink-0 place-items-center rounded-lg"><I size={15} /></span> : <I size={15} data-tone={iconTone(I)} className="td-icon mt-0.5 text-primary" />}<span className={modal ? 'self-center' : ''}>{l}</span></li>)}</ul>
     <div className={modal ? 'flex flex-col gap-3 border-t border-border bg-muted/40 px-6 py-5 sm:flex-row sm:items-center sm:px-7' : ''}>
       <Button className={`td-orange ${modal ? 'h-11 flex-1 gap-2' : 'mt-4 w-full'}`} asChild><Link to="/pricing">Start 14-day free trial{modal && <ArrowRight size={16} />}</Link></Button>
       <Link to="/pricing" className={modal ? 'rounded-lg border border-border bg-card px-5 py-3 text-center text-xs font-semibold text-foreground transition-colors hover:bg-accent' : 'mt-2 block text-center text-xs font-medium text-primary underline underline-offset-2'}>View plans</Link>
@@ -249,7 +256,7 @@ export function TenderDetails() {
           <div className="grid @md:grid-cols-[1.1fr_1fr]">
             <div className="min-w-0 p-3 sm:p-5">
               <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Paperclip size={15} /></span><h2 className="text-[15px] font-semibold text-foreground">Tender attachments</h2></div>
+                <div className="flex items-center gap-2"><span data-tone="red" className="td-icon-tile grid size-7 shrink-0 place-items-center rounded-lg"><Paperclip size={15} /></span><h2 className="text-[15px] font-semibold text-foreground">Tender attachments</h2></div>
                 <Button type="button" size="sm" variant="outline" onClick={ask}><Plus size={14} />Add attachment</Button>
               </header>
               <div className="flex items-start gap-3">
@@ -370,7 +377,7 @@ export function TenderDetails() {
     <Dialog open={documentPricing} onOpenChange={setDocumentPricing}>
       <DialogContent onCloseAutoFocus={event => { event.preventDefault(); documentRequestRef.current?.focus(); }} className="td-document-pricing max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto rounded-2xl border-border bg-card">
         <DialogHeader>
-          <span className="mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><FileText size={21} /></span>
+          <span data-tone="blue" className="td-icon-tile mb-2 grid size-11 place-items-center rounded-xl"><FileText size={21} /></span>
           <DialogTitle>Document request bundle</DialogTitle>
           <DialogDescription>Extra support to source available documents for your selected tenders.</DialogDescription>
         </DialogHeader>

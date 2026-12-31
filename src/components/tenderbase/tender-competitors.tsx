@@ -17,7 +17,7 @@ export function competitorAccess(guest: boolean, index: number) {
 export function TenderCompetitors({ guest, onUnlock }: { guest: boolean; onUnlock: () => void }) {
   const [expanded, setExpanded] = useState<string[]>([]);
   return <section id="competitors" aria-labelledby="competitors-heading" className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-card p-3 sm:p-5">
-    <header className="flex items-center gap-2"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Swords size={15} /></span><h2 id="competitors-heading" className="text-[15px] font-semibold text-foreground">Possible bidding competitors</h2><span className="ml-auto rounded-md bg-[var(--td-soft)] px-2 py-1 text-[10px] font-semibold text-primary">Pro</span></header>
+    <header className="flex items-center gap-2"><span data-tone="red" className="td-icon-tile grid size-7 shrink-0 place-items-center rounded-lg"><Swords size={15} /></span><h2 id="competitors-heading" className="text-[15px] font-semibold text-foreground">Possible bidding competitors</h2><span className="ml-auto rounded-md bg-[var(--td-soft)] px-2 py-1 text-[10px] font-semibold text-primary">Pro</span></header>
     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Compare suppliers with relevant award history—not confirmed bidders. Fictional examples below illustrate the layout.</p>
     <ul className="mt-3 divide-y divide-border" aria-label="Possible competitor examples">{competitorExamples.map((row, index) => {
       if (!competitorAccess(guest, index).overview) return <li key={row.name} className="py-3 first:pt-0">

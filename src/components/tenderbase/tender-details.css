@@ -4,6 +4,15 @@
 .td-page {
   background: oklch(98.2% 0 0);
 }
+.td-icon-tile { color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, var(--card)); }
+.td-icon-tile[data-tone=blue], .td-icon[data-tone=blue] { color: var(--notice-blue); }
+.td-icon-tile[data-tone=violet], .td-icon[data-tone=violet] { color: var(--notice-violet); }
+.td-icon-tile[data-tone=tender], .td-icon[data-tone=tender] { color: var(--notice-tender); }
+.td-icon-tile[data-tone=red], .td-icon[data-tone=red] { color: var(--notice-red); }
+.td-icon-tile[data-tone=blue] { background: var(--notice-blue-bg); }
+.td-icon-tile[data-tone=violet] { background: var(--notice-violet-bg); }
+.td-icon-tile[data-tone=tender] { background: var(--notice-tender-bg); }
+.td-icon-tile[data-tone=red] { background: var(--notice-red-bg); }
 .td-page .td-active {
   border-color: var(--warm);
   background: var(--td-soft);

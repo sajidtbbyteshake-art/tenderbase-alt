@@ -41,6 +41,6 @@ export function TenderCompetitors({ guest, onUnlock }: { guest: boolean; onUnloc
       </li>;
     })}</ul>
     {guest && <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-3"><p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Lock size={13} /><span>Competitor overview locked</span></p><button type="button" aria-haspopup="dialog" onClick={onUnlock} className="inline-flex items-center gap-1 text-xs font-semibold text-primary">More details<ChevronDown size={13} /><Lock size={12} /></button></div>}
-    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs font-medium text-primary"><Link to="/supplier/tracker">Browse suppliers</Link><Link to="/services/market-insights/complete-supplier-intel">Explore supplier intelligence</Link></div>
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs font-medium text-primary"><Link to="/supplier/tracker">Browse suppliers</Link>{guest && <Link to="/services/market-insights/complete-supplier-intel">Explore supplier intelligence</Link>}</div>
   </section>;
 }
